@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-17",
+  "gpu": "RTX 5060 Ti 16GB",
+  "engine": "Qwen-Image-2.1",
+  "comfyui_port": 8189,
+  "steps": 25,
+  "sec_per_step": 1.03,
+  "prompt_seconds": [
+    43.44,
+    43.07
+  ],
+  "staged_mb": {
+    "QwenImage21": 6920,
+    "QwenImage21TEModel_": 8916,
+    "KVCacheModel": 8411,
+    "WanVAE": 644
+  },
+  "staged_total_mb": 24891,
+  "bandwidth_gb_s": 448,
+  "missing": [
+    "vram_used",
+    "power_w",
+    "temp_c",
+    "resolution",
+    "reference_images"
+  ]
+}
