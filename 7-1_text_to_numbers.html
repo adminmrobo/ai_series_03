@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03</title>
+<meta name="description" content="작화선생의 요청문 한 줄은 GPU에 글자 그대로 들어가지 않습니다. 낱말 조각으로 잘리고, 조각마다 숫자 묶음이 붙고, 참고 그림까지 숫자가 됩니다. 로컬에서 실제로 흰 가운이 따라온 사례로 따라갑니다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03">
+<meta property="og:description" content="낱말 하나가 흰 가운을 불렀다. 요청문이 숫자가 되는 과정을 로컬 실측 사례로.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-6</a><span>MISSION 7-1 글 · ★☆☆☆☆</span><a href="dashboard.html">그림 한 장 계기판 ▶</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-1.webp" alt="작화선생이 건넨 쪽지가 작은 색 블록 여러 개로 나뉘어 모니터로 날아 들어가고, 하루가 블록을 손가락으로 센다."></figure>
+  <div class="mtag"><b>MISSION 7-1</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>글이 숫자가 되기<small>작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까?</small></h1>
+  <p class="lede">그림 모델은 글자를 읽지 못합니다. 요청문은 낱말 조각으로 잘리고, 조각마다 숫자 묶음이 붙은 뒤에야 GPU로 들어갑니다. 이 편에서는 로컬에서 실제로 일어난 일, <b>"인물만 바꿔라"고 했는데 흰 가운이 따라온 사건</b>을 따라가며 그 과정을 봅니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>무엇을:</b> 요청문이 GPU에 들어가기 전에 ① 낱말 조각으로 잘리고 ② 조각마다 숫자 묶음이 붙고 ③ 문장 전체와 참고 그림까지 함께 숫자가 되는 과정을 봅니다.</li>
+      <li><b>왜 중요한가:</b> 그림 모델은 "무슨 뜻으로 썼는지"가 아니라 "어떤 숫자가 들어왔는지"를 따릅니다. 그래서 낱말 하나가 엉뚱한 옷이나 장소를 불러옵니다.</li>
+      <li><b>업무에서는:</b> 생성 AI로 그림을 만들 때, 결과가 이상하면 요청문의 낱말과 참고 그림부터 의심하는 습관이 생깁니다.</li>
+    </ol>
+    <p class="ok">코드와 수식을 몰라도 됩니다. 필요한 숫자는 작은 예시로 같이 계산합니다.</p>
+    <details><summary>영어 약어 풀이 (눌러서 펼치기)</summary>
+      <dl>
+        <dt>GPU</dt><dd>그래픽 카드의 계산 장치. 그림 모델의 계산을 맡습니다.</dd>
+        <dt>VRAM</dt><dd>GPU 안의 메모리. 이 서버의 RTX 5060 Ti는 16GB입니다.</dd>
+        <dt>MB · GB</dt><dd>파일 크기 단위. 1GB는 약 1,000MB입니다.</dd>
+        <dt>PCIe</dt><dd>컴퓨터 본체와 그래픽 카드를 잇는 통로.</dd>
+        <dt>Qwen-Image-2.1</dt><dd>이 서버에서 그림을 만든 로컬 그림 모델.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">등장인물</h2>
+  <div class="castg">
+    <div class="cm"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><b>작화선생</b><span>의뢰인·검수자. 그림의 특성을 짚는다</span></div></div>
+    <div class="cm"><img src="assets/cast/doctor_E07.webp" alt="박사"><div><b>박사</b><span>종합 설명. 친절한 교육자</span></div></div>
+    <div class="cm"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>알고리즘·신경망 담당. 의심이 많다</span></div></div>
+    <div class="cm"><img src="assets/cast/jupanbot_E07.webp" alt="주판봇"><div><b>주판봇</b><span>하드웨어 담당. 성급하게 확신한다</span></div></div>
+    <div class="cm"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루(조수)</b><span>실습 진행. 수식이 나오면 대신 묻는다</span></div></div>
+    <div class="cm"><img src="assets/cast/sia_E09.webp" alt="시아와 모아"><div><b>시아·모아</b><span>모델. 자기 그림이 만들어지는 걸 지켜본다</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 인물만 바꾸랬는데, 왜 흰 가운이?</h2>
+  <p class="sub">drawing_lab_16 특강 그림을 로컬에서 만들 때 실제로 있었던 일입니다. 받은 그림은 바닷가에서 겨울 코트를 입은 사람이었고, 요청은 "옷·장소는 그대로, 인물만 하루로"였습니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="작화선생"><div><i>작화선생</i>1회 결과를 보세요. 하루는 맞는데 겨울 코트가 사라지고 흰 가운을 입었어요. 저는 옷을 그대로 두라고 썼거든요.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E20.webp" alt="주판봇"><div><i>주판봇</i>모델이 말을 안 들은 거죠! 더 센 모델로 바꾸면 됩니다!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>잠깐. 모델은 '말'을 듣지 않아. <b>숫자</b>를 받지. 요청문에 'adult lab assistant(성인 연구실 조수)'라고 썼잖아. 그 낱말이 숫자가 됐을 때 어디를 가리키는지부터 보자.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>좋아요. 오늘은 요청문이 GPU에 들어가기 전에 어떤 모양이 되는지 네 단계로 따라갑니다. 다섯 번째 단계에서는 그 일에 GPU가 얼마나 쓰이는지도 봅니다.</div></div>
+  </div>
+  <div class="shots" id="shots0">
+    <figure><img src="assets/img/ex/g34_r1.webp" alt="1회: 바닷가 배경에 하루가 흰 가운을 입고 서 있다. 겨울 코트는 사라졌다."><figcaption><span class="verdict no">1회 · 불합격</span><br>흰 가운이 나오고 코트가 사라졌다</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r2.webp" alt="2회: 하루가 여전히 흰 가운을 입었고, 배경이 바닷가에서 교실로 바뀌었다."><figcaption><span class="verdict no">2회 · 불합격</span><br>여전히 가운, 바닷가가 교실로</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r3.webp" alt="3회: 하루가 회색 겨울 코트와 목도리를 입고 바닷가에 서 있다."><figcaption><span class="verdict yes">3회 · 합격</span><br>코트·목도리·바닷가 그대로, 인물만 하루</figcaption></figure>
+  </div>
+  <p class="note">세 그림 모두 연구실 서버(RTX 5060 Ti 16GB)의 Qwen-Image-2.1로 만든 실제 결과입니다. 받은 그림은 다른 사람의 작품이라 싣지 않습니다. 원본 사례: <a href="https://github.com/adminmrobo/drawing_lab_16">구조 먼저 그리기 연구실 16 · 8부 불합격과 교정</a>.</p>
+</section>
+
+<section class="wrap" id="map" aria-labelledby="map-h">
+  <h2 id="map-h">큰 그림 — 지금 어디쯤인가</h2>
+  <div class="flow"><span class="on">7-1 글 → 숫자</span><em>→</em><span>7-2 작게 그리기</span><em>→</em><span>7-3 잡음 걷어내기</span><em>→</em><span>7-4 GPU 한 단계</span><em>→</em><span>7-5 16GB 맞추기</span><em>→</em><span>7-6 인물만 바꾸기</span></div>
+  <p class="sub">그림 한 장이 만들어지는 일곱 단계 가운데 두 번째, "글을 숫자로 바꾸기"를 확대해서 봅니다. 이 숫자가 다음 편부터 잡음을 걷어내는 방향을 정합니다.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 요청문은 조각으로 잘린다<span class="tag">방법: 낱말 조각 나누기</span></h2>
+  <p><b>상황.</b> 박사가 묻습니다. "요청문이 길면 그림 모델은 그걸 한 덩어리로 읽을까요?" 그렇지 않습니다. 먼저 정해진 규칙으로 <b>짧은 조각</b>으로 자릅니다. 자주 나오는 낱말은 통째로 한 조각, 드문 낱말은 몇 조각으로 나뉩니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>띄어쓰기로 자르면 끝이죠. 낱말 수 = 조각 수!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>그런가? 아래에 3회 요청문의 한 줄을 넣어 뒀어. 낱말 수와 조각 수를 비교해 봐.</div></div>
+  </div>
+  <div class="lab" id="lab1">
+    <div class="lt">실험 1 · 요청문 자르기</div>
+    <div class="ctrl"><input type="text" id="t1in" value="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" aria-label="요청문"></div>
+    <div class="ctrl"><button data-t1="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" class="on">3회 요청문 한 줄</button><button data-t1="Character: Haru, adult lab assistant in her twenties">1회 인물 줄</button><button data-t1="하루는 겨울 코트를 입고 바닷가에 서 있다">한국어 문장</button></div>
+    <div class="pieces" id="t1out" aria-live="polite"></div>
+    <p id="t1cnt"></p>
+    <p class="note">이 실험은 단순한 예시 규칙으로 자릅니다(긴 영어 낱말은 4글자씩, 한국어는 2글자씩). 실제 모델은 큰 글 묶음에서 자주 나온 글자 조합을 골라 둔 '조각 사전'으로 자르므로 결과가 다릅니다.</p>
+  </div>
+  <div class="sol">
+    <p><b>풀이.</b> 3회 요청문 한 줄은 낱말 13개인데 조각은 더 많습니다. 'IMPORTANT', 'exactly', 'clothes', 'Picture'처럼 긴 낱말이 여러 조각으로 나뉘었기 때문입니다. 쉼표나 콜론 같은 문장 부호도 따로 한 조각이 됩니다.</p>
+    <p><b>해석.</b> 그림 모델이 받는 것은 문장이 아니라 <b>조각의 줄</b>입니다. 이 조각 하나하나를 전문 용어로 <b>토큰</b>이라고 부릅니다.</p>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>문자 메시지 요금을 글자 수로 세던 것처럼, 생성 AI 서비스도 조각(토큰) 수로 요금과 길이 한도를 셉니다.</div><div><b>로컬 그림 작업에서는</b>요청문이 너무 길면 뒤쪽 조각이 잘려 나가기도 합니다. 중요한 말을 앞에 두는 습관이 여기서 시작됩니다.</div></div>
+  <div class="limit"><b>이 단계의 한계</b> 조각으로 자르기만 해서는 '뜻'이 없습니다. 'coat'와 'jacket'이 비슷하다는 것도 아직 모릅니다. 그 일은 단계 2에서 합니다.</div>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+<pre class="code">pieces = tokenizer("she wears exactly the clothes")   # 요청문을 조각 번호의 줄로 바꾼다
+print(len(pieces))                                     # 조각 수를 센다</pre>
+  </details>
+  <div class="quiz" data-ans="1"><b>확인 1.</b> 요청문 "Haru wears a winter coat"를 그림 모델이 처음 받을 때의 모양은?
+    <div class="opts"><button>문장 그대로</button><button>정해진 규칙으로 자른 조각의 줄</button><button>그림 한 장</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <p><b>상황.</b> 작화선생이 묻습니다. "'lab assistant'라고 썼을 뿐인데, 왜 하필 가운이죠?" 조각에는 저마다 <b>숫자 묶음</b>이 붙어 있고, 뜻이 가까운 조각일수록 숫자 묶음도 가깝습니다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 이 방법을 쓰나</h4>
+      <p><b>문제 상황:</b> GPU는 더하기·곱하기만 할 수 있어서 글자를 그대로 계산할 수 없습니다.</p>
+      <p><b>앞 방법의 한계:</b> 조각마다 번호(1번, 2번…)만 매기면 'coat'가 37번, 'jacket'이 38,912번처럼 뜻과 상관없는 숫자가 됩니다.</p>
+      <p><b>해법:</b> 조각마다 숫자 여러 개를 붙이고, 함께 자주 나오는 조각끼리는 숫자가 비슷해지도록 미리 맞춰 둡니다. 그러면 '가깝다'를 거리로 잴 수 있습니다.</p>
+      <p><b>숫자로 말하면:</b> 아래 예시에서 'lab assistant'는 'lab coat'와 거리 0.447, 'adult woman'은 0.640입니다. 가까운 쪽이 그림에 더 끌려 들어옵니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 숫자 묶음 두 개가 "가깝다"는 건 어떻게 재요?</div></div>
+      <p><b>학교 수학으로 보면</b> 좌표평면에서 두 점 사이 거리, 피타고라스 정리입니다.</p>
+      <table><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>(x, y)</td><td>숫자 묶음의 첫째·둘째 숫자. 여기서는 x = 연구실 느낌, y = 옷 느낌</td></tr>
+        <tr><td>평균</td><td>두 조각의 숫자를 더해 2로 나눈 값. 두 낱말을 하나의 점으로 본다</td></tr>
+        <tr><td>√(Δx² + Δy²)</td><td>"루트 델타 엑스 제곱 더하기 델타 와이 제곱". 가로 차이와 세로 차이로 대각선 길이를 구한다</td></tr></table>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값)<br>
+        lab = (0.9, 0.1), assistant = (0.6, 0.1) → 평균 (0.75, 0.10)<br>
+        lab = (0.9, 0.1), coat = (0.2, 0.9) → 평균 (0.55, 0.50)<br>
+        거리 = √(0.20² + 0.40²) = √0.20 ≈ <b>0.447</b><br>
+        adult woman 평균 (0.05, 0.10) → lab coat까지 √(0.50² + 0.40²) = √0.41 ≈ <b>0.640</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 'lab assistant'가 'lab coat'에 더 가까우니까, 가운이 끌려온 거군요!</div></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="박사"><div><i>박사</i>버튼을 눌러 낱말 두 개짜리 말이 지도 어디에 놓이는지, 'lab coat'와 얼마나 가까운지 보세요.</div></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lt">실험 2 · 숫자 묶음 지도 (두 숫자만 그린 예시)</div>
+    <div class="ctrl" id="t2btn"></div>
+    <svg class="map" id="t2map" viewBox="0 0 520 380" role="img" aria-label="낱말 숫자 묶음 지도"></svg>
+    <p id="t2out" aria-live="polite"></p>
+    <p class="note">실제 숫자 묶음은 숫자 수천 개로 되어 있고 이름표가 없습니다. 여기서는 이해하려고 두 숫자만 골라 '연구실 느낌', '옷 느낌'이라는 이름을 붙였고, 값도 설명용으로 정한 예시입니다.</p>
+  </div>
+  <div class="sol"><p><b>해석.</b> 모델은 "lab assistant = 직업"이라는 뜻을 따로 알지 못합니다. 함께 자주 나온 그림들 속에서 그 낱말이 흰 가운 옆에 많이 있었다면, 숫자 묶음도 흰 가운 쪽에 놓입니다. 이 숫자 묶음을 전문 용어로 <b>임베딩</b>이라고 부릅니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> 조각마다 숫자를 따로 붙이기만 하면 'no lab coat(가운 없음)'의 'no'가 뒤 낱말을 뒤집는다는 것을 모릅니다. 문장을 통째로 읽는 일은 단계 3에서 합니다.</div>
+  <div class="quiz" data-ans="2"><b>확인 2.</b> 예시 지도에서 'lab coat'와 가장 가까운 말은?
+    <div class="opts"><button>adult woman (0.640)</button><button>winter coat (0.492)</button><button>white coat (0.335)</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 문장 전체를 함께 읽는다<span class="tag">방법: 텍스트 인코더</span></h2>
+  <p><b>상황.</b> 2회에서는 바닷가가 교실로 바뀌었습니다. 그때 모든 그림의 요청문에 이런 줄을 넣어 두었습니다. <i>"If Picture 1 is in a classroom, the place becomes a bright cafe."</i>(받은 그림이 교실이면 밝은 카페로 바꿔라). 바닷가 그림에는 해당이 없는 줄이었습니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>"교실이면"이라고 조건을 걸었으니까, 바닷가 그림에는 아무 영향이 없어야 맞죠.</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>그런데 'classroom'이라는 조각은 여전히 숫자 묶음으로 들어갔어. 텍스트 인코더가 문장 전체를 읽어 숫자를 다듬긴 하지만, 그 숫자가 교실 쪽으로 기우는 걸 막지는 못했지. 결과가 그걸 보여 줘.</div></div>
+  </div>
+  <div class="pair">
+    <div class="why"><h4>왜 이 방법을 쓰나</h4>
+      <p><b>문제 상황:</b> 같은 낱말도 문장에 따라 뜻이 바뀝니다. 'white coat'와 'no white coat'는 정반대입니다.</p>
+      <p><b>앞 방법의 한계:</b> 단계 2처럼 조각마다 따로 숫자를 붙이면 이 차이를 담지 못합니다.</p>
+      <p><b>해법:</b> 조각들의 숫자 묶음을 신경망에 한꺼번에 넣어, 각 조각이 앞뒤 조각을 보고 자기 숫자를 고치게 합니다. 이 신경망이 <b>텍스트 인코더</b>이고, 이 서버에서는 모델 파일만 8,916MB입니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> "앞뒤 조각을 보고 고친다"는 걸 숫자로 보면요?</div></div>
+      <p><b>학교 수학으로 보면</b> 가중평균입니다. 성적에 중간 40%, 기말 60%를 곱해 더하듯, 다른 조각들의 숫자를 비율대로 섞습니다.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
+        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
+        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="q"><img src="assets/cast/haru_E19.webp" alt="하루"><div><b>하루:</b> 0.9가 0.66으로 줄긴 했는데 사라지진 않았네요. 그래서 교실이 슬쩍 생겼구나.</div></div>
+    </div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇(AI 역할)은 "조건문은 해당 그림에만 영향을 준다"고 확신했습니다. 실제 2회 결과를 보면 어떤가요? <b>확인할 것:</b> ① 해당이 없는 그림에도 그 낱말이 들어갔는가 ② 결과에 그 낱말의 흔적(교실 책상·창문)이 보이는가. 2회 그림에서는 둘 다 "예"입니다. 3회에서는 교실 규칙을 교실 그림의 요청문에만 넣어 해결했습니다.</div>
+  <p class="calm">여기서 한 번 멈춰도 괜찮아요. "말한 뜻"과 "들어간 숫자"가 다르다는 게 이 편에서 가장 낯선 부분입니다.</p>
+  <div class="quiz" data-ans="0"><b>확인 3.</b> 바닷가 그림의 요청문에 "교실이면 카페로"라는 줄을 넣었을 때 생길 수 있는 일은?
+    <div class="opts"><button>'교실' 조각의 숫자가 들어가 교실 흔적이 생길 수 있다</button><button>조건이 맞지 않으므로 그 줄은 완전히 무시된다</button><button>바닷가가 반드시 카페로 바뀐다</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 참고 그림도 숫자가 된다<span class="tag">설정: 참고 그림 · 낱말 · 규칙</span></h2>
+  <p><b>상황.</b> 1회에는 하루의 <b>전신 참고 그림</b>(후드티 위 흰 가운)을 붙였습니다. 참고 그림도 글과 마찬가지로 숫자 묶음이 되어 함께 들어갑니다. 그래서 가운을 부른 것은 낱말 하나만이 아니었습니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>그림의 특성으로 보면, 로컬 모델은 참고 그림의 <b>옷</b>을 아주 잘 따라 그려요. 얼굴만 빌려 오고 싶으면 얼굴만 보이는 그림을 줘야 합니다. 2회 얼굴 그림에는 아래쪽에 가운 깃이 살짝 보였어요.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="박사"><div><i>박사</i>세 가지를 바꿔 가며 숫자가 어디로 기우는지 보세요. 실제로 돌린 세 조합은 실제 그림이 켜집니다.</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">실험 4 · 무엇이 가운을 불렀나 (종합)</div>
+    <div class="ctrl" role="group" aria-label="인물 낱말"><span class="note" style="align-self:center">인물 낱말</span><button data-k="word" data-v="lab" class="on">adult lab assistant</button><button data-k="word" data-v="woman">adult woman</button></div>
+    <div class="ctrl" role="group" aria-label="참고 그림"><span class="note" style="align-self:center">참고 그림</span><button data-k="ref" data-v="full" class="on">전신(흰 가운)</button><button data-k="ref" data-v="face">얼굴(깃 보임)</button><button data-k="ref" data-v="head">머리만(목 아래 자름)</button></div>
+    <div class="ctrl" role="group" aria-label="교실 규칙"><span class="note" style="align-self:center">교실 규칙</span><button data-k="rule" data-v="none" class="on">넣지 않음</button><button data-k="rule" data-v="all">모든 그림에</button></div>
+    <div class="bars" id="t4bars"></div>
+    <p id="t4out" aria-live="polite"></p>
+    <div class="shots" id="shots4">
+      <figure data-r="1"><img src="assets/img/ex/g34_r1.webp" alt="1회 결과: 바닷가에 흰 가운을 입은 하루"><figcaption><span class="verdict no">1회</span> lab assistant · 전신 · 규칙 없음</figcaption></figure>
+      <figure data-r="2"><img src="assets/img/ex/g34_r2.webp" alt="2회 결과: 교실에 흰 가운을 입은 하루"><figcaption><span class="verdict no">2회</span> lab assistant · 얼굴 · 모든 그림에 규칙</figcaption></figure>
+      <figure data-r="3"><img src="assets/img/ex/g34_r3.webp" alt="3회 결과: 바닷가에 겨울 코트를 입은 하루"><figcaption><span class="verdict yes">3회</span> adult woman · 머리만 · 규칙 없음</figcaption></figure>
+    </div>
+    <p class="note">막대의 숫자는 설명용 예시값입니다. 받은 그림(코트·바닷가)의 몫은 늘 같게 두고, 바꾼 것의 몫만 더했습니다. "가운 쪽"이 "코트 쪽"보다 크면 가운, "교실 쪽"이 "바닷가 쪽"보다 크면 교실로 봅니다. 실제로 돌린 것은 위 세 조합뿐이고, 나머지 조합의 예상은 확인하지 않은 추측입니다.</p>
+  </div>
+  <div class="sol">
+    <p><b>풀이.</b> 1회는 낱말과 참고 그림이 모두 가운 쪽이었습니다(가운 1.8 대 코트 0.8). 2회는 참고 그림을 얼굴로 바꿨지만 깃과 낱말이 남아 여전히 가운 쪽(1.3 대 0.8)이었고, 교실 규칙이 교실 쪽을 1.0으로 올려 바닷가(0.9)를 넘었습니다. 3회는 세 가지를 모두 고쳐 가운 쪽이 0이 되었습니다.</p>
+    <p><b>해석.</b> 결과가 이상하면 "모델이 말을 안 들었다"가 아니라 <b>"어떤 숫자가 들어갔나"</b>를 봅니다. 낱말, 참고 그림, 모든 그림에 넣은 규칙이 세 가지 후보입니다.</p>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 3회 요청문에는 'no lab coat'라는 말도 있었습니다. 부정하는 말도 조각으로는 'lab', 'coat'를 담고 있어서, 때로는 오히려 가운을 부르기도 합니다. 이번에는 다른 고침과 함께 효과가 있었지만, 부정어만 믿지는 않습니다.</div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">단계 5</span> 이 일에 GPU는 얼마나 쓰이나<span class="tag">설정: RTX 5060 Ti 16GB 실측</span></h2>
+  <p><b>상황.</b> 주판봇이 손을 듭니다. "하드웨어 얘기는 제 차례죠!" 텍스트 인코더도 신경망이라 GPU에서 돕니다. 이 서버의 실행 기록에는 이 모델이 <b>8,916MB</b>로 찍혀 있습니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="주판봇"><div><i>주판봇</i>8,916MB면 VRAM 16GB의 절반이 넘어요. 그래도 요청문은 한 장에 <b>한 번만</b> 숫자로 바꾸면 됩니다. 잡음 걷어내기는 25번 반복하는데 말이죠.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>한 번이라도, 8.9GB를 카드로 옮기는 시간은 따져 봐야지. 통로가 느리면 그게 범인일 수도 있어.</div></div>
+  </div>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 옮기는 시간은 어떻게 어림해요?</div></div>
+    <p><b>학교 수학으로 보면</b> 거리 ÷ 속력 = 시간입니다. 여기서는 크기 ÷ 통로 속도 = 시간.</p>
+    <div class="calc">
+      카드 안 메모리에서 한 번 읽기: 8,916MB ÷ 448,000MB/초 ≈ <b>0.020초</b> (메모리 대역폭 448GB/s)<br>
+      본체에서 카드로 옮기기: 8,916MB ÷ 약 31,500MB/초 ≈ <b>0.28초</b> (PCIe 5.0 x8의 이론상 최대 속도, 실제로는 더 느림)<br>
+      비교: 잡음 걷어내기 25단계 = 25 × 1.03초 ≈ <b>25.8초</b> (실측)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 옮기는 건 1초도 안 되고, 반복 계산이 25초가 넘네요. 범인은 다음 편들에 있겠어요.</div></div>
+  </div>
+  <div class="sol"><p><b>해석.</b> 글을 숫자로 바꾸는 일은 큰 모델(8,916MB)이 하지만, 한 장에 한 번이라 시간의 큰 몫은 아닙니다. 다만 16GB에 그림 모델과 함께 다 들어가지 않아서, 이 모델은 일을 마치면 시스템 메모리로 내려가고 그림 모델이 올라옵니다. 이 '번갈아 올리기'는 7-5에서 자세히 봅니다. 한 장 전체(약 43초)의 단계별 시간은 <a href="dashboard.html">그림 한 장 계기판</a>에서 다시 재생해 볼 수 있습니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> 실행 기록에는 한 장 전체 시간(43~51초)과 반복 시간만 있고, 글을 숫자로 바꾸는 데 걸린 시간은 따로 찍히지 않았습니다. 위 0.28초는 이론상 최소값이고, 실제 시간은 아닙니다.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 요청문, 길게 쓸까 줄일까</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "길고 자세할수록 좋다"</h4><p>설명이 많을수록 모델이 더 정확히 그려요. 'adult lab assistant'처럼 인물 설정도 다 적고, 모든 경우의 규칙도 다 넣죠!</p></div>
+    <div class="side"><h4>초파리 연구원 · "필요한 낱말만, 중요한 말은 앞에"</h4><p>낱말마다 숫자가 들어가니까, 그 그림에 필요 없는 낱말은 엉뚱한 걸 불러. 해당 없는 규칙은 빼고, 꼭 지킬 말은 맨 앞에.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 이번 사건에서는 초파리 쪽입니다. 3회에서 'lab assistant'를 'adult woman'으로 바꾸고, 교실 규칙을 교실 그림에만 넣고, "MOST IMPORTANT"로 지킬 말을 맨 앞에 두자 합격했습니다. 다만 주판봇 말에도 맞는 부분이 있습니다. 옷·장소처럼 <b>지켜야 할 것</b>은 자세히 쓸수록 좋았습니다. 정리하면 "필요한 것은 자세히, 필요 없는 것은 아예 빼기"입니다.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="작화선생"><div><i>작화선생</i>그림 쪽 기준으로 하나 더. 참고 그림은 낱말보다 힘이 셉니다. 얼굴만 빌리고 싶으면 목 아래를 잘라 내세요. 3회 합격의 절반은 그 덕분이에요.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span> 글이 숫자가 되는 네 걸음</h2>
+  <table class="sum">
+    <tr><th>단계</th><th>하는 일</th><th>이 사건에서 본 것</th></tr>
+    <tr><td>1 조각 나누기</td><td>요청문을 정해진 규칙으로 짧은 조각(토큰)으로 자른다</td><td>긴 낱말은 여러 조각, 문장 부호도 한 조각</td></tr>
+    <tr><td>2 숫자 묶음</td><td>조각마다 숫자 묶음(임베딩)을 붙인다. 뜻이 가까우면 숫자도 가깝다</td><td>'lab assistant'는 'lab coat'에 가깝다(예시 거리 0.447)</td></tr>
+    <tr><td>3 문장 전체 읽기</td><td>텍스트 인코더가 앞뒤를 보고 숫자를 고친다</td><td>조건을 걸어도 'classroom' 숫자는 남아 교실이 생겼다</td></tr>
+    <tr><td>4 참고 그림도 숫자로</td><td>참고 그림도 숫자 묶음이 되어 함께 들어간다</td><td>전신·깃 보이는 얼굴 그림이 가운을 불렀다</td></tr>
+    <tr><td>5 GPU 쪽</td><td>8,916MB 모델이 한 장에 한 번 일한다</td><td>옮기기는 이론상 0.28초, 반복 계산 25.8초와 비교하면 작다</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">자기 그림이 숫자가 되는 걸 본 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E16.webp" alt="하루"><p><b>하루</b><br>제 이름도 조각으로 잘려서 숫자가 됐겠죠? 뭔가 뿌듯해요.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="시아"><p><b>시아</b><br>제 앞치마는 'apron' 조각이 부르는 거였군요. 조금 설레요.</p></div>
+    <div><img src="assets/cast/moa_E19.webp" alt="모아"><p><b>모아</b><br>다음은 그 숫자로 그림을 그리는 거죠? 빨리 보고 싶어요!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>오늘 숫자가 된 요청문은 다음 편부터 잡음을 걷어내는 방향을 정합니다. 그런데 그림 모델은 1024×1024 그림을 처음부터 그리지 않아요. 왜 작게 그릴까요? 7-2에서 봅니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E16.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>무대 뒤에서 X1은 7-2 실험용 큰 액자와 작은 액자를 옮기고, X2는 오늘 나온 거리 0.447·0.640을 기록지에 적고, X3는 다음 슬라이드를 준비합니다.</span></div>
+  <div class="next"><a class="pbtn" href="index.html#missions">◀ 미션 목록</a><span class="pbtn off" aria-disabled="true">7-2 작게 그리고 나중에 키우기 (준비 중)</span><a class="pbtn" href="dashboard.html">계기판 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 사례 그림: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a>(로컬 Qwen-Image-2.1) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>실험의 숫자 묶음 값은 설명용 예시값입니다. 모델 크기·단계 시간은 2026-12-17 같은 서버의 실측 기록입니다.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* ---- 실험 1: 조각 나누기 (예시 규칙) ---- */
+function pieces(text){
+  var out=[],m=text.match(/[A-Za-z]+|[0-9]+|[가-힣]+|[^\sA-Za-z0-9가-힣]/g)||[];
+  m.forEach(function(w){
+    if(/^[A-Za-z]+$/.test(w)&&w.length>6){for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4))}
+    else if(/^[가-힣]+$/.test(w)&&w.length>2){for(var j=0;j<w.length;j+=2)out.push(w.slice(j,j+2))}
+    else out.push(w)});
+  return out}
+function words(text){return (text.match(/[A-Za-z0-9가-힣]+/g)||[]).length}
+function run1(){var t=$("t1in").value,p=pieces(t);$("t1out").innerHTML="";p.forEach(function(x){var s=document.createElement("span");s.textContent=x;$("t1out").appendChild(s)});
+  $("t1cnt").textContent="낱말 "+words(t)+"개 → 조각 "+p.length+"개";}
+$("t1in").addEventListener("input",run1);
+document.querySelectorAll("[data-t1]").forEach(function(b){b.addEventListener("click",function(){$("t1in").value=b.dataset.t1;document.querySelectorAll("[data-t1]").forEach(function(x){x.classList.toggle("on",x===b)});run1()})});
+run1();
+/* ---- 실험 2: 숫자 묶음 지도 ---- */
+var V={lab:[0.9,0.1],assistant:[0.6,0.1],coat:[0.2,0.9],white:[0.3,0.4],winter:[0,0.5],adult:[0,0.1],woman:[0.1,0.1]};
+var P={"lab assistant":["lab","assistant"],"adult woman":["adult","woman"],"white coat":["white","coat"],"winter coat":["winter","coat"]};
+function avg(a){return[(V[a[0]][0]+V[a[1]][0])/2,(V[a[0]][1]+V[a[1]][1])/2]}
+var LC=avg(["lab","coat"]);
+function dist(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))}
+var map=$("t2map"),NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||map).appendChild(e);return e}
+function X(v){return 60+v*420}function Y(v){return 330-v*290}
+function drawMap(sel){map.innerHTML="";
+  mk("line",{x1:60,y1:330,x2:500,y2:330,stroke:"#8b93a7"});mk("line",{x1:60,y1:330,x2:60,y2:20,stroke:"#8b93a7"});
+  var t=mk("text",{x:500,y:358,"text-anchor":"end","font-size":13,fill:"#5b6478"});t.textContent="연구실 느낌 →";
+  t=mk("text",{x:66,y:32,"font-size":13,fill:"#5b6478"});t.textContent="↑ 옷 느낌";
+  var OFF={adult:[-46,4],woman:[6,-10],assistant:[-30,-12],lab:[8,4]};Object.keys(V).forEach(function(k){var o=OFF[k]||[8,4];mk("circle",{cx:X(V[k][0]),cy:Y(V[k][1]),r:5,fill:"#8b93a7"});var tt=mk("text",{x:X(V[k][0])+o[0],y:Y(V[k][1])+o[1],"font-size":13,fill:"#5b6478"});tt.textContent=k});
+  mk("rect",{x:X(LC[0])-8,y:Y(LC[1])-8,width:16,height:16,fill:"#c0392b"});var lt=mk("text",{x:X(LC[0])+12,y:Y(LC[1])-10,"font-size":14,"font-weight":700,fill:"#c0392b"});lt.textContent="lab coat";
+  var p=avg(P[sel]);mk("line",{x1:X(p[0]),y1:Y(p[1]),x2:X(LC[0]),y2:Y(LC[1]),stroke:"#6b4fd8","stroke-width":2.5,"stroke-dasharray":"6 5"});
+  mk("circle",{cx:X(p[0]),cy:Y(p[1]),r:9,fill:"#6b4fd8"});var st=mk("text",{x:X(p[0])+12,y:Y(p[1])+20,"font-size":14,"font-weight":700,fill:"#6b4fd8"});st.textContent=sel;
+  $("t2out").innerHTML="<b>"+sel+"</b>의 평균 점 ("+p[0].toFixed(2)+", "+p[1].toFixed(2)+") → lab coat ("+LC[0].toFixed(2)+", "+LC[1].toFixed(2)+")까지 거리 <b>"+dist(p,LC).toFixed(3)+"</b>";}
+Object.keys(P).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.addEventListener("click",function(){document.querySelectorAll("#t2btn button").forEach(function(x){x.classList.toggle("on",x===b)});drawMap(k)});$("t2btn").appendChild(b)});
+drawMap("lab assistant");
+/* ---- 실험 4: 무엇이 가운을 불렀나 ---- */
+var BASE=[0,0.8,0.9,0]; /* 가운, 코트, 바닷가, 교실: 받은 그림의 몫 */
+var ADD={word:{lab:[0.9,0,0,0.1],woman:[0,0,0,0]},ref:{full:[0.9,0,0,0],face:[0.4,0,0,0],head:[0,0,0,0]},rule:{none:[0,0,0,0],all:[0,0,0,0.9]}};
+var S={word:"lab",ref:"full",rule:"none"};
+var NAMES=["가운 쪽","코트 쪽","바닷가 쪽","교실 쪽"],COL=["#c0392b","#2f6fd6","#18a0a8","#b7791f"];
+function score(){var v=BASE.slice();["word","ref","rule"].forEach(function(k){ADD[k][S[k]].forEach(function(x,i){v[i]+=x})});return v.map(function(x){return Math.round(x*10)/10})}
+function run4(){var v=score(),b=$("t4bars");b.innerHTML="";
+  v.forEach(function(x,i){var r=document.createElement("div");r.className="brow";r.innerHTML='<span>'+NAMES[i]+'</span><span class="btrack"><i style="width:'+Math.min(100,x/2*100)+'%;background:'+COL[i]+'"></i></span><span>'+x.toFixed(1)+'</span>';b.appendChild(r)});
+  var coat=v[0]>v[1]?"흰 가운을":"겨울 코트를",place=v[3]>v[2]?"교실":"바닷가";
+  var real={"lab|full|none":1,"lab|face|all":2,"woman|head|none":3}[S.word+"|"+S.ref+"|"+S.rule];
+  $("t4out").innerHTML="예상: <b>"+coat+"</b> 입은 하루, 장소는 <b>"+place+"</b>"+(real?" — 실제로 돌린 "+real+"회와 같은 조합입니다.":" — 이 조합은 실제로 돌려 보지 않았어요(예상만).");
+  document.querySelectorAll("#shots4 figure").forEach(function(f){var on=+f.dataset.r===real;f.classList.toggle("on",on);f.classList.toggle("dim",!!real&&!on)})}
+document.querySelectorAll("#lab4 [data-k]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.k]=b.dataset.v;document.querySelectorAll('#lab4 [data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle("on",x===b)});run4()})});
+run4();
+/* ---- 퀴즈 ---- */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"맞아요. "+(q.dataset.why||""):"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+window.__lab={pieces:pieces,dist:dist,avg:avg,score:score,S:S,run4:run4};
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"7-1_text_to_numbers","nodes":[{"id":"lab:concept/token","type":"Concept","label":{"ko":"토큰(낱말 조각)","en":"Token"},"page":"7-1_text_to_numbers","anchor":"#s1","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"요청문을 정해진 규칙으로 자른 짧은 조각. 긴 낱말은 여러 조각, 문장 부호도 한 조각."}},{"id":"lab:method/tokenization","type":"Method","label":{"ko":"조각 나누기","en":"Tokenization"},"page":"7-1_text_to_numbers","anchor":"#s1","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"자주 나온 글자 조합을 모은 조각 사전으로 글을 자른다."}},{"id":"lab:concept/embedding","type":"Concept","label":{"ko":"숫자 묶음(임베딩)","en":"Embedding"},"page":"7-1_text_to_numbers","anchor":"#s2","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"조각마다 붙는 숫자 여러 개. 함께 자주 나오는 조각끼리 숫자가 가깝다."}},{"id":"lab:method/euclidean-distance","type":"Method","label":{"ko":"두 점 사이 거리","en":"Euclidean distance"},"page":"7-1_text_to_numbers","anchor":"#s2","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"가로 차이와 세로 차이로 대각선 길이를 구한다(피타고라스 정리)."}},{"id":"lab:method/text-encoder","type":"Method","label":{"ko":"텍스트 인코더","en":"Text encoder"},"page":"7-1_text_to_numbers","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"조각들의 숫자 묶음을 한꺼번에 받아 앞뒤를 보고 고치는 신경망. 실측 모델 파일 8,916MB."}},{"id":"lab:method/weighted-average","type":"Method","label":{"ko":"가중평균으로 섞기","en":"Weighted mixing"},"page":"7-1_text_to_numbers","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"다른 조각의 숫자를 비율대로 섞는다. 조건문을 걸어도 그 낱말의 숫자는 남는다."}},{"id":"lab:concept/reference-image","type":"Concept","label":{"ko":"참고 그림","en":"Reference image"},"page":"7-1_text_to_numbers","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다."}},{"id":"lab:concept/prompt-leak","type":"Limitation","label":{"ko":"낱말이 엉뚱한 것을 부름","en":"Unintended concept leakage"},"page":"7-1_text_to_numbers","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"'lab assistant'가 흰 가운을, 모든 그림에 넣은 교실 규칙이 교실을 불렀다(drawing_lab_16 g34)."}},{"id":"lab:limitation/negation","type":"Limitation","label":{"ko":"부정어의 한계","en":"Negation weakness"},"page":"7-1_text_to_numbers","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"'no lab coat'도 조각으로는 lab·coat를 담아 오히려 부를 수 있다."}},{"id":"lab:metric/transfer-time","type":"Metric","label":{"ko":"옮기는 시간","en":"Transfer time"},"page":"7-1_text_to_numbers","anchor":"#s5","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"크기 ÷ 통로 속도. 8,916MB ÷ 약 31,500MB/초 ≈ 0.28초(이론상 최소)."}},{"id":"lab:claim/prompt-minimal","type":"Claim","label":{"ko":"필요한 것은 자세히, 필요 없는 것은 빼기","en":"Keep prompts relevant"},"page":"7-1_text_to_numbers","anchor":"#duel","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"해당 없는 규칙과 낱말을 빼고 지킬 말을 앞에 두자 g34가 3회에 합격했다."}},{"id":"lab:topic/image-generation","type":"Topic","label":{"ko":"이미지 생성","en":"Image generation"},"page":"7-1_text_to_numbers","anchor":"#map","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"이미지 생성 주제 묶음"}},{"id":"lab:topic/gpu-hardware","type":"Topic","label":{"ko":"GPU 하드웨어","en":"GPU hardware"},"page":"7-1_text_to_numbers","anchor":"#map","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"GPU 하드웨어 주제 묶음"}}],"edges":[{"s":"lab:concept/token","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s1","confidence":"high"},{"s":"lab:method/tokenization","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s1","confidence":"high"},{"s":"lab:concept/embedding","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s2","confidence":"high"},{"s":"lab:method/euclidean-distance","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s2","confidence":"high"},{"s":"lab:method/text-encoder","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:method/weighted-average","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:concept/reference-image","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:concept/prompt-leak","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:limitation/negation","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:metric/transfer-time","p":"lab:broader","o":"lab:topic/gpu-hardware","anchor":"#s5","confidence":"high"},{"s":"lab:claim/prompt-minimal","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#duel","confidence":"high"},{"s":"lab:method/tokenization","p":"lab:produces","o":"lab:concept/token","anchor":"#s1","confidence":"high"},{"s":"lab:concept/token","p":"lab:mappedTo","o":"lab:concept/embedding","anchor":"#s2","confidence":"high"},{"s":"lab:method/euclidean-distance","p":"lab:measures","o":"lab:concept/embedding","anchor":"#s2","confidence":"high"},{"s":"lab:method/text-encoder","p":"lab:uses","o":"lab:method/weighted-average","anchor":"#s3","confidence":"medium"},{"s":"lab:concept/reference-image","p":"lab:causes","o":"lab:concept/prompt-leak","anchor":"#s4","confidence":"high"},{"s":"lab:claim/prompt-minimal","p":"lab:mitigates","o":"lab:concept/prompt-leak","anchor":"#duel","confidence":"high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-attention","type":"paper-conference","title":"Attention Is All You Need","author":[{"family":"Vaswani","given":"A."},{"family":"Shazeer","given":"N."},{"family":"Parmar","given":"N."},{"family":"Uszkoreit","given":"J."},{"family":"Jones","given":"L."},{"family":"Gomez","given":"A. N."},{"family":"Kaiser","given":"Ł."},{"family":"Polosukhin","given":"I."}],"issued":{"date-parts":[[2017]]},"container-title":"NeurIPS 2017","URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-bpe","type":"paper-conference","title":"Neural Machine Translation of Rare Words with Subword Units","author":[{"family":"Sennrich","given":"R."},{"family":"Haddow","given":"B."},{"family":"Birch","given":"A."}],"issued":{"date-parts":[[2016]]},"container-title":"ACL 2016","URL":"https://arxiv.org/abs/1508.07909","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-word2vec","type":"article","title":"Efficient Estimation of Word Representations in Vector Space","author":[{"family":"Mikolov","given":"T."},{"family":"Chen","given":"K."},{"family":"Corrado","given":"G."},{"family":"Dean","given":"J."}],"issued":{"date-parts":[[2013]]},"URL":"https://arxiv.org/abs/1301.3781","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dl16","type":"webpage","title":"구조 먼저 그리기 연구실 16 · 8부 불합격과 교정","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026,12,15]]},"URL":"https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title":"7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03","number":"7-1","series":"생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분","date":"2026-12-17","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/token","lab:concept/embedding","lab:method/text-encoder","lab:concept/reference-image"],"basedOn":["ref-dl16"],"educationalLevel":"입문","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/ai_series_03/","suggestedCitation":"안상선 (2026). 7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03, v1.0."}</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
