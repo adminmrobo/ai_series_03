@@ -90,11 +90,14 @@ canvas.spark{width:100%;height:70px;display:block}
 .flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-12}}
 .note{font-size:12.5px;color:var(--quiet)}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;background:repeating-linear-gradient(-45deg,#fff1ef 0 14px,#ffe3df 14px 28px);border-bottom:3px solid var(--bad);font-size:13.5px}
+.topbar a{color:var(--ink);font-weight:700;text-decoration:none}.topbar span{color:var(--quiet)}
 footer{margin-top:30px;font-size:13px;color:var(--quiet)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<nav class="topbar"><a href="./">◀ 시리즈 첫 화면 (긴급 미션 7-1~7-6)</a><span>생성형 AI 시리즈 03 · 특별 장비</span></nav>
 <main>
 <span class="tag">7-4 · 7-5 계기판</span>
 <h1>그림 한 장 계기판 — API와 로컬, 그리고 GPU 안</h1>

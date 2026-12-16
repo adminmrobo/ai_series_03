@@ -1,6 +1,6 @@
 # ai_series_03 · 표지·미션 카드 그림 지시문
 
-모든 그림은 16비트 RPG 픽셀아트입니다. GPT 지침서 꾸러미(jobs.jsonl)로 옮겨 쓰며, 참고 그림은 fruitfly-lab-expressions의 픽셀 설정 시트를 붙입니다.
+모든 그림은 16비트 RPG 픽셀아트입니다. GPT 지침서 꾸러미로 요청합니다. 실제 요청문은 [specs/gpt_jobs_covers.jsonl](specs/gpt_jobs_covers.jsonl)이며, 참고 그림은 fruitfly-lab-expressions의 픽셀 설정 시트를 붙입니다.
 
 공통 기준선: 16-bit RPG pixel art, crisp pixels, limited palette, clean white or light background where noted, no text, no letters, no logos, all characters are adults, broadcast-safe.
 
