@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03</title>
+<meta name="description" content="그림 모델은 1024×1024 그림을 처음부터 그리지 않습니다. 숫자 3,145,728개 대신 작업용 숫자 262,144개로 계산하고, 마지막에 VAE가 그림으로 되돌립니다. 로컬에서 만든 하루 전신 그림으로 따라갑니다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03">
+<meta property="og:description" content="12배 작게 그리고, 마지막에 되돌린다. 작업용 숫자와 VAE를 로컬 그림으로.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.ph2{aspect-ratio:701/1024;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--px);font-size:14px;color:var(--quiet);background:repeating-linear-gradient(45deg,#f5f7fb 0 12px,#eef1f7 12px 24px);padding:12px}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-6</a><span>MISSION 7-2 압축 · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 글이 숫자가 되기</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="박사가 잡음으로 채워진 작은 액자를 가리키고, 점선 화살표 너머 큰 액자에는 성이 있는 풍경이 또렷하게 그려져 있다. 주판봇이 큰 액자를 받쳐 든다."></figure>
+  <div class="mtag"><b>MISSION 7-2</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>작게 그리고 나중에 키우기<small>1024×1024 그림을 왜 처음부터 그리지 않을까?</small></h1>
+  <p class="lede">그림 모델은 25번 반복하는 동안 그림 숫자 3,145,728개를 다루지 않습니다. 그보다 <b>12배 적은 작업용 숫자</b>로 그리고, 맨 마지막에 한 번 그림으로 되돌립니다. 로컬 서버에서 만든 하루 전신 그림으로 그 과정을 봅니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>무엇을:</b> ① 그림이 숫자 몇 개인지 세고 ② 작업용 숫자로 줄이는 까닭을 보고 ③ 그 숫자를 그림으로 되돌리는 신경망(VAE)과 ④ 작은 부분이 약해지는 이유, ⑤ 다 그린 뒤 키우는 방법을 봅니다.</li>
+      <li><b>왜 중요한가:</b> 해상도를 2배로 올리면 다뤄야 할 숫자는 4배가 됩니다. 시간과 메모리가 어디서 늘어나는지 알면 설정을 고를 수 있습니다.</li>
+      <li><b>업무에서는:</b> "얼굴이 뭉개졌다", "작은 글자가 깨졌다" 같은 결과를 보고, 다시 그릴지 크게 그릴지 확대해 다시 그릴지 판단합니다.</li>
+    </ol>
+    <p class="ok">코드와 수식을 몰라도 됩니다. 곱셈과 나눗셈만 씁니다.</p>
+    <details><summary>영어 약어 풀이 (눌러서 펼치기)</summary>
+      <dl>
+        <dt>픽셀</dt><dd>그림을 이루는 작은 점 하나. 빨강·초록·파랑 숫자 3개로 색을 적습니다.</dd>
+        <dt>RGB</dt><dd>빨강(R)·초록(G)·파랑(B). 각각 0~255 사이 숫자.</dd>
+        <dt>VAE</dt><dd>그림을 작업용 숫자로 줄이고(인코더), 다시 그림으로 되돌리는(디코더) 신경망. 이 서버에서 644MB.</dd>
+        <dt>업스케일</dt><dd>다 그린 그림을 키우는 일. 여기서는 4x-AnimeSharp 모델을 씁니다.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 주판봇의 제안: "처음부터 크게 그리죠!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>특강 그림은 화면에 크게 띄울 거예요. 하루 전신 그림에서 얼굴이 작아서 눈이 조금 뭉개져 보여요.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="주판봇"><div><i>주판봇</i>간단해요! 1024 대신 2048로 그리면 2배 크니까 2배 선명하고, 시간도 2배면 되죠!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>'2배'가 맞는지부터 세어 보자. 그리고 모델이 실제로 다루는 건 그림 숫자가 아니라 작업용 숫자야.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>좋아요. 그림이 숫자 몇 개인지 세는 데서 시작합시다. 계산은 곱셈뿐이에요.</div></div>
+  </div>
+  <div class="flow"><span>7-1 글 → 숫자</span><em>→</em><span class="on">7-2 작게 그리기</span><em>→</em><span>7-3 잡음 걷어내기</span><em>→</em><span>7-4 GPU 한 단계</span><em>→</em><span>7-5 16GB 맞추기</span><em>→</em><span>7-6 인물만 바꾸기</span></div>
+  <p class="sub">7-1에서 요청문이 숫자가 됐습니다. 이번에는 그림 쪽 숫자입니다. 이 작업용 숫자가 다음 편에서 잡음으로 시작해 25번 다듬어집니다.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 그림은 숫자다<span class="tag">일상: 픽셀과 RGB</span></h2>
+  <p><b>상황.</b> 박사가 묻습니다. "1024×1024 그림 한 장은 숫자 몇 개일까요?" 점(픽셀) 하나는 빨강·초록·파랑 숫자 3개입니다. 그러니 1024 × 1024 × 3 = <b>3,145,728개</b>입니다.</p>
+  <div class="lab" id="lab1">
+    <div class="lt">실험 1 · 하루 그림의 점 하나 들여다보기</div>
+    <p class="note">아래 그림은 연구실 서버에서 로컬 Qwen 모델로 만든 하루 전신 그림입니다(832×1216으로 만든 뒤 줄여 실음). 그림을 누르면 그 자리의 8×8 점 덩어리와 숫자가 나옵니다.</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="로컬에서 만든 하루 전신 그림"></canvas><figcaption>누른 자리에 빨간 네모가 표시됩니다</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">그림을 눌러 보세요.</p><p class="note">8×8 = 64개 점 × 숫자 3개 = <b>192개</b>의 숫자가 이 작은 네모 하나에 들어 있습니다.</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 그림은 결국 숫자의 큰 표입니다. 1024×1024 그림이면 3,145,728개, 그림을 만드는 동안 이 숫자를 25번 고친다면 7천만 번이 넘는 숫자를 다뤄야 합니다(3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>일상으로 치면</b>휴대폰 사진 크기가 MB로 나오는 이유가 이 숫자들 때문입니다. 압축하기 전 1024×1024 사진은 약 3MB(숫자 하나에 1바이트)입니다.</div><div><b>로컬 그림 작업에서는</b>그림 숫자가 많을수록 메모리와 시간이 늘어납니다. 그래서 모델은 그림 숫자를 직접 고치지 않습니다(단계 2).</div></div>
+  <div class="quiz" data-ans="1"><b>확인 1.</b> 512×512 그림의 숫자는 몇 개일까요?
+    <div class="opts"><button>262,144개</button><button>786,432개</button><button>3,145,728개</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 작업용 숫자로 줄여서 그린다<span class="tag">방법: 잠재 공간</span></h2>
+  <p><b>상황.</b> 그림 모델은 8×8 점 덩어리(숫자 192개)를 <b>숫자 16개</b>로 줄인 '작업용 숫자'를 다룹니다. 1024×1024 그림이면 128×128 자리마다 숫자 16개입니다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 이 방법을 쓰나</h4>
+      <p><b>문제 상황:</b> 잡음을 걷어내는 계산을 25번 반복해야 하는데, 그림 숫자 3,145,728개를 매번 다루면 시간과 메모리가 너무 많이 듭니다.</p>
+      <p><b>앞 방법의 한계:</b> 처음 나온 그림 생성 모델들은 그림 숫자를 직접 다뤄서, 큰 그림일수록 감당하기 어려웠습니다.</p>
+      <p><b>해법:</b> 그림을 '어떤 모양·색·질감이 어디 있는지'만 담은 작은 숫자로 줄이고, 그 위에서 그립니다. 이 작업용 숫자가 놓인 곳을 전문 용어로 <b>잠재 공간</b>이라고 부릅니다.</p>
+      <p><b>숫자로 말하면:</b> 192개 → 16개, <b>12배</b> 적게 다룹니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 128이랑 12배는 어디서 나와요?</div></div>
+      <p><b>학교 수학으로 보면</b> 나눗셈과 비율입니다.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b><br>
+        가로·세로: 1024 ÷ 8 = <b>128</b> → 작업용 자리 128 × 128<br>
+        작업용 숫자: 128 × 128 × 16 = <b>262,144개</b><br>
+        비율: 3,145,728 ÷ 262,144 = <b>12</b> (덩어리 하나로 보면 192 ÷ 16 = 12)</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 같은 그림인데 12배 적은 숫자로 그리는 거네요!</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>그래도 2048로 그리면 숫자가 2배일 뿐이잖아요?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>막대를 움직여서 직접 세어 봐.</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">실험 2 · 해상도를 바꾸면 숫자는 몇 배?</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="해상도"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">막대 길이는 2048×2048 그림 숫자(12,582,912개)를 끝으로 잡았습니다. 작업용 숫자는 8×8 덩어리마다 16개로 계산했습니다.</p>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇(AI 역할)은 "1024 → 2048은 2배"라고 답했습니다. <b>확인할 것:</b> ① 가로만 늘었나, 가로·세로 모두 늘었나 ② 숫자 개수는 몇 배인가. 가로·세로가 모두 2배라 숫자는 2 × 2 = <b>4배</b>입니다. 조각끼리 서로 비교하는 계산은 이보다 더 빨리 늘어납니다. 실제 시간은 7-4·7-5에서 서버로 잽니다.</div>
+  <div class="limit"><b>이 단계의 한계</b> 8×8 덩어리를 숫자 16개로 줄이면 아주 작은 부분(속눈썹 한 올, 작은 글자)은 담기 어렵습니다. 이 손실이 단계 4의 주제입니다.</div>
+  <div class="quiz" data-ans="2"><b>확인 2.</b> 2048×2048 그림의 작업용 숫자는 1024×1024의 몇 배일까요?
+    <div class="opts"><button>2배</button><button>3배</button><button>4배</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 마지막에 그림으로 되돌린다<span class="tag">방법: VAE</span></h2>
+  <p><b>상황.</b> 25번 다듬은 작업용 숫자는 아직 그림이 아닙니다. 맨 마지막에 VAE의 뒤쪽 신경망(디코더)이 128×128×16을 1024×1024×3 그림으로 되돌립니다. 계기판에서 '숫자를 그림으로 되돌리기' 단계입니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>단순히 줄였다 늘리면 흐려지기만 해. VAE는 '여기 이런 모양의 선이 있었다'를 숫자 16개에 적어 두었다가 되살리도록 미리 배운 신경망이야.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="주판봇"><div><i>주판봇</i>하드웨어로 보면 VAE는 644MB로 가벼워요. 한 장에 한 번만 일하니까 금방 끝나요.</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">실험 3 · 단순히 줄였다 늘리면 vs VAE로 되돌리면</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="원본"></canvas><figcaption><b>원본</b> 로컬에서 만든 하루 (1/8 영역 확대)</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="단순 평균"></canvas><figcaption><b>8×8 평균으로 줄였다 늘림</b> 덩어리마다 숫자 3개만 남김</figcaption></figure>
+      <figure><div class="ph2" id="rt">VAE 왕복 그림 준비 중<br><small>서버에서 step_snapshots.py --roundtrip 으로 만들어 넣습니다</small></div><figcaption><b>VAE로 줄였다 되돌림</b> 덩어리마다 숫자 16개 (서버 실측)</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">얼굴 쪽 보기</button><button data-z="hand">손·주머니 쪽 보기</button><button data-z="shoe">신발 쪽 보기</button></div>
+    <p class="note">가운데 그림은 이 페이지가 직접 계산했습니다(8×8 점의 평균색으로 채움). 오른쪽은 실제 VAE를 서버에서 돌린 결과로 채웁니다.</p>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 평균만 남기면 덩어리 하나가 한 가지 색이 되어 계단처럼 보입니다. VAE는 같은 크기의 덩어리에 숫자 16개를 써서 '선이 어느 방향으로 지나가는지, 어느 쪽이 밝은지' 같은 정보를 남깁니다. 그래서 12배 줄여도 그림으로 돌아올 수 있습니다.</p>
+  <p><b>해석.</b> 그림 모델이 실제로 '그리는' 곳은 작업용 숫자 위이고, VAE는 그 결과를 우리가 보는 그림으로 옮기는 마지막 통역입니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> VAE도 완벽하지 않습니다. 16개 숫자에 다 담지 못한 아주 가는 선과 작은 글자는 되돌릴 때 조금 달라집니다.</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 작은 부분은 자리가 적다<span class="tag">설정: 얼굴 크기와 작업용 자리</span></h2>
+  <p><b>상황.</b> 작화선생이 처음에 한 말로 돌아갑니다. "전신 그림에서 눈이 조금 뭉개져 보여요." 그림의 특성을 숫자로 보면 이유가 나옵니다.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>832×1216 전신 그림에서 하루 얼굴은 높이 120픽셀쯤이에요(그림을 보고 잰 어림값). 눈은 25픽셀쯤이고요.</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="하루"><div><i>하루</i>그럼 작업용 숫자로는 제 눈이 몇 자리예요?</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">실험 4 · 부분 크기 → 작업용 자리 수</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="부분 크기(픽셀)"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">눈 25px</button><button data-p="120" class="on">얼굴 120px</button><button data-p="300">바스트 그림의 얼굴 300px</button><button data-p="24">작은 글자 한 자 24px</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>풀이.</b> 얼굴 120픽셀은 120 ÷ 8 = 15, 작업용 자리로 가로세로 약 15개입니다. 눈 25픽셀은 약 3자리뿐이라, 눈동자 모양과 반짝임을 담을 여유가 거의 없습니다.</p>
+    <p><b>그래서 실제로 이렇게 했습니다.</b> 로컬 전용 참고 그림을 만들 때 바스트·얼굴 그림은 전신에서 잘라 쓰지 않고, 전신 그림 한 장을 붙여 "구도만 바꿔 확대해 다시 그려라"로 새로 그렸습니다. 얼굴을 크게 그리면 얼굴에 작업용 자리가 많이 배정됩니다(<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · 로컬 전용 참고 그림</a>).</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="작화선생"><div><i>작화선생</i>로컬 그림에서 그림 속 글자가 약했던 것도 같은 이유예요. 24픽셀짜리 글자 한 자는 3×3 자리뿐이죠. 그래서 로컬 요청문에는 "칠판·화면에는 글자 없이 큰 도형만"이라는 규칙을 붙였어요.</div></div></div>
+  <p class="calm">여기서 한 번 멈춰도 괜찮아요. "그림의 작은 부분 = 작업용 자리가 적은 부분"이라는 연결만 가져가면 됩니다.</p>
+  <div class="quiz" data-ans="0"><b>확인 3.</b> 전신 그림에서 눈이 뭉개질 때 가장 효과가 큰 방법은?
+    <div class="opts"><button>얼굴을 크게 다시 그려 작업용 자리를 늘린다</button><button>다 그린 뒤 그림 전체를 2배로 키우기만 한다</button><button>요청문에 'sharp eyes'를 열 번 쓴다</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">단계 5</span> 다 그린 뒤에 키운다<span class="tag">설정: 4x-AnimeSharp · 2배</span></h2>
+  <p><b>상황.</b> 크게 보여 줄 그림은 어떻게 할까요? 로컬 작업에서는 <b>다 그린 뒤</b> 키우는 모델(4x-AnimeSharp)로 4배 키우고, 다시 절반으로 줄여 2배로 맞췄습니다. 832×1216 → 1664×2432입니다.</p>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 처음부터 1664×2432로 그리는 것과 뭐가 달라요?</div></div>
+    <div class="calc">처음부터 크게: 작업용 숫자 208 × 304 × 16 = <b>1,011,712개</b>를 25번 고친다<br>
+      작게 그리고 키우기: 104 × 152 × 16 = <b>252,928개</b>를 25번 고치고, 키우기는 <b>한 번</b><br>
+      작업용 숫자 비율: 1,011,712 ÷ 252,928 = <b>4배</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 반복하는 쪽 숫자를 4배 늘리는 대신, 마지막에 한 번만 키우는 거군요.</div></div>
+  </div>
+  <div class="sol"><p><b>해석.</b> 키우기 모델은 새 내용을 지어내기보다 이미 있는 선과 색을 또렷하게 늘리는 일을 합니다. 그래서 단계 4처럼 처음부터 작게 그려진 눈은 키워도 '큰 뭉개진 눈'이 될 수 있습니다. 세부가 중요한 부분은 크게 다시 그리고, 그림 전체 크기는 키우기로 맞추는 것이 실제로 쓴 조합입니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> drawing_lab_16 특강 그림은 시간을 아끼려고 키우기를 끄고(--upscale 0) 만들었습니다. 키우기에 걸리는 시간은 아직 실측하지 않았습니다.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 처음부터 2048, 아니면 1024 그리고 키우기</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "처음부터 크게"</h4><p>크게 그리면 작업용 자리도 많아지니까 눈도 선명해지잖아요. 키우기 같은 꼼수는 필요 없어요!</p></div>
+    <div class="side"><h4>초파리 연구원 · "작게 그리고 필요한 곳만 크게"</h4><p>2048은 작업용 숫자가 4배야. 25번 반복이 전부 무거워지고 16GB도 빠듯해져. 얼굴만 크게 다시 그리고 나머지는 키우면 돼.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 이번 특강 조건(한 대의 16GB 서버, 하룻밤, 71장)에서는 초파리 쪽입니다. 주판봇 말처럼 크게 그리면 눈에 자리가 더 생기는 건 맞습니다. 하지만 같은 효과를 얼굴을 크게 다시 그리는 것으로 훨씬 적은 숫자에 얻을 수 있었습니다. 2048에서 실제로 몇 초가 걸리는지는 7-5 실측으로 확인합니다.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>그림 쪽에서 하나 더. 모델이 배운 크기보다 훨씬 크게 그리면 인물이 둘로 늘거나 구도가 흐트러지는 일이 자주 보고됩니다. 크게 '그리는 것'과 크게 '보여 주는 것'은 다른 문제예요.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span> 작게 그리고 나중에 키우는 다섯 걸음</h2>
+  <table class="sum">
+    <tr><th>단계</th><th>하는 일</th><th>숫자</th></tr>
+    <tr><td>1 그림은 숫자</td><td>점 하나 = 빨강·초록·파랑 숫자 3개</td><td>1024×1024 그림 = 3,145,728개</td></tr>
+    <tr><td>2 작업용 숫자</td><td>8×8 덩어리를 숫자 16개로 줄여 그 위에서 그린다(잠재 공간)</td><td>128×128×16 = 262,144개, 12배 적음 · 해상도 2배면 4배</td></tr>
+    <tr><td>3 VAE로 되돌리기</td><td>마지막에 한 번 그림으로 되돌린다</td><td>VAE 644MB(실측)</td></tr>
+    <tr><td>4 작은 부분</td><td>작은 부분은 작업용 자리가 적어 약하다</td><td>얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리</td></tr>
+    <tr><td>5 키우기</td><td>다 그린 뒤 키우는 모델로 크기를 맞춘다</td><td>832×1216 → 1664×2432, 처음부터 크게는 작업용 숫자 4배</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">12배 작게 그려진다는 걸 안 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="하루"><p><b>하루</b><br>제 눈이 3자리뿐이었다니! 그래서 얼굴은 따로 크게 그렸군요.</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="시아"><p><b>시아</b><br>앞치마 주름은 크니까 자리가 넉넉하겠네요. 다행이에요.</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="모아"><p><b>모아</b><br>다음엔 그 작은 숫자가 잡음에서 시작한다고요? 두근두근!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>작업용 숫자 262,144개는 처음엔 전부 잡음입니다. 그 잡음이 25번 만에 하루가 되는 과정을 7-3에서, 서버에서 단계마다 멈춰 찍은 실제 그림으로 봅니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>무대 뒤에서 X1은 7-3용 모니터 여섯 대를 나란히 놓고, X2는 12배·4배를 기록지에 적고, X3는 서버에 단계별 저장 스크립트를 옮겨 둡니다.</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">미션 목록</a><span class="pbtn off" aria-disabled="true">7-3 잡음에서 그림으로 (준비 중)</span><a class="pbtn" href="dashboard.html">계기판 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 예시 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">로컬 전용 참고 그림</a>(RTX 5060 Ti 16GB, 로컬 Qwen) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>작업용 숫자 16개·8배 줄이기는 이 서버의 VAE(WanVAE) 같은 모델에서 널리 쓰는 값으로 계산했습니다. 얼굴·눈 픽셀 크기는 그림을 보고 잰 어림값입니다(832×1216 기준).</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="왼쪽 위 점: 빨강 <b>"+d[0]+"</b> · 초록 <b>"+d[1]+"</b> · 파랑 <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>그림 숫자</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'백만</span></div>'+
+   '<div class="brow"><span>작업용 숫자</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'백만</span></div>';
+  $("o2").innerHTML="그림 숫자 <b>"+fmt(pix)+"</b>개 · 작업용 숫자 <b>"+fmt(lat)+"</b>개 ("+(s/8)+"×"+(s/8)+"×16) · 1024 대비 <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"배</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512)}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"픽셀";var s=v/8;
+  $("o4").innerHTML=v+"픽셀 ÷ 8 = <b>"+s.toFixed(1)+"</b> → 작업용 자리 가로세로 약 <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b>개, 숫자 약 <b>"+fmt(Math.round(s*s*16))+"</b>개"+(s<3?" — 모양을 담기엔 매우 빠듯합니다.":s<16?" — 큰 형태는 되지만 세부는 빠듯합니다.":" — 세부를 담을 여유가 있습니다.")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"맞아요.":"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"7-2_small_then_large","nodes":[{"id":"lab:concept/pixel-rgb","type":"Concept","label":{"ko":"픽셀과 RGB","en":"Pixel and RGB"},"page":"7-2_small_then_large","anchor":"#s1","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개."}},{"id":"lab:concept/latent-space","type":"Concept","label":{"ko":"잠재 공간(작업용 숫자)","en":"Latent space"},"page":"7-2_small_then_large","anchor":"#s2","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개."}},{"id":"lab:metric/compression-ratio","type":"Metric","label":{"ko":"줄인 비율","en":"Compression ratio"},"page":"7-2_small_then_large","anchor":"#s2","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배."}},{"id":"lab:method/vae","type":"Method","label":{"ko":"VAE(인코더·디코더)","en":"Variational autoencoder"},"page":"7-2_small_then_large","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB."}},{"id":"lab:method/average-pooling","type":"Method","label":{"ko":"평균으로 줄이기","en":"Average pooling"},"page":"7-2_small_then_large","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용."}},{"id":"lab:limitation/small-detail","type":"Limitation","label":{"ko":"작은 부분의 손실","en":"Small-detail loss"},"page":"7-2_small_then_large","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다."}},{"id":"lab:method/redraw-closeup","type":"Method","label":{"ko":"확대해 다시 그리기","en":"Close-up redraw"},"page":"7-2_small_then_large","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다."}},{"id":"lab:method/upscale","type":"Method","label":{"ko":"키우기(업스케일)","en":"Upscaling"},"page":"7-2_small_then_large","anchor":"#s5","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432."}},{"id":"lab:claim/small-then-large","type":"Claim","label":{"ko":"작게 그리고 필요한 곳만 크게","en":"Draw small, enlarge where needed"},"page":"7-2_small_then_large","anchor":"#duel","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다."}},{"id":"lab:topic/image-generation","type":"Topic","label":{"ko":"이미지 생성","en":"Image generation"},"page":"7-2_small_then_large","anchor":"#why","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"이미지 생성 주제 묶음"}},{"id":"lab:topic/gpu-hardware","type":"Topic","label":{"ko":"GPU 하드웨어","en":"GPU hardware"},"page":"7-2_small_then_large","anchor":"#why","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"GPU 하드웨어 주제 묶음"}}],"edges":[{"s":"lab:concept/pixel-rgb","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s1","confidence":"high"},{"s":"lab:concept/latent-space","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s2","confidence":"high"},{"s":"lab:metric/compression-ratio","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s2","confidence":"high"},{"s":"lab:method/vae","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:method/average-pooling","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:limitation/small-detail","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:method/redraw-closeup","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:method/upscale","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s5","confidence":"high"},{"s":"lab:claim/small-then-large","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#duel","confidence":"high"},{"s":"lab:metric/compression-ratio","p":"lab:broader","o":"lab:topic/gpu-hardware","anchor":"#s2","confidence":"high"},{"s":"lab:method/vae","p":"lab:produces","o":"lab:concept/latent-space","anchor":"#s3","confidence":"high"},{"s":"lab:concept/latent-space","p":"lab:causes","o":"lab:limitation/small-detail","anchor":"#s4","confidence":"high"},{"s":"lab:method/redraw-closeup","p":"lab:mitigates","o":"lab:limitation/small-detail","anchor":"#s4","confidence":"high"},{"s":"lab:method/average-pooling","p":"lab:contrastsWith","o":"lab:method/vae","anchor":"#s3","confidence":"high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title":"7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03","number":"7-2","series":"생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분","date":"2026-12-17","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/latent-space","lab:method/vae","lab:limitation/small-detail","lab:method/upscale"],"basedOn":["ref-ldm"],"educationalLevel":"입문","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/ai_series_03/","suggestedCitation":"안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0."}</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
