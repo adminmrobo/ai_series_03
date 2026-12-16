@@ -23,5 +23,43 @@
     "temp_c",
     "resolution",
     "reference_images"
-  ]
+  ],
+  "runs": [
+    {
+      "label": "최초 세팅 후 1",
+      "sec_per_step": 1.07,
+      "loop_seconds": 26,
+      "prompt_seconds": 45.39,
+      "kv_cache_mb": 8381
+    },
+    {
+      "label": "최초 세팅 후 2",
+      "sec_per_step": 1.13,
+      "loop_seconds": 28,
+      "prompt_seconds": 48.12,
+      "kv_cache_mb": 8473
+    },
+    {
+      "label": "최초 세팅 후 3",
+      "sec_per_step": 1.28,
+      "loop_seconds": 32,
+      "prompt_seconds": 50.59,
+      "kv_cache_mb": 8473
+    },
+    {
+      "label": "나중 기록 1",
+      "sec_per_step": 1.03,
+      "loop_seconds": 25,
+      "prompt_seconds": 43.44,
+      "kv_cache_mb": 8411
+    },
+    {
+      "label": "나중 기록 2",
+      "sec_per_step": 1.03,
+      "loop_seconds": 25,
+      "prompt_seconds": 43.07,
+      "kv_cache_mb": 8411
+    }
+  ],
+  "note_loop_seconds": "tqdm 표시값(정수 초)"
 }
