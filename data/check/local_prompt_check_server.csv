@@ -1,0 +1,25 @@
+﻿key,판정,걸린 규칙
+t1_studio_croquis,통과,
+t2_snow_street,통과,
+h1_snow_cafe,통과,
+h1b_outfit,통과,
+h1c_pose,통과,
+h2_window_seat,통과,글자를 부르는 말(로컬 주의): 'table'
+s1_mall_rack,통과,
+s2_park_stretch,통과,
+m1_selfie,통과,글자를 부르는 말(로컬 주의): 'sign'
+m2_station_stairs,통과,
+t3_mall_styling,통과,
+o01_copier,통과,
+o02_sleeves,통과,
+o03_window_lean,통과,
+o05_jump,통과,글자를 부르는 말(로컬 주의): 'sign'
+o07_book_watercolor,통과,
+o10_bench_duo,통과,글자를 부르는 말(로컬 주의): 'sign'
+o11_salute,통과,
+o12_wink,통과,글자를 부르는 말(로컬 주의): 'sign'
+o13_tennis,통과,
+o14_armchair,통과,
+o15_scarf_sofa,통과,
+cover_local_a_refs,통과,
+cover_local_b_text,통과,

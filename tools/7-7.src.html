@@ -57,7 +57,7 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
   <div class="mtag"><b>MISSION 7-7 특별편</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
   <h1>연구소 법정<small>로컬의 자유와 규칙</small></h1>
   <p class="lede">로컬 그림 서버에는 서비스 회사의 검열 필터가 없습니다. 그 틈을 노린 주판봇 일당이 몰래 "트래픽 작전"을 벌이다 작화선생에게 걸렸습니다. 박사는 법정을 열어 판결 대신 <b>규칙 검사기</b>를 설계합니다. 그리고 같은 표지를 로컬과 API로 그려, 로컬이 <b>못하는 일</b>도 숫자로 가립니다.</p>
-  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.1</p>
 </header>
 
 <section class="wrap" id="three" aria-labelledby="three-h">
@@ -194,6 +194,25 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
   </div>
   <div class="sol"><p><b>풀이.</b> 7장 모두 예상한 판정이 나왔습니다. 앉은 자세(6번)는 다리가 접혀 키가 짧게 재지므로, 검사기가 스스로 "비율 판정 생략"을 택합니다. 상반신 그림(7번)도 발목이 없어 생략합니다. 규칙은 <b>잴 수 없을 때 모른다고 말하는 것</b>까지 포함해야 합니다.</p></div>
 
+  <h3>우리 그림 50장에 돌려 보니 (서버 실측)</h3>
+  <p><b>상황.</b> 스틱맨 시험지만으로는 부족합니다. 오늘 로컬로 그린 그림 50장(후보 포함)에서 관절점을 뽑아(rtmlib) 같은 규칙으로 검사했습니다. 서버에서도 스틱맨 시험지 7장은 모두 예상한 판정이 나왔습니다.</p>
+  <table class="tbl">
+    <tr><th>검사기 판정</th><th>장수</th><th>실제로는</th></tr>
+    <tr><td class="v-pass">통과</td><td class="c">39</td><td>착장만 바꾼 그림 2장(배경이 사라짐)은 뼈대로 볼 수 없는 문제라 통과로 나옴</td></tr>
+    <tr><td class="v-redo">다시 뽑기</td><td class="c">7</td><td><b>진짜 실패 4장</b>: 한 장에 여러 컷 2장, 쇼핑몰 코디에서 시아가 두 번 2장(인물 수 규칙) · <b>헛경보 3장</b>: 요청문에 넣은 '멀리 흐린 행인' 2장, 옷가게 마네킹을 사람으로 셈 1장</td></tr>
+    <tr><td class="v-check">사람 확인</td><td class="c">4</td><td>모두 헛경보: 위에서 내려다본 구도라 머리가 커 보임 2장(5.9·5.3두신), 몸을 숙인 자세 1장(5.4), 경계값 6.0 1장</td></tr>
+  </table>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 그래서 검사기가 쓸모 있었어요?</div></div>
+    <div class="calc"><b>숫자로 한 번 해 보기</b> (검사 결과 CSV)<br>
+      사람이 볼 그림: 50장 → 걸린 11장, 11 ÷ 50 = <b>22%</b><br>
+      작화선생이 눈으로 찾은 구조 실패 4장 중 검사기가 잡은 것: <b>4장(4 ÷ 4 = 100%)</b><br>
+      걸린 11장 중 진짜 실패: 4장 → 4 ÷ 11 ≈ <b>36%</b>, 나머지 7장은 헛경보<br>
+      성인 비율을 잴 수 있었던 51명: 5.3~8.6두신, 가운데값 6.5</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 볼 그림은 다섯에 하나로 줄고, 진짜 실패는 하나도 안 놓쳤네요. 대신 걸린 것 셋 중 둘은 괜찮은 그림이었고요.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 검사기가 '다시 뽑기'라고 한 역 계단 그림을 보면, 모아 뒤에 흐린 행인이 있습니다. 행인은 우리가 요청문에 직접 넣은 것입니다. 인물 수 규칙은 <b>주인공과 배경 인물을 구분하지 못합니다</b>. 두신 규칙은 <b>카메라 각도에 흔들립니다</b>. 위에서 내려다보면 머리가 크게, 다리가 짧게 찍히기 때문입니다. 그래서 고칠 점이 두 가지 생겼습니다. ① 인물 수는 화면에서 일정 크기 이상인 사람만 센다 ② 요청문에 '위에서 내려다본 구도'가 있으면 두신 문턱을 낮춘다. 규칙은 실측으로 다듬어집니다.</div>
+
   <h3>증거 3 · 비전 모델 심문</h3>
   <div class="duo2">
     <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="처음 받은 2부 그림. 작화선생이 스케치북, 기록지를 들고 또 한 손으로 서버를 가리켜 손이 세 개다." loading="lazy"><figcaption><b>처음 받은 그림</b> 작화선생의 손이 세 개 (GPT API)</figcaption></figure>
@@ -280,7 +299,7 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
     <tr><th>부</th><th>한 일</th><th>숫자</th></tr>
     <tr><td>1 사건</td><td>로컬엔 회사 검열이 없다 — 선은 우리가 긋는다</td><td>로컬 50장 31.7분 0원 · API 7장 220초</td></tr>
     <tr><td>2 적발</td><td>생성 로그와 GPU 기록으로 무슨 일이 있었는지 읽는다</td><td>표지 A 157.6초(5.2배), 전력 중앙값 152W 대 177W</td></tr>
-    <tr><td>3 재판</td><td>요청문 · 뼈대 · 비전 모델 세 관문</td><td>우리 요청문 31개 통과, 작전 5개 중 3개 다시 쓰기 · 2개 사람 확인</td></tr>
+    <tr><td>3 재판</td><td>요청문 · 뼈대 · 비전 모델 세 관문</td><td>요청문 31개 통과 · 작전 5개 중 3개 다시 쓰기 · 그림 50장 중 11장(22%)만 사람이 보면 되고 구조 실패 4장 모두 잡음</td></tr>
     <tr><td>4 판결</td><td>허용 한도를 표로 설계하고 기록한다</td><td>6두신 · 다리÷몸통 2.0 · 손 3개</td></tr>
     <tr><td>덧붙임</td><td>로컬이 못하는 일을 같은 요청문으로 가린다</td><td>참고 그림 9장이면 더 망가짐 · 표지는 API</td></tr>
     <tr><td>5 사회봉사</td><td>인기 요소를 살려 순화한 16장면</td><td>장당 약 30초 · 22장면 중 다시 뽑기 2</td></tr>
@@ -311,7 +330,7 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
 <div id="export-mount"></div>
 </div></section>
 
-<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 로컬 그림: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1(연구·평가용 이용 조건) · 장면·표지 그림: GPT 이미지 API · 실행 기록 2026-12-17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data/run_2026-12-17_1510">원본</a>) · 검사기: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/lab_check.py">lab_check.py</a> · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a><br>이 페이지의 이야기는 꾸며낸 것이고, 시간·전력·VRAM·검사 결과는 실측입니다. 수위 기준: 성인·대학생 독자, 방송 수준.</div></footer>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 로컬 그림: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1(연구·평가용 이용 조건) · 장면·표지 그림: GPT 이미지 API · 실행 기록 2026-12-17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data/run_2026-12-17_1510">원본</a>) · 검사기: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/lab_check.py">lab_check.py</a>(검사 결과 <a href="https://github.com/adminmrobo/ai_series_03/tree/main/data/check">data/check</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a><br>이 페이지의 이야기는 꾸며낸 것이고, 시간·전력·VRAM·검사 결과는 실측입니다. 수위 기준: 성인·대학생 독자, 방송 수준.</div></footer>
 
 <script>
 (function(){
