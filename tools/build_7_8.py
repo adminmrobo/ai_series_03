@@ -26,4 +26,4 @@ EDGES = [
 ]
 build("7-8_pose_exam", "7-8 특별편 뼈대 검사 시험지 192장 — 검사기는 무엇을 재고 있었나 | 생성형 AI 시리즈 03", "7-8", "7-8.src.html", NODES,
       [REF_OPENPOSE, REF_QWEN], ["lab:method/test-set", "lab:finding/camera-bias", "lab:limitation/skipped-ratio"], ["ref-openpose"], EDGES,
-      {"@@T8@@": dump(t8)})
+      {"@@T8@@": dump(t8), "@@GAL@@": dump(json.load(open(ROOT / "data/check/gallery_poses_anon.json", encoding="utf-8"))["images"])})

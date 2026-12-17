@@ -26,7 +26,7 @@ for im in data["images"]:
     v, rules = check_person(kp, None, im["w"], im["h"])
     items.append({"k": key, "c": c, "p": p, "cam": cam, "s": "A" if fr == "full" else "B", "v": v,
                   "r": [x for x in rules],
-                  "kp": [[round(x), round(y), round(s, 2)] for x, y, s in kp]})
+                  "kp": [[round(x, 2), round(y, 2), round(s, 3)] for x, y, s in kp]})
     a = Image.open(os.path.join(src_dir, im["name"])).convert("RGB")
     a.resize((400, round(400 * a.height / a.width)), Image.LANCZOS).save(os.path.join(ROOT, "assets/img/78", key + ".webp"), quality=80)
 
