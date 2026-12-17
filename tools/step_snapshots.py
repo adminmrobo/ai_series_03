@@ -8,7 +8,8 @@ Qwen-Image-2.1 노드 이름을 몰라도 되도록, 서버의 실행 기록(/hi
 쓰는 순서 (Anaconda Prompt, ComfyUI 2.1 서버가 켜진 상태)
   1) 평소처럼 그림을 한 장 만듭니다.  예) python qwen_local.py --only g34
   2) 같은 창에서:                       python step_snapshots.py
-     → out_steps\\step_01.png … step_25.png, steps_strip.png, steps_log.csv
+     → out_steps\\step_01_guess.png … (그 단계에서 모델이 예상한 완성 그림)
+     잡음이 남은 그대로도 보려면:          python step_snapshots.py --mode both
   3) (선택) VAE 왕복 그림(7-2용):        python step_snapshots.py --roundtrip some_picture.png
      → out_steps\\roundtrip.png  (그림 → 작업용 숫자 → 다시 그림)
 
@@ -92,12 +93,12 @@ def find_parts(graph):
     return sid, vae
 
 
-def as_advanced(node, end, total, seed):
+def as_advanced(node, end, total, seed, guess=False):
     i = node["inputs"]
     if node["class_type"] == "KSamplerAdvanced":
         n = copy.deepcopy(node)
         n["inputs"].update({"start_at_step": 0, "end_at_step": end, "steps": total, "add_noise": "enable",
-                            "return_with_leftover_noise": "enable" if end < total else "disable"})
+                            "return_with_leftover_noise": "enable" if (end < total and not guess) else "disable"})
         if seed is not None:
             n["inputs"]["noise_seed"] = seed
         return n
@@ -107,7 +108,7 @@ def as_advanced(node, end, total, seed):
         "model": i["model"], "positive": i["positive"], "negative": i["negative"], "latent_image": i["latent_image"],
         "add_noise": "enable", "noise_seed": seed if seed is not None else i["seed"], "steps": total, "cfg": i["cfg"],
         "sampler_name": i["sampler_name"], "scheduler": i["scheduler"], "start_at_step": 0, "end_at_step": end,
-        "return_with_leftover_noise": "enable" if end < total else "disable"}}
+        "return_with_leftover_noise": "enable" if (end < total and not guess) else "disable"}}
 
 
 def wait(c, pid, timeout):
@@ -142,7 +143,12 @@ def strip(paths, labels, out):
         from PIL import Image, ImageDraw
     except ImportError:
         return
-    ims = [Image.open(p).convert("RGB") for p in paths]
+    ims = []
+    for p in paths:
+        im = Image.open(p)
+        if im.mode == "RGBA":  # 투명한 곳은 흰 바탕 위에 올린다
+            bg = Image.new("RGB", im.size, "white"); bg.paste(im, mask=im.split()[3]); im = bg
+        ims.append(im.convert("RGB"))
     h = 360
     ims = [im.resize((int(im.width * h / im.height), h)) for im in ims]
     W = sum(im.width for im in ims) + 10 * (len(ims) - 1)
@@ -165,6 +171,8 @@ def main():
     ap.add_argument("--roundtrip", default=None, help="VAE 왕복에 쓸 그림 파일")
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--mode", default="guess", choices=["noise", "guess", "both"],
+                    help="noise: 잡음이 남은 그대로 / guess: 그 단계에서 모델이 예상한 완성 그림 / both: 둘 다")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     c = Comfy(a.server)
@@ -195,31 +203,36 @@ def main():
     smp = g[sid]
     base = needed(g, [v[0] for v in smp["inputs"].values() if is_link(v)] + [vae[0]])
     rows = []
-    paths = []
-    for k in at:
-        wf = {n: copy.deepcopy(g[n]) for n in base}
-        wf["s1"] = as_advanced(smp, k, total, seed)
-        wf["s2"] = {"class_type": "VAEDecode", "inputs": {"samples": ["s1", 0], "vae": vae}}
-        wf["s3"] = {"class_type": "SaveImage", "inputs": {"images": ["s2", 0], "filename_prefix": f"steps/step_{k:02d}"}}
-        if a.dry_run:
-            print(f"단계 {k}: 노드 {len(wf)}개")
-            continue
-        r = c.post("/prompt", {"prompt": wf, "client_id": c.client_id})
-        if r.get("node_errors"):
-            sys.exit("요청서 오류: " + json.dumps(r["node_errors"], ensure_ascii=False)[:1500])
-        entry, sec = wait(c, r["prompt_id"], a.timeout)
-        p = os.path.join(a.out, f"step_{k:02d}.png")
-        fetch(c, entry.get("outputs", {}), "s3", p)
-        paths.append(p)
-        rows.append([k, total, seed, f"{sec:.1f}"])
-        print(f"단계 {k:>2}/{total} 저장: {p} ({sec:.1f}초)")
+    strips = {}
+    modes = ["noise", "guess"] if a.mode == "both" else [a.mode]
+    for mode in modes:
+        paths = []
+        for k in at:
+            wf = {n: copy.deepcopy(g[n]) for n in base}
+            wf["s1"] = as_advanced(smp, k, total, seed, guess=(mode == "guess"))
+            wf["s2"] = {"class_type": "VAEDecode", "inputs": {"samples": ["s1", 0], "vae": vae}}
+            wf["s3"] = {"class_type": "SaveImage", "inputs": {"images": ["s2", 0], "filename_prefix": f"steps/{mode}_{k:02d}"}}
+            if a.dry_run:
+                print(f"[{mode}] 단계 {k}: 노드 {len(wf)}개")
+                continue
+            r = c.post("/prompt", {"prompt": wf, "client_id": c.client_id})
+            if r.get("node_errors"):
+                sys.exit("요청서 오류: " + json.dumps(r["node_errors"], ensure_ascii=False)[:1500])
+            entry, sec = wait(c, r["prompt_id"], a.timeout)
+            p = os.path.join(a.out, f"step_{k:02d}_{mode}.png")
+            fetch(c, entry.get("outputs", {}), "s3", p)
+            paths.append(p)
+            rows.append([mode, k, total, seed, f"{sec:.1f}"])
+            print(f"[{mode}] 단계 {k:>2}/{total} 저장: {p} ({sec:.1f}초)")
+        strips[mode] = paths
     if a.dry_run:
         return
     with open(os.path.join(a.out, "steps_log.csv"), "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["멈춘 단계", "전체 단계", "시드", "걸린 시간(초)"])
+        w.writerow(["방식", "멈춘 단계", "전체 단계", "시드", "걸린 시간(초)"])
         w.writerows(rows)
-    strip(paths, [f"{k}/{total}" for k in at], os.path.join(a.out, "steps_strip.png"))
+    for mode, paths in strips.items():
+        strip(paths, [f"{k}/{total}" for k in at], os.path.join(a.out, f"steps_strip_{mode}.png"))
     print(f"끝. {a.out} 폴더를 zip으로 묶어 보내 주세요(steps_log.csv 포함).")
 
 
