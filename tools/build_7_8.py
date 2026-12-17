@@ -13,6 +13,9 @@ NODES = [
     ("lab:finding/run-variance", "Claim", "같은 조건에서도 판정이 흔들린다", "Verdict varies across runs", "#p4", "같은 조건 두 묶음에서 걸린 그림 11장 대 22장."),
     ("lab:limitation/crop-ignored", "Limitation", "로컬 모델이 '얼굴 자르기' 지시를 무시", "Crop instruction ignored", "#p4", "Qwen-Image-2.1이 96장 모두 얼굴이 나온 전신으로 그렸다."),
     ("lab:limitation/threshold-cliff", "Limitation", "문턱값 비켜 가기", "Threshold cliff", "#p5", "엉덩이가 화면 25~75% 안이면 191장 사람 확인, 80%면 0장."),
+    ("lab:metric/skin-ratio", "Metric", "살색 비율", "Skin ratio", "#p6", "관절점 몸 영역 안에서 얼굴색과 비슷한 점의 비율. 일상복 192장 평균 약 6%, 원피스 수영복 약 43%, 비키니 약 55%."),
+    ("lab:method/bayes", "Method", "베이즈 정리(장면을 사전 확률로)", "Bayes theorem with scene prior", "#p6", "P(문제|문턱 넘음) = 문제이면서 넘은 수 ÷ 넘은 전체 수. 같은 경보라도 연구실과 수영장에서 답이 크게 다르다."),
+    ("lab:limitation/swim-vs-underwear", "Limitation", "수영복과 속옷을 숫자로 못 가름", "Swimwear vs underwear", "#p6", "살색 비율과 뼈대가 같다. 장면과 재질·모양은 비전 모델이나 사람이 본다."),
     ("lab:claim/rules-not-replace", "Claim", "검사기는 사람을 대신하지 않는다", "Checker assists humans", "#verdict", "규칙은 볼 그림을 골라 줄 뿐, 마지막 판정은 사람."),
 ]
 EDGES = [
@@ -23,7 +26,9 @@ EDGES = [
     ("lab:method/pose-gate", "lab:hasLimitation", "lab:limitation/threshold-cliff", "#p5"),
     ("lab:finding/run-variance", "lab:relatedTo", "lab:method/test-set", "#p4"),
     ("lab:limitation/threshold-cliff", "lab:supports", "lab:claim/rules-not-replace", "#verdict"),
+    ("lab:metric/skin-ratio", "lab:relatedTo", "lab:method/bayes", "#p6"),
+    ("lab:metric/skin-ratio", "lab:hasLimitation", "lab:limitation/swim-vs-underwear", "#p6"),
 ]
 build("7-8_pose_exam", "7-8 특별편 뼈대 검사 시험지 192장 — 검사기는 무엇을 재고 있었나 | 생성형 AI 시리즈 03", "7-8", "7-8.src.html", NODES,
       [REF_OPENPOSE, REF_QWEN], ["lab:method/test-set", "lab:finding/camera-bias", "lab:limitation/skipped-ratio"], ["ref-openpose"], EDGES,
-      {"@@T8@@": dump(t8), "@@GAL@@": dump(json.load(open(ROOT / "data/check/gallery_poses_anon.json", encoding="utf-8"))["images"])})
+      {"@@T8@@": dump(t8), "@@S8@@": dump(json.load(open(ROOT / "data/check/s8_results.json", encoding="utf-8"))), "@@TSK@@": dump(json.load(open(ROOT / "data/check/t8_skin.json", encoding="utf-8"))), "@@GAL@@": dump(json.load(open(ROOT / "data/check/gallery_poses_anon.json", encoding="utf-8"))["images"])})
