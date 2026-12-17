@@ -117,6 +117,11 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
 <section class="wrap" id="p2" aria-labelledby="p2-h">
   <h2 id="p2-h"><span class="no">2부 적발</span> 로그는 거짓말을 안 한다</h2>
   <figure class="scene"><img src="assets/img/77/sc77_2_caught.webp" alt="작화선생이 불을 켜고 한 손에 색 막대가 찍힌 기록지를 들고 다른 손으로 빨간 불이 켜진 서버를 가리킨다. 다섯은 얼어붙고, 문가의 하루·시아·모아는 빨개진 얼굴을 손으로 가린다."><figcaption>작화선생이 서버 기록을 들고 들어왔습니다. 문가의 세 사람은 얼굴을 못 듭니다. (GPT API 그림, 손 개수를 한 번 고친 판)</figcaption></figure>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="작화선생"><div><i>작화선생</i>잠깐, 이 사진들은 뭐예요? 서버 폴더에 "참고용"이라고 붙은 그림이 스물세 장이나 있네요.</div></div>
+    <div class="say r"><img src="assets/cast/jupanbot_E20.webp" alt="주판봇"><div><i>주판봇</i>그, 그건… 참고만 하려고 모아 둔 거예요! 아직 아무것도 안 그렸어요!</div></div>
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>이 사진들은 법정 증거로 압수할게요. 왜 걸리는지는 <a href="#defense">피고 측 증거</a>에서 보여 드리죠. 먼저 서버 기록부터 봅시다.</div></div>
+  </div>
   <p><b>상황.</b> 작화선생이 묻습니다. "서버가 무슨 그림을 몇 시에 얼마나 오래 그렸는지, 누가 숨길 수 있을까요?" 로컬은 기록이 전부 남습니다. 그림마다 생성 로그가, GPU에는 1초마다 nvidia-smi 기록이 쌓였습니다.</p>
   <div class="lab" id="lab2">
     <div class="lt">실험 1 · 34분 동안의 GPU 기록 읽기 (실측 2,030초)</div>
@@ -140,6 +145,13 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
   </div>
   <p class="calm">여기서는 단순하게 봤어요. 전력과 VRAM만으로 원인을 확정할 수는 없고, "참고 그림이 많아 메모리를 들였다 냈다 했다"는 어림입니다. 자세한 원리는 7-5에서 봅니다.</p>
   <figure class="scene"><img src="assets/img/77/sc77_3_chase.webp" alt="하루·시아·모아가 말아 쥔 스케치북을 휘두르며 쫓고, 주판봇은 바퀴로 달아나고 초파리는 날개를 퍼덕이고 X1~X3는 종이를 흩뿌리며 흩어진다."><figcaption>얼굴이 빨개진 세 사람이 스케치북을 말아 들고 뛰어옵니다. (GPT API 그림)</figcaption></figure>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/sia_E15.webp" alt="시아"><div><i>시아</i>차, 참고용이라니… 그 사진 속 차림을 우리한테 입히려던 거예요?!</div></div>
+    <div class="say r"><img src="assets/cast/moa_E15.webp" alt="모아"><div><i>모아</i>얼굴이 화끈거려서 못 보겠어요…</div></div>
+    <div class="say"><img src="assets/cast/haru_E22.webp" alt="하루"><div><i>하루</i>주판봇! 초파리! 거기 서요! 스케치북 맛 좀 봐요!</div></div>
+    <div class="say r"><img src="assets/cast/sia_E22.webp" alt="시아"><div><i>시아</i>X1, X2, X3도 도망가지 마! 다 봤어!</div></div>
+    <div class="say"><img src="assets/cast/moa_E22.webp" alt="모아"><div><i>모아</i>트래픽이 그렇게 좋으면 본인들이 입으세요!</div></div>
+  </div>
   <div class="talk"><div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>자, 자, 다들 진정하세요. 때리는 걸로는 아무것도 안 정해집니다. 법정을 엽시다. 판결 대신 앞으로 지킬 규칙을 만들 겁니다.</div></div></div>
   <div class="quiz" data-ans="1"><b>확인 1.</b> 로컬 서버에서 '무슨 그림을 얼마나 오래 그렸는지'를 알려 주는 것은?
     <div class="opts"><button>회사의 검열 필터</button><button>생성 로그와 GPU 기록</button><button>그림 파일 이름만</button></div><div class="fb"></div></div>
