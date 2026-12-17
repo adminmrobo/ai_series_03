@@ -5,3 +5,4 @@ time,key,status,seconds,tries,model,quality,size,refs,message
 2026-12-17 16:28:00,sc77_3_chase,ok,64.6,1,gpt-image-2.5-sunburst,medium,1536x1024,refs/style_series02_cover.png;refs/haru_sheet.png;refs/sia_sheet.png;refs/moa_sheet.png;refs/jupanbot_ref_genspark_v0.png;refs/fruitfly_sprites_6.png;refs/x_spares_sheet.png,ok
 2026-12-17 16:28:24,sc77_4_court,ok,23.9,1,gpt-image-2.5-sunburst,medium,1536x1024,refs/style_series02_cover.png;refs/doctor_sheet.png;refs/teacher_sheet_pixel.png;refs/jupanbot_ref_genspark_v0.png;refs/fruitfly_sprites_6.png;refs/x_spares_sheet.png,ok
 2026-12-17 16:28:48,sc77_5_service,ok,24.5,1,gpt-image-2.5-sunburst,medium,1536x1024,refs/style_series02_cover.png;refs/teacher_sheet_pixel.png;refs/haru_sheet.png;refs/jupanbot_ref_genspark_v0.png;refs/fruitfly_sprites_6.png;refs/x_spares_sheet.png,ok
+2026-12-17 16:38:21,sc77_2_caught_fix,ok,13.2,1,gpt-image-2.6-flare,medium,1536x1024,refs/sc77_2_caught.png;refs/teacher_sheet_pixel.png,ok
