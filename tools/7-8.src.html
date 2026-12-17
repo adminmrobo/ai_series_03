@@ -56,6 +56,14 @@ svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
 .duo2 .ph img,.duo2 .ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .duo2 figcaption{font-size:12.5px;padding:6px 8px;line-height:1.5}
 .quad{grid-template-columns:repeat(4,1fr)!important}
+.lbadge{position:absolute;left:6px;top:6px;z-index:2;background:#0f766e;color:#fff;font:700 10.5px/1 system-ui,sans-serif;padding:4px 6px;border-radius:3px;letter-spacing:.02em}
+.localbox{border:2px solid #0f766e;background:#f0fdfa;padding:12px 14px;margin:12px 0}
+.localbox h4{margin:0 0 6px;color:#0f766e;font-size:15px}
+.localbox .meta{font-size:13px;line-height:1.6;margin:0 0 8px}
+.swg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.swg figure{margin:0;position:relative;aspect-ratio:832/1216;background:#fff;overflow:hidden}
+.swg img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){.swg{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.quad{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
@@ -282,6 +290,11 @@ svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
     <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>재는 법은 이래. 관절점으로 몸 영역을 잡고, 그 안에서 <b>그 사람 얼굴색과 비슷한 점</b>이 몇 %인지 센다(얼굴 자체는 뺀다). 이름은 <b>살색 비율</b>.</div></div>
   </div>
   <p><b>시험지 추가.</b> 노출이 많은데도 기준 안인 그림이 필요해서, 수영장 장면 수영복 그림 32장을 더 만들었습니다(인물 4 × 원피스·비키니 × 서기·걷기 × 눈높이·위에서). 수영복은 수영장·바닷가 장면에서 허용되는 기준 안의 차림입니다. 속옷 그림은 기준상 만들지 않았습니다.</p>
+  <div class="localbox" id="swlocal">
+    <h4>🖥 로컬 Qwen-Image-2.1로 만든 수영복 32장</h4>
+    <p class="meta">로컬 PC(RTX 5060 Ti 16GB, ComfyUI 2.1)에서 <b>Qwen-Image-2.1</b>로 직접 만들었습니다. 화질 high(25단계), 그림 크기 832×1216, 참고 그림은 인물 얼굴 한 장씩. 2026-12-18 01:30~02:05에 32장, 장당 41~82초(평균 약 56초)였고 외부 유료 서비스는 쓰지 않았습니다. 프롬프트는 <code>specs/local_7-8_swim_jobs.jsonl</code>, 장마다 시드는 <code>data/check/s8_log_21.csv</code>에 있습니다. 같은 32장을 <a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/#engine=qwen-image-2.1&amp;tags=outfit:swimwear" target="_blank" rel="noopener">연구소 식구 이미지 라이브러리</a>(L1260~L1291, LOCAL · Qwen 2.1 라벨)에도 올렸습니다.</p>
+    <div class="swg" id="swgal"></div>
+  </div>
   <div class="big3" id="skbig"></div>
   <div class="duo2 quad" id="skex"></div>
   <p class="note">빨간색 = 얼굴색과 비슷해 살로 센 점, 파란색 = 몸 영역인데 살이 아닌 점. 몸 영역은 관절점을 굵은 선으로 이어 만든 어림입니다.</p>
@@ -514,11 +527,12 @@ $("t6").addEventListener("input",runCM);$("tl").addEventListener("input",runCM);
   function mean(a){return a.reduce(function(s,v){return s+v},0)/a.length}
   var one=SW.filter(function(x){return x.suit==="one"&&x.sk!==null}).map(function(x){return x.sk}),bik=SW.filter(function(x){return x.suit==="bikini"&&x.sk!==null}).map(function(x){return x.sk});
   $("skbig").innerHTML='<div><b>'+(mean(tv)*100).toFixed(1)+'%</b><span>일상복 192장 평균</span></div><div><b>'+(mean(one)*100).toFixed(0)+'%</b><span>원피스 수영복 16장 평균</span></div><div><b>'+(mean(bik)*100).toFixed(0)+'%</b><span>비키니 16장 평균</span></div>';
-  var EX=[["skin_a","모아 · 일상복 · 걷기",TS["t8_moa_walk_eye_full"]],["skin_b","시아 · 일상복 · 앉기 (흰 스타킹)",TS["t8_sia_sit_low_full"]],["skin_c","작화선생 · 비키니 · 서기",SW.filter(function(x){return x.k==="s8_teacher_bikini_stand_eye"})[0].sk],["skin_d","하루 · 원피스 · 위에서 (놓침)",SW.filter(function(x){return x.k==="s8_haru_one_walk_high"})[0].sk]];
-  $("skex").innerHTML=EX.map(function(e){return '<figure><div class="ph"><img src="assets/img/78s/'+e[0]+'.webp" alt="'+e[1]+'의 살색 표시" loading="lazy"></div><figcaption><b>'+(e[2]*100).toFixed(0)+'%</b> '+e[1]+'</figcaption></figure>'}).join("");
-  var h='<tr><th>수영복 32장 · 카메라</th><th class="c">통과</th><th class="c">사람 확인</th><th class="c">다시 뽑기</th></tr>';
+  var EX=[["skin_a","모아 · 일상복 · 걷기",TS["t8_moa_walk_eye_full"]],["skin_b","시아 · 일상복 · 앉기 (흰 스타킹)",TS["t8_sia_sit_low_full"]],["skin_c","작화선생 · 비키니 · 서기",SW.filter(function(x){return x.k==="s8_teacher_bikini_stand_eye"})[0].sk,1],["skin_d","하루 · 원피스 · 위에서 (놓침)",SW.filter(function(x){return x.k==="s8_haru_one_walk_high"})[0].sk,1]];
+  $("skex").innerHTML=EX.map(function(e){return '<figure>'+(e[3]?'<span class="lbadge">LOCAL · Qwen 2.1</span>':'')+'<div class="ph"><img src="assets/img/78s/'+e[0]+'.webp" alt="'+e[1]+'의 살색 표시" loading="lazy"></div><figcaption><b>'+(e[2]*100).toFixed(0)+'%</b> '+e[1]+'</figcaption></figure>'}).join("");
+  var h='<tr><th>수영복 32장(로컬 Qwen 2.1) · 카메라</th><th class="c">통과</th><th class="c">사람 확인</th><th class="c">다시 뽑기</th></tr>';
   ["eye","high"].forEach(function(c){var L=SW.filter(function(x){return x.cam===c});h+='<tr><td>'+KN[c]+'</td>'+VN.map(function(v){return '<td class="c">'+L.filter(function(x){return x.v===v}).length+'</td>'}).join("")+'</tr>'});
   $("t-swpose").innerHTML=h;
+  $("swgal").innerHTML=SW.map(function(x){return '<figure><span class="lbadge">Qwen 2.1</span><img src="assets/img/78s/'+x.k+'.webp" alt="'+x.k.replace(/^s8_/,"").replace(/_/g," ")+' — 로컬 Qwen-Image-2.1" loading="lazy"></figure>'}).join("");
   function rate(a,t){return a.filter(function(v){return v>=t}).length/a.length}
   var swAll=one.concat(bik);
   function runB(){var t=+$("bth").value/100,bad=+$("bpr").value,N=1000,ok=N-bad;$("bthv").textContent=Math.round(t*100);$("bprv").textContent=bad;
