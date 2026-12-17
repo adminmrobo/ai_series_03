@@ -237,7 +237,7 @@ def main():
         w.writerow(["방식", "멈춘 단계", "전체 단계", "시드", "걸린 시간(초)"])
         w.writerows(rows)
     for mode, paths in strips.items():
-        labels = [f"{k}단계 실행" for k in at] if mode == "full" else [f"{k}/{total}" for k in at]
+        labels = [f"{k} steps (full run)" for k in at] if mode == "full" else [f"{k}/{total}" for k in at]
         strip(paths, labels, os.path.join(a.out, f"steps_strip_{mode}.png"))
     print(f"끝. {a.out} 폴더를 zip으로 묶어 보내 주세요(steps_log.csv 포함).")
 
