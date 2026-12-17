@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@@TITLE@@</title>
+<meta name="description" content="모델 네 묶음 합계 24.9GB를 16GB 그래픽 카드에서 어떻게 돌릴까. 번갈아 올리기, 메모리가 넘칠 때의 실측(참고 그림 9장 한 장 157.6초), 600초 시간 초과 사건의 해결법.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="24.9GB를 16GB에. 넘치면 5배 느려진다. 참고 그림은 5장, 긴 변 1024px.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-5.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.vbox{border:3px solid #2b2f3a;height:64px;position:relative;background:#f6f7fb;margin:10px 0 4px}
+.vbox .cap{position:absolute;right:-2px;top:-22px;font-size:12px}
+.vbox .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.vbox .over{position:absolute;top:-6px;bottom:-6px;border:3px dashed #b3261e;pointer-events:none}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+input[type=range]{width:100%;max-width:440px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-7</a><span>MISSION 7-5 메모리 · ★★★★☆</span><a href="7-4_one_step_gpu.html">◀ 7-4 한 단계 동안 GPU 안에서</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-5.webp" alt="눈금이 있는 상자에 하루가 보라·파랑 블록을 밀어 넣고, 빨간 블록은 상자 가장자리에 걸쳐 있다. 청록·주황 블록은 아래 선반에서 기다리고, 주판봇이 모래시계를 든다."></figure>
+  <div class="mtag"><b>MISSION 7-5</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>16GB에 다 안 들어갈 때<small>24.9GB가 16GB 카드에서 어떻게 돌아가나?</small></h1>
+  <p class="lede">이 서버의 모델은 네 묶음, 합계 약 24.9GB입니다. 그래픽 메모리는 16GB. 한꺼번에 다 올릴 수 없으니 <b>번갈아 올립니다</b>. 그러다 넘치면 무슨 일이 생기는지, 600초 시간 초과 사건과 참고 그림 9장 실험으로 봅니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three"><ol>
+    <li><b>무엇을:</b> ① 네 묶음을 언제 올리고 내리는지 ② 넘치면 왜 느려지는지 ③ 참고 그림 수와 시간 ④ 넘치지 않게 하는 처방을 봅니다.</li>
+    <li><b>왜 중요한가:</b> 오류 없이 그냥 느려지기 때문에 알아채기 어렵습니다. 한 장 30초가 157초가 되고, 심하면 600초 시간 초과가 납니다.</li>
+    <li><b>업무에서는:</b> 그래픽 카드 메모리보다 큰 모델을 돌릴 때 "느려지면 메모리부터 의심"하는 습관과 기준(장당 3분)을 갖게 됩니다.</li></ol>
+    <p class="ok">더하기와 나눗셈만 씁니다.</p>
+    <details><summary>낯선 말 풀이</summary><dl>
+      <dt>VRAM</dt><dd>그래픽 카드 안의 메모리. 이 카드는 16GB.</dd>
+      <dt>시스템 메모리</dt><dd>컴퓨터 본체의 메모리(RAM). 더 크지만 그래픽 카드에서 멀어서 느립니다.</dd>
+      <dt>번갈아 올리기</dt><dd>지금 필요한 묶음만 VRAM에 올리고, 다 쓴 묶음은 내리는 방식. ComfyUI 로그의 dynamic VRAM loading.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 600초 시간 초과</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="작화선생"><div><i>작화선생</i>특강 그림을 밤새 돌렸는데, 참고 그림 6~7장을 붙인 그림들만 600초가 지나도록 안 끝나고 멈췄어요. 오류 메시지도 없이요.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="주판봇"><div><i>주판봇</i>참고 그림이 많을수록 더 닮게 나오잖아요. 그냥 더 오래 기다리면 돼요!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>한 장 30초가 600초가 됐다면 기다릴 문제가 아니야. 메모리 상자부터 보자.</div></div>
+  </div>
+  <div class="flow"><span>7-3 잡음 걷어내기</span><em>→</em><span>7-4 GPU 한 단계</span><em>→</em><span class="on">7-5 16GB 맞추기</span><em>→</em><span>7-6 인물만 바꾸기</span><em>→</em><span>7-7 특별편</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 네 묶음, 24.9GB<span class="tag">실측: ComfyUI 로그</span></h2>
+  <p><b>상황.</b> 박사가 로그를 펼칩니다. "Staged"라고 적힌 묶음 네 개의 크기를 더해 봅시다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 번갈아 올리나</h4>
+      <p><b>문제:</b> 네 묶음을 다 올리면 24.9GB. 16GB 상자에 안 들어갑니다.</p>
+      <p><b>해법:</b> 한 장을 그리는 동안 네 묶음이 동시에 필요하지는 않습니다. ① 글을 숫자로 바꿀 때(7-1)는 텍스트 인코더 ② 잡음을 걷을 때(7-3)는 그림 모델과 함께 쓰는 묶음 ③ 마지막에 VAE(7-2). 필요한 것만 올리고 다 쓴 것은 내립니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 얼마나 넘쳐요?</div></div>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (로그)<br>
+        6,920 + 8,916 + 8,411 + 644 = <b>24,891MB</b> ≈ 24.9GB<br>
+        24.9 ÷ 16 ≈ <b>1.56배</b> → 한꺼번엔 못 올림<br>
+        잡음 걷는 동안만: 6,920 + 8,411 = 15,331MB ≈ 15.3GB → 아슬아슬하게 들어감</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 그래서 nvidia-smi가 늘 15.4GB 안팎이었군요.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab1"><div class="lt">실험 1 · 16GB 상자에 무엇이 올라와 있나 (어림 모형)</div>
+    <div class="stages ctrl" id="st1"></div>
+    <div class="vbox" id="vb"><span class="cap">16GB</span></div>
+    <p id="o1" class="rgb" aria-live="polite"></p>
+    <p class="note">묶음 크기는 로그의 실측값입니다. 단계마다 어떤 묶음이 올라와 있는지는 로그와 VRAM 기록으로 본 어림입니다. 8,411MB 묶음(KVCacheModel)은 실행마다 8,381~8,473MB로 달라지는 것으로 보아 요청 내용에 따라 크기가 바뀌는 묶음이지만, 정확한 역할은 확인이 더 필요합니다.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 넘치면 먼 길로 간다<span class="tag">방법: 시스템 메모리 빌려 쓰기</span></h2>
+  <p><b>상황.</b> 작화선생이 묻습니다. "넘치면 왜 오류가 아니라 느려지기만 해요?"</p>
+  <div class="pair">
+    <div class="why"><h4>왜 느려지기만 하나</h4>
+      <p><b>문제:</b> 16GB를 넘는 순간, 윈도우의 그래픽 드라이버는 오류를 내는 대신 본체 메모리를 빌려 씁니다.</p>
+      <p><b>결과:</b> 빌린 쪽의 숫자는 그래픽 카드와 본체를 잇는 통로(PCIe)로 오갑니다. 이 통로는 그래픽 메모리 안보다 훨씬 좁습니다.</p>
+      <p><b>쉽게 말하면:</b> 책상 위 책은 바로 집지만, 다른 방 책장 책은 가지러 다녀와야 합니다. 일은 되지만 느립니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 얼마나 좁아요?</div></div>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (사양)<br>
+        그래픽 메모리 안: 448GB/s<br>
+        PCIe 5.0 x8 통로: 약 32GB/s<br>
+        448 ÷ 32 = <b>14배</b> 좁음 → 1GB 옮기는 데 1 ÷ 32 ≈ 0.031초</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 단계마다 몇 GB씩 오가면 25단계 동안 쌓이겠네요.</div></div>
+    </div>
+  </div>
+  <div class="limit"><b>이 단계의 한계</b> 통로 속도는 사양상의 어림이고, 실제로 단계마다 얼마나 오가는지는 기록으로 직접 재지 못했습니다. 단계 3의 시간 기록이 간접 증거입니다.</div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 참고 그림 수와 시간<span class="tag">실측: 2026-12-17 생성 로그</span></h2>
+  <p><b>상황.</b> 같은 서버, 같은 25단계에서 참고 그림 수만 다른 그림들의 시간입니다(모두 약 100만 화소).</p>
+  <table class="tbl"><tr><th>참고 그림</th><th>그림 수</th><th>한 장 가운데값</th><th>예</th></tr>
+    <tr><td>0장</td><td>1(후보 3장은 같은 결과)</td><td>21.2초</td><td>표지 실험 B</td></tr>
+    <tr><td>1장</td><td>38</td><td>30.4초</td><td>한 사람 장면</td></tr>
+    <tr><td>2장</td><td>6</td><td>42.7초</td><td>두 사람 장면</td></tr>
+    <tr><td>9장</td><td>3</td><td>157.6초</td><td>표지 실험 A</td></tr></table>
+  <div class="lab" id="lab3"><div class="lt">실험 2 · 참고 그림 수를 바꾸면 (실측 점 + 어림 선)</div>
+    <input type="range" id="r3" min="0" max="10" step="1" value="2" aria-label="참고 그림 수"><span id="r3l" class="rgb"></span>
+    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="참고 그림 수에 따른 한 장 시간"></svg>
+    <p id="o3" class="rgb" aria-live="polite"></p>
+    <p class="note">점은 실측, 회색 선은 0~2장의 늘어나는 폭(장당 약 10.8초)을 그대로 이은 어림입니다. 빨간 점선은 '장당 3분' 경계입니다.</p></div>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 9장일 때 '원래라면' 몇 초였어야 해요?</div></div>
+    <div class="calc"><b>숫자로 한 번 해 보기</b><br>
+      0장 → 2장에서 늘어난 폭: (42.7 − 21.2) ÷ 2 ≈ <b>10.8초/장</b><br>
+      9장 어림: 21.2 + 9 × 10.75 ≈ <b>118.0초</b><br>
+      실측 157.6초 − 118.0초 ≈ <b>39.6초</b> 더 걸림(약 34%)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 참고 그림만큼 늘어난 계산 말고도 40초쯤이 더 있어요. 그게 넘침 값이군요.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇은 "9장도 끝나긴 했으니 문제없다"고 합니다. 확인할 것: ① 같은 때 VRAM이 11.4~15.8GB를 오르내리고 장마다 1.4GB까지 비웠다 다시 채웠다(7-7 기록) ② 전력 가운데값이 152W로, 평소 177W보다 낮았다 — 계산보다 기다림이 많았다는 신호 ③ 결과 그림도 인물이 중복되는 등 더 나빴다(7-7). 끝났다고 괜찮은 게 아닙니다. 밤새 원본 크기의 참고 그림 6~7장을 붙였을 때는 아예 600초를 넘겼습니다.</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 넘치지 않게 하는 처방<span class="tag">해결: 시간 초과 0건</span></h2>
+  <table class="tbl"><tr><th>처방</th><th>까닭</th></tr>
+    <tr><td>참고 그림 최대 5장</td><td>참고 그림마다 함께 계산할 숫자가 늘어 메모리를 차지함</td></tr>
+    <tr><td>참고 그림 긴 변 1024px로 줄여 넣기</td><td>큰 원본을 그대로 넣으면 그만큼 숫자가 많아짐. 밤샘 실행의 시간 초과를 이렇게 해결</td></tr>
+    <tr><td>그림 크기 약 100만 화소</td><td>그림 조각 수가 곧 계산량·메모리(7-4)</td></tr>
+    <tr><td>장당 3분이 넘으면 넘침 의심</td><td>오류 없이 느려지므로, 시간이 유일한 경보</td></tr>
+    <tr><td>필요하면 시스템 메모리 빌려 쓰기 끄기</td><td>NVIDIA 제어판의 Prefer No Sysmem Fallback: 느려지는 대신 메모리 부족 오류를 바로 냄</td></tr>
+    <tr><td>인물·참고 그림이 많은 장면은 API로</td><td>7-7 판결 덧붙임의 결론</td></tr></table>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>참고 그림을 5장으로 줄이고 1024px로 맞춘 뒤 다시 돌리니, 시간 초과가 하나도 없었어요. 첫 실행에서 다시 만든 그림들도 다음 실행에서 대부분 통과했고요.</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 참고 그림은 많을수록 좋은가</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "많을수록 닮는다"</h4><p>인물마다 설정 시트를 다 붙이면 더 정확하게 그리겠죠. 시간은 좀 더 걸려도요!</p></div>
+    <div class="side"><h4>초파리 연구원 · "넘치면 망가진다"</h4><p>9장을 붙인 표지는 157.6초에 인물이 중복됐고, 참고 그림 없이 글로만 그린 쪽이 오히려 나았어.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 초파리 쪽입니다. 16GB 서버에서는 참고 그림이 3장을 넘으면 시간이 크게 늘고, 9장에서는 넘침 값 약 40초(어림)가 더해지며 결과도 나빠졌습니다. 참고 그림은 꼭 필요한 인물의 얼굴 그림만, 최대 5장, 긴 변 1024px로. 그 이상이 필요한 장면은 API에 맡깁니다.</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span></h2>
+  <table class="sum">
+    <tr><th>단계</th><th>알아낸 것</th><th>숫자</th></tr>
+    <tr><td>1 네 묶음</td><td>필요한 묶음만 번갈아 올린다</td><td>24.9GB, 잡음 걷는 동안 15.3GB</td></tr>
+    <tr><td>2 넘침</td><td>오류 대신 본체 메모리를 빌려 느려진다</td><td>448 대 약 32GB/s, 14배</td></tr>
+    <tr><td>3 참고 그림</td><td>한 장당 약 10초씩 늘다가 넘치면 더 크게</td><td>0장 21.2 · 1장 30.4 · 2장 42.7 · 9장 157.6초</td></tr>
+    <tr><td>4 처방</td><td>최대 5장 · 1024px · 장당 3분 경보</td><td>시간 초과 0건</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">상자 앞의 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="하루"><p><b>하루</b><br>제 얼굴 그림 한 장이면 충분했네요. 설정 시트를 다 붙일 필요가 없었어요.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="시아"><p><b>시아</b><br>두 사람 장면은 42.7초. 한 사람(30.4초)보다 12초쯤 더 드는 거군요.</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="모아"><p><b>모아</b><br>상자가 꽉 차면 시계부터 보면 되는 거죠? 3분!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>이제 받은 그림을 바탕으로 인물만 바꾸는 편집을 볼 차례입니다. 참고 그림이 들어가는 일이니 오늘 배운 처방이 그대로 쓰입니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>무대 뒤에서 X1은 참고 그림을 1024px로 줄이고, X2는 '3분' 타이머를 맞추고, X3는 서버 옆에 "참고 그림 5장까지"라고 붙입니다.</span></div>
+  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">미션 목록</a><a class="pbtn" href="7-6_swap_person.html">7-6 받은 그림에서 인물만 바꾸기 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>지식 색인 — 이 페이지에서 찾아보기</h2><p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2><p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 실측: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-16~17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var B=[["텍스트 인코더",8916,"#6b4fd8"],["그림 모델",6920,"#2f6fd6"],["함께 쓰는 묶음",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
+var ST=[["① 글 → 숫자",[0]],["② 잡음 걷기 25단계",[1,2]],["③ VAE 되돌리기",[3]],["다 올리면?",[0,1,2,3]]];
+function draw(i){var on=ST[i][1],tot=0,h="",cap=16384,scale=Math.max(cap,24891);
+  on.forEach(function(k){var w=B[k][1]/cap*100;h+='<div class="seg" style="left:'+(tot/cap*100)+'%;width:'+w+'%;background:'+B[k][2]+'">'+B[k][0]+' '+(B[k][1]/1000).toFixed(1)+'GB</div>';tot+=B[k][1]});
+  h+='<span class="cap">16GB</span>';if(tot>cap)h+='<div class="over" style="left:100%;width:'+((tot-cap)/cap*100)+'%"></div>';
+  $("vb").innerHTML=h;$("vb").style.width=(cap/scale*100)+"%";$("vb").style.overflow="visible";
+  $("o1").innerHTML=ST[i][0]+" · 올라온 묶음 합계 <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB 넘침</b>(본체 메모리를 빌려 씀)":" — 들어감");
+  $("st1").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)})}
+ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.addEventListener("click",function(){draw(i)});$("st1").appendChild(b)});draw(1);
+var P=[[0,21.2],[1,30.4],[2,42.7],[9,157.6]],slope=10.75;
+function run3(){var n=+$("r3").value,s=$("g3"),L=56,R=610,T=14,Bt=220;function X(r){return L+r/10*(R-L)}function Y(t){return Bt-t/200*(Bt-T)}
+  var h="";[0,60,120,180].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'초</text>'});
+  for(var r=0;r<=10;r++)h+='<text x="'+X(r)+'" y="'+(Bt+16)+'" font-size="11" text-anchor="middle" fill="#667">'+r+'</text>';
+  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">장당 3분</text>';
+  h+='<line x1="'+X(0)+'" y1="'+Y(21.2)+'" x2="'+X(10)+'" y2="'+Y(21.2+10*slope)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+  P.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#6b4fd8"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[1])-6)+'" font-size="11" fill="#6b4fd8">'+p[1]+'</text>'});
+  h+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+Bt+'" stroke="#e07b39" stroke-width="2"/>';
+  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">참고 그림 수</text>';s.innerHTML=h;
+  $("r3l").textContent="  "+n+"장";var est=21.2+n*slope,m=P.filter(function(p){return p[0]===n})[0];
+  $("o3").innerHTML=(m?"실측 <b>"+m[1]+"초</b>":"실측 없음")+" · 늘어나는 폭만으로 어림 "+est.toFixed(1)+"초"+(m&&m[1]>est+10?" · 차이 "+(m[1]-est).toFixed(1)+"초 = 넘침 값(어림)":"")+(n>5?" · <b style='color:#b3261e'>처방 기준(5장)을 넘음</b>":"")}
+$("r3").addEventListener("input",run3);run3();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"맞아요.":"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">@@KG@@</script>
+<script type="application/json" id="refs-csl">@@REFS@@</script>
+<script type="application/json" id="page-meta">@@META@@</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
