@@ -10,6 +10,8 @@ Qwen-Image-2.1 노드 이름을 몰라도 되도록, 서버의 실행 기록(/hi
   2) 같은 창에서:                       python step_snapshots.py
      → out_steps\\step_01_guess.png … (그 단계에서 모델이 예상한 완성 그림)
      잡음이 남은 그대로도 보려면:          python step_snapshots.py --mode both
+     단계 수만 바꿔 처음부터 끝까지:       python step_snapshots.py --mode full
+     → out_steps\\step_10_full.png … (10·15·20·25단계로 각각 끝까지 돌린 그림)
   3) (선택) VAE 왕복 그림(7-2용):        python step_snapshots.py --roundtrip some_picture.png
      → out_steps\\roundtrip.png  (그림 → 작업용 숫자 → 다시 그림)
 
@@ -171,8 +173,8 @@ def main():
     ap.add_argument("--roundtrip", default=None, help="VAE 왕복에 쓸 그림 파일")
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--mode", default="guess", choices=["noise", "guess", "both"],
-                    help="noise: 잡음이 남은 그대로 / guess: 그 단계에서 모델이 예상한 완성 그림 / both: 둘 다")
+    ap.add_argument("--mode", default="guess", choices=["noise", "guess", "both", "full"],
+                    help="noise: 잡음이 남은 그대로 / guess: 그 단계에서 모델이 예상한 완성 그림 / both: 둘 다 / full: 단계 수를 k로 바꿔 끝까지")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     c = Comfy(a.server)
@@ -199,6 +201,8 @@ def main():
         print(f"완료: {os.path.join(a.out, 'roundtrip.png')} ({sec:.1f}초)")
         return
 
+    if a.mode == "full" and a.at == "1,5,10,15,20,25":
+        a.at = "10,15,20,25"
     at = sorted({min(total, max(1, int(x))) for x in a.at.split(",") if x.strip()})
     smp = g[sid]
     base = needed(g, [v[0] for v in smp["inputs"].values() if is_link(v)] + [vae[0]])
@@ -209,7 +213,8 @@ def main():
         paths = []
         for k in at:
             wf = {n: copy.deepcopy(g[n]) for n in base}
-            wf["s1"] = as_advanced(smp, k, total, seed, guess=(mode == "guess"))
+            tot = k if mode == "full" else total
+            wf["s1"] = as_advanced(smp, k, tot, seed, guess=(mode in ("guess", "full")))
             wf["s2"] = {"class_type": "VAEDecode", "inputs": {"samples": ["s1", 0], "vae": vae}}
             wf["s3"] = {"class_type": "SaveImage", "inputs": {"images": ["s2", 0], "filename_prefix": f"steps/{mode}_{k:02d}"}}
             if a.dry_run:
@@ -222,8 +227,8 @@ def main():
             p = os.path.join(a.out, f"step_{k:02d}_{mode}.png")
             fetch(c, entry.get("outputs", {}), "s3", p)
             paths.append(p)
-            rows.append([mode, k, total, seed, f"{sec:.1f}"])
-            print(f"[{mode}] 단계 {k:>2}/{total} 저장: {p} ({sec:.1f}초)")
+            rows.append([mode, k, tot, seed, f"{sec:.1f}"])
+            print(f"[{mode}] 단계 {k:>2}/{tot} 저장: {p} ({sec:.1f}초)")
         strips[mode] = paths
     if a.dry_run:
         return
@@ -232,7 +237,8 @@ def main():
         w.writerow(["방식", "멈춘 단계", "전체 단계", "시드", "걸린 시간(초)"])
         w.writerows(rows)
     for mode, paths in strips.items():
-        strip(paths, [f"{k}/{total}" for k in at], os.path.join(a.out, f"steps_strip_{mode}.png"))
+        labels = [f"{k}단계 실행" for k in at] if mode == "full" else [f"{k}/{total}" for k in at]
+        strip(paths, labels, os.path.join(a.out, f"steps_strip_{mode}.png"))
     print(f"끝. {a.out} 폴더를 zip으로 묶어 보내 주세요(steps_log.csv 포함).")
 
 
