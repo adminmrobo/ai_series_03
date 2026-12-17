@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@@TITLE@@</title>
+<meta name="description" content="한 단계에 왜 약 1초가 걸릴까. 그림 모델을 한 번 읽는 데 0.015초인데 한 단계는 1.03초. RTX 5060 Ti 16GB의 전력·온도·클럭 실측으로 범인이 계산인지 메모리인지 가린다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="읽기 0.015초, 계산 1.03초. 범인은 계산, 상한은 전력 180W.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-7</a><span>MISSION 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 잡음에서 그림으로</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="열린 그래픽 카드 위에서 6×6, 36개의 블록이 초록으로 빛나고, 초파리 연구원이 돋보기로 들여다본다. 주판봇은 온도계를 들고 계기 바늘을 본다."></figure>
+  <div class="mtag"><b>MISSION 7-4</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>한 단계 동안 GPU 안에서<small>한 단계에 왜 1초나 걸릴까?</small></h1>
+  <p class="lede">7-3에서 잡음을 한 번 걷어내는 데 약 1초가 걸렸습니다. 그 1초 동안 RTX 5060 Ti 16GB는 무엇을 할까요? 모델을 <b>읽는</b> 시간과 <b>계산하는</b> 시간을 나눠 재고, 전력·온도·클럭 기록으로 범인을 가립니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three"><ol>
+    <li><b>무엇을:</b> ① 한 단계에 모델을 읽는 시간 ② 계산하는 시간 ③ 전력 상한과 클럭 ④ 아침에 점점 느려진 까닭을 봅니다.</li>
+    <li><b>왜 중요한가:</b> 범인이 계산이면 더 빠른 카드나 더 작은 그림이 답이고, 메모리면 메모리를 아끼는 설정이 답입니다. 처방이 다릅니다.</li>
+    <li><b>업무에서는:</b> 로컬 서버를 살 때 "메모리 대역폭"과 "연산 성능" 가운데 무엇을 봐야 하는지 고르는 근거가 됩니다.</li></ol>
+    <p class="ok">나눗셈과 비율만 씁니다.</p>
+    <details><summary>낯선 말 풀이</summary><dl>
+      <dt>SM</dt><dd>GPU 안의 계산 묶음. 이 카드에는 36개가 있습니다.</dd>
+      <dt>메모리 대역폭</dt><dd>그래픽 메모리에서 1초에 읽어 올 수 있는 양. 이 카드는 448GB/s.</dd>
+      <dt>클럭</dt><dd>계산 묶음이 1초에 박자를 몇 번 치는지(MHz). 높을수록 빠릅니다.</dd>
+      <dt>전력 상한</dt><dd>카드가 쓸 수 있는 최대 전력. 이 카드는 180W.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 주판봇의 확신: "범인은 메모리예요!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="주판봇"><div><i>주판봇</i>AI는 메모리가 생명이래요! 448GB/s라니 느려 보이잖아요. 한 단계 1초는 전부 모델 읽는 시간일 거예요!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>계산해 봤어? 모델 크기는 로그에 있어. 나눗셈 한 번이면 돼.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>그럼 읽기부터 재 봅시다. 오늘은 숫자로만 범인을 가립니다.</div></div>
+  </div>
+  <div class="flow"><span>7-1 글 → 숫자</span><em>→</em><span>7-2 작게 그리기</span><em>→</em><span>7-3 잡음 걷어내기</span><em>→</em><span class="on">7-4 GPU 한 단계</span><em>→</em><span>7-5 16GB 맞추기</span><em>→</em><span>7-6 인물만 바꾸기</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 읽기는 0.015초<span class="tag">실측: 모델 6,920MB</span></h2>
+  <p><b>상황.</b> 박사가 묻습니다. "한 단계마다 그림 모델 전체를 한 번 읽는다면, 그 읽기에 몇 초가 걸릴까요?"</p>
+  <div class="pair">
+    <div class="why"><h4>왜 읽기부터 재나</h4>
+      <p><b>문제:</b> 한 단계는 그림 모델 전체를 한 번 통과합니다. 모델의 숫자를 모두 메모리에서 꺼내 와야 합니다.</p>
+      <p><b>해법:</b> 꺼내 오는 데 걸리는 시간 = 모델 크기 ÷ 메모리 대역폭. 이 값이 1초에 가까우면 메모리가 범인입니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> MB를 GB/s로 어떻게 나눠요?</div></div>
+      <p><b>학교 수학으로 보면</b> 거리 ÷ 속력 = 시간입니다. 단위만 맞춥니다.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (로그·카드 사양)<br>
+        6,920MB = 6.92GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154초</b><br>
+        한 단계 실측 1.03초에서 차지하는 몫: 0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 1초 가운데 읽기는 0.015초뿐이네요. 나머지 98% 넘게는 다른 일이에요.</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">실험 1 · 한 단계 1.03초를 나눠 보기</div>
+    <div class="bigbar"><span>모델 읽기</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015초</span></div>
+    <div class="bigbar"><span>나머지</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015초</span></div>
+    <p class="note">모델이 그래픽 메모리 안에 다 올라와 있을 때의 어림입니다. 메모리가 넘쳐 시스템 메모리에서 가져오면 이야기가 달라집니다(단계 4, 7-5).</p></div>
+  <div class="sol"><p><b>해석.</b> 메모리 대역폭이 범인이라면 한 단계가 0.015초 근처여야 합니다. 실제는 그 70배쯤이라, 1초의 대부분은 <b>계산</b>입니다.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 한 번 읽어 수천 번 쓴다<span class="tag">방법: 그림 조각마다 같은 계산</span></h2>
+  <p><b>상황.</b> 작화선생이 묻습니다. "읽기가 그렇게 빠르면 계산은 왜 그렇게 오래 걸려요?"</p>
+  <div class="pair">
+    <div class="why"><h4>왜 계산이 많은가</h4>
+      <p><b>문제:</b> 그림 모델은 작업용 숫자(7-2)를 작은 조각으로 묶어 다룹니다. 832×1216 그림이면 작업용 자리 104×152를 2×2씩 묶어 그림 조각 약 3,952개입니다(어림).</p>
+      <p><b>해법이자 원인:</b> 모델의 숫자 하나를 읽으면 그 숫자를 <b>모든 그림 조각에</b> 씁니다. 한 번 읽고 약 4,000번 곱하고 더하는 셈입니다. 그래서 읽기보다 계산이 압도적으로 많습니다.</p>
+      <p><b>쉽게 말하면:</b> 요리법 한 장을 읽는 건 금방이지만, 그 요리법으로 4,000인분을 만드는 건 오래 걸립니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 그림을 키우면 계산은 얼마나 늘어요?</div></div>
+      <div class="calc"><b>숫자로 한 번 해 보기</b><br>
+        832×1216 → 조각 (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952개</b><br>
+        가로세로 2배(1664×2432) → 104 × 152 = <b>15,808개</b>(4배)<br>
+        읽을 모델 크기는 그대로, 계산은 최소 4배</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 그래서 7-2에서 작게 그리고 나중에 키웠군요.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">실험 2 · 그림 크기를 바꾸면 (어림 모형)</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="긴 변 픽셀"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">세로 2:3 그림을 가정합니다. 계산 시간은 실측 1.0초(832×1216)에 조각 수 비율을 곱한 단순 어림이고, 실제로는 조각끼리 서로를 보는 계산(어텐션)이 있어 크기가 커질수록 이보다 더 늘어납니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> 그림 조각 2×2와 모델 구조는 Qwen-Image 계열의 일반적인 방식을 가정했습니다. 정확한 연산량은 모델 구성에 따라 다릅니다.</div>
+  <div class="quiz" data-ans="1"><b>확인 1.</b> 가로세로를 2배로 키우면 한 단계의 '모델 읽기' 시간은?
+    <div class="opts"><button>4배가 된다</button><button>거의 그대로다(모델 크기가 같으므로)</button><button>절반이 된다</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 전력 상한 180W에 붙어서 달린다<span class="tag">실측: nvidia-smi</span></h2>
+  <p><b>상황.</b> 주판봇이 온도계를 듭니다. "계산이 범인이면 GPU는 쉬지 않고 있겠네요?" 그림을 만드는 동안 1초마다 기록한 값입니다.</p>
+  <div class="lab" id="lab3"><div class="lt">실험 3 · 22분 동안 장면 22장을 그릴 때 (실측 1,148초, 사용률 95% 이상)</div>
+    <table class="tbl"><tr><th>항목</th><th>가운데값</th><th>범위·비율</th></tr>
+      <tr><td>전력</td><td>178W</td><td>170W 이상이 79%</td></tr>
+      <tr><td>SM 클럭</td><td>2,737MHz</td><td>아래 10%가 2,700MHz</td></tr>
+      <tr><td>온도</td><td>79°C</td><td>최고 81°C</td></tr>
+      <tr><td>처음 1.5분 → 마지막 2분</td><td colspan="2">온도 77.4 → 78.7°C, 클럭 2,741 → 2,737MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="한 장을 그리는 43초 동안의 전력과 클럭"></svg>
+    <p class="note">아래 그래프는 01:34에 2초 간격으로 잰 22번(한 장 분량)입니다. 주황 = 전력(W), 파랑 = 클럭(MHz).</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>180W가 최대인데 178W라니… 거의 꽉 채워 쓰고 있네요.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>그래서 클럭이 최고 2,850MHz까지 못 가고 2,700대에 머물러. 전기를 다 썼으니 더 빨리 칠 수가 없는 거야.</div></div>
+  </div>
+  <div class="sol"><p><b>해석.</b> 바쁜 동안 GPU는 쉬지 않고(사용률 95% 이상), 전력 상한에 붙어(178W), 클럭을 조금 낮춰 달립니다. 계산이 범인이고, 계산 속도의 천장은 <b>전력 180W</b>입니다. 22분 내내 장당 시간이 30.4초 안팎으로 일정해서, 열 때문에 점점 느려지는 모습은 이날 오후엔 없었습니다.</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 아침에는 왜 점점 느려졌나<span class="tag">실측: 1.07 → 1.28초</span></h2>
+  <p><b>상황.</b> 첫 세팅 직후 세 장은 한 단계가 1.07 → 1.13 → 1.28초로 늘었습니다. 박사가 묻습니다. "클럭이 내려가서일까요?"</p>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 클럭 감소로 설명이 되는지 비율로 보여 주세요.</div></div>
+    <div class="calc"><b>숫자로 한 번 해 보기</b> (실측)<br>
+      느려진 비율: 1.28 ÷ 1.07 ≈ <b>1.20</b> (20% 느려짐)<br>
+      클럭 감소: 2,850 → 2,685MHz, 2,685 ÷ 2,850 ≈ 0.94 (6% 감소) → 느려짐은 최대 1 ÷ 0.94 ≈ 1.06<br>
+      설명 안 되는 몫: 1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 클럭으로는 6%만 설명돼요. 남은 13%는 다른 범인이에요.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇은 "그러니까 결국 메모리가 범인이었어요!"라고 다시 외칩니다. 확인할 것: ① 그때 VRAM은 15.4GB 안팎으로 16GB에 바짝 붙어 있었다(사실) ② 묶음을 번갈아 올리는 일이 늘면 느려질 수 있다(가능성) ③ 같은 설정의 나중 기록은 1.03초로 다시 빨라졌다(사실). 지금 자료로는 "메모리 옮겨 싣기가 남은 13%의 유력한 후보"까지만 말할 수 있습니다. 넘침이 확실히 범인이 된 사례는 7-7의 참고 그림 9장 실험(한 장 157.6초)이고, 7-5에서 자세히 봅니다.</div>
+  <div class="sol"><p><b>해석.</b> 메모리에 모델이 다 올라와 있으면 범인은 계산(그리고 전력 상한)입니다. 메모리가 넘쳐 시스템 메모리에서 가져오기 시작하면, 그때부터는 옮기는 통로(PCIe 5.0 x8, 약 32GB/s)가 새 범인이 됩니다. 6.92GB를 매 단계 그 통로로 옮긴다면 6.92 ÷ 32 ≈ 0.22초가 더해지는 셈입니다(어림).</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 범인은 메모리인가, 계산인가</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "메모리"</h4><p>448GB/s는 느려요. 그리고 아침에 VRAM이 꽉 찼을 때 느려졌잖아요!</p></div>
+    <div class="side"><h4>초파리 연구원 · "계산"</h4><p>읽기는 0.015초, 한 단계는 1.03초. 전력은 상한 180W에 붙어 있었어. 계산이 다 먹고 있는 거야.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 평소에는 초파리가 맞습니다. 모델이 메모리에 다 올라와 있으면 한 단계의 98% 넘게가 계산이고, 천장은 전력 180W입니다. 다만 메모리가 넘치는 순간 주판봇의 말이 맞아집니다. 그래서 처방은 둘입니다. 빠르게 하려면 그림을 작게(7-2)·단계를 적게(7-3), 느려지지 않게 하려면 메모리를 넘치지 않게(7-5).</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span></h2>
+  <table class="sum">
+    <tr><th>단계</th><th>알아낸 것</th><th>숫자</th></tr>
+    <tr><td>1 읽기</td><td>모델 한 번 읽기는 한 단계의 1.5%</td><td>6.92GB ÷ 448GB/s ≈ 0.015초</td></tr>
+    <tr><td>2 계산</td><td>한 번 읽은 숫자를 그림 조각 수천 개에 쓴다</td><td>832×1216 → 조각 3,952개</td></tr>
+    <tr><td>3 전력</td><td>전력 상한에 붙어 클럭을 낮춰 달린다</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 느려짐</td><td>클럭으로 6%만 설명, 남은 13%는 메모리 후보</td><td>1.07 → 1.28초</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">계기판 앞의 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="하루"><p><b>하루</b><br>제 얼굴 하나 그리는 데 그래픽 카드가 178W를 쓰고 있었다니, 고마워요.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="시아"><p><b>시아</b><br>그럼 제 그림을 작게 그리면 전기도 덜 쓰겠네요?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="모아"><p><b>모아</b><br>16GB가 꽉 차면 어떻게 되는지 궁금해졌어요!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>모아가 다음 편 질문을 했군요. 모델 묶음 합계 24.9GB를 16GB 카드에 어떻게 돌리는지, 7-5에서 봅니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>무대 뒤에서 X1은 1초 간격 기록 2,030줄을 정리하고, X2는 0.0154를 다시 계산하고, X3는 카드 옆 온도계를 닦습니다.</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">미션 목록</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 16GB에 다 안 들어갈 때 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>지식 색인 — 이 페이지에서 찾아보기</h2><p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2><p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 실측: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=@@LOG0134@@;
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["모델 읽기",read,"#2f6fd6"],["계산(어림)",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'초</span></div>'}).join("");
+  $("o2").innerHTML="그림 조각 약 <b>"+t.toLocaleString()+"</b>개 (832×1216의 "+(t/base).toFixed(2)+"배) · 읽기 비중 "+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">전력 상한 180W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">01:34:06부터 2초 간격 22번</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"맞아요.":"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">@@KG@@</script>
+<script type="application/json" id="refs-csl">@@REFS@@</script>
+<script type="application/json" id="page-meta">@@META@@</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
