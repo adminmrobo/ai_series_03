@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03</title>
+<meta name="description" content="그림 모델은 작업용 숫자 252,928개를 전부 잡음으로 채우고 시작해, 25단계 동안 조금씩 걷어냅니다. 연구실 서버에서 1·5·10·15·20·25단계마다 멈춰 찍은 실제 그림으로, 구도는 앞에서 세부는 뒤에서 정해지는 모습을 봅니다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03">
+<meta property="og:description" content="잡음이 25단계 만에 하루가 된다. 서버에서 단계마다 멈춰 찍은 실제 그림으로.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-6</a><span>MISSION 7-3 생성 · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 작게 그리고 나중에 키우기</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="모니터 여섯 대가 나란히 있고, 왼쪽은 잡음, 오른쪽으로 갈수록 하루의 얼굴이 또렷해진다. 하루가 반짝이는 눈으로 지켜보고, 작화선생이 연필을 든다."></figure>
+  <div class="mtag"><b>MISSION 7-3</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>잡음에서 그림으로<small>잡음이 어떻게 하루가 될까?</small></h1>
+  <p class="lede">그림 모델은 빈 종이가 아니라 <b>잡음으로 가득한 작업용 숫자</b>에서 시작합니다. 25단계 동안 잡음을 조금씩 걷어내면 하루가 나옵니다. 연구실 서버에서 1·5·10·15·20·25단계마다 멈춰 찍은 실제 그림으로 그 과정을 봅니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>무엇을:</b> ① 그림이 잡음에서 시작하는 까닭과 시드 ② 한 단계에서 잡음을 조금 걷어내는 방법 ③ 서버에서 멈춰 찍은 중간 그림 ④ 구도와 세부가 정해지는 순서 ⑤ 단계 수와 시간을 봅니다.</li>
+      <li><b>왜 중요한가:</b> 단계 수는 시간과 바로 이어집니다(이 서버에서 한 단계 약 1초). 어느 단계에서 무엇이 정해지는지 알면 단계 수를 고르는 근거가 생깁니다.</li>
+      <li><b>업무에서는:</b> "구도가 처음부터 틀렸다"와 "세부만 아쉽다"를 구분해서, 시드를 바꿀지 단계를 늘릴지 고칠 부분만 다시 그릴지 정합니다.</li>
+    </ol>
+    <p class="ok">코드와 수식을 몰라도 됩니다. 뺄셈·곱셈과 비율만 씁니다.</p>
+    <details><summary>영어 약어와 낯선 말 풀이 (눌러서 펼치기)</summary>
+      <dl>
+        <dt>잡음</dt><dd>아무 규칙 없이 흩어진 숫자. 텔레비전 신호가 끊겼을 때의 지글거림과 비슷합니다.</dd>
+        <dt>시드</dt><dd>잡음을 만드는 출발 번호. 같은 번호면 같은 잡음이 나옵니다.</dd>
+        <dt>단계(step)</dt><dd>잡음을 한 번 걷어내는 계산. 이 서버 설정은 25단계입니다.</dd>
+        <dt>샘플러</dt><dd>단계를 차례로 돌리는 부품. ComfyUI에서는 KSampler 노드입니다.</dd>
+        <dt>디노이징</dt><dd>잡음(noise)을 걷어낸다(de-)는 뜻의 전문 용어.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 모아의 질문: "제가 잡음에서 나온다고요?"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="모아"><div><i>모아</i>7-2 끝에 박사님이 그랬잖아요. 작업용 숫자가 처음엔 전부 잡음이라고요. 그 지글거림에서 어떻게 제 얼굴이 나와요?</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="주판봇"><div><i>주판봇</i>간단해요! 25단계니까 한 단계에 4%씩 똑같이 그려지겠죠. 12단계쯤이면 하루가 딱 반쯤 보일 거예요!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>'똑같이 4%'는 확인해 본 적 있어? X3가 서버에서 단계마다 멈춰서 그림을 찍어 뒀어. 그걸 보고 말하자.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>좋아요. 잡음에서 시작하는 까닭부터 봅시다. 오늘 쓰는 그림은 전부 연구실 서버에서 같은 시드로 다시 돌린 실제 결과입니다.</div></div>
+  </div>
+  <div class="flow"><span>7-1 글 → 숫자</span><em>→</em><span>7-2 작게 그리기</span><em>→</em><span class="on">7-3 잡음 걷어내기</span><em>→</em><span>7-4 GPU 한 단계</span><em>→</em><span>7-5 16GB 맞추기</span><em>→</em><span>7-6 인물만 바꾸기</span></div>
+  <p class="sub">7-1의 '요청문 숫자'가 방향을 알려 주고, 7-2의 '작업용 숫자'가 그림이 그려지는 자리입니다. 이번 편은 그 둘이 만나 25번 되풀이되는 부분, 계기판에서 가장 긴 막대입니다.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 시작은 잡음이다<span class="tag">설정: 시드</span></h2>
+  <p><b>상황.</b> 박사가 묻습니다. "832×1216 그림을 그리기 직전, 작업용 숫자 252,928개에는 무엇이 들어 있을까요?" 답은 <b>잡음</b>입니다. 그림 모델은 빈 종이에 선을 긋는 게 아니라, 잡음에서 '하루가 아닌 부분'을 덜어냅니다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 잡음에서 시작하나</h4>
+      <p><b>문제 상황:</b> 같은 요청문으로도 매번 다른 그림을 받고 싶고, 마음에 든 그림은 똑같이 다시 만들 수 있어야 합니다.</p>
+      <p><b>앞 방법의 한계:</b> 모든 숫자를 0(빈 종이)에서 시작하면 출발점이 늘 같아서, 같은 요청문이면 늘 같은 그림만 나옵니다.</p>
+      <p><b>해법:</b> 출발점을 잡음으로 채웁니다. 잡음이 다르면 그림도 달라집니다. 잡음은 <b>시드</b>라는 출발 번호로 만들어서, 번호만 적어 두면 같은 잡음을 언제든 다시 만들 수 있습니다.</p>
+      <p><b>숫자로 말하면:</b> 오늘 실험의 시드는 931928598. 같은 번호로 따로 두 번 돌린 25단계 그림이 점 하나까지 같았습니다(단계 3의 ①·② 25단계).</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 252,928개는 어디서 나온 숫자예요?</div></div>
+      <p><b>학교 수학으로 보면</b> 7-2에서 본 나눗셈과 곱셈 그대로입니다.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b><br>
+        가로: 832 ÷ 8 = <b>104</b> · 세로: 1216 ÷ 8 = <b>152</b><br>
+        작업용 숫자: 104 × 152 × 16 = <b>252,928개</b><br>
+        이 252,928개가 처음엔 전부 시드 931928598에서 나온 잡음입니다.</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 그러니까 시드가 같으면 출발 잡음이 같고, 그래서 같은 그림이 나오는 거네요.</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>잡음은 그냥 아무렇게나 섞인 거니까 번호 같은 건 상관없잖아요?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>번호를 넣고 두 번 눌러 봐.</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">실험 1 · 시드로 잡음 만들기</div>
+    <div class="seedbox ctrl"><label for="seed">시드</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">이 번호로 잡음 만들기</button><button id="seedNew">다른 번호 뽑기</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="시드로 만든 잡음"></canvas><figcaption>지금 만든 잡음</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="처음 만든 잡음"></canvas><figcaption>맨 처음 931928598로 만든 잡음</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">이 실험은 페이지 안의 간단한 규칙으로 가로 52 × 세로 76 자리의 잡음을 만듭니다(실제 작업용 자리 104×152의 4분의 1). 서버의 잡음 규칙과는 다르지만, '같은 번호면 같은 잡음'이라는 성질은 같습니다.</p>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 같은 번호를 넣으면 두 그림이 똑같고, 번호를 하나만 바꿔도 완전히 다른 잡음이 됩니다. 잡음은 '아무렇게나'처럼 보이지만 번호가 정해지면 정확히 하나로 정해집니다.</p>
+  <p><b>해석.</b> 로컬 작업에서 "이 그림 좋다, 조금만 고쳐 보자"가 가능한 것은 시드를 적어 두었기 때문입니다. 시드를 바꾸면 요청문이 같아도 다른 그림이 나옵니다.</p></div>
+  <div class="daily"><div><b>일상으로 치면</b>같은 번호의 복권 용지를 두 장 뽑으면 무늬가 같습니다. 번호가 무늬를 정합니다.</div><div><b>로컬 그림 작업에서는</b>ComfyUI는 실행 기록에 시드를 남깁니다. 이번 실험의 단계별 그림도 '마지막 작업의 시드'를 읽어 같은 출발점에서 다시 돌렸습니다.</div></div>
+  <div class="limit"><b>이 단계의 한계</b> 시드가 같아도 모델·설정·그래픽카드 종류가 바뀌면 결과가 달라질 수 있습니다. '같은 그림'은 같은 서버, 같은 설정에서만 기대하세요.</div>
+  <div class="quiz" data-ans="2"><b>확인 1.</b> 요청문과 설정은 그대로 두고 시드만 바꾸면?
+    <div class="opts"><button>똑같은 그림이 나온다</button><button>그림이 나오지 않는다</button><button>출발 잡음이 달라져 다른 그림이 나온다</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 한 단계에 조금씩 걷어낸다<span class="tag">방법: 디노이징</span></h2>
+  <p><b>상황.</b> 작화선생이 묻습니다. "잡음에서 한 번에 하루를 꺼내면 안 되나요?" 모델은 단계마다 두 가지를 합니다. ① 지금 숫자를 보고 <b>"다 끝나면 이렇게 될 것"이라는 예상 완성 그림</b>을 냅니다. ② 지금 숫자를 그 예상 쪽으로 <b>조금만</b> 옮깁니다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 이 방법을 쓰나</h4>
+      <p><b>문제 상황:</b> 잡음만 보고 내는 첫 예상은 몹시 흐립니다. 그 흐린 예상을 그대로 정답으로 삼으면 흐린 그림으로 끝납니다.</p>
+      <p><b>앞 방법의 한계:</b> 한 번에 끝내는 방식은 첫 예상의 실수를 고칠 기회가 없습니다.</p>
+      <p><b>해법:</b> 예상 쪽으로 조금만 옮기고, 덜 흐려진 숫자를 보고 다시 예상합니다. 예상이 점점 정확해지고, 마지막 단계에서 예상과 지금 숫자가 같아집니다.</p>
+      <p><b>숫자로 말하면:</b> 이 서버는 이 일을 25번 합니다. 한 번에 약 1초(단계 5).</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> '조금만 옮긴다'를 숫자 하나로 보여 줄 수 있어요?</div></div>
+      <p><b>학교 수학으로 보면</b> 두 수 사이를 일정 비율로 나누는 점, 내분점입니다.</p>
+      <table><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr>
+        <tr><td>지금 값</td><td>작업용 숫자 하나의 현재 값</td></tr>
+        <tr><td>예상 값</td><td>모델이 이번 단계에 낸 '완성되면 이 값' (예상 완성 그림의 숫자)</td></tr>
+        <tr><td>비율</td><td>이번 단계에 차이의 얼마만큼 옮길지. 단계마다 미리 정한 일정이 있다</td></tr></table>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값)<br>
+        새 값 = 지금 값 + (예상 값 − 지금 값) × 비율<br>
+        1번째: 2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        2번째: 모델이 다시 예상해 0.6 → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        마지막: 비율이 1이 되어 새 값 = 예상 값</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 예상이 0.5에서 0.6으로 바뀌었네요. 한 번에 옮겼으면 0.5에 갇혔겠어요.</div></div>
+    </div>
+  </div>
+  <p class="calm">여기서는 단순하게 봤어요. 이 서버의 Qwen-Image 계열 모델은 '잡음에서 그림까지 곧게 가는 길'을 배우는 방식이라 실제 식은 조금 다르지만, "예상하고, 그쪽으로 조금 옮기고, 다시 예상한다"는 흐름은 같습니다.</p>
+  <div class="lab" id="lab2">
+    <div class="lt">실험 2 · 작은 그림으로 잡음 걷어내기 (장난감 모형)</div>
+    <p class="note">실험 1의 잡음에서 출발해, 정답 그림(웃는 얼굴)을 향해 10단계로 걷어냅니다. 이 장난감 모형의 '예상'은 앞 단계일수록 흐리고 잡음이 섞이도록 일부러 만들었습니다.</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="단계"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ 처음부터 재생</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="지금 숫자"></canvas><figcaption><b>지금 숫자</b> 잡음이 섞인 상태</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="예상 완성 그림"></canvas><figcaption><b>예상 완성 그림</b> 이번 단계의 예상</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="정답 그림"></canvas><figcaption><b>정답</b> 모형이 향하는 그림</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 처음 몇 단계에서는 '지금 숫자'가 여전히 지글거리지만, '예상 완성 그림'에는 벌써 얼굴의 큰 동그라미가 보입니다. 지금 숫자는 그 예상 쪽으로 조금씩 끌려가고, 10단계에서 정답과 같아집니다.</p>
+  <p><b>해석.</b> 중간 상태는 두 가지로 볼 수 있습니다. 잡음이 남은 '지금 숫자'와, 그 순간 모델이 생각하는 '예상 완성 그림'. 단계 3에서 서버의 실제 그림을 이 두 방식으로 봅니다.</p></div>
+  <div class="limit"><b>이 단계의 한계</b> 장난감 모형은 정답을 알고 있어서 예상을 쉽게 만들었습니다. 실제 모델은 정답을 모르고, 요청문 숫자(7-1)만 보고 예상합니다. 그 예상을 내는 계산이 GPU가 1초 동안 하는 일이고, 7-4에서 봅니다.</div>
+  <div class="quiz" data-ans="0"><b>확인 2.</b> 한 단계에서 모델이 하는 일로 맞는 것은?
+    <div class="opts"><button>완성 그림을 예상하고, 지금 숫자를 그쪽으로 조금 옮긴다</button><button>잡음을 4%씩 똑같이 지운다</button><button>정답 그림을 불러와 덮어쓴다</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 서버에서 단계마다 멈춰 찍었다<span class="tag">실측: 같은 시드, 여섯 순간</span></h2>
+  <p><b>상황.</b> X3가 연구실 서버(RTX 5060 Ti 16GB)에서 하루 설정 시트 작업을 같은 시드로 다시 돌리며 1·5·10·15·20·25단계에서 멈췄습니다. 멈춘 순간마다 두 가지 그림을 VAE로 되돌려 저장했습니다.</p>
+  <div class="lab" id="lab3">
+    <div class="lt">실험 3 · 단계를 골라 두 그림 비교하기</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① 잡음이 남은 그대로</b> 지금 숫자를 VAE로 되돌림</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② 예상 완성 그림</b> 남은 잡음을 걷어 낸 그 순간의 예상</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">832×1216 그림을 416×608로 줄여 실었습니다. 서버가 저장한 그림에는 색 숫자 3개 말고 투명도 숫자가 하나 더 있는데, 여기서는 색 숫자만 보여 줍니다. ①의 보라색 바탕은 그 때문에 보이는 날것의 색입니다.</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="주판봇"><div><i>주판봇</i>①을 보세요! 20단계까지 얼룩뿐이고 25단계에 갑자기 하루가 나와요. 그림은 마지막 한 단계에서 다 그려지는 거네요!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>①은 VAE가 배운 적 없는 '잡음 섞인 숫자'를 억지로 그림으로 바꾼 거야. 7-2에서 봤듯 VAE는 깨끗한 작업용 숫자를 되돌리도록 배웠어. ②를 봐. 5단계에 벌써 하루가 서 있어.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇(AI 역할)은 ①만 보고 "마지막 한 단계에서 다 그린다"고 결론 냈습니다. <b>확인할 것:</b> ① 이 그림은 무엇을 보여 주는가(잡음이 남은 숫자를 그대로 되돌린 것) ② 그 숫자를 되돌리는 부품(VAE)이 그런 숫자를 다루도록 배웠는가 ③ 다른 방법으로 본 결과(②)와 맞는가. 같은 순간도 보는 방법에 따라 전혀 달라 보입니다. 결론은 둘을 함께 놓고 내려야 합니다.</div>
+  <div class="sol"><p><b>풀이.</b> ②로 보면 1단계는 분홍·보라 기둥 하나뿐인 흐린 그림, 5단계에는 위쪽 큰 얼굴, 아래쪽 전신 다섯, 오른쪽 색 견본까지 <b>배치가 다 정해져</b> 있습니다. 10단계부터는 눈으로 보기에 완성 그림과 거의 같고, 15·20·25단계에서 머리카락 결과 얼굴이 조금씩 또렷해집니다.</p>
+  <p><b>해석.</b> 잡음을 걷어내는 동안 모델의 '예상'은 아주 일찍 굳습니다. 남은 단계는 그 예상을 다듬는 데 쓰입니다. 얼마나 일찍인지는 단계 4에서 숫자로 잽니다.</p></div>
+  <div class="daily"><div><b>일상으로 치면</b>안개 낀 날 멀리 있는 건물은 윤곽부터 보이고, 가까워질수록 창문이 보입니다. ①은 안개 그 자체를 찍은 사진, ②는 "저건 병원 건물"이라고 짐작한 그림입니다.</div><div><b>로컬 그림 작업에서는</b>ComfyUI의 미리보기 창이 흐린 그림에서 또렷해지는 것도 ②와 같은 '그 순간의 예상'을 간단히 보여 주는 것입니다.</div></div>
+  <details><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # 멈출 단계를 고를 수 있는 샘플러
+inputs["steps"], inputs["end_at_step"] = 25, k     # 25단계 일정 그대로, k단계에서 멈춘다
+inputs["return_with_leftover_noise"] = "enable"    # ① 잡음이 남은 그대로
+inputs["return_with_leftover_noise"] = "disable"   # ② 남은 잡음을 걷은 예상 완성 그림</pre>
+  <p class="note">전체 스크립트: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a> (<code>--mode noise</code> / <code>--mode guess</code>)</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>확인 3.</b> ①(잡음이 남은 그대로)에서 20단계까지 얼룩만 보이는 까닭은?
+    <div class="opts"><button>모델이 20단계까지 아무 일도 안 해서</button><button>VAE가 잡음 섞인 숫자를 그림으로 되돌리도록 배우지 않아서</button><button>그래픽카드 메모리가 모자라서</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 큰 모양 먼저, 세부는 나중<span class="tag">실측: 완성 그림과의 차이</span></h2>
+  <p><b>상황.</b> 박사가 묻습니다. "5단계 그림이 완성 그림과 '거의 같다'는 건 얼마나 같은 걸까요?" 단계마다 ② 그림을 25단계 그림과 점마다 비교해, 색 숫자(0~255)가 평균 얼마나 다른지 쟀습니다.</p>
+  <div class="pair">
+    <div class="why"><h4>왜 두 가지로 나눠 재나</h4>
+      <p><b>문제 상황:</b> 차이 하나만 보면 '어디가' 다른지 모릅니다. 구도가 틀린 것과 머리카락 결이 덜 된 것은 고치는 방법이 다릅니다.</p>
+      <p><b>해법:</b> ① <b>큰 모양 차이</b> — 두 그림을 똑같이 흐리게 한 뒤 비교합니다. 흐리면 가는 선이 사라지고 색 덩어리와 배치만 남습니다. ② <b>세부 차이</b> — 흐림으로 지워진 부분(가는 선·결)끼리 비교합니다.</p>
+      <p><b>숫자로 말하면:</b> 5단계에서 큰 모양 차이는 82% 줄었고, 세부 차이는 29%만 줄었습니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 82%랑 29%는 어떻게 나와요?</div></div>
+      <p><b>학교 수학으로 보면</b> 감소율, (처음 − 나중) ÷ 처음입니다.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (서버 실측값)<br>
+        큰 모양: 1단계 28.01 → 5단계 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → 약 82%</b><br>
+        세부: 1단계 14.05 → 5단계 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 25단계 중 5단계, 그러니까 20%만 왔는데 큰 모양은 82%나 끝났네요!</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">실험 4 · 단계별 차이 그래프</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>큰 모양 차이</span><span><i style="background:#e07b39"></i>세부 차이</span><span><i style="background:#c9cfdc"></i>주판봇 예상(4%씩 똑같이)</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="단계별 완성 그림과의 차이 그래프" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>멈춘 단계</th><th>큰 모양 차이</th><th>줄어든 비율</th><th>세부 차이</th><th>줄어든 비율</th><th>걸린 시간</th></tr></table>
+    <p class="note">차이 = 25단계 그림과 점마다 빨강·초록·파랑 숫자 차이의 평균(832×1216 전체). 흐리게 하기는 반지름 8픽셀, 7-2의 8×8 덩어리 크기에 맞췄습니다. 회색 선은 1단계 값에서 25단계까지 똑같이 줄어든다고 할 때입니다.</p>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 보라 선(큰 모양)은 5단계에서 이미 바닥 가까이 내려왔고, 주황 선(세부)은 천천히 내려옵니다. 둘 다 회색 선(똑같이 4%씩)보다 훨씬 앞쪽에서 많이 줄었습니다. 앞뒤 그림 사이 변화량도 1→5단계는 단계당 6.95, 10단계부터는 단계당 0.7 안팎입니다.</p>
+  <p><b>해석.</b> 앞 단계는 <b>구도·색 덩어리</b>를, 뒤 단계는 <b>가는 선과 결</b>을 정합니다. 주판봇의 "똑같이 4%씩"은 실제와 다릅니다.</p></div>
+  <h3>작화선생이 확대해 본 것</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>위쪽 큰 얼굴이에요. 5단계에 눈·입 자리는 정해졌지만 선이 지글거려요. 10단계부터 선이 정리되고, 20단계부터 보는 쪽에서 오른쪽 볼에 회색 얼룩이 생겨서 25단계까지 남아요. 뒤 단계가 늘 좋아지게만 하는 건 아니에요.</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="작화선생"><div><i>작화선생</i>아래 세 번째 전신이 흥미로워요. 5·10단계에서는 얼굴이 안 보이는 <b>뒷모습</b>인데, 15단계에서 얼굴이 보이는 <b>옆모습</b>으로 돌아섰어요. 그래서 완성된 설정 시트에는 뒷모습이 없어요.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>숫자로도 보여. 이 부분의 차이는 1·5·10·15·20단계에 46.9·27.4·17.4·12.3·6.8로, 위쪽 얼굴(76.6·18.2·13.3·10.4·6.8)보다 5단계 이후 천천히 줄었어. 큰 모양이 늦게까지 바뀐 곳이지.</div></div>
+  </div>
+  <p class="calm">여기서 한 번 멈춰도 괜찮아요. "앞 단계 = 구도, 뒤 단계 = 세부, 그런데 가끔 중간에 마음을 바꾼다" 세 가지만 가져가면 됩니다.</p>
+  <div class="limit"><b>이 단계의 한계</b> 그림 한 장, 시드 하나로 잰 결과입니다. 흐리게 하는 반지름을 바꾸면 비율도 바뀝니다. 다른 그림·다른 시드에서도 같은 모양이 나오는지는 더 재 봐야 합니다.</div>
+  <div class="quiz" data-ans="2"><b>확인 4.</b> 5단계 그림에서 '구도는 좋은데 머리카락 결이 아쉽다'면 무엇부터 해 볼까요?
+    <div class="opts"><button>시드를 바꿔 처음부터 다시 그린다</button><button>요청문을 전부 다시 쓴다</button><button>같은 시드로 단계를 끝까지 돌려 세부가 채워지는지 본다</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">단계 5</span> 단계 수와 시간<span class="tag">실측: 한 단계 약 1초</span></h2>
+  <p><b>상황.</b> 주판봇이 시계를 봅니다. "멈춘 단계가 늘수록 시간은 얼마나 늘었나요?" 단계 3의 실행 기록입니다.</p>
+  <table class="tbl"><tr><th>멈춘 단계</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① 잡음이 남은 그대로(초)</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② 예상 완성 그림(초)</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 한 단계에 몇 초인지 어떻게 알아요?</div></div>
+    <p><b>학교 수학으로 보면</b> 일차함수 y = ax + b, 두 점을 지나는 직선의 기울기입니다.</p>
+    <div class="calc"><b>숫자로 한 번 해 보기</b> (② 기록)<br>
+      기울기 a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01초</b> (단계 하나)<br>
+      절편 b = 4.5 − 1.01 × 1 ≈ <b>3.5초</b> (단계와 상관없는 시간)<br>
+      여섯 점 모두에 가장 잘 맞는 직선: <b>3.7초 + 1.00초 × 단계 수</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 단계 하나에 1초, 앞 기록의 1.03초와 거의 같네요.</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="주판봇"><div><i>주판봇</i>어? 앞에서 한 장에 43초였는데 25단계가 28.7초면 계산이 안 맞아요!</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>요청문이 같으니 ComfyUI가 '글을 숫자로 바꾼 결과'(7-1)와 모델 싣기를 다시 하지 않았어. 바뀐 부분만 다시 계산하거든. 빠진 그 시간이 약 15초(43.4 − 28.7)야.</div></div></div>
+  <div class="sol"><p><b>해석.</b> 이 서버에서 단계 수는 거의 그대로 시간입니다. 25단계를 15단계로 줄이면 반복 시간이 약 10초 줄어듭니다. 남은 3.7초 안팎은 VAE로 되돌리기와 저장 같은 일입니다(어림). 그 1초 동안 GPU 안에서 무슨 일이 일어나는지는 7-4에서 봅니다.</p></div>
+  <div class="daily"><div><b>일상으로 치면</b>택시 요금의 기본요금(절편)과 거리당 요금(기울기)과 같은 모양입니다.</div><div><b>로컬 그림 작업에서는</b>71장 × 2가지를 하룻밤에 돌릴 때, 단계 수 하나가 전체 시간을 크게 좌우합니다. 142장이면 단계 10개 차이가 약 24분입니다(142 × 10초 = 1,420초).</div></div>
+  <div class="limit"><b>이 단계의 한계</b> 시간 기록은 그림 크기 832×1216, 참고 그림 1장 설정에서 잰 것입니다. 크기나 참고 그림 수가 바뀌면 한 단계 시간도 바뀝니다(7-5).</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 10단계면 충분한가</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "10단계로 줄이죠"</h4><p>10단계에서 큰 모양 차이가 91% 줄었어요. 나머지 15단계는 거의 낭비예요. 25를 10으로 줄이면 반복 시간이 60% 줄어요!</p></div>
+    <div class="side"><h4>초파리 연구원 · "세부는 아직 반"</h4><p>세부 차이는 10단계에서 49%만 줄었어. 위쪽 얼굴 차이는 13.3이나 남았고. 그리고 '25단계 일정에서 10단계에 멈춘 그림'은 '처음부터 10단계로 돌린 그림'이 아니야. 걷어내는 일정이 달라.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 지금 자료로는 판정을 미룹니다. 주판봇 말대로 큰 모양은 앞 단계에서 거의 정해집니다. 그래서 <b>구도를 고르는 시험 그림</b>은 적은 단계로 빨리 뽑아 보는 것이 맞습니다. 하지만 특강에 띄울 최종 그림은 얼굴 세부가 중요하고, 초파리 말대로 '단계를 줄여 처음부터 돌린 그림'은 아직 재지 않았습니다. 다음 실측으로 10·15·20단계 실행을 따로 돌려 얼굴을 비교합니다.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="작화선생"><div><i>작화선생</i>그림 쪽에서는 이렇게 정리할게요. 구도가 마음에 안 들면 단계를 늘려도 소용없어요. 시드를 바꾸세요. 구도는 좋은데 손끝·눈이 아쉬우면 그때 단계나 확대해 다시 그리기(7-2)를 쓰세요.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span> 잡음에서 그림으로 다섯 걸음</h2>
+  <table class="sum">
+    <tr><th>단계</th><th>하는 일</th><th>숫자</th></tr>
+    <tr><td>1 시작은 잡음</td><td>작업용 숫자를 시드로 만든 잡음으로 채운다</td><td>104×152×16 = 252,928개 · 시드 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>완성 그림을 예상하고, 그쪽으로 조금 옮기고, 다시 예상한다</td><td>새 값 = 지금 + (예상 − 지금) × 비율 · 25번</td></tr>
+    <tr><td>3 멈춰 찍기</td><td>잡음이 남은 그대로와 예상 완성 그림, 두 방식으로 본다</td><td>1·5·10·15·20·25단계 (서버 실측)</td></tr>
+    <tr><td>4 큰 모양 먼저</td><td>앞 단계는 구도, 뒤 단계는 세부. 가끔 중간에 바뀐다</td><td>5단계: 큰 모양 82%, 세부 29% 줄어듦</td></tr>
+    <tr><td>5 단계와 시간</td><td>단계 수가 거의 그대로 시간</td><td>3.7초 + 1.00초 × 단계 수</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">자기 그림이 잡음에서 나오는 걸 본 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="하루"><p><b>하루</b><br>5단계에 벌써 제 번 머리 두 개가 있었어요! 흐린 기둥이던 1단계가 저였다니, 두근거려요.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="시아"><p><b>시아</b><br>다음엔 제 설정 시트도 단계마다 찍어 봐요. 제 앞치마는 몇 단계에 나올까요?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="모아"><p><b>모아</b><br>뒷모습이 옆모습으로 돌아서다니, 그림도 중간에 마음을 바꾸네요. 제 리본은 꼭 지켜 줘요!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>한 단계는 약 1초였습니다. 그 1초 동안 GPU는 6,920MB짜리 모델을 읽고 계산합니다. 읽는 시간과 계산 시간 중 어느 쪽이 1초를 차지하는지, 7-4에서 주판봇과 함께 GPU 안으로 들어가 봅니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>무대 뒤에서 X1은 여섯 장의 그림을 같은 크기로 잘라 붙이고, X2는 82%와 29%를 기록지에 옮겨 적고, X3는 다음 실측(10·15·20단계 따로 돌리기) 목록을 서버 옆에 붙여 둡니다.</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">미션 목록</a><span class="pbtn off" aria-disabled="true">7-4 GPU 한 단계 (준비 중)</span><a class="pbtn" href="dashboard.html">계기판 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 단계별 그림: 연구실 서버 RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 시드 931928598, 2026-12-17 실측(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>실험 1·2의 잡음과 장난감 모형은 이 페이지가 직접 계산한 설명용 예시입니다. Qwen-Image-2.1은 연구·평가용 이용 조건으로 쓰였습니다.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="시드 <b>"+s+"</b> · 첫 숫자 세 개: "+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — 맨 처음 잡음과 "+(same?"<b>완전히 같습니다</b>":"<b>다릅니다</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"단계";
+  $("o2").innerHTML="정답과의 차이 — 지금 숫자: <b>"+diff(s[0],target).toFixed(2)+"</b> · 예상 완성 그림: <b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?" (출발: 지금 숫자는 시드 잡음 그대로)":k===T?" (끝: 두 그림이 정답과 같아짐)":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["보라 바탕에 작은 얼룩이 흩어짐","보라 바탕에 작은 초록 얼룩이 흩어짐","보라 바탕에 초록 얼룩이 조금 늘어남","초록 얼룩이 눈에 띄게 많아짐","초록 바탕에 보라·흰 점이 가득","하루 설정 시트 완성"];
+var AG=["흰 바탕 가운데 분홍·보라 기둥 하나, 인물 윤곽만 흐릿함","위쪽 큰 얼굴, 아래 전신 다섯, 오른쪽 색 견본까지 배치가 정해짐. 세 번째 전신과 오른쪽 얼굴은 흐림","거의 완성과 같아 보임. 세 번째 전신은 아직 뒷모습","세 번째 전신이 얼굴이 보이는 옆모습으로 돌아섬","머리카락 결이 또렷해지고, 위쪽 얼굴의 보는 쪽 오른쪽 볼에 회색 얼룩이 생김","하루 설정 시트 완성"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"단계";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"단계, 잡음이 남은 그대로: "+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"단계, 예상 완성 그림: "+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25단계</b> · 걸린 시간 ① "+TN[i]+"초 ② "+TG[i]+"초 · ②와 완성 그림의 차이 <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?" (①과 ②는 점 하나까지 같음)":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">멈춘 단계</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">5단계 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"초</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'단계 '+lab+'"><figcaption>'+s+'단계</figcaption>';el.appendChild(f)})}
+crops("cf","face","위쪽 큰 얼굴 확대");crops("ct","turn","세 번째 전신 확대");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"맞아요.":"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"7-3_noise_to_image","nodes":[{"id":"lab:concept/noise-start","type":"Concept","label":{"ko":"잡음에서 시작","en":"Starting from noise"},"page":"7-3_noise_to_image","anchor":"#s1","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다."}},{"id":"lab:concept/seed","type":"Concept","label":{"ko":"시드","en":"Random seed"},"page":"7-3_noise_to_image","anchor":"#s1","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598)."}},{"id":"lab:method/denoising-step","type":"Method","label":{"ko":"한 단계 걷어내기(디노이징)","en":"Denoising step"},"page":"7-3_noise_to_image","anchor":"#s2","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이."}},{"id":"lab:concept/predicted-clean","type":"Concept","label":{"ko":"예상 완성 그림","en":"Predicted clean image"},"page":"7-3_noise_to_image","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐."}},{"id":"lab:method/step-snapshot","type":"Method","label":{"ko":"단계마다 멈춰 찍기","en":"Step snapshots"},"page":"7-3_noise_to_image","anchor":"#s3","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림."}},{"id":"lab:finding/coarse-to-fine","type":"Claim","label":{"ko":"큰 모양 먼저, 세부 나중","en":"Coarse to fine"},"page":"7-3_noise_to_image","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장)."}},{"id":"lab:metric/diff-to-final","type":"Metric","label":{"ko":"완성 그림과의 차이","en":"Difference to final"},"page":"7-3_noise_to_image","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86."}},{"id":"lab:observation/view-flip","type":"Concept","label":{"ko":"중간에 바뀐 방향","en":"Mid-run view flip"},"page":"7-3_noise_to_image","anchor":"#s4","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜."}},{"id":"lab:metric/seconds-per-step","type":"Metric","label":{"ko":"단계당 시간","en":"Seconds per step"},"page":"7-3_noise_to_image","anchor":"#s5","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216)."}},{"id":"lab:limitation/stop-vs-short-run","type":"Limitation","label":{"ko":"멈춘 그림 ≠ 짧게 돌린 그림","en":"Stopped run vs short run"},"page":"7-3_noise_to_image","anchor":"#duel","level":1,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"25단계 일정의 10단계 그림은 처음부터 10단계로 돌린 그림과 다르다. 따로 재야 한다."}},{"id":"lab:topic/image-generation","type":"Topic","label":{"ko":"이미지 생성","en":"Image generation"},"page":"7-3_noise_to_image","anchor":"#why","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"이미지 생성 주제 묶음"}},{"id":"lab:topic/gpu-hardware","type":"Topic","label":{"ko":"GPU 하드웨어","en":"GPU hardware"},"page":"7-3_noise_to_image","anchor":"#why","level":1,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"GPU 하드웨어 주제 묶음"}}],"edges":[{"s":"lab:concept/noise-start","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s1","confidence":"high"},{"s":"lab:concept/seed","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s1","confidence":"high"},{"s":"lab:method/denoising-step","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s2","confidence":"high"},{"s":"lab:concept/predicted-clean","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:method/step-snapshot","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s3","confidence":"high"},{"s":"lab:finding/coarse-to-fine","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:metric/diff-to-final","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:observation/view-flip","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s4","confidence":"high"},{"s":"lab:metric/seconds-per-step","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#s5","confidence":"high"},{"s":"lab:limitation/stop-vs-short-run","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#duel","confidence":"high"},{"s":"lab:metric/seconds-per-step","p":"lab:broader","o":"lab:topic/gpu-hardware","anchor":"#s5","confidence":"high"},{"s":"lab:concept/noise-start","p":"lab:derivedFrom","o":"lab:concept/seed","anchor":"#s1","confidence":"high"},{"s":"lab:concept/predicted-clean","p":"lab:derivedFrom","o":"lab:method/denoising-step","anchor":"#s2","confidence":"high"},{"s":"lab:method/denoising-step","p":"lab:measuredBy","o":"lab:metric/diff-to-final","anchor":"#s4","confidence":"high"},{"s":"lab:method/step-snapshot","p":"lab:demonstratedBy","o":"lab:concept/predicted-clean","anchor":"#s3","confidence":"high"},{"s":"lab:metric/diff-to-final","p":"lab:supports","o":"lab:finding/coarse-to-fine","anchor":"#s4","confidence":"high"},{"s":"lab:observation/view-flip","p":"lab:contrastsWith","o":"lab:finding/coarse-to-fine","anchor":"#s4","confidence":"medium"},{"s":"lab:finding/coarse-to-fine","p":"lab:hasLimitation","o":"lab:limitation/stop-vs-short-run","anchor":"#duel","confidence":"high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title":"7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03","number":"7-3","series":"생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분","date":"2026-12-17","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/seed","lab:method/denoising-step","lab:finding/coarse-to-fine","lab:metric/seconds-per-step"],"basedOn":["ref-ddpm","ref-fm"],"educationalLevel":"입문","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/ai_series_03/","suggestedCitation":"안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0."}</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>

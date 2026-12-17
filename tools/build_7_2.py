@@ -27,9 +27,9 @@ for tid, ko, en in [("lab:topic/image-generation", "이미지 생성", "Image ge
 E_ = [{"s": x["id"], "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": x["anchor"], "confidence": "high"} for x in NODES if x["type"] != "Topic"]
 E_ += [
     {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"},
-    {"s": "lab:method/vae", "p": "lab:produces", "o": "lab:concept/latent-space", "anchor": "#s3", "confidence": "high"},
-    {"s": "lab:concept/latent-space", "p": "lab:causes", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"},
-    {"s": "lab:method/redraw-closeup", "p": "lab:mitigates", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"},
+    {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"},
+    {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"},
+    {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"},
     {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"},
 ]
 REFS = [

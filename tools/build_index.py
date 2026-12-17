@@ -51,12 +51,12 @@ for n in NODES:
     EDGES.append({"s": n["id"], "p": "lab:broader", "o": "lab:topic/gpu-hardware" if n["id"] in HW else "lab:topic/image-generation",
                   "anchor": n["anchor"], "confidence": "high"})
 EDGES += [
-    {"s": "lab:method/text-encoder", "p": "lab:produces", "o": "lab:concept/token", "anchor": "#m7-1", "confidence": "high"},
+    {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:method/text-encoder", "anchor": "#m7-1", "confidence": "high"},
     {"s": "lab:method/denoising", "p": "lab:operatesOn", "o": "lab:concept/latent-space", "anchor": "#m7-3", "confidence": "high"},
     {"s": "lab:method/vae", "p": "lab:operatesOn", "o": "lab:concept/latent-space", "anchor": "#m7-2", "confidence": "high"},
     {"s": "lab:concept/seed", "p": "lab:determines", "o": "lab:method/denoising", "anchor": "#m7-3", "confidence": "high"},
     {"s": "lab:metric/sec-per-step", "p": "lab:measures", "o": "lab:method/denoising", "anchor": "#m7-4", "confidence": "high"},
-    {"s": "lab:method/offloading", "p": "lab:mitigates", "o": "lab:concept/oom", "anchor": "#m7-5", "confidence": "high"},
+    {"s": "lab:concept/oom", "p": "lab:addressedBy", "o": "lab:method/offloading", "anchor": "#m7-5", "confidence": "high"},
     {"s": "lab:concept/reference-image", "p": "lab:usedBy", "o": "lab:method/image-edit", "anchor": "#m7-6", "confidence": "high"},
 ]
 
