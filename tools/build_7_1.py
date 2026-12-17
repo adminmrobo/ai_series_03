@@ -32,9 +32,9 @@ for x in NODES:
         E_.append({"s": x["id"], "p": "lab:broader", "o": "lab:topic/gpu-hardware" if x["id"] == "lab:metric/transfer-time" else "lab:topic/image-generation", "anchor": x["anchor"], "confidence": "high"})
 E_ += [
     {"s": "lab:concept/token", "p": "lab:derivedFrom", "o": "lab:method/tokenization", "anchor": "#s1", "confidence": "high"},
-    {"s": "lab:concept/token", "p": "lab:mappedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"},
-    {"s": "lab:method/euclidean-distance", "p": "lab:measures", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"},
-    {"s": "lab:method/text-encoder", "p": "lab:uses", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"},
+    {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"},
+    {"s": "lab:method/euclidean-distance", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"},
+    {"s": "lab:method/text-encoder", "p": "lab:relatedTo", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"},
     {"s": "lab:concept/reference-image", "p": "lab:hasLimitation", "o": "lab:concept/prompt-leak", "anchor": "#s4", "confidence": "high"},
     {"s": "lab:concept/prompt-leak", "p": "lab:addressedBy", "o": "lab:claim/prompt-minimal", "anchor": "#duel", "confidence": "high"},
 ]
