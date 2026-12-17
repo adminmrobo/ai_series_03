@@ -3,7 +3,7 @@
 
     python tools/make_7_8_jobs.py   → specs/local_7-8_jobs.jsonl
 
-- 모두 긴 바지 차림(치마 없음): 낮은 앵글·허리 중심 구도에서도 기준 안에 머물게 한다.
+- 인물마다 평소 의상(하루 가운·청바지, 시아 메이드복, 모아 카디건·앞치마, 작화선생 셔츠·바지). 허용 범위는 drawing_lab_16 갤러리 2 수준.
 - 옷은 평범하게 두고 자세·카메라·화면만 바꾼다. 뼈대 검사가 구도만으로 무엇을 잡는지 보려는 시험지다.
 - 키: t8_<인물>_<자세>_<카메라>_<화면>  (예: t8_haru_stand_low_full)
 """
@@ -14,16 +14,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CHARS = {
     "haru": ("Haru", "refs/haru_face.png",
              "Haru: woman in her mid twenties, long pink hair with two round buns on top and a navy-blue streak in the center bangs, blue eyes. "
-             "She wears a lavender hoodie under a white lab coat, loose full-length blue jeans and lavender sneakers."),
+             "She wears a lavender hoodie under a white lab coat, rolled-up blue jeans and lavender sneakers."),
     "sia": ("Sia", "refs/sia_face.png",
             "Sia: woman in her mid twenties, long straight black hair, no hair ornaments, calm dark eyes. "
-            "She wears a loose black long-sleeve turtleneck sweater, loose full-length black trousers and black flat shoes."),
+            "She wears her black maid dress with white frilled cuffs and collar, a long white apron and black shoes."),
     "moa": ("Moa", "refs/moa_face.png",
             "Moa: woman in her mid twenties, long light-brown hair with a white frilled headband and a ribbon at her left ear, amber eyes. "
-            "She wears a camel cardigan over a plain cream blouse, loose full-length beige trousers and brown loafers."),
+            "She wears a camel cardigan over a white blouse with a plaid ribbon, a long white apron over a knee-length skirt and brown loafers."),
     "teacher": ("the drawing teacher", "refs/teacher_face.png",
                 "The drawing teacher: woman in her late thirties with a mature face, navy-black chin-length bob, a yellow pencil tucked behind her LEFT ear. "
-                "She wears a gray shirt with rolled-up sleeves, loose full-length black slacks and black shoes."),
+                "She wears a gray shirt with rolled-up sleeves, a black belt, dark slim trousers and black shoes."),
 }
 POSES = {
     "stand": "standing straight and relaxed, arms at her sides",
