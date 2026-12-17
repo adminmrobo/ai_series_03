@@ -21,7 +21,7 @@ NODES = [
     n("lab:metric/diff-to-final", "Metric", "완성 그림과의 차이", "Difference to final", "#s4", "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86."),
     n("lab:observation/view-flip", "Concept", "중간에 바뀐 방향", "Mid-run view flip", "#s4", "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜."),
     n("lab:metric/seconds-per-step", "Metric", "단계당 시간", "Seconds per step", "#s5", "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216)."),
-    n("lab:limitation/stop-vs-short-run", "Limitation", "멈춘 그림 ≠ 짧게 돌린 그림", "Stopped run vs short run", "#duel", "25단계 일정의 10단계 그림은 처음부터 10단계로 돌린 그림과 다르다. 따로 재야 한다."),
+    n("lab:limitation/stop-vs-short-run", "Limitation", "멈춘 그림 ≠ 짧게 돌린 그림", "Stopped run vs short run", "#duel", "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초)."),
 ]
 for tid, ko, en in [("lab:topic/image-generation", "이미지 생성", "Image generation"), ("lab:topic/gpu-hardware", "GPU 하드웨어", "GPU hardware")]:
     NODES.append(n(tid, "Topic", ko, en, "#why", ko + " 주제 묶음", "mentioned"))

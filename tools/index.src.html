@@ -125,7 +125,7 @@ footer{margin:50px 0 30px;color:var(--muted);font-size:14px;border-top:2px solid
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="series"><span class="tag">긴급</span><span>생성형 AI 시리즈 03 · 미션 7-1 ~ 7-6</span><span>· <a href="https://adminmrobo.github.io/motion_ai_series_lab/">생성형 AI 시리즈 연구실</a></span></div>
+  <div class="series"><span class="tag">긴급</span><span>생성형 AI 시리즈 03 · 미션 7-1 ~ 7-6 · 특별편 7-7</span><span>· <a href="https://adminmrobo.github.io/motion_ai_series_lab/">생성형 AI 시리즈 연구실</a></span></div>
   <figure class="scene pbox">
     <img src="assets/img/cover_series.webp" alt="밤의 연구실. 작화선생이 크로키북을 들고 서 있고, 하루가 키보드 앞에 앉아 있다. 모니터에는 잡음 속에서 하루의 얼굴이 반쯤 떠올랐고, 박사가 화면을 가리킨다. 서버 옆에는 주판봇과 돋보기를 든 초파리 연구원이, 뒤에는 케이블과 서류를 나르는 X1·X2·X3가 있다." onerror="this.remove()">
     <div class="ph" aria-hidden="true">표지 그림 준비 중<small>16비트 픽셀아트 · GPT 작업 꾸러미로 요청</small></div>
@@ -168,7 +168,7 @@ footer{margin:50px 0 30px;color:var(--muted);font-size:14px;border-top:2px solid
 </div></section>
 
 <section id="missions" aria-labelledby="mis-h"><div class="wrap">
-  <h2 id="mis-h"><span class="no">MISSIONS</span> 미션 여섯 개</h2>
+  <h2 id="mis-h"><span class="no">MISSIONS</span> 미션 여섯 개와 특별편</h2>
   <p class="sub">끝낸 미션에 "완료"를 표시해 두면 이 기기에 기억됩니다. 본문은 차례로 공개합니다. 지금은 7-1·7-2와 계기판(SIDE)을 볼 수 있습니다.</p>
   <div class="mis" id="misList"></div>
   <div class="prog"><span>진행</span><span class="bar"><i id="progBar"></i></span><span id="progTxt">0 / 6 CLEAR</span></div>
@@ -231,7 +231,8 @@ var M=[
  {id:"7-3",url:"7-3_noise_to_image.html",k:"생성",stars:3,t:"잡음에서 그림으로",one:"잡음이 어떻게 하루가 되나",order:"같은 시드로 25단계 가운데 여섯 순간의 중간 그림을 나란히 놓고, 구도와 세부가 언제 정해지는지 가려내라.",eq:"디노이징 · 시드 · 단계 수 · 앞 단계는 구도, 뒤 단계는 세부",img:"card_7-3",alt:"모니터 여섯 대가 나란히 있고, 왼쪽은 잡음, 오른쪽으로 갈수록 하루의 얼굴이 또렷해진다. 하루가 반짝이는 눈으로 지켜보고, 작화선생이 연필을 든다."},
  {id:"7-4",k:"GPU",stars:4,t:"한 단계 동안 GPU 안에서",one:"한 단계에 왜 1초나 걸리나",order:"모델 읽기 약 0.015초, 한 단계 계산 1.03초. 범인이 계산인지 메모리인지 실측으로 가려라. 갈수록 1.28초까지 느려진 까닭도 추적하라.",eq:"SM 36개 · 연산량 · 메모리 대역폭 448GB/s · 전력 상한 180W · 클럭",img:"card_7-4",alt:"열린 그래픽 카드 위에서 6×6, 36개의 블록이 초록으로 빛나고, 초파리 연구원이 돋보기로 들여다본다. 주판봇은 온도계를 들고 계기 바늘을 본다."},
  {id:"7-5",k:"메모리",stars:4,t:"16GB에 다 안 들어갈 때",one:"24.9GB가 16GB 카드에서 어떻게 돌아가나",order:"네 묶음(6,920 + 8,916 + 8,411 + 644MB)을 번갈아 올리는 순서를 밝히고, 참고 그림 6~7장에서 600초 시간 초과가 난 사건을 해결하라.",eq:"VRAM · 번갈아 올리기 · 메모리 넘침 · 장당 3분 기준",img:"card_7-5",alt:"눈금이 있는 상자에 하루가 보라·파랑 블록을 밀어 넣고, 빨간 블록은 상자 가장자리에 걸쳐 있다. 청록·주황 블록은 아래 선반에서 기다리고, 주판봇이 모래시계를 든다."},
- {id:"7-6",k:"최종 미션",stars:5,t:"받은 그림에서 인물만 바꾸기",one:"53장의 인물만 하루·시아·모아로",order:"받은 그림의 옷·자세·배경은 그대로 두고 인물만 바꿔라. 142장 가운데 몇 장이 작화선생의 검수를 통과하는지, 떨어진 그림은 무엇을 고쳐 다시 합격했는지 보고하라.",eq:"이미지 편집 · 참고 그림 · 구도 유지 · 합격 판정 세 가지",img:"card_7-6",alt:"이젤 위 액자 속 인물 자리에 시아와 모아가 두 팔을 들고 서 있고, 작화선생이 둥근 합격 표지판을 든다."}
+ {id:"7-6",k:"최종 미션",stars:5,t:"받은 그림에서 인물만 바꾸기",one:"53장의 인물만 하루·시아·모아로",order:"받은 그림의 옷·자세·배경은 그대로 두고 인물만 바꿔라. 142장 가운데 몇 장이 작화선생의 검수를 통과하는지, 떨어진 그림은 무엇을 고쳐 다시 합격했는지 보고하라.",eq:"이미지 편집 · 참고 그림 · 구도 유지 · 합격 판정 세 가지",img:"card_7-6",alt:"이젤 위 액자 속 인물 자리에 시아와 모아가 두 팔을 들고 서 있고, 작화선생이 둥근 합격 표지판을 든다."},
+ {id:"7-7",k:"특별편",stars:4,t:"연구소 법정 — 로컬의 자유와 규칙",one:"검열 필터가 없는 로컬, 선은 누가 긋나",order:"주판봇 일당의 '트래픽 작전'을 생성 로그로 적발하고, 요청문 검사·뼈대 검사·비전 모델 심문으로 허용 한도를 설계하라. 같은 표지 요청문을 로컬과 API로 그려 로컬이 못하는 일도 가려내라.",eq:"생성 로그 · 규칙 기반 검사 · 스틱맨 뼈대 · 7두신 비율 · 로컬 대 API",img:"card_7-7",alt:"연구소에 차린 법정. 박사가 판사석에서 의사봉을 들고, 피고석의 주판봇·초파리·X1~X3가 진땀을 흘린다. 작화선생이 팔짱을 끼고, 하루·시아·모아가 방청석에서 지켜본다."}
 ];
 var KEY="ai_series_03_done";
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
