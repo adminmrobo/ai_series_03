@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@@TITLE@@</title>
+<meta name="description" content="받은 그림의 옷·자세·배경은 그대로 두고 인물만 바꾸는 이미지 편집. 222장 1회 검수에서 214장 합격, 불합격 8장의 원인과 프롬프트 고치기, 편집이 무엇을 남기고 무엇을 바꾸는지 로컬 실측으로 본다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="222장 중 214장 합격. 틀리면 프롬프트를 본다.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-6.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.cmp{position:relative;max-width:420px;margin:10px auto;border:2px solid var(--hair);aspect-ratio:2/3;overflow:hidden;background:var(--soft)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .top{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#6b4fd8;left:50%}
+input[type=range]{width:100%;max-width:420px;display:block;margin:0 auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.duo2 figure{margin:0;border:2px solid var(--hair);background:#fff}.duo2 img{width:100%;height:auto;display:block}
+.duo2 figcaption{font-size:12.5px;padding:6px 8px}
+@media (max-width:640px){.duo2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-7</a><span>MISSION 7-6 최종 미션 · ★★★★★</span><a href="7-5_fit_16gb.html">◀ 7-5 16GB에 다 안 들어갈 때</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-6.webp" alt="이젤 위 액자 속 인물 자리에 시아와 모아가 두 팔을 들고 서 있고, 작화선생이 둥근 합격 표지판을 든다."></figure>
+  <div class="mtag"><b>MISSION 7-6 최종 미션</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>받은 그림에서 인물만 바꾸기<small>옷·자세·배경은 그대로, 사람만 하루·시아·모아로</small></h1>
+  <p class="lede">작화선생의 특강 갤러리는 받은 그림의 인물만 연구실 식구로 바꾼 그림들입니다. 로컬 서버가 222장을 후보 2장씩 그렸고, 1회 검수에서 <b>214장이 합격</b>했습니다. 편집이 무엇을 남기고 무엇을 바꾸는지, 떨어진 8장은 무엇을 고쳐야 했는지 봅니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <div class="pbox three"><ol>
+    <li><b>무엇을:</b> ① 편집이 새로 그리기와 어떻게 다른지 ② 바탕 그림에서 무엇이 따라오는지 ③ 222장 검수 결과와 불합격 원인 ④ 프롬프트를 고치는 법을 봅니다.</li>
+    <li><b>왜 중요한가:</b> 편집은 빠르고 구도가 안정적이지만, 바탕 그림의 글자·배경·구도까지 따라옵니다. 그래서 검수가 꼭 필요합니다.</li>
+    <li><b>업무에서는:</b> 상품 사진의 모델만 바꾸거나 배경만 바꾸는 작업에서 "틀리면 프롬프트를 본다"는 순서로 고칩니다.</li></ol>
+    <p class="ok">비율 계산만 씁니다.</p>
+    <details><summary>낯선 말 풀이</summary><dl>
+      <dt>이미지 편집</dt><dd>바탕 그림을 첫 참고 그림으로 넣고, 바꿀 것만 말로 지시해 새 그림을 받는 방식.</dd>
+      <dt>후보(v1·v2)</dt><dd>같은 요청으로 시드만 바꿔 뽑은 그림들. 로컬은 비용이 없어 2장씩 뽑았습니다.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">사건</span> 작화선생의 최종 의뢰</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="작화선생"><div><i>작화선생</i>강의에서 보여 줄 그림들이에요. 옷, 자세, 빛, 배경은 그대로 두고 사람만 우리 식구로 바꿔 주세요. 학교처럼 보이는 배경과 옷은 우리 기준대로 바꾸고요.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="주판봇"><div><i>주판봇</i>얼굴만 바꾸는 거니까 다 한 번에 합격이죠!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>바탕 그림에서 얼굴만 따라오지 않는다는 걸 7-5에서 봤잖아. 숫자부터 보자.</div></div>
+  </div>
+  <div class="flow"><span>7-1 글</span><em>→</em><span>7-2 압축</span><em>→</em><span>7-3 생성</span><em>→</em><span>7-4 GPU</span><em>→</em><span>7-5 메모리</span><em>→</em><span class="on">7-6 편집</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">단계 1</span> 편집은 바탕 그림에서 출발한다<span class="tag">방법: 참고 그림 1 = 바탕</span></h2>
+  <div class="pair">
+    <div class="why"><h4>왜 새로 그리지 않고 편집하나</h4>
+      <p><b>문제:</b> 같은 옷·자세·빛을 글로만 설명해 새로 그리면, 구도가 매번 달라집니다(7-3: 구도는 앞 단계에서 정해짐).</p>
+      <p><b>해법:</b> 바탕 그림을 첫 참고 그림으로, 바꿀 인물의 얼굴 그림을 둘째로 넣습니다. 모델은 두 그림을 모두 숫자로 읽고(7-1), 바탕의 구도를 따라 그리면서 인물만 바꿉니다.</p>
+      <p><b>설정:</b> 출력 크기를 바탕 그림에 맞춥니다(keep_ref_size). 안 맞추면 배경에 종이 같은 잡티가 생겼습니다.</p>
+    </div>
+    <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 특강 그림은 몇 장을 이렇게 만들었어요?</div></div>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (drawing_lab_16 기록)<br>
+        특강 그림 303장 = 로컬 293장 + GPT 10장(여러 명이 나오는 그림)<br>
+        로컬 293 ÷ 303 ≈ <b>97%</b><br>
+        갤러리 2차: 222장 × 후보 2장 = <b>444장</b>을 그려 고름</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 444장을 그려도 비용은 0원이었군요.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 바탕에서 무엇이 따라오나<span class="tag">실측: 로컬 편집 2종</span></h2>
+  <p><b>상황.</b> 받은 그림은 다른 사람의 작품이라 이 페이지에 싣지 않습니다. 대신 우리 그림으로 같은 편집을 했습니다. 바탕은 7-7의 눈 오는 카페 하루, 지시는 "같은 그림, 옷만 바꿔라"입니다.</p>
+  <div class="lab" id="lab2"><div class="lt">실험 1 · 바탕과 편집 결과 겹쳐 보기</div>
+    <div class="cmp" id="cmp"><img src="assets/img/77/m09.webp" alt="바탕: 눈 오는 카페 앞, 크림 카디건 차림의 하루"><img class="top" id="ctop" src="assets/img/77/x_h1b.webp" alt="편집: 같은 자세, 남색 더플코트와 체크 목도리, 배경은 흰색"><span class="bar" id="cbar"></span></div>
+    <input type="range" id="r2" min="0" max="100" value="50" aria-label="겹쳐 보기 위치">
+    <p class="note">왼쪽이 바탕, 오른쪽이 편집 결과입니다. 막대를 움직여 보세요.</p></div>
+  <div class="sol"><p><b>풀이.</b> 자세·얼굴·머리·바지·신발은 그대로 따라왔고, 옷은 지시대로 바뀌었습니다. 그런데 <b>카페 배경이 통째로 사라졌습니다</b>(후보 2장 모두). 요청문에 "같은 배경"과 함께 넣은 "배경을 깨끗하게(clean), 잡티 없이"라는 문장을 모델이 "배경을 비워라"로 받아들인 것으로 봅니다(어림). 편집에서는 <b>한 문단 안의 서로 다른 지시</b>가 결과를 흔듭니다.</p></div>
+  <div class="duo2">
+    <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="손이 세 개인 처음 그림" loading="lazy"><figcaption><b>API 바탕</b> 작화선생 손이 세 개</figcaption></figure>
+    <figure><img src="assets/img/77/sc77_2_caught.webp" alt="손을 두 개로 고친 그림" loading="lazy"><figcaption><b>API 편집</b> "팔만 고쳐라", 13.2초. 나머지는 그대로</figcaption></figure>
+  </div>
+  <div class="quiz" data-ans="0"><b>확인 1.</b> 편집에서 바탕 그림으로부터 가장 잘 따라오는 것은?
+    <div class="opts"><button>자세와 구도</button><button>지시하지 않은 새 배경</button><button>참고 그림에 없는 인물</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">단계 3</span> 222장 1회 검수<span class="tag">실측: 작화선생 검수 기록</span></h2>
+  <div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="하루"><div><b>하루:</b> 합격률은요?</div></div>
+    <div class="calc"><b>숫자로 한 번 해 보기</b><br>
+      합격 214장 ÷ 222장 ≈ <b>96.4%</b><br>
+      불합격 8장 ÷ 222장 ≈ 3.6%<br>
+      두 번째 후보(v2)를 고른 그림: 4장 → 후보를 2장씩 뽑은 덕에 다시 그리지 않고 해결</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="하루"><div><b>하루:</b> 후보가 한 장뿐이었으면 불합격이 12장이었겠네요.</div></div>
+  </div>
+  <div class="lab" id="lab3"><div class="lt">실험 2 · 불합격 8장, 무엇이 틀렸나</div>
+    <div class="cats ctrl" id="cats"></div>
+    <div class="verdict" id="cout" aria-live="polite" style="padding:10px;border:2px dashed var(--hair)"></div>
+    <p class="note">출처: <a href="https://github.com/adminmrobo/drawing_lab_16/blob/main/docs/gallery2_review.md">drawing_lab_16 갤러리 2 검수 기록</a>. 회원님 지시로 수위에 걸리지 않은 불합격 8장도 1회 결과를 그대로 싣고, 다시 만든 그림은 교정 사례로 따로 보여 줍니다.</p></div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇은 "96.4%면 거의 완벽"이라고 합니다. 확인할 것: ① 불합격 8장 가운데 6장은 <b>바탕에서 따라온 것</b>(학교 배경 3, 글자 3)이었다 ② 바탕 그림의 아래에서 올려다보는 구도도 6장에서 그대로 남았다(수위 안이라 실었음) ③ 이것들은 얼굴만 보는 검수로는 놓치기 쉽다. 그래서 7-7의 요청문·뼈대·비전 모델 검사를 함께 붙입니다.</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">단계 4</span> 틀리면 프롬프트를 본다<span class="tag">교정: 3회 만에 합격</span></h2>
+  <table class="tbl">
+    <tr><th>틀린 것</th><th>원인</th><th>고친 곳</th></tr>
+    <tr><td>옷을 그대로 두라 했는데 흰 가운이 나옴</td><td>참고 그림이 하루 전신(후드티+가운). 로컬은 참고 그림의 옷을 따라 그림. 얼굴 그림에도 가운 깃이 보였음</td><td>목 아래를 잘라 낸 머리 그림만 붙이고, 'lab assistant'를 'adult woman'으로</td></tr>
+    <tr><td>교실 배경이 안 바뀜</td><td>'배경을 그대로'와 '교실이면 카페로'가 한 문단에. 모델은 앞의 말을 더 따름</td><td>교실 그림에서는 앞 문장을 '빛을 그대로'로 바꾸고, 장소 규칙을 앞으로</td></tr>
+    <tr><td>교실이 아닌 그림에 교실이 생김</td><td>교실 규칙을 모든 그림에 넣음</td><td>교실 그림에만 넣음</td></tr>
+    <tr><td>옷·간판·로고 글자가 남음</td><td>글자를 지우라는 줄이 없었음</td><td>'글자·로고·간판은 지우고 민무늬로' 줄 추가</td></tr>
+    <tr><td>얼굴 여러 개 중 하나만 바뀜</td><td>모든 얼굴을 바꾸라는 말이 약했음</td><td>'모든 얼굴을 같은 인물로, 원래 얼굴은 하나도 남기지 않기'를 맨 앞에</td></tr>
+  </table>
+  <p class="note">사례별 1·2·3회 그림은 <a href="https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html">구조 먼저 그리기 연구실 16 · 8부 불합격과 교정</a>에 있습니다.</p>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="작화선생"><div><i>작화선생</i>그림이 틀리면 붓을 탓하기 전에 주문서를 봐요. 참고 그림에 무엇이 보이는지, 한 문단에 서로 다른 말이 섞였는지, 규칙을 모든 그림에 뿌렸는지.</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">대결</span> 받은 그림을 계속 바탕으로 쓸까</h2>
+  <div class="duel">
+    <div class="side"><h4>주판봇 · "편집이 제일 빠르다"</h4><p>구도가 이미 있으니 96.4% 합격! 계속 받은 그림으로 편집하면 돼요.</p></div>
+    <div class="side"><h4>초파리 연구원 · "따라오는 게 너무 많다"</h4><p>글자·학교 배경·구도까지 따라왔어. 그리고 바탕이 남의 그림이면 공개할 때마다 출처와 권리를 따져야 해.</p></div>
+  </div>
+  <div class="verdictbox"><b>박사의 판정</b> 둘 다 맞습니다. 편집은 구도를 지키는 가장 확실한 방법이고, 그래서 바탕의 문제도 그대로 지킵니다. 이 시리즈는 이후 방향을 이렇게 정했습니다. 남의 그림을 바탕으로 쓰는 대신, 그 그림이 가진 <b>장면·빛·계절·손짓만 살려 처음부터 새로 그리고</b>(7-7 5부), 같은 장면에서 하나만 바꾸는 편집은 <b>우리 그림을 바탕으로</b> 씁니다.</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">정리</span></h2>
+  <table class="sum">
+    <tr><th>단계</th><th>알아낸 것</th><th>숫자</th></tr>
+    <tr><td>1 편집</td><td>바탕 그림을 첫 참고 그림으로, 크기를 바탕에 맞춤</td><td>특강 303장 중 로컬 293장(97%)</td></tr>
+    <tr><td>2 따라오는 것</td><td>자세·구도는 확실히, 서로 다른 지시는 결과를 흔듦</td><td>옷만 바꾸기 → 배경도 사라짐</td></tr>
+    <tr><td>3 검수</td><td>후보 2장이 불합격을 줄임</td><td>214 / 222 = 96.4%, v2 선택 4장</td></tr>
+    <tr><td>4 교정</td><td>틀리면 참고 그림·문단·규칙 범위를 본다</td><td>3회 만에 합격</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">액자 속 세 사람</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="하루"><p><b>하루</b><br>흰 가운이 자꾸 따라왔던 게 제 얼굴 그림의 깃 때문이었다니!</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="시아"><p><b>시아</b><br>글자 지우라는 한 줄이 없어서 떨어진 그림이 셋이나 됐네요.</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="모아"><p><b>모아</b><br>다음엔 남의 그림 말고 우리 장면을 바탕으로 편집해요!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="박사"><div><i>박사</i>여섯 편을 다 왔습니다. 특별편 7-7에서는 검열 필터가 없는 로컬에서 선을 어떻게 긋는지 법정을 엽니다.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>무대 뒤에서 X1은 얼굴 그림의 목 아래를 잘라 내고, X2는 '글자는 민무늬로' 줄을 요청문 틀에 넣고, X3는 합격 214장을 갤러리에 겁니다.</span></div>
+  <div class="next"><a class="pbtn" href="7-5_fit_16gb.html">◀ 7-5</a><a class="pbtn" href="index.html#missions">미션 목록</a><a class="pbtn" href="7-7_lab_court.html">특별편 7-7 연구소 법정 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>지식 색인 — 이 페이지에서 찾아보기</h2><p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2><p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 검수 기록: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a> · 편집 예시: RTX 5060 Ti 16GB, Qwen-Image-2.1, GPT 이미지 API(2026-12-17) · 받은 그림은 다른 사람의 작품이라 싣지 않습니다 · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+$("r2").addEventListener("input",function(){var v=+$("r2").value;$("ctop").style.clipPath="inset(0 0 0 "+v+"%)";$("cbar").style.left=v+"%"});
+var C=[["학교 배경이 남음",3,"g185 · g199 · g207 — 학교 사물함 복도가 그대로","교실 규칙을 교실 그림에만 넣었는데, 사물함 복도는 교실 목록에 없었다 → 사물함 복도 그림도 장소 규칙 목록에 넣는다"],
+ ["그림 속 글자가 남음",3,"g186 · g220 · g224 — 옷 글자, 역 안내판, 작품 로고","글자를 지우라는 줄이 없었다 → '글자·로고·간판을 지우고 민무늬로' 줄을 해당 그림에 넣는다"],
+ ["인물이 다 바뀌지 않음",1,"g89 — 여러 얼굴 가운데 하나만 바뀜","'모든 얼굴을 같은 인물로, 원래 얼굴은 하나도 남기지 않기'를 맨 앞에 세게 적는다"],
+ ["받은 그림의 옷이 바뀜",1,"g253 — 메이드복이 검은 원피스로","'메이드복·앞치마 금지' 줄이 받은 그림이 메이드복일 때도 들어갔다 → 그 그림에서는 '메이드복과 앞치마도 그대로'로 바꾼다"]];
+C.forEach(function(c,i){var b=document.createElement("button");b.textContent=c[0]+" "+c[1]+"장";b.addEventListener("click",function(){$("cats").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});$("cout").innerHTML="<b>"+c[0]+" · "+c[1]+"장</b><br>"+c[2]+"<br><b>고칠 곳:</b> "+c[3]});$("cats").appendChild(b)});
+$("cats").querySelector("button").click();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"맞아요.":"다시 볼까요? 정답은 '"+bs[ans].textContent+"'입니다."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">@@KG@@</script>
+<script type="application/json" id="refs-csl">@@REFS@@</script>
+<script type="application/json" id="page-meta">@@META@@</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>

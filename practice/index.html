@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실전 연습장 · 조절판 앞에서 — 작화선생의 다음 의뢰 | 생성형 AI 시리즈 03</title>
+<meta name="description" content="해상도·단계 수·참고 그림 수·후보 수를 바꾸면 시간과 그래픽 메모리가 어떻게 변하는지, 7-1~7-7의 실측 숫자로 만든 조절판에서 직접 맞춰 본다. 미션 9개.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="실전 연습장 · 조절판 앞에서 | 생성형 AI 시리즈 03">
+<meta property="og:description" content="오늘 밤 안에, 16GB를 넘지 않게, 로컬과 API를 나눠서. 실측 숫자로 만든 조절판.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-7.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{font:inherit;padding:8px 14px;border:3px solid var(--line);background:#fff;cursor:pointer}
+.tabs button.on{background:#6b4fd8;color:#fff}
+.panel{display:none}.panel.on{display:block}
+.situ{border:2px solid var(--hair);background:#fafbfd;padding:12px 14px;margin:10px 0;line-height:1.7}
+.ctlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.ctl{border:2px solid var(--hair);padding:10px;background:#fff}
+.ctl.env{border-color:#2e9d5b;background:#f3fbf6}.ctl.dec{border-color:#2f6fd6;background:#f3f7ff}
+.ctl label{display:block;font-size:13.5px;margin-bottom:4px}.ctl b.v{float:right;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%}.ctl select,.ctl input[type=number]{font:inherit;width:100%;padding:4px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.score div{border:2px solid var(--hair);padding:8px;text-align:center;background:#fff}
+.score span{display:block;font-size:12px;color:var(--quiet)}.score b{font-size:20px;font-variant-numeric:tabular-nums}
+.score .good{border-color:#2e9d5b}.score .bad{border-color:#b3261e;background:#fff5f4}
+@media (max-width:640px){.score{grid-template-columns:repeat(2,1fr)}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:760px){.charts{grid-template-columns:1fr}}
+.mis{list-style:none;padding:0;margin:8px 0}.mis li{border:2px solid var(--hair);padding:8px 10px;margin:6px 0;background:#fff}
+.mis li.done{border-color:#2e9d5b;background:#f3fbf6}.mis li.done::before{content:"✔ ";color:#2e9d5b;font-weight:700}
+.mis li::before{content:"○ ";color:#aab1c2}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.tbl th,.tbl td{border:1px solid var(--hair);padding:5px 7px;text-align:left}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="../index.html">◀ 시리즈 첫 화면 · 미션 7-1~7-7</a><span>마지막 장 · 실전 연습장</span><a href="../7-7_lab_court.html">◀ 특별편 7-7</a></div></nav>
+<header class="wrap">
+  <div class="mtag"><b>PRACTICE 실전 연습장</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
+  <h1>조절판 앞에서<small>작화선생의 다음 의뢰를 시간과 메모리 안에 끝내라</small></h1>
+  <p class="lede">7-1부터 7-7까지 잰 숫자로 조절판을 만들었습니다. 해상도, 단계 수, 참고 그림 수, 후보 수를 직접 바꿔 보며 세 가지 의뢰를 해결하세요. 미션은 직접 조작해야 통과 표시가 켜집니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap">
+  <div class="pbox three"><b>조절판의 숫자는 어디서 왔나</b>
+    <ul>
+      <li>한 단계 시간: 약 100만 화소에서 참고 그림 0장 0.70초 · 1장 1.07초 · 2장 1.56초(생성 로그 21.2 · 30.4 · 42.7초에서 고정 3.7초를 빼고 25로 나눔, 7-5). 그림 조각 수에 비례한다고 어림(7-4).</li>
+      <li>한 장 고정 시간 17.7초: 요청문이 매번 다를 때 반복 밖에 드는 시간(글 바꾸기·옮겨 싣기·VAE·저장, 실행 기록 43.44 − 25.75초).</li>
+      <li>VRAM: 잡음 걷는 동안 약 15.3GB(7-5). 참고 그림 4장 이상이거나 120만 화소를 넘으면 넘침으로 보고 시간에 1.34배(9장 실측 157.6초 대 어림 118초, 7-5).</li>
+      <li>원본 크기 참고 그림 6장 이상: 600초 시간 초과(밤샘 실행 기록, 7-5).</li>
+    </ul>
+    <p class="note">숫자는 이 서버(RTX 5060 Ti 16GB, Qwen-Image-2.1)의 실측을 단순하게 이은 교육용 어림입니다. 다른 장비·모델에서는 다릅니다. 구매나 업무 계획의 권고가 아닙니다.</p></div>
+  <div class="tabs" id="tabs"><button data-t="night" class="on">① 오늘 밤 안에</button><button data-t="vram">② 16GB를 넘지 않게</button><button data-t="split">③ 로컬이냐 API냐</button></div>
+</section>
+
+<!-- 장면 1 -->
+<section class="wrap panel on" id="night">
+  <div class="situ"><b>상황.</b> 작화선생이 새벽 2시에 의뢰합니다. "특강 그림 71장, 5시까지요. 그림마다 후보를 고를 수 있으면 좋겠고, 닮게 나오도록 참고 그림도 넉넉히요." 시간 예산은 3시간, 서버는 한 대입니다.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>시간 예산(시간) <b class="v" id="n_budget_v"></b></label><input type="range" id="n_budget" min="1" max="10" step="0.5" value="3"></div>
+    <div class="ctl env"><label>그림 수 <b class="v" id="n_count_v"></b></label><input type="range" id="n_count" min="10" max="300" step="1" value="71"></div>
+    <div class="ctl dec"><label>단계 수 <b class="v" id="n_steps_v"></b></label><input type="range" id="n_steps" min="8" max="40" step="1" value="30"></div>
+    <div class="ctl dec"><label>후보 수(그림마다) <b class="v" id="n_var_v"></b></label><input type="range" id="n_var" min="1" max="4" step="1" value="3"></div>
+    <div class="ctl dec"><label>참고 그림 수 <b class="v" id="n_refs_v"></b></label><input type="range" id="n_refs" min="0" max="9" step="1" value="3"></div>
+    <div class="ctl dec"><label>그림 크기(만 화소) <b class="v" id="n_mp_v"></b></label><input type="range" id="n_mp" min="50" max="250" step="5" value="100"></div>
+  </div>
+  <div class="score" id="n_score"></div>
+  <div class="charts"><svg class="chart" id="n_g1" viewBox="0 0 400 220" role="img" aria-label="단계 수에 따른 전체 시간"></svg><svg class="chart" id="n_g2" viewBox="0 0 400 220" role="img" aria-label="후보 수에 따른 전체 시간"></svg></div>
+  <div class="talk" id="n_talk"></div>
+  <h3>미션</h3><ul class="mis" id="n_mis">
+    <li data-m="1">71장 × 후보 2장 이상을 3시간 안에 끝내는 설정을 찾아라(단계 수 15 이상).</li>
+    <li data-m="2">참고 그림을 6장 이상으로 올려 '시간 초과' 경보를 직접 보라.</li>
+    <li data-m="3">그림 222장 × 후보 2장을 시간 예산 7시간 안에 끝내라(참고 그림 2장 이상 유지).</li></ul>
+  <p class="note">배운 곳: <a href="../7-3_noise_to_image.html">7-3 단계 수와 시간</a> · <a href="../7-5_fit_16gb.html">7-5 참고 그림과 넘침</a></p>
+</section>
+
+<!-- 장면 2 -->
+<section class="wrap panel" id="vram">
+  <div class="situ"><b>상황.</b> 시아가 큰 포스터용 그림을 원합니다. "가로세로를 키우고, 제 설정 시트도 여러 장 붙이면 더 닮게 나오지 않을까요?" 16GB 상자에 들어가는지 먼저 보세요.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>그래픽 메모리 <b class="v">16GB</b></label><input type="range" disabled value="16" min="0" max="16"></div>
+    <div class="ctl dec"><label>그림 크기(만 화소) <b class="v" id="v_mp_v"></b></label><input type="range" id="v_mp" min="50" max="400" step="10" value="100"></div>
+    <div class="ctl dec"><label>참고 그림 수 <b class="v" id="v_refs_v"></b></label><input type="range" id="v_refs" min="0" max="9" step="1" value="1"></div>
+    <div class="ctl dec"><label>참고 그림 긴 변 <b class="v" id="v_side_v"></b></label><select id="v_side"><option value="1024" selected>1024px로 줄여 넣기</option><option value="3000">원본 그대로(약 3000px)</option></select></div>
+    <div class="ctl dec"><label>나중에 키우기(7-2) <b class="v" id="v_up_v"></b></label><select id="v_up"><option value="1">안 키움</option><option value="2" selected>2배로 키움(4x-AnimeSharp)</option></select></div>
+  </div>
+  <div class="score" id="v_score"></div>
+  <div class="charts"><svg class="chart" id="v_g1" viewBox="0 0 400 220" role="img" aria-label="16GB 상자"></svg><svg class="chart" id="v_g2" viewBox="0 0 400 220" role="img" aria-label="참고 그림 수에 따른 한 장 시간"></svg></div>
+  <div class="talk" id="v_talk"></div>
+  <h3>미션</h3><ul class="mis" id="v_mis">
+    <li data-m="1">최종 그림이 400만 화소 이상이 되면서 넘침이 없는 설정을 찾아라(힌트: 7-2).</li>
+    <li data-m="2">참고 그림을 원본 크기로 6장 이상 넣어 600초 시간 초과를 재현하라.</li>
+    <li data-m="3">참고 그림 수만 바꿔, 넘침이 시작되는 첫 장수를 찾아라.</li></ul>
+  <p class="note">배운 곳: <a href="../7-2_small_then_large.html">7-2 작게 그리고 키우기</a> · <a href="../7-4_one_step_gpu.html">7-4 그림 조각과 계산</a> · <a href="../7-5_fit_16gb.html">7-5 16GB</a></p>
+</section>
+
+<!-- 장면 3 -->
+<section class="wrap panel" id="split">
+  <div class="situ"><b>상황.</b> 다음 특강의 장면 목록이 왔습니다. 장면마다 인물 수와 참고 그림 수가 다릅니다. 로컬(0원, 기록·재현 가능)과 API(유료, 여러 명 장면에 강함)를 어떻게 나눌지 정하세요. API 단가는 회원님 요금제에 맞춰 넣습니다.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>API 한 장 단가(원, 직접 입력)</label><input type="number" id="s_price" min="0" step="10" value="0"></div>
+    <div class="ctl dec"><label>여러 명 장면을 API로 보내는 기준</label><select id="s_rule"><option value="9">보내지 않음(전부 로컬)</option><option value="3" selected>인물 3명 이상이면 API</option><option value="2">인물 2명 이상이면 API</option><option value="1">전부 API</option></select></div>
+  </div>
+  <table class="tbl" id="s_tbl"></table>
+  <div class="score" id="s_score"></div>
+  <div class="talk" id="s_talk"></div>
+  <h3>미션</h3><ul class="mis" id="s_mis">
+    <li data-m="1">예상 불합격이 1장 이하가 되는 나누기 기준을 찾아라.</li>
+    <li data-m="2">'전부 로컬'로 놓고, 어느 장면이 불합격 위험인지 확인하라.</li>
+    <li data-m="3">API 단가를 넣고, 불합격 1장 이하를 지키면서 API 장수가 가장 적은 기준을 골라라.</li></ul>
+  <p class="note">배운 곳: <a href="../7-7_lab_court.html#limits">7-7 로컬이 못하는 일</a> · <a href="../7-6_swap_person.html">7-6 검수와 후보</a></p>
+</section>
+
+<section class="wrap">
+  <div class="pbox three"><b>마무리 — 세 장면이 함께 묻는 것</b>
+    <p>시간(단계 수·후보 수), 메모리(그림 크기·참고 그림), 도구(로컬·API)는 서로 묶여 있습니다. 단계를 줄여 아낀 시간을 후보에 쓰고, 그림은 작게 그려 나중에 키우고, 여러 명 장면만 API에 맡기는 것이 이 서버에서 찾은 균형입니다. 조절판은 실측을 단순하게 이은 모형이라, 실제 설정을 정할 때는 한두 장을 먼저 돌려 시간을 확인하세요.</p>
+    <p class="note">숫자는 교육용 예시이며 장비 구매·업무 계획의 권고가 아닙니다.</p></div>
+  <div class="next"><a class="pbtn" href="../7-7_lab_court.html">◀ 특별편 7-7</a><a class="pbtn" href="../index.html#missions">미션 목록</a><a class="pbtn" href="../dashboard.html">계기판 ▶</a></div>
+</section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 실측: RTX 5060 Ti 16GB, Qwen-Image-2.1, 2026-12-16~17 · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var C="../assets/cast/";
+function say(who,img,txt,r){return '<div class="say'+(r?' r':'')+'"><img src="'+C+img+'.webp" alt="'+who+'"><div><i>'+who+'</i>'+txt+'</div></div>'}
+function stepS(refs,mp){return (0.70+0.43*Math.min(refs,9))*(mp/100)}
+function overflow(refs,mp,side){return refs>=4||mp>120||(side>1024&&refs>=3)}
+function timeout(refs,side){return side>1024&&refs>=6}
+function perImg(steps,refs,mp,side){if(timeout(refs,side===undefined?1024:side))return 600;var t=17.7+steps*stepS(refs,mp);if(overflow(refs,mp,side||1024))t*=1.34;return t}
+function fmt(s){var h=Math.floor(s/3600),m=Math.round((s%3600)/60);if(m===60){h++;m=0}return h+"시간 "+m+"분"}
+function line(svg,xs,ys,xl,yl,mark,lim,ymax){var L=46,R=390,T=12,B=186;var xmin=xs[0],xmax=xs[xs.length-1];ymax=ymax||Math.max.apply(null,ys.concat([lim||0]))*1.1;
+  function X(x){return L+(x-xmin)/(xmax-xmin)*(R-L)}function Y(y){return B-y/ymax*(B-T)}
+  var h='<text x="'+((L+R)/2)+'" y="'+(B+28)+'" font-size="11" text-anchor="middle" fill="#667">'+xl+'</text><text x="10" y="'+(T+4)+'" font-size="11" fill="#667">'+yl+'</text>';
+  if(lim){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(lim)+'" y2="'+Y(lim)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(L-4)+'" y="'+(Y(lim)+4)+'" font-size="11" text-anchor="end" fill="#b3261e">'+lim+'</text>'}
+  h+='<text x="'+(L-4)+'" y="'+(B+4)+'" font-size="11" text-anchor="end" fill="#667">0</text>';
+  h+='<polyline fill="none" stroke="#6b4fd8" stroke-width="2.5" points="'+xs.map(function(x,i){return X(x)+","+Y(Math.min(ys[i],ymax))}).join(" ")+'"/>';
+  [xmin,xmax].forEach(function(x){h+='<text x="'+X(x)+'" y="'+(B+14)+'" font-size="11" text-anchor="middle" fill="#667">'+x+'</text>'});
+  if(mark!==undefined){var mi=xs.indexOf(mark);if(mi>=0)h+='<circle cx="'+X(mark)+'" cy="'+Y(Math.min(ys[mi],ymax))+'" r="6" fill="#e07b39"/>'}
+  svg.innerHTML=h}
+function sc(items){return items.map(function(it){return '<div class="'+(it[2]===true?"good":it[2]===false?"bad":"")+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>'}).join("")}
+function done(ul,m,cond){if(cond)ul.querySelector('[data-m="'+m+'"]').classList.add("done")}
+var touched={night:false,vram:false,split:false};
+/* 장면 1 */
+var N=["budget","count","steps","var","refs","mp"];
+function night(){var v={};N.forEach(function(k){v[k]=+$("n_"+k).value;$("n_"+k+"_v").textContent=v[k]+({budget:"시간",count:"장",steps:"단계",var:"장",refs:"장",mp:"만"}[k])});
+  var one=perImg(v.steps,v.refs,v.mp,1024),tot=one*v.count*v["var"],ok=tot<=v.budget*3600,ov=overflow(v.refs,v.mp,1024);
+  $("n_score").innerHTML=sc([["한 장",one>=600?"시간 초과":one.toFixed(1)+"초",one<180],["전체",fmt(tot),ok],["그릴 장수",(v.count*v["var"])+"장",null],["메모리",ov?"넘침":"들어감",!ov]]);
+  var xs=[],ys=[];for(var s=8;s<=40;s++){xs.push(s);ys.push(perImg(s,v.refs,v.mp,1024)*v.count*v["var"]/3600)}line($("n_g1"),xs,ys,"단계 수","시간",v.steps,v.budget);
+  var x2=[1,2,3,4],y2=x2.map(function(k){return one*v.count*k/3600});line($("n_g2"),x2,y2,"후보 수","시간",v["var"],v.budget);
+  var t=say("작화선생","teacher_E07",ok?"아침까지 끝나겠네요. 후보 "+v["var"]+"장씩이면 고를 여유도 있고요.":"이대로면 "+fmt(tot)+". 약속한 시간을 넘겨요.");
+  t+=say("주판봇","jupanbot_E16",v.steps>30?"단계는 많을수록 좋죠! 40단계로 가요!":"단계를 줄이면 시간은 거의 그대로 줄어요. 한 단계 약 "+stepS(v.refs,v.mp).toFixed(2)+"초!");
+  t+=say("초파리 연구원","fruitfly_E09",one>=600?"원본 크기 참고 그림이 많아 시간 초과야. 7-5 처방대로 줄여.":ov?"메모리가 넘쳐 1.34배 느려졌어. 참고 그림 3장 이하로.":"단계 수를 바꾸면 같은 시드라도 다른 그림이 된다는 건 기억해(7-3).",true);
+  t+=say("하루","haru_E16","그릴 장수 "+(v.count*v["var"])+"장, 장당 "+(one>=600?"600초 이상":one.toFixed(1)+"초")+"예요.");
+  $("n_talk").innerHTML=t;
+  if(touched.night){var ul=$("n_mis");done(ul,1,v.count===71&&v["var"]>=2&&v.steps>=15&&ok&&v.budget<=3);done(ul,2,one>=600||v.refs>=6);done(ul,3,v.count>=222&&v["var"]>=2&&v.refs>=2&&ok&&v.budget<=7)}}
+N.forEach(function(k){$("n_"+k).addEventListener("input",function(){touched.night=true;night()})});
+/* 장면 2 */
+function vram(){var mp=+$("v_mp").value,refs=+$("v_refs").value,side=+$("v_side").value,up=+$("v_up").value;
+  $("v_mp_v").textContent=mp+"만";$("v_refs_v").textContent=refs+"장";$("v_side_v").textContent=side===1024?"1024px":"원본";$("v_up_v").textContent=up+"배";
+  var use=15.3+0.18*Math.max(0,refs-1)*(side>1024?2.2:1)+0.012*Math.max(0,mp-100),ov=overflow(refs,mp,side),to=timeout(refs,side),one=perImg(25,refs,mp,side),fin=mp*up*up;
+  if(up>1&&!to)one+=4;
+  $("v_score").innerHTML=sc([["VRAM(어림)",(ov?"16GB 넘침":use.toFixed(1)+"GB"),!ov],["한 장",to?"시간 초과":one.toFixed(1)+"초",one<180],["최종 크기",fin+"만 화소",fin>=400?true:null],["판정",to?"시간 초과":ov?"넘침":"정상",!ov&&!to]]);
+  var s=$("v_g1"),w=Math.min(1,use/24.9),cap=16/24.9,h='<rect x="20" y="70" width="'+(360*cap)+'" height="70" fill="#f6f7fb" stroke="#2b2f3a" stroke-width="3"/><rect x="20" y="70" width="'+(360*Math.min(use,24.9)/24.9)+'" height="70" fill="'+(ov?"#b3261e":"#2f6fd6")+'" opacity="0.75"/><text x="'+(20+360*cap)+'" y="62" font-size="12" text-anchor="middle">16GB</text><text x="20" y="170" font-size="12" fill="#667">잡음 걷는 동안 올라와 있는 양(어림)</text>';s.innerHTML=h;
+  var xs=[0,1,2,3,4,5,6,7,8,9],ys=xs.map(function(r){return perImg(25,r,mp,side)});line($("v_g2"),xs,ys,"참고 그림 수","초",refs,180,650);
+  var t=say("시아","sia_E25",fin>=400&&!ov?"작게 그리고 나중에 키우니까 큰 포스터가 됐어요!":"크게 그리면 닮을 줄 알았는데…");
+  t+=say("주판봇","jupanbot_E16",refs>=6?"설정 시트를 다 붙였어요! 이제 완벽하게 닮겠죠!":"참고 그림을 더 붙여 볼까요?");
+  t+=say("초파리 연구원","fruitfly_E07",to?"원본 크기 6장 이상이면 600초 시간 초과. 밤샘 실행 때 그대로야.":ov?"넘쳤어. 그림은 100만 화소로 그리고 2배로 키우는 게 7-2의 답이야.":"상자 안에 들어갔어. 이 상태로 25단계 "+one.toFixed(0)+"초.",true);
+  t+=say("박사","doctor_E16","처방은 7-5 그대로: 참고 그림 5장 이하, 긴 변 1024px, 장당 3분이 넘으면 넘침을 의심.");
+  $("v_talk").innerHTML=t;
+  if(touched.vram){var ul=$("v_mis");done(ul,1,fin>=400&&!ov&&!to);done(ul,2,to);done(ul,3,refs===4&&mp<=120&&side===1024)}}
+["v_mp","v_refs","v_side","v_up"].forEach(function(k){$(k).addEventListener("input",function(){touched.vram=true;vram()})});
+/* 장면 3 */
+var SC=[["작업실 크로키(작화선생+하루)",2,2],["겨울 거리 전신(작화선생)",1,1],["카페 앞 하루",1,1],["벤치 투샷(하루+모아)",2,2],["연구소 법정 표지",8,0],["추격 장면",6,0],["쇼핑몰 코디(작화선생+시아)",2,2],["창가 자리 하루",1,1]];
+function risk(n,api){if(api)return 0.05;return n>=3?0.9:n===2?0.35:0.04}
+function split(){var rule=+$("s_rule").value,price=+$("s_price").value||0,api=0,exp=0,loc=0,locT=0;
+  var h='<tr><th>장면</th><th>인물</th><th>참고 그림</th><th>도구</th><th>불합격 위험</th></tr>';
+  SC.forEach(function(s){var useApi=s[1]>=rule,r=risk(s[1],useApi);exp+=r;if(useApi)api++;else{loc++;locT+=perImg(25,s[2],100,1024)}
+    h+='<tr><td>'+s[0]+'</td><td>'+s[1]+'명</td><td>'+s[2]+'장</td><td>'+(useApi?"API":"로컬")+'</td><td style="color:'+(r>0.5?"#b3261e":r>0.2?"#b06b00":"#1f7a3a")+'">'+(r>0.5?"높음":r>0.2?"중간":"낮음")+'</td></tr>'});
+  $("s_tbl").innerHTML=h;
+  $("s_score").innerHTML=sc([["로컬",loc+"장 · "+Math.round(locT)+"초",null],["API",api+"장",null],["API 비용",price?Math.round(api*price).toLocaleString()+"원":"단가 입력",null],["예상 불합격",exp.toFixed(1)+"장",exp<=1]]);
+  var t=say("작화선생","teacher_E09",exp<=1?"이 나누기면 다시 그릴 그림이 거의 없겠어요.":"여러 명 장면을 로컬로 그리면 인물이 겹치거나 빠지기 쉬워요(7-7 표지 실험).");
+  t+=say("주판봇","jupanbot_E09",rule===1?"전부 API면 편하죠! 비용은… 계산 안 했어요.":"로컬은 0원이니 전부 로컬로!");
+  t+=say("초파리 연구원","fruitfly_E07","불합격 위험은 이 시리즈에서 본 결과(두 사람 장면 중복, 여러 명 표지 실패)를 단순하게 옮긴 어림이야.",true);
+  t+=say("모아","moa_E16","우리 셋이 나오는 장면은 API, 한 사람 장면은 로컬이 좋겠어요!");
+  $("s_talk").innerHTML=t;
+  if(touched.split){var ul=$("s_mis");done(ul,1,exp<=1);done(ul,2,rule===9);done(ul,3,price>0&&exp<=1&&rule===2)}}
+["s_rule","s_price"].forEach(function(k){$(k).addEventListener("input",function(){touched.split=true;split()})});
+/* 탭 */
+function show(t){document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===t)});document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});try{history.replaceState(null,"","#"+t)}catch(e){}}
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+night();vram();split();var h=(location.hash||"").slice(1);if(["night","vram","split"].indexOf(h)>=0)show(h);
+})();
+</script>
+</body>
+</html>
