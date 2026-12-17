@@ -19,6 +19,7 @@ def gpu():
         jobs.append([int((end - t0).total_seconds() - s), round(s, 1), r["key"], r["message"].replace("seed ", ""), len([x for x in r["refs"].split(";") if x])])
     return {"pts": pts, "jobs": jobs}
 
+gallery = json.load(open(ROOT / "data/check/gallery_poses_anon.json", encoding="utf-8"))
 stick = json.load(open(ROOT / "data/check/stickman_tests.json", encoding="utf-8"))
 plot = [json.loads(l) for l in open(ROOT / "specs/plot_jupanbot_prompts.jsonl", encoding="utf-8")]
 NODES = [
@@ -33,6 +34,7 @@ NODES = [
     ("lab:finding/local-limit", "Claim", "참고 그림이 많으면 로컬이 더 망가진다", "Local limit with many refs", "#limits", "같은 표지 요청문: 참고 9장은 인물 중복·157.6초, 글만은 배치 오류, API는 8명 제자리."),
     ("lab:finding/not-pixel-grid", "Claim", "픽셀풍 ≠ 픽셀아트", "Pixel style is not pixel grid", "#limits", "경계선의 격자 일치 배율 1.07~1.18(무작위 1.0) — 세 표지 모두 진짜 격자가 아님."),
     ("lab:limitation/background-people", "Limitation", "배경 인물·카메라 각도에 흔들림", "Background people and camera angle", "#p3", "인물 수 규칙이 배경 행인·마네킹을 셈, 위에서 내려다본 구도는 두신이 작게 재짐."),
+    ("lab:finding/pose-blind-to-clothes", "Claim", "뼈대 검사는 옷을 못 본다", "Pose check is blind to clothing", "#defense", "기준에 걸리는 그림 23장 중 21장(91%)이 통과, 우리 그림 50장은 39장(78%). 통과는 검사한 범위 안에서만."),
     ("lab:method/mood-remake", "Method", "분위기만 살려 새로 그리기", "Mood remake", "#p5", "남의 그림 대신 장면·빛·계절·손짓만 살려 연구실 식구로 16장면."),
 ]
 EDGES = [
@@ -42,7 +44,8 @@ EDGES = [
     ("lab:method/pose-gate", "lab:hasLimitation", "lab:limitation/background-people", "#p3"),
     ("lab:method/generation-log", "lab:supports", "lab:finding/local-limit", "#p2"),
     ("lab:method/vlm-gate", "lab:relatedTo", "lab:claim/rules-not-replace", "#p4"),
+    ("lab:method/pose-gate", "lab:hasLimitation", "lab:finding/pose-blind-to-clothes", "#defense"),
 ]
 build("7-7_lab_court", "7-7 특별편 연구소 법정 — 로컬의 자유와 규칙 | 생성형 AI 시리즈 03", "7-7", "7-7.src.html", NODES,
       [REF_OPENPOSE, REF_QWEN], ["lab:method/prompt-gate", "lab:method/pose-gate", "lab:finding/local-limit"], ["ref-openpose"], EDGES,
-      {"@@GPU@@": dump(gpu()), "@@STICK@@": dump(stick), "@@PLOT@@": dump(plot)})
+      {"@@GPU@@": dump(gpu()), "@@STICK@@": dump(stick), "@@PLOT@@": dump(plot), "@@GALLERY@@": dump({"images": gallery["images"]})})

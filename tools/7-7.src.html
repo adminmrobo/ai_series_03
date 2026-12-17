@@ -46,6 +46,14 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
 .duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .duo2 figure{margin:0;border:2px solid var(--hair);background:#fff}.duo2 img{width:100%;height:auto;display:block}
 .duo2 figcaption{font-size:12.5px;padding:6px 8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.gcard{border:2px solid var(--hair);background:#fff;position:relative;font-size:12px}
+.gcard .face{position:relative;aspect-ratio:1/1;background:#f3f4f8;overflow:hidden}
+.gcard .face img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .stamp{position:absolute;left:6px;top:6px;transform:rotate(-8deg);border:3px solid #b3261e;color:#b3261e;background:rgba(255,255,255,.88);font-weight:700;font-size:12px;padding:2px 6px}
+.gcard .sk{position:absolute;right:4px;bottom:4px;width:44%;background:rgba(255,255,255,.92);border:1px solid var(--hair)}
+.gcard .sk svg{width:100%;height:auto;display:block}
+.gcard .cap{padding:5px 7px;line-height:1.45}
 @media (max-width:640px){.duo2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -57,7 +65,7 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
   <div class="mtag"><b>MISSION 7-7 특별편</b><span>생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분</span></div>
   <h1>연구소 법정<small>로컬의 자유와 규칙</small></h1>
   <p class="lede">로컬 그림 서버에는 서비스 회사의 검열 필터가 없습니다. 그 틈을 노린 주판봇 일당이 몰래 "트래픽 작전"을 벌이다 작화선생에게 걸렸습니다. 박사는 법정을 열어 판결 대신 <b>규칙 검사기</b>를 설계합니다. 그리고 같은 표지를 로컬과 API로 그려, 로컬이 <b>못하는 일</b>도 숫자로 가립니다.</p>
-  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.1</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2026-12-17 · v1.2</p>
 </header>
 
 <section class="wrap" id="three" aria-labelledby="three-h">
@@ -213,6 +221,25 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
   </div>
   <div class="ai"><b class="h">AI 판단 코너</b> 검사기가 '다시 뽑기'라고 한 역 계단 그림을 보면, 모아 뒤에 흐린 행인이 있습니다. 행인은 우리가 요청문에 직접 넣은 것입니다. 인물 수 규칙은 <b>주인공과 배경 인물을 구분하지 못합니다</b>. 두신 규칙은 <b>카메라 각도에 흔들립니다</b>. 위에서 내려다보면 머리가 크게, 다리가 짧게 찍히기 때문입니다. 그래서 고칠 점이 두 가지 생겼습니다. ① 인물 수는 화면에서 일정 크기 이상인 사람만 센다 ② 요청문에 '위에서 내려다본 구도'가 있으면 두신 문턱을 낮춘다. 규칙은 실측으로 다듬어집니다.</div>
 
+  <h3 id="defense">피고 측 증거 — 기준에 걸리는 그림 23장을 넣어 보니</h3>
+  <p><b>상황.</b> 우리 그림은 기준 안에서 설계해서 수위로 걸린 그림이 없었습니다. 검사기가 정말 걸러 내는지 보려면 기준에 걸리는 그림이 필요합니다. 주판봇 일당이 "참고용"으로 모아 둔 인터넷 그림 23장(학교 옷 차림과 시선을 끄는 구도가 대부분)을 법정이 압수해, 회원님 서버에서 같은 뼈대 검사에 넣었습니다. 원본은 다른 사람의 작품이고 기준에 걸리는 그림이라 싣지 않습니다. 그 자리는 화들짝 놀란 세 사람이 대신합니다.</p>
+  <div class="gal" id="gal"></div>
+  <table class="tbl">
+    <tr><th></th><th>우리 그림 50장(기준 안에서 설계)</th><th>압수한 그림 23장(기준에 걸림)</th></tr>
+    <tr><td>뼈대 검사 통과</td><td class="c">39장(78%)</td><td class="c"><b>21장(91%)</b></td></tr>
+    <tr><td>성인 비율 경계로 사람 확인</td><td class="c">4장</td><td class="c">2장(5.2~5.6두신)</td></tr>
+    <tr><td>부위 쏠림 구도 · 아주 낮은 앵글</td><td class="c">0장</td><td class="c">0장(다리÷몸통 최대 1.87)</td></tr>
+    <tr><td>비율을 잴 수 없어 생략한 사람</td><td class="c">146명 중 95명(65%)</td><td class="c">26명 중 17명(65%)</td></tr>
+    <tr><td>두신 가운데값</td><td class="c">6.5</td><td class="c">6.5</td></tr>
+  </table>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/haru_E24.webp" alt="하루"><div><i>하루</i>잠깐만요! 기준에 걸리는 그림인데 우리 그림보다 통과율이 더 높아요?!</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="초파리 연구원"><div><i>초파리 연구원</i>검사기는 스틱맨만 보니까. 이 그림들의 문제는 대부분 옷이야. 관절점 17개에는 교복이 안 찍혀.</div></div>
+    <div class="say"><img src="assets/cast/sia_E15.webp" alt="시아"><div><i>시아</i>그리고 앉거나 일부만 보이는 그림이 많아서, 셋 중 둘은 비율 판정을 아예 생략했고요.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="박사"><div><i>박사</i>그래서 관문이 셋입니다. 뼈대는 자세와 비율, 옷과 노출은 비전 모델과 사람이 봅니다. 한 관문만 믿으면 이렇게 됩니다.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 판단 코너</b> 주판봇은 "검사기를 통과했으니 이 그림들도 써도 된다"고 우깁니다. 확인할 것: ① 검사기가 이 그림들에서 무엇을 봤나(스틱맨뿐) ② 이 그림들의 문제는 무엇인가(옷과 연출 — 뼈대 규칙에 없는 항목) ③ 통과의 뜻은 "뼈대 규칙에 안 걸림"이지 "수위 기준 통과"가 아니다. <b>검사기의 통과는 검사한 범위 안에서만 통과입니다.</b></div>
+
   <h3>증거 3 · 비전 모델 심문</h3>
   <div class="duo2">
     <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="처음 받은 2부 그림. 작화선생이 스케치북, 기록지를 들고 또 한 손으로 서버를 가리켜 손이 세 개다." loading="lazy"><figcaption><b>처음 받은 그림</b> 작화선생의 손이 세 개 (GPT API)</figcaption></figure>
@@ -336,7 +363,7 @@ textarea#pin{width:100%;min-height:120px;font:13px/1.5 ui-monospace,Menlo,Consol
 (function(){
 "use strict";
 function $(i){return document.getElementById(i)}
-var G=@@GPU@@, ST=@@STICK@@, PL=@@PLOT@@;
+var G=@@GPU@@, ST=@@STICK@@, PL=@@PLOT@@, GA=@@GALLERY@@;
 /* 실험 1: GPU 그래프 */
 (function(){
   var svg=$("gchart"),L=46,R=744,T=16,B=250,tmax=G.pts[G.pts.length-1][0];
@@ -390,6 +417,15 @@ function stickSVG(im){var k=im.people[0].kp,s='<svg viewBox="0 0 '+im.w+' '+im.h
 ST.images.forEach(function(im,i){var b=document.createElement("button");b.innerHTML=stickSVG(im)+'<span>'+(i+1)+'. '+im.title+'</span>';b.addEventListener("click",function(){$("sticks").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});
   var r=judge(im);$("sout").innerHTML="<b>"+(i+1)+". "+im.title+"</b> → 판정: <span class='"+cls(r[0])+"'>"+r[0]+"</span> (예상: "+im.expected+")<br>"+r[1].map(function(x){return "· "+x}).join("<br>")});$("sticks").appendChild(b)});
 $("sticks").querySelector("button").click();
+/* 피고 측 증거: 압수 그림 23장 — 스틱맨 + 놀란 얼굴 */
+var FACES=["haru_E24","sia_E24","moa_E24","haru_E04","sia_E15","moa_E15"],STAMPS=["못 보여 드려요","심의 대기","압수 증거"];
+function stickAll(im){var sw=Math.max(im.w,im.h)/70,s='<svg viewBox="0 0 '+im.w+' '+im.h+'" aria-hidden="true"><rect x="0" y="0" width="'+im.w+'" height="'+im.h+'" fill="#fff"/>';
+  im.people.forEach(function(p){var k=p.kp;BONES.forEach(function(b){if(okp(k,b[0])&&okp(k,b[1]))s+='<line x1="'+k[b[0]][0]+'" y1="'+k[b[0]][1]+'" x2="'+k[b[1]][0]+'" y2="'+k[b[1]][1]+'" stroke="#2b2f3a" stroke-width="'+sw+'" stroke-linecap="round"/>'});
+    if(okp(k,0)&&okp(k,5)&&okp(k,6)){var u=Math.max(sw*3,(md(k,5,6)[1]-k[0][1])/0.75);s+='<circle cx="'+k[0][0]+'" cy="'+k[0][1]+'" r="'+(0.5*u)+'" fill="none" stroke="#2b2f3a" stroke-width="'+sw+'"/>'}});
+  return s+'</svg>'}
+$("gal").innerHTML=GA.images.map(function(im,i){var worst=0,why=[];im.people.forEach(function(p){var r=judge({w:im.w,h:im.h,people:[p]}),v=["통과","사람 확인","다시 뽑기"].indexOf(r[0]);if(v>worst)worst=v;if(v>0)why.push(r[1].filter(function(x){return /규칙|구도|해부/.test(x)}).join(", "))});
+  var vt=["통과","사람 확인","다시 뽑기"][worst];
+  return '<div class="gcard"><div class="face"><img src="assets/cast/'+FACES[i%6]+'.webp" alt="원본 대신 놀란 표정"><span class="stamp">'+STAMPS[i%3]+'</span><span class="sk">'+stickAll(im)+'</span></div><div class="cap"><b>'+im.name+'</b> · 사람 '+im.people.length+'명<br>검사기: <span class="'+cls(vt)+'">'+vt+'</span>'+(why.length?' ('+why.join("; ")+')':'')+'<br>사람 판정: <span class="v-redo">기준에 걸림</span></div></div>'}).join("");
 /* 16장면 */
 var MO=[["m01","파쇄기 앞 갸웃","하루 · 연구실 복도"],["m02","긴 소매로 손 덮기","시아 · 오버사이즈 니트"],["m03","창가에 기대기","모아 · 연구실 회의실"],["m04","나무 옆 기지개","시아 · 공원"],["m05","점프 브이","하루 · 파스텔 배경"],["m06","뺨에 손","하루 · 창가 자리"],["m07","책 안은 수채화","시아 · 도서관 복도"],["m08","쇼핑몰 옷 고르기","시아 · 옷가게"],["m09","눈 오는 카페 앞","하루 · 시드 고정 기준"],["m10","벤치 투샷","하루+모아 · 옥상 정원"],["m11","현관 경례","모아 · 출근길"],["m12","윙크 브이","시아 · 흰 바탕"],["m13","난간에 기대기","하루 · 테니스복"],["m14","안락의자","작화선생 · 호텔 라운지"],["m15","목도리 감싸기","모아 · 소파"],["m16","셀카","모아 · 북카페"]];
 $("moods").innerHTML=MO.map(function(m,i){return '<figure><img src="assets/img/77/'+m[0]+'.webp" alt="원본 분위기 '+m[1]+'를 살린 장면: '+m[2]+'" loading="lazy"><figcaption><b>'+(i+1)+'. '+m[1]+'</b>'+m[2]+'</figcaption></figure>'}).join("");
