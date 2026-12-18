@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-3_noise_to_image.html", "en": "7-3_noise_to_image.en.html", "zh": "7-3_noise_to_image.zh.html", "ja": "7-3_noise_to_image.ja.html", "uz": "7-3_noise_to_image.uz.html", "ru": "7-3_noise_to_image.ru.html", "vi": "7-3_noise_to_image.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 From noise to picture — how does noise become a day? | Generative AI Series 03</title>
+<meta name="description" content="The picture model starts by filling all 252,928 working numbers with noise, and over 25 steps removes it little by little. Using real pictures captured on the lab server at steps 1, 5, 10, 15, 20, and 25, we see how the composition is set first and the details come last.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 From noise to picture — how does noise become a day? | Generative AI Series 03">
+<meta property="og:description" content="ノイズが25ステップで、ハルの姿になります。サーバーでステップごとに止めて撮った実際の絵で見ます。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+<link rel="alternate" hreflang="ko" href="7-3_noise_to_image.html"><link rel="alternate" hreflang="en" href="7-3_noise_to_image.en.html"><link rel="alternate" hreflang="zh-CN" href="7-3_noise_to_image.zh.html"><link rel="alternate" hreflang="ja" href="7-3_noise_to_image.ja.html"><link rel="alternate" hreflang="uz" href="7-3_noise_to_image.uz.html"><link rel="alternate" hreflang="ru" href="7-3_noise_to_image.ru.html"><link rel="alternate" hreflang="vi" href="7-3_noise_to_image.vi.html"><link rel="alternate" hreflang="x-default" href="7-3_noise_to_image.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ シリーズの最初の画面 · ミッション7-1〜7-6</a><span>MISSION 7-3 生成 · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 小さく描いて後で大きくする</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="モニターが六台並んでいて、左はノイズ、右へ行くほどハルの顔がはっきりしていく。ハルがきらきらした目で見守り、作画先生が鉛筆を持っている。"></figure>
+  <div class="mtag"><b>MISSION 7-3</b><span>生成AIシリーズ03 · 1枚の絵がGPUを通る1分</span></div>
+  <h1>ノイズから絵へ<small>ノイズはどうやってハルになるの?</small></h1>
+  <p class="lede">画像モデルは白紙ではなく、<b>ノイズで満たされた作業用の数字</b>から始まります。25ステップかけて少しずつノイズを取り除くと、ハルが現れます。研究室のサーバーで1・5・10・15・20・25ステップごとに止めて撮った実際の絵で、その過程を見ます。</p>
+  <p class="byline">文 · アン・サンソン（M-Robo株式会社 代表） · 2026-12-17 · v1.1</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>何を:</b> ① 絵がノイズから始まる理由とシード ② 1ステップでノイズを少し取り除く方法 ③ サーバーで止めて撮った途中の絵 ④ 構図と細部が決まる順番 ⑤ ステップ数と時間を見ます。</li>
+      <li><b>なぜ大事か:</b> ステップ数は時間にそのまま直結します(このサーバーでは1ステップ約1秒)。どのステップで何が決まるかを知れば、ステップ数を選ぶ根拠になります。</li>
+      <li><b>仕事では:</b>「構図が最初から違う」と「細部だけ惜しい」を区別して、シードを変えるか、ステップを増やすか、直す部分だけ描き直すかを決めます。</li>
+    </ol>
+    <p class="ok">コードや数式を知らなくても大丈夫です。引き算・掛け算と割合だけ使います。</p>
+    <details><summary>英語の略語と難しい言葉の説明（クリックで開く）</summary>
+      <dl>
+        <dt>ノイズ</dt><dd>規則のないばらばらの数字。テレビの信号が切れたときのざらつきに似ています。</dd>
+        <dt>シード</dt><dd>ノイズを作る出発番号。同じ番号なら同じノイズが出ます。</dd>
+        <dt>ステップ（step）</dt><dd>ノイズを一度取り除く計算。このサーバーの設定では25ステップです。</dd>
+        <dt>サンプラー</dt><dd>ステップを順に回す部品。ComfyUIではKSamplerノードです。</dd>
+        <dt>デノイジング</dt><dd>ノイズ（noise）を取り除く（de-）という意味の専門用語。</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> モアの質問:「私がノイズから出てくるんですか?」</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="モア"><div><i>モア</i>7-2の最後で博士が言いましたよね。作業用の数字は最初は全部ノイズだと。そのざらつきから、どうして私の顔が出てくるんですか?</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="アバボット"><div><i>アバボット</i>簡単ですよ!25ステップなら、1ステップごとに4%ずつ同じように描かれるはずです。12ステップくらいでハルの半分が見えますよ!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>「毎回4%ずつ」って確かめたことある? X3がサーバーでステップごとに止めて絵を撮ってあるよ。それを見てから言おう。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>いいでしょう。まずノイズから始まる理由を見ましょう。今日の絵は、すべて研究室のサーバーで同じシードから回し直した実際の結果です。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文 → 数字</span><em>→</em><span>7-2 小さく描く</span><em>→</em><span class="on">7-3 ノイズを取り除く</span><em>→</em><span>7-4 GPUの1ステップ</span><em>→</em><span>7-5 16GBに合わせる</span><em>→</em><span>7-6 人物だけ変える</span></div>
+  <p class="sub">7-1の「文の数字」が方向を示し、7-2の「作業用の数字」が絵の描かれる場所です。今回は両者が出会って25回繰り返される部分、計器盤でいちばん長いバーです。</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">ステップ1</span> 始まりはノイズ<span class="tag">設定: シード</span></h2>
+  <p><b>状況.</b> 博士が尋ねます。「832×1216の絵を描く直前、作業用の数字252,928個には何が入っていると思いますか?」答えは<b>ノイズ</b>です。画像モデルは白紙に線を引くのではなく、ノイズから「ハルではない部分」を取り除いていきます。</p>
+  <div class="pair">
+    <div class="why"><h4>なぜノイズから始めるのか</h4>
+      <p><b>問題の状況:</b> 同じ文でも毎回違う絵が欲しく、気に入った絵は同じように作り直せなければなりません。</p>
+      <p><b>前の方法の限界:</b> すべての数字を0（白紙）から始めると出発点がいつも同じなので、同じ文ならいつも同じ絵しか出ません。</p>
+      <p><b>解決策:</b> 出発点をノイズで満たします。ノイズが違えば絵も違います。ノイズは<b>シード</b>という出発番号で作るので、番号を書き留めておけば同じノイズをいつでも作り直せます。</p>
+      <p><b>数字で言うと:</b> 今日の実験のシードは931928598。同じ番号で別々に2回、25ステップまで回したら、点ひとつまで同じになりました(ステップ3の①・②25ステップ)。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 252,928個はどこから出た数字ですか?</div></div>
+      <p><b>小学校の算数で見ると</b> 7-2で見た割り算と掛け算そのものです。</p>
+      <div class="calc"><b>数字で一度やってみる</b><br>
+        横: 832 ÷ 8 = <b>104</b> · 縦: 1216 ÷ 8 = <b>152</b><br>
+        作業用の数字: 104 × 152 × 16 = <b>252,928個</b><br>
+        この252,928個は最初、すべてシード931928598から生まれたノイズです。</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> つまりシードが同じなら出発のノイズも同じで、だから同じ絵になるんですね。</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>アバボット</i>ノイズはただ適当に混ざったものでしょう? 番号なんて関係ないんじゃ?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>番号を入れて2回押してみて。</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">実験1 · シードでノイズを作る</div>
+    <div class="seedbox ctrl"><label for="seed">シード</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">この番号でノイズを作る</button><button id="seedNew">別の番号を引く</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="シードで作ったノイズ"></canvas><figcaption>今作ったノイズ</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="最初に作ったノイズ"></canvas><figcaption>最初の931928598で作ったノイズ</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">この実験は、ページ内の簡単な規則で横52×縦76マスのノイズを作ります(実際の作業用マス104×152の4分の1)。サーバーのノイズ規則とは違いますが、「同じ番号なら同じノイズ」という性質は同じです。</p>
+  </div>
+  <div class="sol"><p><b>解説.</b> 同じ番号を入れれば2つの絵は同じになり、番号を1つ変えるだけでまったく違うノイズになります。ノイズは「適当」に見えますが、番号が決まれば正確にひとつに決まります。</p>
+  <p><b>読み解き.</b> ローカルでの作業で「この絵はいい、少しだけ直そう」が可能なのは、シードを書き留めておいたからです。シードを変えれば、文が同じでも別の絵になります。</p></div>
+  <div class="daily"><div><b>日常で言えば</b>同じ番号の宝くじ用紙を2枚引けば、模様は同じです。番号が模様を決めます。</div><div><b>ローカルの絵の作業では</b>ComfyUIは実行履歴にシードを残します。今回の実験のステップごとの絵も、「最後の作業のシード」を読み取って同じ出発点から回し直しました。</div></div>
+  <div class="limit"><b>このステップの限界</b> シードが同じでも、モデル・設定・グラフィックカードの種類が変わると結果が変わることがあります。「同じ絵」は同じサーバー・同じ設定でのみ期待してください。</div>
+  <div class="quiz" data-ans="2"><b>確認1.</b> 文と設定はそのままで、シードだけ変えたら?
+    <div class="opts"><button>同じ絵が出る</button><button>絵が出ない</button><button>出発のノイズが変わり、別の絵が出る</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">ステップ2</span> 1ステップで少しずつ取り除く<span class="tag">方法: デノイジング</span></h2>
+  <p><b>状況.</b> 作画先生が尋ねます。「ノイズからハルを一度に取り出せないんですか?」モデルはステップごとに2つのことをします。① 今の数字を見て、<b>「全部終わったらこうなる」という予想の完成図</b>を出す。② 今の数字をその予想の方へ<b>少しだけ</b>動かす。</p>
+  <div class="pair">
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
+      <p><b>問題の状況:</b> ノイズだけを見て出す最初の予想はとても曖昧です。その曖昧な予想をそのまま正解にすると、曖昧な絵で終わります。</p>
+      <p><b>前の方法の限界:</b> 一度で終わらせる方式では、最初の予想の間違いを直す機会がありません。</p>
+      <p><b>解決策:</b> 予想の方へ少しだけ動かし、少しはっきりした数字を見て、もう一度予想します。予想は少しずつ正確になり、最後のステップでは予想と今の数字が一致します。</p>
+      <p><b>数字で言うと:</b> このサーバーはこの作業を25回行います。1回およそ1秒(ステップ5)。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 「少しだけ動かす」を数字1つで示せますか?</div></div>
+      <p><b>小学校の算数で見ると</b> 2つの数の間を一定の割合で分ける点、内分点です。</p>
+      <table><tr><th>式の部分</th><th>読み方と意味</th></tr>
+        <tr><td>今の値</td><td>作業用の数字1つの現在の値</td></tr>
+        <tr><td>予想の値</td><td>モデルがこのステップで出した「完成したらこの値」(予想完成図の数字)</td></tr>
+        <tr><td>割合</td><td>このステップで差のどれだけを動かすか。ステップごとに決まった予定がある</td></tr></table>
+      <div class="calc"><b>数字で一度やってみる</b>（説明用の例示値）<br>
+        新しい値 = 今の値 + (予想の値 − 今の値) × 割合<br>
+        1回目: 2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        2回目: モデルがもう一度予想して0.6 → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        最後: 割合が1になり、新しい値 = 予想の値</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 予想が0.5から0.6に変わったんですね。一度に動かしていたら0.5に閉じ込められていたはず。</div></div>
+    </div>
+  </div>
+  <p class="calm">ここでは単純に見ています。このサーバーのQwen-Image系モデルは「ノイズから絵までまっすぐ進む道」を学ぶ方式なので、実際の式は少し違いますが、「予想して、その方へ少し動かし、また予想する」という流れは同じです。</p>
+  <div class="lab" id="lab2">
+    <div class="lt">実験2 · 小さな絵でノイズを取り除く（おもちゃのモデル）</div>
+    <p class="note">実験1のノイズから出発し、正解の絵（笑顔）に向かって10ステップで取り除きます。このおもちゃのモデルの「予想」は、前のステップほど曖昧でノイズが混ざるように、わざと作ってあります。</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="ステップ"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ 最初から再生</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="今の数字"></canvas><figcaption><b>今の数字</b> ノイズが混ざった状態</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="予想完成図"></canvas><figcaption><b>予想完成図</b> このステップの予想</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="正解の絵"></canvas><figcaption><b>正解</b> モデルが向かう絵</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>解説.</b> 最初の数ステップでは「今の数字」はまだざらついていますが、「予想完成図」にはもう顔の大きな丸が見えています。今の数字はその予想の方へ少しずつ引き寄せられ、10ステップで正解と同じになります。</p>
+  <p><b>読み解き.</b> 途中の状態は2通りに見られます。ノイズが残る「今の数字」と、その瞬間にモデルが考えている「予想完成図」です。ステップ3で、サーバーの実際の絵をこの2つの方法で見ます。</p></div>
+  <div class="limit"><b>このステップの限界</b> おもちゃのモデルは正解を知っているので、予想を簡単に作れました。実際のモデルは正解を知らず、文の数字(7-1)だけを見て予想します。その予想を出す計算がGPUが1秒かけてする仕事で、7-4で見ます。</div>
+  <div class="quiz" data-ans="0"><b>確認2.</b> 1ステップでモデルがすることとして正しいものは?
+    <div class="opts"><button>完成図を予想し、今の数字をその方へ少し動かす</button><button>ノイズを4%ずつ同じように消す</button><button>正解の絵を読み込んで上書きする</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">ステップ3</span> サーバーでステップごとに止めて撮った<span class="tag">実測: 同じシード、6つの瞬間</span></h2>
+  <p><b>状況.</b> X3が研究室のサーバー（RTX 5060 Ti 16GB）で、ハルの設定シートの作業を同じシードで回し直し、1・5・10・15・20・25ステップで止めました。止めた瞬間ごとに2種類の絵をVAEで戻して保存しました。</p>
+  <div class="lab" id="lab3">
+    <div class="lt">実験3 · ステップを選んで2つの絵を比べる</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① ノイズが残ったまま</b> 今の数字をVAEで戻したもの</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② 予想完成図</b> 残りのノイズを取り除いたときの予想</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">832×1216の絵を416×608に縮めて載せています。サーバーが保存した絵には色の数字3つのほかに透明度の数字が1つ余分にありますが、ここでは色の数字だけを見せています。①の紫の背景は、そのために見える生の色です。</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><i>アバボット</i>①を見てください! 20ステップまでまだまだ染みだけで、25ステップで急にハルが出てきます。絵は最後の1ステップで全部描かれるんですね!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>①はVAEが学んだことのない「ノイズが混ざった数字」を無理やり絵にしたものだよ。7-2で見たように、VAEはきれいな作業用の数字を戻すように学んだんだ。②を見て。5ステップではもうハルが立っている。</div></div>
+  </div>
+  <div class="ai"><b class="h">AI判断コーナー</b> アバボット（AIの役）は①だけを見て「最後の1ステップで全部描く」と結論しました。<b>確かめること:</b> ① この絵は何を示しているか(ノイズが残った数字をそのまま戻したもの) ② その数字を戻す部品(VAE)は、そういう数字を扱うように学んだか ③ 別の方法で見た結果(②)と合うか。同じ瞬間でも、見る方法によってまったく違って見えます。結論は両方を並べて出すべきです。</div>
+  <div class="sol"><p><b>解説.</b> ②で見ると、1ステップは紫とピンクの柱がひとつだけの曖昧な絵、5ステップには上の大きな顔、下の全身の5人、右の色見本まで<b>配置がすべて決まって</b>います。10ステップ以降は目で見ると完成図とほぼ同じで、15・20・25ステップで髪の結果と顔が少しずつくっきりします。</p>
+  <p><b>読み解き.</b> ノイズを取り除く間、モデルの「予想」はとても早く固まります。残りのステップは、その予想を仕上げるために使われます。どれくらい早いかは、ステップ4で数字で測ります。</p></div>
+  <div class="daily"><div><b>日常で言えば</b>霧の日、遠くの建物は輪郭が先に見え、近づくと窓が見えます。①は霧そのものを撮った写真、②は「あれは病院の建物だな」と推測した絵です。</div><div><b>ローカルの絵の作業では</b>ComfyUIのプレビュー画面が、曖昧な絵からはっきりしていく様子を見せてくれるのも、②と同じ「その瞬間の予想」を簡単に見せているのです。</div></div>
+  <details><summary>教材のPythonコードで見ると（分からなくても大丈夫です）</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # 止めるステップを選べるサンプラー
+inputs["steps"], inputs["end_at_step"] = 25, k     # 25ステップの予定はそのまま、kステップで止める
+inputs["return_with_leftover_noise"] = "enable"    # ① ノイズが残ったまま
+inputs["return_with_leftover_noise"] = "disable"   # ② 残りのノイズを取り除いた予想完成図</pre>
+  <p class="note">スクリプト全体: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a>（<code>--mode noise</code> / <code>--mode guess</code>）</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>確認3.</b> ①（ノイズが残ったまま）で20ステップまで染みしか見えないのはなぜ?
+    <div class="opts"><button>モデルが20ステップまで何もしていないから</button><button>VAEがノイズが混ざった数字を絵に戻すように学んでいないから</button><button>グラフィックカードのメモリが足りないから</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">ステップ4</span> 大きな形が先、細部は後<span class="tag">実測: 完成図との差</span></h2>
+  <p><b>状況.</b> 博士が尋ねます。「5ステップの絵が完成図と『ほぼ同じ』とは、どれくらい同じなんでしょうか?」各ステップの②の絵を25ステップの絵と点ごとに比べ、色の数字(0〜255)が平均でどれだけ違うかを測りました。</p>
+  <div class="pair">
+    <div class="why"><h4>なぜ2つに分けて測るのか</h4>
+      <p><b>問題の状況:</b> 差が1つだけでは「どこが」違うかわかりません。構図が違うのと、髪の質感が足りないのとでは、直す方法が違います。</p>
+      <p><b>解決策:</b> ① <b>大きな形の差</b> — 2つの絵を同じようにぼかしてから比べます。ぼかすと細い線は消え、色のかたまりと配置だけが残ります。② <b>細部の差</b> — ぼかしで消えた部分（細い線・質感）同士を比べます。</p>
+      <p><b>数字で言うと:</b> 5ステップでは大きな形の差が82%減り、細部の差は29%しか減っていません。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 82%と29%はどうやって出るんですか?</div></div>
+      <p><b>小学校の算数で見ると</b> 減少率、(最初 − 後) ÷ 最初 です。</p>
+      <div class="calc"><b>数字で一度やってみる</b>（サーバーの実測値）<br>
+        大きな形: 1ステップ 28.01 → 5ステップ 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → 約82%</b><br>
+        細部: 1ステップ 14.05 → 5ステップ 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 25ステップ中の5ステップ、つまり20%しか来ていないのに、大きな形は82%も済んでいるんですね!</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">実験4 · ステップごとの差のグラフ</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>大きな形の差</span><span><i style="background:#e07b39"></i>細部の差</span><span><i style="background:#c9cfdc"></i>アバボットの予想（毎回4%ずつ）</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="ステップごとの完成図との差のグラフ" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>止めたステップ</th><th>大きな形の差</th><th>減った割合</th><th>細部の差</th><th>減った割合</th><th>かかった時間</th></tr></table>
+    <p class="note">差 = 25ステップの絵と各点の赤・緑・青の数字の差の平均（832×1216全体）。ぼかしは半径8ピクセル、7-2の8×8のかたまりの大きさに合わせました。灰色の線は、1ステップの値から25ステップまで同じように減っていくとした場合です。</p>
+  </div>
+  <div class="sol"><p><b>解説.</b> 紫の線（大きな形）は5ステップですでにほぼ底まで下がり、オレンジの線（細部）はゆっくり下がります。どちらも灰色の線（毎回4%ずつ）よりずっと手前で大きく減っています。前後の絵の間の変化量も、1→5ステップは1ステップあたり6.95、10ステップ以降は1ステップあたり約0.7です。</p>
+  <p><b>読み解き.</b> 前のステップは<b>構図と色のかたまり</b>を、後のステップは<b>細い線と質感</b>を決めます。アバボットの「毎回4%ずつ」は実際とは違います。</p></div>
+  <h3>作画先生が拡大して見たもの</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>作画先生</i>上の大きな顔です。5ステップで目と口の位置は決まっていますが、線がざらついています。10ステップから線が整い、20ステップからは見る側から右のほおに灰色のしみができ、25ステップまで残ります。後のステップが常に良くなるとは限らないんですね。</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画先生"><div><i>作画先生</i>下の3人目の全身が面白いです。5・10ステップでは顔が見えない<b>後ろ姿</b>ですが、15ステップで顔の見える<b>横顔</b>にくるっと向きを変えました。だから完成した設定シートに後ろ姿はありません。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>数字でも示せるよ。この部分の差は1・5・10・15・20ステップで46.9・27.4・17.4・12.3・6.8。上の顔の（76.6・18.2・13.3・10.4・6.8）より、5ステップ以降はゆっくり減っている。大きな形が遅くまで変わった場所なんだ。</div></div>
+  </div>
+  <p class="calm">ここで一度止まっても大丈夫です。「前のステップ＝構図、後のステップ＝細部、でもときどき途中で考えを変える」の3つだけ持ち帰ってください。</p>
+  <div class="limit"><b>このステップの限界</b> 1枚の絵、シード1つで測った結果です。ぼかしの半径を変えれば割合も変わります。ほかの絵・ほかのシードでも同じ形になるかは、さらに測る必要があります。</div>
+  <div class="quiz" data-ans="2"><b>確認4.</b> 5ステップの絵で「構図はいいけど髪の質感が惜しい」なら、まず何をしますか?
+    <div class="opts"><button>シードを変えて最初から描き直す</button><button>文を全部書き直す</button><button>同じシードでステップを最後まで回し、細部が埋まるか見る</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">ステップ5</span> ステップ数と時間<span class="tag">実測: 1ステップ約1秒</span></h2>
+  <p><b>状況.</b> アバボットが時計を見ます。「止めるステップが増えると時間はどれくらい増えましたか?」ステップ3の実行記録です。</p>
+  <table class="tbl"><tr><th>止めたステップ</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① ノイズが残ったまま(秒)</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② 予想完成図(秒)</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 1ステップに何秒かかるか、どうやってわかるんですか?</div></div>
+    <p><b>小学校の算数で見ると</b> 一次関数 y = ax + b、2点を通る直線の傾きです。</p>
+    <div class="calc"><b>数字で一度やってみる</b>（②の記録）<br>
+      傾き a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01秒</b>（ステップ1つ）<br>
+      切片 b = 4.5 − 1.01 × 1 ≈ <b>3.5秒</b>（ステップに関係ない時間）<br>
+      6つの点すべてに最もよく合う直線: <b>3.7秒 + 1.00秒 × ステップ数</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> ステップ1つに1秒、前の記録の1.03秒とほぼ同じですね。</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>アバボット</i>あれ? さっきは1枚43秒だったのに、25ステップで28.7秒なら計算が合わないです!</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>文が同じだから、ComfyUIは「文を数字に変えた結果」(7-1)とモデルの読み込みを、もう一度やらなかったんだ。変わった部分だけ計算し直すからね。その抜けた時間が約15秒(43.4 − 28.7)だよ。</div></div></div>
+  <div class="sol"><p><b>読み解き.</b> このサーバーではステップ数はほぼそのまま時間です。25ステップを15ステップに減らせば、繰り返しの時間は約10秒減ります。残りの3.7秒前後は、VAEで戻す作業や保存などです(概算)。その1秒の間にGPUの中で何が起きるかは、7-4で見ます。</p></div>
+  <div class="daily"><div><b>日常で言えば</b>タクシー料金の基本料金(切片)と距離あたりの料金(傾き)と同じ形です。</div><div><b>ローカルの絵の作業では</b>71枚×2種類を一晩で回すとき、ステップ数ひとつが全体の時間を大きく左右します。142枚なら、ステップ10個の差で約24分です(142 × 10秒 = 1,420秒)。</div></div>
+  <div class="limit"><b>このステップの限界</b> 時間の記録は、絵のサイズ832×1216、参考画像1枚の設定で測ったものです。サイズや参考画像の数が変われば、1ステップの時間も変わります(7-5)。</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">対決</span> 10ステップで十分か</h2>
+  <div class="duel">
+    <div class="side"><h4>アバボット · 「10ステップにしましょうよ」</h4><p>10ステップで大きな形の差が91%減りました。残りの15ステップはほぼ無駄です。25を10に減らせば繰り返しの時間は60%減ります!</p></div>
+    <div class="side"><h4>ショウジョウバエ研究員 · 「細部はまだ半分」</h4><p>細部の差は10ステップで49%しか減っていないよ。上の顔の差もまだ13.3も残ってる。それに「25ステップの予定で10ステップに止めた絵」は「最初から10ステップで回した絵」とは違うんだ。取り除く予定が違うからね。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士の判定</b> 最初は判定を保留し、そのあと実測を重ねました(同じシード、カフェのハルの絵、ステップ数だけを10・15・20・25に変えて最初から最後まで)。
+    <ul>
+      <li><b>10ステップで最初から回した絵も完成した絵</b>でした。かかった時間は10.6秒で、25ステップの22.7秒の半分にも届きません。この点はアバボットの言うとおりでした。</li>
+      <li>しかし<b>同じシードでも、ステップ数を変えると違う絵</b>になります。25ステップの絵との大きな形の差を測ると、10ステップで回した絵は21.8で、「25ステップの予定で10ステップに止めた予想の絵」(4.3)よりむしろ大きいのです。この点はショウジョウバエ研究員の言うとおりでした。</li>
+    </ul>
+    <b>判定:</b> 構図を選ぶための試し絵や多数の枚数は、最初から10〜15ステップで回します。気に入った絵が見つかったら、ステップ数を変えずにその設定のまま仕上げます。（この実行の1ステップは約0.81秒でした。文・参考画像の条件がステップ5の記録とは違います。）</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画先生"><div><i>作画先生</i>絵の側からはこうまとめますね。構図が気に入らないなら、ステップを増やしても意味がありません。シードを変えてください。構図は良いけれど指先や目が惜しいなら、そのときにステップを増やすか、拡大して描き直し(7-2)を使ってください。</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">まとめ</span> ノイズから絵まで5つの歩み</h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>すること</th><th>Numbers</th></tr>
+    <tr><td>1 始まりはノイズ</td><td>作業用の数字をシードで作ったノイズで満たす</td><td>104×152×16 = 252,928個 · シード 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>完成図を予想し、その方へ少し動かし、また予想する</td><td>新しい値 = 今の値 + (予想の値 − 今の値) × 割合 · 25回</td></tr>
+    <tr><td>3 止めて撮る</td><td>ノイズが残ったままと予想完成図、2つの方法で見る</td><td>1・5・10・15・20・25ステップ（サーバーの実測）</td></tr>
+    <tr><td>4 大きな形が先</td><td>前のステップは構図、後のステップは細部。ときどき途中で考えを変える</td><td>5ステップ: 大きな形は82%、細部は29%減る</td></tr>
+    <tr><td>5 ステップと時間</td><td>ステップ数がほぼそのまま時間</td><td>3.7秒 + 1.00秒 × ステップ数</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">自分の絵がノイズから生まれるのを見た3人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="ハル"><p><b>ハル</b><br>5ステップですでに私の頭が2つありました! ぼんやりした柱だった1ステップが私だったなんて、どきどきします。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="シア"><p><b>セナ</b><br>次は私の設定シートもステップごとに撮ってみてください。私のエプロンは何ステップで出てくるんでしょう?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="モア"><p><b>モア</b><br>後ろ姿が横顔に向きを変えるなんて、絵も途中で気が変わるんですね。私のリボンは必ず守ってくださいね!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>1ステップは約1秒でした。その1秒の間に、GPUは6,920MBのモデルを読み込んで計算します。読み込みと計算のどちらが1秒を占めるのか、7-4でアバボットと一緒にGPUの中へ入ってみましょう。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>舞台裏ではX1が六枚の絵を同じ大きさに切って貼り、X2は82%と29%を記録用紙に書き写し、X3は10・15・20ステップを別々に回した結果を判定文の横に貼っておきます。</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">ミッション一覧</a><span class="pbtn off" aria-disabled="true">7-4 GPU 1ステップ（準備中）</span><a class="pbtn" href="dashboard.html">計器盤 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、指標、限界を一か所にまとめました。検索し、項目を押して隣のつながりを見たり、「説明を見に行く」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">執筆 · Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">紹介サイト</a>）· (株)M-Robo · CC BY-NC 4.0（非商用利用・出典表示） · ステップ別の絵：研究室サーバー RTX 5060 Ti 16GB、ComfyUI 2.1、Qwen-Image-2.1、シード 931928598、2026-12-17 実測（<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">元の記録</a>） · キャラクターの絵：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">ショウジョウバエ研究室の表情ライブラリ</a> · ギャラリー：<a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab の仲間ギャラリー</a><br>実験1・2のノイズと玩具モデルは、このページが直接計算した説明用の例です。Qwen-Image-2.1は研究・評価用の利用条件で使われました。</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="シード <b>"+s+"</b> · 最初の数字3つ："+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — 最初のノイズと"+(same?"<b>完全に同じです</b>":"<b>違います</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"ステップ";
+  $("o2").innerHTML="正解との差 — 今の数字：<b>"+diff(s[0],target).toFixed(2)+"</b> · 予想完成図：<b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?"（出発：今の数字はシードのノイズのまま）":k===T?"（終点：二つの絵が正解と同じになる）":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["紫の背景に小さな緑の斑点が散らばる","紫の背景に小さな緑の斑点が散らばる","紫の背景に緑の斑点が少し増える","緑の斑点が目立って多くなる","緑の背景に紫・白の点が一面に","ハルの設定シート完成"];
+var AG=["白い背景の中央に桃・紫の柱が一本、人物の輪郭だけぼんやり","上の大きな顔、下の全身五体、右の色見本まで配置が決まる。三番目の全身と右の顔はぼやけている","ほぼ完成と同じに見える。三番目の全身はまだ後ろ姿","三番目の全身が顔の見える横向きに振り向く","髪の質感がくっきりし、上の顔の見る側の右頬に灰色の斑点が出る","ハルの設定シート完成"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"ステップ";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"ステップ、ノイズが残ったままの絵："+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"ステップ、予想完成図："+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25ステップ</b> · かかった時間 ①"+TN[i]+"秒 ②"+TG[i]+"秒 · ②と完成図の差 <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?"（①と②は点一つまで同じ）":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">止めたステップ</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">5ステップ 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"秒</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'ステップ'+lab+'"><figcaption>'+s+'ステップ</figcaption>';el.appendChild(f)})}
+crops("cf","face","上の大きな顔の拡大");crops("ct","turn","三番目の全身の拡大");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-3_noise_to_image", "nodes": [{"id": "lab:concept/noise-start", "type": "Concept", "label": {"ko": "잡음에서 시작", "en": "Starting from noise", "ja": "ノイズから始める"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다.", "ja": "作業用の数 104×152×16 = 252,928 個を、最初はすべてノイズで埋める。"}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Random seed", "ja": "シード"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598).", "ja": "ノイズを作る出発番号。同じサーバー・同じ設定で同じシードなら同じ絵になる（実測 931928598）。"}}, {"id": "lab:method/denoising-step", "type": "Method", "label": {"ko": "한 단계 걷어내기(디노이징)", "en": "Denoising step", "ja": "1ステップずつ取り除く（ノイズ除去）"}, "page": "7-3_noise_to_image", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이.", "ja": "完成図を予想し、今の数字をそちらへ少し動かす。25回繰り返す。"}}, {"id": "lab:concept/predicted-clean", "type": "Concept", "label": {"ko": "예상 완성 그림", "en": "Predicted clean image", "ja": "予想完成図"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐.", "ja": "そのステップで残ったノイズを取り除いたモデルの予想。5ステップで配置がすでに決まる。"}}, {"id": "lab:method/step-snapshot", "type": "Method", "label": {"ko": "단계마다 멈춰 찍기", "en": "Step snapshots", "ja": "ステップごとに止めて描く"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림.", "ja": "KSamplerAdvancedのend_at_stepで1・5・10・15・20・25ステップに止め、VAEで戻す。"}}, {"id": "lab:finding/coarse-to-fine", "type": "Claim", "label": {"ko": "큰 모양 먼저, 세부 나중", "en": "Coarse to fine", "ja": "大きな形を先に、細部は後で"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장).", "ja": "5ステップで大きな形の差が82%、細部の差が29%減る（サーバー実測、絵一枚）。"}}, {"id": "lab:metric/diff-to-final", "type": "Metric", "label": {"ko": "완성 그림과의 차이", "en": "Difference to final", "ja": "完成図との差"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86.", "ja": "25ステップの絵と点ごとの色の数字（0〜255）の差の平均。1ステップ 29.57 → 5ステップ 10.86。"}}, {"id": "lab:observation/view-flip", "type": "Concept", "label": {"ko": "중간에 바뀐 방향", "en": "Mid-run view flip", "ja": "途中で変わった向き"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜.", "ja": "三番目の全身は10ステップまで後ろ姿、15ステップで横向きに変わる。"}}, {"id": "lab:metric/seconds-per-step", "type": "Metric", "label": {"ko": "단계당 시간", "en": "Seconds per step", "ja": "ステップあたりの時間"}, "page": "7-3_noise_to_image", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216).", "ja": "3.7秒 + 1.00秒 × ステップ数（RTX 5060 Ti 16GB、832×1216）。"}}, {"id": "lab:limitation/stop-vs-short-run", "type": "Limitation", "label": {"ko": "멈춘 그림 ≠ 짧게 돌린 그림", "en": "Stopped run vs short run", "ja": "止めた絵 ≠ 短く回した絵"}, "page": "7-3_noise_to_image", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초).", "ja": "25ステップの計画での10ステップの絵と、最初から10ステップで回した絵は違う（実測：大きな形の差 4.3 対 21.8、10ステップの実行 10.6秒）。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:concept/noise-start", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:limitation/stop-vs-short-run", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/noise-start", "p": "lab:derivedFrom", "o": "lab:concept/seed", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:derivedFrom", "o": "lab:method/denoising-step", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:measuredBy", "o": "lab:metric/diff-to-final", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:demonstratedBy", "o": "lab:concept/predicted-clean", "anchor": "#s3", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:supports", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:contrastsWith", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:hasLimitation", "o": "lab:limitation/stop-vs-short-run", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-3 From noise to picture — how does noise become a day? | Generative AI Series 03", "number": "7-3", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/seed", "lab:method/denoising-step", "lab:finding/coarse-to-fine", "lab:metric/seconds-per-step"], "basedOn": ["ref-ddpm", "ref-fm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-3 ノイズから絵へ — ノイズはどうやってハルになるのか | 生成AIシリーズ03, v1.0.", "title_ko": "7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-3_noise_to_image.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

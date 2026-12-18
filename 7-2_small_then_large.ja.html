@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_small_then_large.html", "en": "7-2_small_then_large.en.html", "zh": "7-2_small_then_large.zh.html", "ja": "7-2_small_then_large.ja.html", "uz": "7-2_small_then_large.uz.html", "ru": "7-2_small_then_large.ru.html", "vi": "7-2_small_then_large.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 Draw small and enlarge later — why not draw a 1024×1024 picture from the start? | Generative AI Series 03</title>
+<meta name="description" content="An image model does not draw a 1024×1024 picture from the start. Instead of 3,145,728 numbers, it computes with 262,144 working numbers, and at the end a VAE turns them back into a picture. We follow this with a full-body picture of Haru made locally.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 Draw small and enlarge later — why not draw a 1024×1024 picture from the start? | Generative AI Series 03">
+<meta property="og:description" content="Draw at 12× smaller, then restore at the end. Working numbers and the VAE, with local pictures.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-2_small_then_large.html"><link rel="alternate" hreflang="en" href="7-2_small_then_large.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_small_then_large.zh.html"><link rel="alternate" hreflang="ja" href="7-2_small_then_large.ja.html"><link rel="alternate" hreflang="uz" href="7-2_small_then_large.uz.html"><link rel="alternate" hreflang="ru" href="7-2_small_then_large.ru.html"><link rel="alternate" hreflang="vi" href="7-2_small_then_large.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_small_then_large.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Series front page · Missions 7-1 to 7-6</a><span>MISSION 7-2 Compression · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 How text becomes numbers</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="博士がノイズで満たされた小さな額を指し、点線の矢印の向こうの大きな額には、城のある風景がはっきり描かれている。アバボットが大きな額を支えている。"></figure>
+  <div class="mtag"><b>MISSION 7-2</b><span>Generative AI Series 03 · The one minute a picture passes through the GPU</span></div>
+  <h1>Draw small, enlarge later<small>Why not draw a 1024×1024 picture from the start?</small></h1>
+  <p class="lede">An image model does not handle 3,145,728 picture numbers during the 25 repetitions. Instead it draws with <b>working numbers that are 12× fewer</b>, and only once at the very end turns them back into a picture. We see this process with a full-body picture of Haru made on a local server.</p>
+  <p class="byline">執筆 安相宣（(株)M-Robo 代表） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>What:</b> ① count how many numbers a picture has, ② see why it is reduced to working numbers, ③ the neural network (VAE) that turns those numbers back into a picture, ④ why small parts get weak, ⑤ how to enlarge after drawing.</li>
+      <li><b>Why it matters:</b> doubling the resolution quadruples the numbers to handle. Knowing where time and memory grow lets you choose your settings.</li>
+      <li><b>At work:</b> when you see results like "the face got smeared" or "small text broke", you decide whether to redraw, draw larger, or enlarge and redraw.</li>
+    </ol>
+    <p class="ok">You don't need to know code or formulas. Only multiplication and division are used.</p>
+    <details><summary>英語の略語の説明（押して開く）</summary>
+      <dl>
+        <dt>pixels</dt><dd>One small dot that makes up a picture. Its color is written as three numbers: red, green, and blue.</dd>
+        <dt>RGB</dt><dd>Red (R), green (G), blue (B). Each is a number from 0 to 255.</dd>
+        <dt>VAE</dt><dd>A neural network that reduces a picture to working numbers (encoder) and restores it to a picture (decoder). On this server it is 644 MB.</dd>
+        <dt>Upscaling</dt><dd>Enlarging a finished picture. Here we use the 4x-AnimeSharp model.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Incident</span> Ababoat's proposal: "Let's draw large from the start!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>Illustrator</i>The special-lecture picture will be shown large on screen. In Haru's full-body picture the face is small, so the eyes look a bit smeared.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><i>Ababoat</i>Easy! Instead of 1024, draw at 2048 — that's twice as big, so twice as sharp, and if it takes twice as long, that's fine!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>Fruit fly researcher</i>Let's first check whether "twice" is right. And what the model actually handles is not the picture numbers but the working numbers.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>Dr.</i>Good. Let's start by counting how many numbers a picture has. The calculation is just multiplication.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Text → numbers</span><em>→</em><span class="on">7-2 Drawing small</span><em>→</em><span>7-3 Removing noise</span><em>→</em><span>7-4 One GPU step</span><em>→</em><span>7-5 Fitting in 16 GB</span><em>→</em><span>7-6 Changing only the person</span></div>
+  <p class="sub">In 7-1 the request became numbers. This time it is the picture's numbers. These working numbers start as noise in the next part and are refined 25 times.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Step 1</span> A picture is numbers<span class="tag">Everyday: pixels and RGB</span></h2>
+  <p><b>Situation.</b> Dr. asks: "How many numbers does one 1024×1024 picture have?" One dot (pixel) is three numbers: red, green, and blue. So 1024 × 1024 × 3 = <b>3,145,728</b>.</p>
+  <div class="lab" id="lab1">
+    <div class="lt">Experiment 1 · Looking closely at one dot of Haru's picture</div>
+    <p class="note">The picture below is a full-body picture of Haru made on the lab server with the local Qwen model (made at 832×1216, shown reduced). Click the picture to see the 8×8 dot block at that spot and its numbers.</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="Full-body picture of Haru made locally"></canvas><figcaption>A red box appears where you click</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">Click the picture.</p><p class="note">8×8 = 64 dots × 3 numbers = <b>192</b> numbers are contained in this one small box.</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>Solution.</b> A picture is in the end a large table of numbers. For a 1024×1024 picture there are 3,145,728 numbers, and if these numbers were changed 25 times while drawing, over 70 million numbers would have to be handled (3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>In everyday terms:</b> the reason a phone photo's size appears in MB is these numbers. A 1024×1024 photo before compression is about 3 MB (one byte per number).</div><div><b>In local picture work:</b> the more picture numbers there are, the more memory and time grow. So the model does not directly change the picture numbers (Step 2).</div></div>
+  <div class="quiz" data-ans="1"><b>Check 1.</b> How many numbers does a 512×512 picture have?
+    <div class="opts"><button>262,144</button><button>786,432</button><button>3,145,728</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Step 2</span> Reduce to working numbers and draw<span class="tag">Method: latent space</span></h2>
+  <p><b>Situation.</b> The picture model handles 'working numbers' in which an 8×8 dot block (192 numbers) is reduced to <b>16 numbers</b>. For a 1024×1024 picture, each 128×128 cell has 16 numbers.</p>
+  <div class="pair">
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
+      <p><b>Problem:</b> the calculation that removes noise has to be repeated 25 times, and handling 3,145,728 picture numbers every time takes too much time and memory.</p>
+      <p><b>Limit of earlier methods:</b> early picture-generation models handled picture numbers directly, so the bigger the picture, the harder it was to manage.</p>
+      <p><b>Solution:</b> reduce the picture to small numbers holding only 'what shape, color, and texture are where', and draw on top of those. The place where these working numbers live is technically called the <b>latent space</b>.</p>
+      <p><b>In numbers:</b> 192 → 16, handled <b>12× fewer</b>.</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>Haru:</b> where do the 128 and the 12× come from?</div></div>
+      <p><b>Seen through school math</b> it is division and ratios.</p>
+      <div class="calc"><b>Try it with numbers</b><br>
+        Width and height: 1024 ÷ 8 = <b>128</b> → working cells 128 × 128<br>
+        Working numbers: 128 × 128 × 16 = <b>262,144</b><br>
+        Ratio: 3,145,728 ÷ 262,144 = <b>12</b> (per block, 192 ÷ 16 = 12)</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>Haru:</b> so it's the same picture, drawn with 12× fewer numbers!</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>Ababoat</i>But drawing at 2048 only doubles the numbers, right?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>Fruit fly researcher</i>Move the slider and count it yourself.</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">Experiment 2 · How many times more numbers when you change the resolution?</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="Resolution"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">The bar length uses the number of 2048×2048 picture numbers (12,582,912) as its end. Working numbers were computed as 16 per 8×8 block.</p>
+  </div>
+  <div class="ai"><b class="h">AI judgment corner</b> Ababoat (in the AI role) answered "1024 → 2048 is twice". <b>What to check:</b> ① did only the width grow, or both width and height? ② how many times more numbers are there? Since width and height both doubled, the numbers are 2 × 2 = <b>4×</b>. Calculations that compare pieces against each other grow even faster than this. The actual time is measured on the server in 7-4 and 7-5.</div>
+  <div class="limit"><b>Limit of this step</b> Reducing an 8×8 block to 16 numbers makes it hard to hold very small parts (a single eyelash, small text). This loss is the topic of Step 4.</div>
+  <div class="quiz" data-ans="2"><b>Check 2.</b> How many times more working numbers does a 2048×2048 picture have than a 1024×1024 one?
+    <div class="opts"><button>2×</button><button>3×</button><button>4×</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Step 3</span> Restore to a picture at the end<span class="tag">Method: VAE</span></h2>
+  <p><b>Situation.</b> The working numbers refined 25 times are not yet a picture. At the very end, the back half of the VAE (the decoder) restores 128×128×16 to a 1024×1024×3 picture. On the gauge panel this is the 'turning numbers back into a picture' stage.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>Fruit fly researcher</i>Simply shrinking and enlarging only blurs it. A VAE is a neural network pre-trained to record 'a line of this shape was here' in 16 numbers and bring it back.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><i>Ababoat</i>In hardware terms the VAE is a light 644 MB. It works just once per picture, so it finishes quickly.</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">Experiment 3 · Simple shrink-and-enlarge vs. restoring with a VAE</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="Original"></canvas><figcaption><b>Original</b> Haru made locally (enlarged 1/8 area)</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="Simple averaging"></canvas><figcaption><b>Reduced with 8×8 averaging and enlarged</b> only 3 numbers kept per block</figcaption></figure>
+      <figure><canvas id="c3c" width="350" height="512" aria-label="Restored after VAE reduction"></canvas><figcaption><b>Reduced with VAE and restored</b> 16 numbers per block (server measurement, 3.0 s)</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">Face view</button><button data-z="hand">Hands/pocket view</button><button data-z="shoe">Shoes view</button></div>
+    <p class="note">The middle picture was computed directly on this page (filled with the average color of the 8×8 dots). The right side is an actual result: the same Haru picture reduced to working numbers and restored with the VAE (WanVAE) on the lab server. The server trimmed a little from both sides to fit 701 pixels into 688, a multiple of 16, and this page shows the trimmed margin matched.</p>
+    <div class="bars" id="b3"></div>
+  </div>
+  <div class="sol"><p><b>Measured in numbers.</b> Comparing the color values (0–255) of each dot against the original, the average difference is <b>9.81</b> for 8×8 averaging and <b>1.91</b> for the VAE round trip. For a fair comparison, averaging to 4×4 (reducing by 16×) that keeps about as many numbers is <b>7.06</b>. The VAE reduces by 12× yet its error is about a quarter of the 4×4 average (7.06 ÷ 1.91 ≈ 3.7).</p>
+  <p><b>Explanation.</b> If you keep only averages, each block becomes a single color and looks like steps. The VAE uses 16 numbers for the same-sized block to record information such as 'which direction a line passes and which side is brighter'. So even reduced by 12×, it can come back as a picture.</p>
+  <p><b>Interpretation.</b> The picture model actually 'draws' on the working numbers, and the VAE is the final interpreter that moves that result into the picture we see.</p></div>
+  <div class="limit"><b>Limit of this step</b> The VAE is not perfect either. In the server measurements, the largest changes were near fine hair above the head and near shoelaces. Very thin lines and small text that could not be fit into 16 numbers come back a little different.</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Step 4</span> Small parts get few cells<span class="tag">Setting: face size and working cells</span></h2>
+  <p><b>Situation.</b> Back to what the illustrator said at first: "In the full-body picture the eyes look a bit smeared." Looking at the picture's features as numbers shows why.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>Illustrator</i>In the 832×1216 full-body picture, Haru's face is about 120 pixels tall (a rough estimate from the picture). The eyes are about 25 pixels.</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="ハル"><div><i>Haru</i>Then how many cells would my eyes be in working numbers?</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Experiment 4 · Part size → number of working cells</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="Part size (pixels)"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">Eyes 25 px</button><button data-p="120" class="on">Face 120 px</button><button data-p="300">Face 300 px in a bust picture</button><button data-p="24">One small character 24 px</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>Explanation.</b> A 120-pixel face is 120 ÷ 8 = 15, so about 15 working cells wide and tall. Eyes at 25 pixels are only about 3 cells, leaving almost no room to hold the shape of the pupil or the highlight.</p>
+    <p><b>So we actually did this.</b> When making the local-only reference pictures, we did not cut bust or face pictures out of the full-body one. We attached a full-body picture and redrew it with "only change the framing and enlarge it". Drawing the face large gives the face more working cells (<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · local-only reference pictures</a>).</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画先生"><div><i>Illustrator</i>The reason the text in the local pictures was weak is the same. One 24-pixel character is only 3×3 cells. So in the local request we added a rule: "no letters on the blackboard or screens, only large shapes".</div></div></div>
+  <p class="calm">It's fine to pause here. Just take away the link: "small part = a part with few working cells".</p>
+  <div class="quiz" data-ans="0"><b>Check 3.</b> When eyes look smeared in a full-body picture, which method has the biggest effect?
+    <div class="opts"><button>Redraw the face larger to give it more working cells</button><button>Just double the whole picture after drawing</button><button>Write 'sharp eyes' ten times in the request</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Step 5</span> Enlarge after drawing<span class="tag">Setting: 4x-AnimeSharp · 2×</span></h2>
+  <p><b>Situation.</b> How do we handle a picture that will be shown large? In local work, we enlarge <b>after drawing</b> with the upscaling model (4x-AnimeSharp), by 4× and then halve it to get 2×. 832×1216 → 1664×2432.</p>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>Haru:</b> how is that different from drawing at 1664×2432 from the start?</div></div>
+    <div class="calc">Large from the start: working numbers 208 × 304 × 16 = <b>1,011,712</b>, handled 25 times<br>
+      Small then enlarge: 104 × 152 × 16 = <b>252,928</b>, handled 25 times, and enlarging is done <b>once</b><br>
+      Working-number ratio: 1,011,712 ÷ 252,928 = <b>4×</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>Haru:</b> so instead of making the repeated part 4× bigger, you only enlarge once at the end.</div></div>
+  </div>
+  <div class="sol"><p><b>Interpretation.</b> An enlarging model does not invent new content; it makes existing lines and colors sharper and bigger. So as in Step 4, eyes drawn small from the start can become a 'big smeared eye' even after enlarging. The setup we actually used was: redraw the parts where detail matters large, and match the overall picture size by enlarging.</p></div>
+  <div class="limit"><b>Limit of this step</b> The drawing_lab_16 special-lecture pictures were made with upscaling turned off (--upscale 0) to save time. The time taken by upscaling has not yet been measured.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Contest</span> Start at 2048 or draw at 1024 and enlarge</h2>
+  <div class="duel">
+    <div class="side"><h4>Ababoat · "Draw large from the start"</h4><p>If you draw large, there are more working cells, so the eyes get sharper too. Tricks like enlarging aren't needed!</p></div>
+    <div class="side"><h4>Fruit fly researcher · "Draw small, then enlarge only where needed"</h4><p>2048 has 4× the working numbers. All 25 repetitions get heavier, and 16 GB barely fits. Just redraw the face larger and enlarge the rest.</p></div>
+  </div>
+  <div class="verdictbox"><b>Dr.'s verdict</b> Under the conditions of this special lecture (one 16 GB server, one overnight run, 71 pictures), it's the fruit fly side. As Ababoat said, drawing large does give the eyes more cells. But the same effect was obtained at far fewer numbers by redrawing the face larger. How many seconds 2048 actually takes will be checked in the 7-5 measurement.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>Illustrator</i>One more point on the picture side. Drawing far larger than the size the model learned often causes reports of a person doubling up or the composition collapsing. 'Drawing large' and 'showing large' are different problems.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Summary</span> The five steps: draw small, enlarge later</h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>すること</th><th>Numbers</th></tr>
+    <tr><td>1 A picture is numbers</td><td>One dot = 3 numbers: red, green, blue</td><td>1024×1024 picture = 3,145,728</td></tr>
+    <tr><td>2 Working numbers</td><td>Reduce each 8×8 block to 16 numbers and draw on those (latent space)</td><td>128×128×16 = 262,144, 12× fewer · twice the resolution means 4×</td></tr>
+    <tr><td>3 Restore with a VAE</td><td>Restore to a picture once at the end</td><td>VAE 644 MB · round-trip error average 1.91 (8×8 averaging is 9.81) · 3.0 s (measured)</td></tr>
+    <tr><td>4 Small parts</td><td>Small parts are weak because they have few working cells</td><td>Face 120 px ≈ 15 cells, eyes 25 px ≈ 3 cells</td></tr>
+    <tr><td>5 Enlarging</td><td>Match the size with an upscaling model after drawing</td><td>832×1216 → 1664×2432; drawing large from the start means 4× the working numbers</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Three people who learned the picture is drawn 12× smaller</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="ハル"><p><b>Haru</b><br>My eyes were only 3 cells?! So that's why the face was drawn separately, larger.</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="シア"><p><b>Shia</b><br>The apron folds are big, so they have plenty of room. That's a relief.</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="モア"><p><b>Moa</b><br>And next, those small numbers start from noise? I'm excited!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>Dr.</i>All 262,144 working numbers start as noise. In 7-3 we see, through actual pictures captured at each step on the server, how that noise becomes Haru over 25 rounds.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>Behind the stage, X1 lines up six monitors for 7-3, X2 writes 12× and 4× in the log, and X3 moves the step-by-step save script onto the server.</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-3_noise_to_image.html">7-3 Noise to picture ▶</a><a class="pbtn" href="dashboard.html">Gauge panel ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、指標、限界を一か所にまとめました。検索し、項目を押して隣のつながりを見たり、「説明を見に行く」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">about site</a>) · M-Robo Inc. · CC BY-NC 4.0 (non-commercial use, attribution required) · Example images: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">local-only reference pictures</a> (RTX 5060 Ti 16 GB, local Qwen) · Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab expression library</a> · Gallery: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab family gallery</a><br>The 16 working numbers and the 8× reduction were calculated from values commonly used in models such as this server's VAE (WanVAE). Face and eye pixel sizes are rough estimates from the picture (based on 832×1216).</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+var rt=new Image();rt.src="assets/img/ex/haru_roundtrip.webp";var curZ="face";rt.onload=function(){zoom(curZ)};
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="Top-left dot: red <b>"+d[0]+"</b> · green <b>"+d[1]+"</b> · blue <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>Picture numbers</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'million</span></div>'+
+   '<div class="brow"><span>Working numbers</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'million</span></div>';
+  $("o2").innerHTML="Picture numbers <b>"+fmt(pix)+"</b> · working numbers <b>"+fmt(lat)+"</b> ("+(s/8)+"×"+(s/8)+"×16) · vs 1024 <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"×</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 막대: 서버 실측 오차 */
+$("b3").innerHTML=[["8×8 average",9.81,"#b8860b"],["4×4 average",7.06,"#2f6fd6"],["VAE round trip",1.91,"#6b4fd8"]].map(function(r){return '<div class="brow"><span>'+r[0]+'</span><span class="btrack"><i style="width:'+(r[1]/10*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1]+'</span></div>'}).join("");
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){curZ=k;var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512);
+  if(rt.complete&&rt.naturalWidth){var c=$("c3c").getContext("2d");c.imageSmoothingEnabled=true;c.drawImage(rt,sx-6,sy,175,256,0,0,350,512)}}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"pixels";var s=v/8;
+  $("o4").innerHTML=v+"pixels ÷ 8 = <b>"+s.toFixed(1)+"</b> → working cells roughly <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b> wide, numbers about <b>"+fmt(Math.round(s*s*16))+"</b>"+(s<3?" — very tight for capturing the shape.":s<16?" — the large shape survives but detail is tight.":" — there is room for detail.")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-2_small_then_large", "nodes": [{"id": "lab:concept/pixel-rgb", "type": "Concept", "label": {"ko": "픽셀과 RGB", "en": "Pixel and RGB", "ja": "Pixels and RGB"}, "page": "7-2_small_then_large", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개.", "ja": "One dot is 3 numbers: red, green, blue. A 1024×1024 picture is 3,145,728 numbers."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간(작업용 숫자)", "en": "Latent space", "ja": "Latent space (working numbers)"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개.", "ja": "Working numbers in which 8×8 dot blocks are reduced to 16 numbers. For 1024×1024 it is 128×128×16 = 262,144."}}, {"id": "lab:metric/compression-ratio", "type": "Metric", "label": {"ko": "줄인 비율", "en": "Compression ratio", "ja": "Reduction ratio"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배.", "ja": "192 ÷ 16 = 12×. Doubling the resolution makes the working numbers 4×."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder", "ja": "VAE (encoder/decoder)"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.", "ja": "A neural network that reduces a picture to working numbers and restores it to a picture. WanVAE on this server, 644 MB."}}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균으로 줄이기", "en": "Average pooling", "ja": "Reduction by averaging"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용.", "ja": "A simple reduction that keeps one average color per block. Used for comparison with the VAE."}}, {"id": "lab:limitation/small-detail", "type": "Limitation", "label": {"ko": "작은 부분의 손실", "en": "Small-detail loss", "ja": "Loss in small parts"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다.", "ja": "Face 120 px ≈ 15 cells, eyes 25 px ≈ 3 cells. Small parts and text in the picture are weak."}}, {"id": "lab:method/redraw-closeup", "type": "Method", "label": {"ko": "확대해 다시 그리기", "en": "Close-up redraw", "ja": "Redrawing larger up close"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다.", "ja": "Attach a full-body picture as reference and redraw the face larger, changing only the framing."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling", "ja": "Enlarging (upscaling)"}, "page": "7-2_small_then_large", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.", "ja": "Enlarge 4× with 4x-AnimeSharp, then halve for 2×. 832×1216 → 1664×2432."}}, {"id": "lab:claim/small-then-large", "type": "Claim", "label": {"ko": "작게 그리고 필요한 곳만 크게", "en": "Draw small, enlarge where needed", "ja": "Draw small, enlarge only where needed"}, "page": "7-2_small_then_large", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다.", "ja": "Drawing large from the start means 4× the working numbers. Redrawing only the face larger fit the 16 GB server."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:concept/pixel-rgb", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/redraw-closeup", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/small-then-large", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-2 Draw small and enlarge later — why not draw a 1024×1024 picture from the start? | Generative AI Series 03", "number": "7-2", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/latent-space", "lab:method/vae", "lab:limitation/small-detail", "lab:method/upscale"], "basedOn": ["ref-ldm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-2 Draw small and enlarge later — why not draw a 1024×1024 picture from the start? | Generative AI Series 03, v1.0.", "title_ko": "7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-2_small_then_large.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

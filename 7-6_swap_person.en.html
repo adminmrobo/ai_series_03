@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-6_swap_person.html", "en": "7-6_swap_person.en.html", "zh": "7-6_swap_person.zh.html", "ja": "7-6_swap_person.ja.html", "uz": "7-6_swap_person.uz.html", "ru": "7-6_swap_person.ru.html", "vi": "7-6_swap_person.vi.html"}, "cur": "en", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-6 Swap the person in the received image — clothes, pose, background unchanged | Generative AI Series 03</title>
+<meta name="description" content="Image editing that swaps only the person in a received image while keeping its clothes, pose, and background. Of 222 images in the first review, 214 passed. Looks at the 8 failures, how to fix the prompts, and what editing keeps and changes, using local measurements.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-6 Swap the person in the received image — clothes, pose, background unchanged | Generative AI Series 03">
+<meta property="og:description" content="214 of 222 passed. If it fails, check the prompt.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-6.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.cmp{position:relative;max-width:420px;margin:10px auto;border:2px solid var(--hair);aspect-ratio:2/3;overflow:hidden;background:var(--soft)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .top{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#6b4fd8;left:50%}
+input[type=range]{width:100%;max-width:420px;display:block;margin:0 auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.duo2 figure{margin:0;border:2px solid var(--hair);background:#fff}.duo2 img{width:100%;height:auto;display:block}
+.duo2 figcaption{font-size:12.5px;padding:6px 8px}
+@media (max-width:640px){.duo2{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="ko" href="7-6_swap_person.html"><link rel="alternate" hreflang="en" href="7-6_swap_person.en.html"><link rel="alternate" hreflang="zh-CN" href="7-6_swap_person.zh.html"><link rel="alternate" hreflang="ja" href="7-6_swap_person.ja.html"><link rel="alternate" hreflang="uz" href="7-6_swap_person.uz.html"><link rel="alternate" hreflang="ru" href="7-6_swap_person.ru.html"><link rel="alternate" hreflang="vi" href="7-6_swap_person.vi.html"><link rel="alternate" hreflang="x-default" href="7-6_swap_person.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Series home · Missions 7-1~7-7</a><span>MISSION 7-6 Final mission · ★★★★★</span><a href="7-5_fit_16gb.html">◀ 7-5 When it doesn't all fit in 16GB</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-6.webp" alt="On an easel, Sia and Moa stand with both arms raised in place of the figures inside the framed picture. The Sakkwa-seonsaeng holds a round pass sign."></figure>
+  <div class="mtag"><b>MISSION 7-6 Final mission</b><span>Generative AI Series 03 · One image's one-minute trip through the GPU</span></div>
+  <h1>Swap the person in the received image<small>Clothes, pose, background unchanged; only the person changes to Ha-ru, Sia, and Moa</small></h1>
+  <p class="lede">The Drawing Teacher's special lecture gallery shows images where only the person in a received image has been swapped for lab members. The local server drew 2 candidates for each of 222 images, and in the first review <b>214 images passed</b>. Here we look at what editing keeps and changes, and what the 8 rejected images needed fixing.</p>
+  <p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">If this is your first visit — this page in three lines</h2>
+  <div class="pbox three"><ol>
+    <li><b>What:</b> ① how editing differs from drawing anew ② what carries over from the base image ③ the 222-image review results and causes of failure ④ how to fix the prompts.</li>
+    <li><b>Why it matters:</b> Editing is fast and keeps the composition stable, but it also carries over the base image's text, background, and composition. That's why review is essential.</li>
+    <li><b>At work:</b> For jobs like swapping only the model in a product photo or only the background, fix things in the order "if it fails, check the prompt."</li></ol>
+    <p class="ok">Only the ratio math is used.</p>
+    <details><summary>Glossary</summary><dl>
+      <dt>Image editing</dt><dd>Put the base image in as the first reference image, then state only what to change to get a new image back.</dd>
+      <dt>Candidates (v1·v2)</dt><dd>Images drawn with the same request but different seeds. Locally there's no cost, so 2 were drawn each time.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Incident</span> The Drawing Teacher's final request</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ssik Clipping"><div><i>Drawing Teacher</i>These are the images I'll show in the lecture. Keep the clothes, pose, light, and background, and change only the people to our crew. Change any school-looking background and clothes to our standard.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>We're only swapping faces, so they'll all pass in one go!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Fruit Fly Researcher"><div><i>Fruit Fly Researcher</i>You saw in 7-5 that faces don't just follow from the base image. Let's look at the numbers first.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Text</span><em>→</em><span>7-2 Compression</span><em>→</em><span>7-3 Generation</span><em>→</em><span>7-4 GPU</span><em>→</em><span>7-5 Memory</span><em>→</em><span class="on">7-6 Editing</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Step 1</span> Editing starts from the base image<span class="tag">Method: reference image 1 = base</span></h2>
+  <div class="pair">
+    <div class="why"><h4>Why edit instead of drawing anew?</h4>
+      <p><b>Problem:</b> If you redraw from text alone, describing the same clothes, pose, and light, the composition changes every time (7-3: the composition is set in the earlier step).</p>
+      <p><b>Approach:</b> Put the base image in as the first reference image and a face drawing of the person to swap as the second. The model reads both images as numbers (7-1), follows the base composition while drawing, and changes only the person.</p>
+      <p><b>Setting:</b> Match the output size to the base image (keep_ref_size). Without it, paper-like specks appeared on the background.</p>
+    </div>
+    <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Assistant:</b> How many special-lecture images did you make this way?</div></div>
+      <div class="calc"><b>Try the numbers</b> (drawing_lab_16 record)<br>
+        Special-lecture images 303 = 293 local + 10 GPT (images with multiple people)<br>
+        Local 293 ÷ 303 ≈ <b>97%</b><br>
+        Gallery round 2: 222 images × 2 candidates = <b>444 images</b> drawn, then picked</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Assistant:</b> So drawing 444 images cost nothing?</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Step 2</span> What carries over from the base image<span class="tag">Measured: 2 local edits</span></h2>
+  <p><b>Situation.</b> The received image belongs to someone else, so it isn't shown on this page. Instead, I did the same edit on our own image. The base is Ha-ru in the snowy café from 7-7, and the instruction is "same image, change only the clothes."</p>
+  <div class="lab" id="lab2"><div class="lt">Experiment 1 · Overlaying the base and the edited result</div>
+    <div class="cmp" id="cmp"><img src="assets/img/77/m09.webp" alt="Base: Ha-ru in the snowy café entrance, wearing a cream cardigan"><img class="top" id="ctop" src="assets/img/77/x_h1b.webp" alt="Edited: same pose, navy duffle coat and checked scarf, white background"><span class="bar" id="cbar"></span></div>
+    <input type="range" id="r2" min="0" max="100" value="50" aria-label="Overlay position">
+    <p class="note">Left is the base, right is the edited result. Move the slider.</p></div>
+  <div class="sol"><p><b>Explanation.</b> The pose, face, hair, pants, and shoes all carried over, and the clothes changed as instructed. But <b>the café background disappeared entirely</b> (in both candidates). I read it as the model taking the "clean background, no specks" sentence, included along with "same background," as "empty the background" (estimate). In editing, <b>conflicting instructions within one paragraph</b> sway the result.</p></div>
+  <div class="duo2">
+    <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="The first image with three hands" loading="lazy"><figcaption><b>API base</b> Drawing Teacher, three hands</figcaption></figure>
+    <figure><img src="assets/img/77/sc77_2_caught.webp" alt="Image corrected to two hands" loading="lazy"><figcaption><b>API edit</b> "Fix only the arm," 13.2 s. The rest unchanged</figcaption></figure>
+  </div>
+  <div class="quiz" data-ans="0"><b>Check 1.</b> In editing, what carries over most reliably from the base image?
+    <div class="opts"><button>Pose and composition</button><button>A new background not instructed</button><button>A person not in the reference image</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Step 3</span> First review of 222 images<span class="tag">Measured: Drawing Teacher review record</span></h2>
+  <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Assistant:</b> What was the pass rate?</div></div>
+    <div class="calc"><b>Try the numbers</b><br>
+      Passed 214 ÷ 222 images ≈ <b>96.4%</b><br>
+      Failed 8 ÷ 222 images ≈ 3.6%<br>
+      Images where the second candidate (v2) was chosen: 4 → because 2 candidates were drawn each time, it was resolved without redrawing</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Assistant:</b> If there had been only one candidate, there would have been 12 failures.</div></div>
+  </div>
+  <div class="lab" id="lab3"><div class="lt">Experiment 2 · The 8 failures, what went wrong</div>
+    <div class="cats ctrl" id="cats"></div>
+    <div class="verdict" id="cout" aria-live="polite" style="padding:10px;border:2px dashed var(--hair)"></div>
+    <p class="note">Source: <a href="https://github.com/adminmrobo/drawing_lab_16/blob/main/docs/gallery2_review.md">drawing_lab_16 gallery 2 review record</a>. At the member's request, the 8 failures that didn't fall outside the acceptable range are shown with their first-round results as-is, and the redrawn images are shown separately as correction examples.</p></div>
+  <div class="ai"><b class="h">AI judgment corner</b> AbaBot says "96.4% is nearly perfect." Things to check: ① Of the 8 failures, 6 were <b>carried over from the base</b> (school background 3, text 3) ② The bottom-up camera angle from the base image also remained in 6 images (shown because it was within the acceptable range) ③ These are easy to miss with a face-only check. So in 7-7, the request text, skeleton, and vision-model checks are attached together.</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Step 4</span> If it fails, check the prompt<span class="tag">Correction: passed in 3 tries</span></h2>
+  <table class="tbl">
+    <tr><th>What went wrong</th><th>Cause</th><th>Fix</th></tr>
+    <tr><td>Told to keep the clothes, but a white lab coat appeared</td><td>The reference image was Ha-ru's full body (hoodie + coat). The local model copied the clothes from the reference. The coat collar was visible even in the face image</td><td>Attach only a head image cropped below the neck, and change 'lab assistant' to 'adult woman'</td></tr>
+    <tr><td>Lab background didn't change</td><td>'Keep the background' and 'if it's a lab, make it a café' were in the same paragraph. The model follows the earlier phrase more</td><td>For lab images, change the earlier sentence to 'keep the light,' and move the location rule up front</td></tr>
+    <tr><td>A lab appeared in images that weren't labs</td><td>Put the lab rule into every image</td><td>Put it only into lab images</td></tr>
+    <tr><td>Clothing, signs, logo text remained</td><td>There was no line telling it to remove text</td><td>Added the line 'remove text, logos, signs, make it plain'</td></tr>
+    <tr><td>Only one of several faces changed</td><td>The instruction to change all faces was weak</td><td>Put 'all faces are the same person; keep none of the original faces' right at the start</td></tr>
+  </table>
+  <p class="note">Per-case first, second, and third round images are in <a href="https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html">Structure-first drawing lab 16 · Part 8 Failures and fixes</a>.</p>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="Ssik Clipping"><div><i>Drawing Teacher</i>When an image is wrong, we check the order sheet before blaming the brush. Look at what appears in the reference image, whether conflicting phrases got mixed into one paragraph, and whether the rule was sprinkled over every image.</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Showdown</span> Should we keep using the received image as the base?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Editing is the fastest"</h4><p>The composition is already there, so 96.4% passed! Just keep editing the received image.</p></div>
+    <div class="side"><h4>Fruit Fly Researcher · "It carries over too much"</h4><p>The text, school background, and composition all carried over. And if the base is someone else's image, you have to check the source and rights every time you publish.</p></div>
+  </div>
+  <div class="verdictbox"><b>The Doctor's ruling</b> Both are right. Editing is the surest way to keep the composition, and that's exactly why it also keeps the base's problems. This series has decided the direction going forward. Instead of using someone else's image as the base, we <b>draw fresh, keeping only the scene, light, season, and gesture of that image</b> (7-7 part 5), and when we want to change just one thing in the same scene, we use <b>our own image as the base</b>.</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Summary</span></h2>
+  <table class="sum">
+    <tr><th>Step</th><th>What we found</th><th>Numbers</th></tr>
+    <tr><td>1 Editing</td><td>Put the base image in as the first reference image, and match the size to the base</td><td>Of 303 special-lecture images, 293 local (97%)</td></tr>
+    <tr><td>2 What carries over</td><td>Pose and composition reliably; conflicting instructions sway the result</td><td>Changing only the clothes → the background disappeared too</td></tr>
+    <tr><td>3 Review</td><td>The second candidate reduced failures</td><td>214 / 222 = 96.4%, v2 chosen 4 times</td></tr>
+    <tr><td>4 Correction</td><td>If it fails, check the scope of reference images, paragraphs, and rules</td><td>Passed in 3 tries</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Three people in the frame</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Ha-ru</b><br>So the white coat kept coming back because of the collar in my face image!</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>Three images failed just because there was no line telling it to remove text.</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>Next time let's edit using our own scene as the base, not someone else's picture!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doctor"><div><i>Doctor</i>You've made it through all six episodes. In the special 7-7, we'll hold a court on where to draw the line when there's no content filter on the local model.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Behind the scenes, X1 crops the face image below the neck, X2 puts the 'keep text plain' line into the request template, and X3 posts the 214 passing images to the gallery.</span></div>
+  <div class="next"><a class="pbtn" href="7-5_fit_16gb.html">◀ 7-5</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-7_lab_court.html">Special 7-7 Lab court ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Knowledge index — look things up on this page</h2><p class="kgx-sub">All the concepts, methods, metrics, and limits from this page, gathered in one place.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Ontology & bibliography package — take this page's knowledge with you</h2><p class="kgx-sub">Download the knowledge index as a file, with sources.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">Text by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">about page</a>) · M-Robo Inc. · CC BY-NC 4.0 · Review log: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a> · Editing example: RTX 5060 Ti 16GB, Qwen-Image-2.1, GPT Image API (2026-12-17) · Received pictures are other people's work, so they are not included · Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab expression library</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+$("r2").addEventListener("input",function(){var v=+$("r2").value;$("ctop").style.clipPath="inset(0 0 0 "+v+"%)";$("cbar").style.left=v+"%"});
+var C=[["School background remained",3,"g185 · g199 · g207 — the school locker hallway carried over unchanged","The lab rule was put only into lab images, but the locker hallway wasn't on the lab list → the locker-hallway image is added to the location rule list"],
+ ["Text in the image remained",3,"g186 · g220 · g224 — clothing text, station signboard, artwork logo","There was no line to remove text → add the line 'remove text, logos, and signs, make it plain' to those images"],
+ ["Not all people changed",1,"g89 — only one of several faces changed","Put 'all faces are the same person; keep none of the original faces' strongly at the very beginning"],
+ ["The clothes in the received image changed",1,"g253 — maid outfit became a black dress","The line 'no maid outfit or apron' was included even when the received image was a maid outfit → for that image, change it to 'keep the maid outfit and apron too'"]];
+C.forEach(function(c,i){var b=document.createElement("button");b.textContent=c[0]+" "+c[1]+"images";b.addEventListener("click",function(){$("cats").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});$("cout").innerHTML="<b>"+c[0]+" · "+c[1]+"images</b><br>"+c[2]+"<br><b>Fix here:</b> "+c[3]});$("cats").appendChild(b)});
+$("cats").querySelector("button").click();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-6_swap_person", "nodes": [{"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집", "en": "Image editing"}, "page": "7-6_swap_person", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "바탕 그림을 첫 참고 그림으로, 바꿀 인물 얼굴을 둘째로. 출력 크기는 바탕에 맞춤.", "en": "The base image is the first reference image, and the face to swap is the second. Output size matches the base."}}, {"id": "lab:concept/carry-over", "type": "Concept", "label": {"ko": "바탕에서 따라오는 것", "en": "Carry-over from base"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자세·구도는 확실히 따라오고 글자·학교 배경·올려다보는 구도도 따라온다.", "en": "Pose and composition carry over reliably; text, school background, and the bottom-up camera angle also carry over."}}, {"id": "lab:limitation/conflicting-instructions", "type": "Limitation", "label": {"ko": "한 문단의 서로 다른 지시", "en": "Conflicting instructions"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'같은 배경'과 '배경을 깨끗하게'를 함께 넣자 배경이 사라짐. 모델은 앞 문장을 더 따르기도 함.", "en": "Including 'same background' along with 'clean the background' made the background disappear. The model also tends to follow earlier sentences more."}}, {"id": "lab:metric/pass-rate", "type": "Metric", "label": {"ko": "1회 합격률", "en": "First-pass rate"}, "page": "7-6_swap_person", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "222장 중 214장(96.4%), 두 번째 후보로 해결 4장.", "en": "214 of 222 (96.4%), with 4 resolved by the second candidate."}}, {"id": "lab:method/prompt-fix", "type": "Method", "label": {"ko": "틀리면 프롬프트를 본다", "en": "Fix the prompt"}, "page": "7-6_swap_person", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "참고 그림에 보이는 것, 문단 안 지시 충돌, 규칙을 뿌린 범위를 고쳐 3회 만에 합격.", "en": "Passed in 3 tries by fixing what the reference image showed, conflicting instructions within a paragraph, and the scope where the rule was applied."}}, {"id": "lab:claim/mood-not-base", "type": "Claim", "label": {"ko": "남의 그림 대신 분위기만", "en": "Mood instead of base"}, "page": "7-6_swap_person", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "이후 받은 그림을 바탕으로 쓰지 않고 장면·빛·계절·손짓만 살려 새로 그림(7-7).", "en": "Going forward, we don't use received images as the base; we draw fresh, keeping only the scene, light, season, and gesture (7-7)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "en": "Image generation topic bundle"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "en": "GPU hardware topic bundle"}}], "edges": [{"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/pass-rate", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/prompt-fix", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:claim/mood-not-base", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:hasLimitation", "o": "lab:concept/carry-over", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:measuredBy", "o": "lab:metric/pass-rate", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:addressedBy", "o": "lab:method/prompt-fix", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:addressedBy", "o": "lab:claim/mood-not-base", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-6 Swap the person in the received image — clothes, pose, background unchanged | Generative AI Series 03", "number": "7-6", "series": "Generative AI series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/image-edit", "lab:metric/pass-rate"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-6 Swap the person in the received image — clothes, pose, background unchanged | Generative AI Series 03, v1.0.", "title_ko": "7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03, v1.0.", "language": ["en"], "translationOf": "7-6_swap_person.html"}</script>
+<script src="kg/kgx.en.js"></script>
+</body>
+</html>

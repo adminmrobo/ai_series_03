@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-4_one_step_gpu.html", "en": "7-4_one_step_gpu.en.html", "zh": "7-4_one_step_gpu.zh.html", "ja": "7-4_one_step_gpu.ja.html", "uz": "7-4_one_step_gpu.uz.html", "ru": "7-4_one_step_gpu.ru.html", "vi": "7-4_one_step_gpu.vi.html"}, "cur": "uz", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-4 Bir bosqich davomida GPU ichida — bir bosqich nega 1 soniya oladi | Generativ AI seriyasi 03</title>
+<meta name="description" content="Bir bosqich nega taxminan 1 soniya oladi. Rasm modelini bir marta oʻqish 0.015 soniya, bir bosqich 1.03 soniya. RTX 5060 Ti 16GB quvvat, harorat va chastota oʻlchovlari bilan aybdorni (hisoblash yoki xotira) aniqlaymiz.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-4 Bir bosqich davomida GPU ichida — bir bosqich nega 1 soniya oladi | Generativ AI seriyasi 03">
+<meta property="og:description" content="Oʻqish 0.015 soniya, hisoblash 1.03 soniya. Aybdor hisoblash, chegara quvvat 180W.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-4_one_step_gpu.html"><link rel="alternate" hreflang="en" href="7-4_one_step_gpu.en.html"><link rel="alternate" hreflang="zh-CN" href="7-4_one_step_gpu.zh.html"><link rel="alternate" hreflang="ja" href="7-4_one_step_gpu.ja.html"><link rel="alternate" hreflang="uz" href="7-4_one_step_gpu.uz.html"><link rel="alternate" hreflang="ru" href="7-4_one_step_gpu.ru.html"><link rel="alternate" hreflang="vi" href="7-4_one_step_gpu.vi.html"><link rel="alternate" hreflang="x-default" href="7-4_one_step_gpu.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Seriya bosh sahifasi · missiyalar 7-1~7-7</a><span>MISSIYA 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 Shovqindan rasmgacha</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="Ochiq grafik karta ustida 6×6, 36 ta blok yashil porlaydi, meva pashshasi tadqiqotchisi bÃ¼yÃ¼tkich bilan qaraydi. AbaBot harorat oʻlchagichini koʻtarib, asbob strelkasiga qaraydi."></figure>
+  <div class="mtag"><b>MISSIYA 7-4</b><span>Generativ AI seriyasi 03 · bir rasmning GPU orqali oʻtish 1 daqiqasi</span></div>
+  <h1>Bir bosqich davomida GPU ichida<small>bir bosqich nega 1 soniya oladi?</small></h1>
+  <p class="lede">7-3 da shovqinni bir marta olib tashlash taxminan 1 soniya oldi. Shu 1 soniyada RTX 5060 Ti 16GB nima qiladi? Modelni <b>oʻqish</b> va <b>hisoblash</b> vaqtini alohida oʻlchab, quvvat, harorat va chastota yozuvlari bilan aybdorni aniqlaymiz.</p>
+  <p class="byline">Matn · Ahn Sangsun (M-Robo kompaniyasi rahbari) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+  <div class="pbox three"><ol>
+    <li><b>Nimani:</b> ① bir bosqichda modelni oʻqish vaqti ② hisoblash vaqti ③ quvvat chegarasi va chastota ④ ertalab nega sekinlashgani.</li>
+    <li><b>Nega muhim:</b> aybdor hisoblash boʻlsa, tezroq karta yoki kichikroq rasm yechim; xotira boʻlsa, xotirani tejaydigan sozlama yechim. Davolash turlicha.</li>
+    <li><b>Ishda:</b> mahalliy server sotib olganda "xotira oʻtkazuvchanligi" va "hisoblash quvvati" dan qaysi biriga qarash kerakligini tanlashning asosi boʻladi.</li></ol>
+    <p class="ok">Faqat boʻlish va foiz ishlatiladi.</p>
+    <details><summary>Noma'lum soʻzlar izohi</summary><dl>
+      <dt>SM</dt><dd>GPU ichidagi hisoblash guruhi. Bu kartada 36 ta bor.</dd>
+      <dt>Xotira oʻtkazuvchanligi</dt><dd>Grafik xotiradan 1 soniyada oʻqib olish mumkin boʻlgan hajm. Bu karta uchun 448GB/s.</dd>
+      <dt>Chastota</dt><dd>Hisoblash guruhi 1 soniyada necha marta taktlaydi (MHz). Qanchalik yuqori boʻlsa, shuncha tez.</dd>
+      <dt>Quvvat chegarasi</dt><dd>Karta ishlatishi mumkin boʻlgan eng yuqori quvvat. Bu karta uchun 180W.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Voqea</span> AbaBot ishonchi: "Aybdor xotira!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>AI xotiraga bogʻliq deyishadi! 448GB/s kam koʻrinadi. Bir bosqich 1 soniya — hammasi modelni oʻqish vaqti boʻlsa kerak!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Hisobladingmi? Model hajmi jurnalda bor. Bir boʻlish yetadi.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Doktor"><div><i>Doktor</i>Unda avval oʻqishni oʻlchaymiz. Bugun aybdorni faqat raqamlar bilan aniqlaymiz.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Matn → raqam</span><em>→</em><span>7-2 Kichik chizish</span><em>→</em><span>7-3 Shovqinni olib tashlash</span><em>→</em><span class="on">7-4 GPU bir bosqich</span><em>→</em><span>7-5 16GB ga sigʻdirish</span><em>→</em><span>7-6 Personajni almashtirish</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bosqich 1</span> Oʻqish 0.015 soniya<span class="tag">oʻlchov: model 6,920MB</span></h2>
+  <p><b>Vaziyat.</b> Doktor soʻraydi: "Har bosqichda rasm modelini butunlay bir marta oʻqisak, bu oʻqish necha soniya oladi?"</p>
+  <div class="pair">
+    <div class="why"><h4>Nega avval oʻqishni oʻlchaymiz</h4>
+      <p><b>Muammo:</b> bir bosqich rasm modelini toʻliq bir marta oʻtkazadi. Modelning barcha raqamlarini xotiradan olib kelish kerak.</p>
+      <p><b>Yechim:</b> olib kelish vaqti = model hajmi ÷ xotira oʻtkazuvchanligi. Bu qiymat 1 soniyaga yaqin boʻlsa, aybdor xotira.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Ertak:</b> MB ni GB/s ga qanday boʻlamiz?</div></div>
+      <p><b>Maktab matematikasida</b> masofa ÷ tezlik = vaqt. Faqat birliklarni tenglashtiramiz.</p>
+      <div class="calc"><b>Raqamlar bilan koʻrib chiqamiz</b> (jurnal va karta spetsifikatsiyasi)<br>
+        6,920MB = 6.92GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154 soniya</b><br>
+        Bir bosqich oʻlchangan 1.03 soniyadan ulushi: 0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Ertak:</b> 1 soniyaning faqat 0.015 soniyasi oʻqish. Qolgan 98% dan koʻprogʻi boshqa ish.</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">Tajriba 1 · bir bosqich 1.03 soniyasini boʻlib koʻramiz</div>
+    <div class="bigbar"><span>Modelni oʻqish</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015 soniya</span></div>
+    <div class="bigbar"><span>Qolgani</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015 soniya</span></div>
+    <p class="note">Model grafik xotiraga toʻliq sigʻganda taxminiy qiymat. Xotira toʻlib tizim xotirasidan olinsa, gap boshqacha boʻladi (4-bosqich, 7-5).</p></div>
+  <div class="sol"><p><b>Izoh.</b> Aybdor xotira boʻlsa, bir bosqich 0.015 soniya atrofida boʻlishi kerak. Haqiqatda bu taxminan 70 marta koʻp, demak 1 soniyaning katta qismi <b>hisoblash</b>.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bosqich 2</span> Bir marta oʻqib minglab marta ishlatish<span class="tag">usul: har rasm boʻlagi uchun bir xil hisoblash</span></h2>
+  <p><b>Vaziyat.</b> Haruganing rassomi soʻraydi: "Oʻqish shunchalik tez boʻlsa, hisoblash nega shuncha uzoq davom etadi?"</p>
+  <div class="pair">
+    <div class="why"><h4>Nega hisoblash koʻp</h4>
+      <p><b>Muammo:</b> rasm modeli ishchi raqamlarni (7-2) kichik boʻlaklarga boʻlib ishlaydi. 832×1216 rasmda 104×152 ishchi joy 2×2 ga boʻlinadi, bu taxminan 3,952 ta rasm boʻlagi (taxminiy).</p>
+      <p><b>Yechim va sabab:</b> modelning bitta raqamini oʻqiganda uni <b>barcha rasm boʻlaklariga</b> ishlatamiz. Bir marta oʻqib taxminan 4,000 marta koʻpaytirish va qoʻshish. Shuning uchun hisoblash oʻqishdan ancha koʻp.</p>
+      <p><b>Oddiy qilib aytganda:</b> retseptni oʻqish tez, lekin oʻsha retsept bilan 4,000 kishilik taom tayyorlash uzoq.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Ertak:</b> rasmni kattalashtirsak hisoblash qanchaga oshadi?</div></div>
+      <div class="calc"><b>Raqamlar bilan koʻrib chiqamiz</b><br>
+        832×1216 → boʻlaklar (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952 ta</b><br>
+        Eni va boʻyini 2 marta (1664×2432) → 104 × 152 = <b>15,808 ta</b> (4 marta)<br>
+        Oʻqiladigan model hajmi oʻsha, hisoblash kamida 4 marta.</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Ertak:</b> demak 7-2 da kichik chizib, keyin kattalashtirgan ekanmiz.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">Tajriba 2 · rasm oʻlchamini oʻzgartirsak (taxminiy model)</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="Uzun tomon pikseli"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">2:3 nisbatli rasm nazarda tutilgan. Hisoblash vaqti 1.0 soniya oʻlchovi (832×1216) ni boʻlaklar nisbatiga koʻpaytirgan oddiy taxmin. Haqiqatda boʻlaklar bir-birini koʻradigan hisoblash (attention) bor, shuning uchun kattalashganda bu taxmindan ham koʻp oʻsadi.</p></div>
+  <div class="limit"><b>Bu bosqichning chegarasi:</b> 2×2 rasm boʻlaklari va model tuzilishi Qwen-Image oilasining odatiy usuli deb faraz qilindi. Aniq hisob-kitob model tuzilishiga bogʻliq.</div>
+  <div class="quiz" data-ans="1"><b>Tekshiruv 1.</b> Eni va boʻyini 2 marta kattalashtirsak, bir bosqichdagi "modelni oʻqish" vaqti qanday boʻladi?
+    <div class="opts"><button>4 marta oshadi</button><button>Deyarli oʻsha holda (model hajmi bir xil boʻlgani uchun)</button><button>Yarmiga tushadi</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bosqich 3</span> 180W quvvat chegarasida ishlaydi<span class="tag">oʻlchov: nvidia-smi</span></h2>
+  <p><b>Vaziyat.</b> AbaBot harorat oʻlchagichini koʻtaradi: "Hisoblash aybdor boʻlsa, GPU toʻxtamasdan ishlayapti-da?" Rasm chizilayotganda har soniyada yozilgan qiymatlar.</p>
+  <div class="lab" id="lab3"><div class="lt">Tajriba 3 · 22 daqiqada 22 sahna chizilganda (oʻlchangan 1,148 soniya, band boʻlish 95% dan yuqori)</div>
+    <table class="tbl"><tr><th>Koʻrsatkich</th><th>Oʻrtacha qiymat</th><th>Diapazon · ulush</th></tr>
+      <tr><td>Quvvat</td><td>178W</td><td>170W dan yuqori 79% vaqt</td></tr>
+      <tr><td>SM chastotasi</td><td>2,737MHz</td><td>Pastki 10% 2,700MHz</td></tr>
+      <tr><td>Harorat</td><td>79°C</td><td>Eng yuqori 81°C</td></tr>
+      <tr><td>Birinchi 1.5 daqiqa → oxirgi 2 daqiqa</td><td colspan="2">Harorat 77.4 → 78.7°C, chastota 2,741 → 2,737MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="Bitta rasm chizilgan 43 soniyada quvvat va chastota"></svg>
+    <p class="note">Pastdagi grafik 01:34 da har 2 soniyada oʻlchangan 22 marta (bir rasm hajmi). Toʻq sariq = quvvat (W), koʻk = chastota (MHz).</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Chegara 180W, 178W esa... deyarli toʻliq ishlatilyapti.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Shuning uchun chastota eng yuqori 2,850MHz ga yetmay 2,700 atrofida turibdi. Quvvat tugagach tezroq ura olmaydi.</div></div>
+  </div>
+  <div class="sol"><p><b>Izoh.</b> Band paytda GPU toʻxtamaydi (band boʻlish 95% dan yuqori), quvvat chegarasiga yopishadi (178W) va chastotani biroz pasaytirib ishlaydi. Aybdor hisoblash va hisoblash tezligi tepasi <b>180W quvvat</b>. 22 daqiqa davomida bir rasmga 30.4 soniya atrofida doim bir xil vaqt ketdi, shuning uchun bu kunning tushida issiqdan sekinlashish yoʻq edi.</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bosqich 4</span> Ertalab nega sekinlashdi<span class="tag">oʻlchov: 1.07 → 1.28 soniya</span></h2>
+  <p><b>Vaziyat.</b> Birinchi sozlashdan keyingi uchta rasmda bir bosqich 1.07 → 1.13 → 1.28 soniyaga koʻpaydi. Doktor soʻraydi: "Chastota pasaygani sababmi?"</p>
+  <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Ertak:</b> chastotaning pasayishi buni tushuntiradimi? Nisbat bilan koʻrsating.</div></div>
+    <div class="calc"><b>Raqamlar bilan koʻrib chiqamiz</b> (oʻlchov)<br>
+      Sekinlashish nisbati: 1.28 ÷ 1.07 ≈ <b>1.20</b> (20% sekin)<br>
+      Chastota pasayishi: 2,850 → 2,685MHz, 2,685 ÷ 2,850 ≈ 0.94 (6% pasayish) → sekinlashish eng koʻpi 1 ÷ 0.94 ≈ 1.06<br>
+      Tushuntirilmagan qism: 1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Ertak:</b> chastota bilan faqat 6% tushuntiriladi. Qolgan 13% boshqa aybdor.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI xulosa burchagi</b> AbaBot yana baland ovozda: "Demak aybdor xotira ekan!" deydi. Tekshirish kerak: ① oʻsha payt VRAM 16GB ga yaqin, taxminan 15.4GB edi (fakt) ② koʻp blok almashtirilsa sekinlashishi mumkin (ehtimol) ③ bir xil sozlamadagi keyingi yozuv 1.03 soniyaga qaytdi (fakt). Hozirgi maʼlumotlarga koʻra faqat "xotiradan koʻchirish qolgan 13% ning kuchli nomzodi" deyish mumkin. Xotira toʻlib aybdor boʻlgan misol 7-7 dagi 9 rasm tajribasi (bir rasm 157.6 soniya), 7-5 da batafsil koʻriladi.</div>
+  <div class="sol"><p><b>Izoh.</b> Model xotiraga toʻliq sigʻsa, aybdor hisoblash (va quvvat chegarasi). Xotira toʻlib tizim xotirasidan olina boshlasa, oʻsha paytdan koʻchirish yoʻli (PCIe 5.0 x8, taxminan 32GB/s) yangi toʻsiq boʻladi. 6.92GB ni har bosqichda shu yoʻldan koʻchirsak, 6.92 ÷ 32 ≈ 0.22 soniya qoʻshiladi (taxminiy).</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Bellashuv</span> Aybdor xotiramiki yoki hisoblashmi?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "xotira"</h4><p>448GB/s kam. Va ertalab VRAM toʻlganda sekinlashgan edi-ku!</p></div>
+    <div class="side"><h4>Meva pashshasi tadqiqotchisi · "hisoblash"</h4><p>Oʻqish 0.015 soniya, bir bosqich 1.03 soniya. Quvvat 180W chegarasiga yopishgan edi. Hammasini hisoblash yeyapti.</p></div>
+  </div>
+  <div class="verdictbox"><b>Doktorning hukmi</b> Odatda meva pashshasi tadqiqotchisi haq. Model xotiraga toʻliq sigʻsa, bir bosqichning 98% dan koʻprogʻi hisoblash, tepa chegara quvvat 180W. Lekin xotira toʻlib ketgan lahzada AbaBot gapi toʻgʻri chiqadi. Shuning uchun davo ikki xil: tez boʻlishi uchun rasmni kichik (7-2) va bosqichlarni kam (7-3); sekinlashmasligi uchun xotirani toʻldirmaslik (7-5).</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Xulosa</span></h2>
+  <table class="sum">
+    <tr><th>Bosqich</th><th>Nimani bildik</th><th>Raqam</th></tr>
+    <tr><td>1 Oʻqish</td><td>Modelni bir marta oʻqish bir bosqichning 1.5% i</td><td>6.92GB ÷ 448GB/s ≈ 0.015 soniya</td></tr>
+    <tr><td>2 Hisoblash</td><td>Bir marta oʻqilgan raqam minglab rasm boʻlaklariga ishlatiladi</td><td>832×1216 → 3,952 boʻlak</td></tr>
+    <tr><td>3 Quvvat</td><td>Quvvat chegarasiga yopishib, chastotani pasaytirib ishlaydi</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 Sekinlashish</td><td>Chastota bilan 6% tushuntiriladi, qolgan 13% xotira nomzodi</td><td>1.07 → 1.28 soniya</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Boshqaruv panelidagi uch kishi</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Bitta yuzimni chizish uchun grafik karta 178W sarflayotgan ekan, rahmat.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Siya"><p><b>Sia</b><br>Demak rasmimni kichik chizsak, elektr ham kam ketadi-da?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>16GB toʻlsa nima boʻlishini qiziqib qoldim!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doktor"><div><i>Doktor</i>Moa keyingi qismga savol berdi. 24.9GB model toʻplamini 16GB kartada qanday ishlatilishini 7-5 da koʻramiz.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Sahna ortida X1 1 soniyalik 2,030 yozuvni tartibga soladi, X2 0.0154 ni qayta hisoblaydi, X3 karta yonidagi termometrni artadi.</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">Missiyalar roʻyxati</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 16GB ga sigʻmasa ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Bilimlar indeksi — bu sahifadan izlab topish</h2><p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, koʻrsatkichlar va cheklovlar bir joyda.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2><p class="kgx-sub">Bilimlar indeksini manbasi bilan fayl sifatida yuklab oling.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">tanishtiruv sayti</a>) · (x)M-Robo · CC BY-NC 4.0 · oʻlchov: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-17 (<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">asl yozuv</a>) · personaj rasmlari: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">meva pashshasi laboratoriyasi ifodalar kutubxonasi</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=[[80.0,175.77,15392.0,100.0,2745.0],[80.0,175.94,10960.0,100.0,2745.0],[59.0,49.25,10224.0,4.0,2850.0],[74.0,127.82,12304.0,100.0,2730.0],[75.0,179.85,15088.0,100.0,2692.0],[78.0,179.07,15540.0,100.0,2692.0],[76.0,141.04,14676.0,100.0,2722.0],[79.0,178.5,15159.0,100.0,2700.0],[78.0,179.92,14231.0,100.0,2685.0],[63.0,135.11,15573.0,97.0,2820.0],[70.0,113.28,15381.0,94.0,2775.0],[77.0,116.88,15781.0,100.0,2760.0],[67.0,145.88,15493.0,100.0,2797.0],[77.0,147.77,15487.0,100.0,2812.0],[76.0,159.92,15479.0,99.0,2752.0],[79.0,164.48,15502.0,100.0,2752.0],[78.0,174.15,15501.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[80.0,174.83,15470.0,100.0,2752.0],[80.0,174.74,15467.0,100.0,2745.0],[79.0,173.95,15467.0,100.0,2745.0]];
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["Modelni oʻqish",read,"#2f6fd6"],["Hisoblash (taxminiy)",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'s</span></div>'}).join("");
+  $("o2").innerHTML="Rasm boʻlagi taxminan <b>"+t.toLocaleString()+"</b> ta (832×1216 ning "+(t/base).toFixed(2)+"marta) · oʻqish ulushi "+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">Quvvat chegarasi 180W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">01:34:06 dan har 2 soniyada 22 marta</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"To‘g‘ri.":"Yana ko‘rib chiqamizmi? To‘g‘ri javob — '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-4_one_step_gpu", "nodes": [{"id": "lab:metric/read-time", "type": "Metric", "label": {"ko": "모델 읽기 시간", "en": "Weight read time", "uz": "Modelni oʻqish vaqti"}, "page": "7-4_one_step_gpu", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6.92GB ÷ 448GB/s ≈ 0.015초, 한 단계 1.03초의 1.5%.", "uz": "6.92GB ÷ 448GB/s ≈ 0.015 soniya, bir bosqich 1.03 soniyaning 1.5%."}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 범인(계산 한계)", "en": "Compute-bound", "uz": "Aybdor hisoblash (hisoblash chegarasi)"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 번 읽은 숫자를 그림 조각 약 3,952개에 모두 쓰므로 계산이 압도적.", "uz": "Bir marta oʻqilgan raqam taxminan 3,952 rasm boʻlagiga ishlatiladi, shuning uchun hisoblash ustun."}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches", "uz": "Rasm boʻlagi"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.", "uz": "Ishchi joyni 2×2 qilib birlashtirilgan birlik (taxminiy). 832×1216 → 3,952, eni va boʻyi 2 marta boʻlsa 4 marta."}}, {"id": "lab:concept/power-limit", "type": "Concept", "label": {"ko": "전력 상한", "en": "Power limit", "uz": "Quvvat chegarasi"}, "page": "7-4_one_step_gpu", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "180W. 바쁠 때 178W, 클럭 2,737MHz로 상한에 붙어 달림.", "uz": "180W. Band paytda 178W, chastota 2,737MHz, chegaraga yopishib ishlaydi."}}, {"id": "lab:finding/slowdown", "type": "Claim", "label": {"ko": "아침의 느려짐", "en": "Morning slowdown", "uz": "Ertalabki sekinlashish"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "1.07→1.28초(20%) 중 클럭 감소로 6%만 설명, 남은 13%는 메모리 옮겨 싣기가 후보.", "uz": "1.07→1.28 soniya (20%) ning chastota pasayishi bilan 6% tushuntiriladi, qolgan 13% xotiradan koʻchirish nomzodi."}}, {"id": "lab:concept/pcie", "type": "Concept", "label": {"ko": "PCIe 통로", "en": "PCIe link", "uz": "PCIe yoʻli"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "메모리가 넘치면 PCIe 5.0 x8(약 32GB/s)이 새 병목. 6.92GB면 단계당 약 0.22초 추가(어림).", "uz": "Xotira toʻlsa PCIe 5.0 x8 (taxminan 32GB/s) yangi toʻsiq. 6.92GB da bosqichga taxminan 0.22 soniya qoʻshiladi (taxminiy)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "uz": "Tasvir yaratish"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "uz": "Tasvir yaratish mavzulari to‘plami"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "uz": "GPU apparati"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "uz": "GPU apparati mavzulari to‘plami"}}], "edges": [{"s": "lab:metric/read-time", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/power-limit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/pcie", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/read-time", "p": "lab:supports", "o": "lab:concept/compute-bound", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:hasLimitation", "o": "lab:concept/power-limit", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:relatedTo", "o": "lab:concept/pcie", "anchor": "#s4", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-roofline","type":"article-journal","title":"Roofline: An Insightful Visual Performance Model for Multicore Architectures","author":[{"family":"Williams","given":"S."},{"family":"Waterman","given":"A."},{"family":"Patterson","given":"D."}],"issued":{"date-parts":[[2009]]},"container-title":"Communications of the ACM 52(4)","URL":"https://doi.org/10.1145/1498765.1498785","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-4 Bir bosqich davomida GPU ichida — bir bosqich nega 1 soniya oladi | Generativ AI seriyasi 03", "number": "7-4", "series": "Generativ AI seriyasi 03 — Bitta rasm GPU orqali o‘tadigan bir daqiqa", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/compute-bound", "lab:concept/power-limit"], "basedOn": ["ref-roofline"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-4 Bir bosqich davomida GPU ichida — bir bosqich nega 1 soniya oladi | Generativ AI seriyasi 03, v1.0.", "title_ko": "7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03, v1.0.", "language": ["uz"], "translationOf": "7-4_one_step_gpu.html"}</script>
+<script src="kg/kgx.uz.js"></script>
+</body>
+</html>

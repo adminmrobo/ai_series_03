@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_small_then_large.html", "en": "7-2_small_then_large.en.html", "zh": "7-2_small_then_large.zh.html", "ja": "7-2_small_then_large.ja.html", "uz": "7-2_small_then_large.uz.html", "ru": "7-2_small_then_large.ru.html", "vi": "7-2_small_then_large.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 Vẽ nhỏ rồi phóng to sau — Vì sao không vẽ thẳng ảnh 1024×1024? | Loạt AI tạo sinh 03</title>
+<meta name="description" content="Mô hình tạo ảnh không vẽ thẳng ảnh 1024×1024. Thay vì 3.145.728 con số, nó tính với 262.144 con số làm việc, rồi cuối cùng VAE đưa về ảnh. Ta theo dõi bằng ảnh toàn thân Haru tạo trên máy cục bộ.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 Vẽ nhỏ rồi phóng to sau — Vì sao không vẽ thẳng ảnh 1024×1024? | Loạt AI tạo sinh 03">
+<meta property="og:description" content="Vẽ nhỏ hơn 12 lần, cuối cùng đưa về. Số làm việc và VAE trên ảnh chạy cục bộ.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-2_small_then_large.html"><link rel="alternate" hreflang="en" href="7-2_small_then_large.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_small_then_large.zh.html"><link rel="alternate" hreflang="ja" href="7-2_small_then_large.ja.html"><link rel="alternate" hreflang="uz" href="7-2_small_then_large.uz.html"><link rel="alternate" hreflang="ru" href="7-2_small_then_large.ru.html"><link rel="alternate" hreflang="vi" href="7-2_small_then_large.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_small_then_large.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Trang đầu loạt · Nhiệm vụ 7-1~7-6</a><span>NHIỆM VỤ 7-2 Nén · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 Chữ thành số</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="Tiến sĩ chỉ vào một khung ảnh nhỏ bị phủ nhiễu, qua đường chấm mũi tên là khung lớn có phong cảnh lâu đài rõ nét. AbaBot đỡ khung lớn."></figure>
+  <div class="mtag"><b>NHIỆM VỤ 7-2</b><span>Loạt AI tạo sinh 03 · Một phút để một bức tranh đi qua GPU</span></div>
+  <h1>Vẽ nhỏ rồi phóng to sau<small>Vì sao không vẽ thẳng ảnh 1024×1024?</small></h1>
+  <p class="lede">Trong 25 lần lặp, mô hình tạo ảnh không xử lý 3.145.728 con số của ảnh. Nó vẽ với <b>số làm việc ít hơn 12 lần</b>, rồi cuối cùng đưa về ảnh một lần. Ta xem quá trình đó qua ảnh toàn thân Haru tạo trên máy chủ cục bộ.</p>
+  <p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Dành cho người mới — bài này trong 3 dòng</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nội dung:</b> ① Đếm xem ảnh có bao nhiêu con số ② Xem vì sao thu về số làm việc ③ VAE, mạng nơ-ron đưa số về ảnh ④ Vì sao chi tiết nhỏ yếu đi ⑤ Phóng to sau khi vẽ xong.</li>
+      <li><b>Vì sao quan trọng:</b> Tăng độ phân giải gấp đôi thì số phải xử lý tăng gấp bốn. Biết thời gian và bộ nhớ tăng ở đâu giúp bạn chọn đúng thiết lập.</li>
+      <li><b>Trong công việc:</b> Khi thấy kết quả "mặt bị nhòe", "chữ nhỏ bị vỡ", bạn quyết định vẽ lại, vẽ lớn hơn, hay phóng to rồi vẽ lại.</li>
+    </ol>
+    <p class="ok">Không cần biết code hay công thức. Chỉ dùng nhân và chia.</p>
+    <details><summary>Giải thích viết tắt tiếng Anh (nhấn để mở)</summary>
+      <dl>
+        <dt>điểm</dt><dd>Một chấm nhỏ tạo nên bức ảnh. Màu được ghi bằng ba con số đỏ, xanh lục, xanh lam.</dd>
+        <dt>RGB</dt><dd>Đỏ (R), xanh lục (G), xanh lam (B). Mỗi số từ 0 đến 255.</dd>
+        <dt>VAE</dt><dd>Mạng nơ-ron thu ảnh về số làm việc (bộ mã hóa) rồi đưa lại thành ảnh (bộ giải mã). Trên máy chủ này dung lượng 644MB.</dd>
+        <dt>Phóng to (upscale)</dt><dd>Phóng to ảnh đã vẽ xong. Ở đây dùng mô hình 4x-AnimeSharp.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Sự kiện</span> Đề nghị của AbaBot: "Vẽ lớn ngay từ đầu nhé!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Thầy Tác họa</i>Bài giảng sẽ chiếu ảnh lên màn hình lớn. Ảnh toàn thân Haru có khuôn mặt nhỏ nên đôi mắt trông hơi nhòe.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>Đơn giản! Vẽ 2048 thay vì 1024 là lớn gấp đôi, rõ gấp đôi, thời gian cũng gấp đôi là xong!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Trước hết đếm xem có đúng là gấp đôi không. Và mô hình thực sự xử lý không phải con số ảnh mà là số làm việc.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Được. Ta bắt đầu bằng việc đếm số con số của ảnh. Phép tính chỉ là nhân.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Chữ → số</span><em>→</em><span class="on">7-2 Vẽ nhỏ</span><em>→</em><span>7-3 Khử nhiễu</span><em>→</em><span>7-4 Một bước GPU</span><em>→</em><span>7-5 Vừa 16GB</span><em>→</em><span>7-6 Đổi nhân vật</span></div>
+  <p class="sub">Ở 7-1, câu lệnh đã thành số. Lần này là số của bức ảnh. Bộ số làm việc này sẽ bắt đầu từ nhiễu và được tinh chỉnh 25 lần ở bài sau.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bước 1</span> Ảnh là số<span class="tag">Đời thường: điểm ảnh và RGB</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ hỏi: "Một ảnh 1024×1024 có bao nhiêu con số?" Mỗi điểm (pixel) có ba số đỏ, xanh lục, xanh lam. Vậy 1024 × 1024 × 3 = <b>3.145.728</b>.</p>
+  <div class="lab" id="lab1">
+    <div class="lt">Thí nghiệm 1 · Nhìn gần một điểm của ảnh Haru</div>
+    <p class="note">Ảnh dưới đây là ảnh toàn thân Haru do mô hình Qwen chạy cục bộ trên máy chủ phòng thí nghiệm tạo ra (tạo ở 832×1216 rồi thu nhỏ để đăng). Nhấn vào ảnh để xem cụm 8×8 điểm tại chỗ đó và các con số.</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="Ảnh toàn thân Haru tạo cục bộ"></canvas><figcaption>Chỗ bạn nhấn sẽ hiện ô vuông đỏ</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">Nhấn vào ảnh để thử.</p><p class="note">8×8 = 64 điểm × 3 số = <b>192</b> con số nằm trong ô vuông nhỏ này.</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 그림은 결국 숫자의 큰 표입니다. 1024×1024 그림이면 3,145,728개, 그림을 만드는 동안 이 숫자를 25번 고친다면 7천만 번이 넘는 숫자를 다뤄야 합니다(3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>Đời thường:</b> Vì sao ảnh điện thoại đo bằng MB? Chính vì những con số này. Ảnh 1024×1024 trước khi nén khoảng 3MB (mỗi con số 1 byte).</div><div><b>Khi vẽ ảnh cục bộ:</b> Số con số càng nhiều, bộ nhớ và thời gian càng tăng. Vì thế mô hình không sửa trực tiếp các con số của ảnh (bước 2).</div></div>
+  <div class="quiz" data-ans="1"><b>Kiểm tra 1.</b> Ảnh 512×512 có bao nhiêu con số?
+    <div class="opts"><button>262.144</button><button>786.432</button><button>3.145.728</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bước 2</span> Vẽ với số làm việc thu nhỏ<span class="tag">Cách làm: không gian tiềm ẩn</span></h2>
+  <p><b>Tình huống.</b> Mô hình vẽ xử lý số làm việc: 192 số của cụm 8×8 điểm được nén còn <b>16 số</b>. Với ảnh 1024×1024, mỗi ô 128×128 có 16 số.</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao dùng cách này</h4>
+      <p><b>Vấn đề:</b> Phải lặp phép tính khử nhiễu 25 lần. Nếu mỗi lần xử lý 3.145.728 con số của ảnh thì quá tốn thời gian và bộ nhớ.</p>
+      <p><b>Hạn chế cách cũ:</b> Các mô hình tạo ảnh đầu tiên xử lý trực tiếp số của ảnh, nên ảnh càng lớn càng khó chịu nổi.</p>
+      <p><b>Lời giải:</b> Nén ảnh thành một bộ số nhỏ chỉ ghi hình dạng, màu và chất liệu ở đâu, rồi vẽ trên đó. Chỗ đặt bộ số làm việc này gọi là <b>không gian tiềm ẩn</b>.</p>
+      <p><b>Bằng số:</b> 192 → 16, xử lý <b>ít hơn 12 lần</b>.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> 128 và 12 lần lấy ở đâu ra vậy?</div></div>
+      <p><b>Theo toán học ở trường</b> là chia và tỉ lệ.</p>
+      <div class="calc"><b>Thử tính một lần</b><br>
+        Chiều rộng, cao: 1024 ÷ 8 = <b>128</b> → ô làm việc 128 × 128<br>
+        Số làm việc: 128 × 128 × 16 = <b>262.144</b><br>
+        Tỉ lệ: 3.145.728 ÷ 262.144 = <b>12</b> (xét theo một cụm: 192 ÷ 16 = 12)</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Cùng một bức ảnh nhưng vẽ với số ít hơn 12 lần!</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Nhưng vẽ 2048 thì số chỉ gấp đôi thôi mà?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Hãy kéo thanh và tự đếm xem.</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">Thí nghiệm 2 · Đổi độ phân giải thì số tăng mấy lần?</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="Độ phân giải"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">Độ dài thanh lấy số ảnh 2048×2048 (12.582.912 con số) làm mốc. Số làm việc tính 16 số cho mỗi cụm 8×8.</p>
+  </div>
+  <div class="ai"><b class="h">Góc phán đoán AI</b> AbaBot (vai AI) trả lời "1024 → 2048 là gấp đôi". <b>Cần kiểm tra:</b> ① Chỉ chiều rộng tăng hay cả chiều rộng và chiều cao tăng ② Số con số tăng mấy lần. Vì cả rộng và cao đều gấp đôi, số con số tăng 2 × 2 = <b>4 lần</b>. Các phép tính so sánh giữa các mảnh còn tăng nhanh hơn thế. Thời gian thực tế sẽ đo trên máy chủ ở 7-4 và 7-5.</div>
+  <div class="limit"><b>Giới hạn của bước này</b> Nén cụm 8×8 còn 16 số thì các chi tiết rất nhỏ (một sợi lông mi, chữ nhỏ) khó giữ được. Mất mát này là chủ đề của bước 4.</div>
+  <div class="quiz" data-ans="2"><b>Kiểm tra 2.</b> Ảnh 2048×2048 có số làm việc gấp mấy lần ảnh 1024×1024?
+    <div class="opts"><button>2 lần</button><button>3 lần</button><button>4 lần</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bước 3</span> Đưa lại thành ảnh ở cuối<span class="tag">Cách làm: VAE</span></h2>
+  <p><b>Tình huống.</b> Số làm việc đã tinh chỉnh 25 lần vẫn chưa phải là ảnh. Cuối cùng, phần mạng sau của VAE (bộ giải mã) đưa 128×128×16 thành ảnh 1024×1024×3. Trên bảng đồng hồ đó là bước "đưa số về ảnh".</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Chỉ thu nhỏ rồi phóng to thì chỉ bị mờ. VAE là mạng nơ-ron đã học trước, ghi "ở đây có một đường nét thế này" vào 16 số rồi dựng lại.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>Về phần cứng, VAE nhẹ, chỉ 644MB. Mỗi ảnh chỉ làm một lần nên xong rất nhanh.</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">Thí nghiệm 3 · Thu nhỏ rồi phóng to đơn giản vs đưa về bằng VAE</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="Gốc"></canvas><figcaption><b>Gốc</b> Haru tạo cục bộ (phóng to 1/8 vùng)</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="Trung bình đơn giản"></canvas><figcaption><b>Thu nhỏ bằng trung bình 8×8 rồi phóng lại</b> mỗi cụm chỉ giữ 3 số</figcaption></figure>
+      <figure><canvas id="c3c" width="350" height="512" aria-label="Ảnh thu nhỏ bằng VAE rồi đưa về"></canvas><figcaption><b>Thu nhỏ bằng VAE rồi đưa về</b> mỗi cụm 16 số (đo thực tế trên máy chủ, 3,0 giây)</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">Nhìn phần mặt</button><button data-z="hand">Nhìn phần tay và túi</button><button data-z="shoe">Nhìn phần giày</button></div>
+    <p class="note">Ảnh giữa do trang này tự tính (tô bằng màu trung bình của điểm 8×8). Bên phải là kết quả thật: cùng ảnh Haru được VAE trên máy chủ phòng thí nghiệm (WanVAE) nén thành số làm việc rồi đưa lại. Vì máy chủ chỉnh chiều rộng 701 điểm thành 688 điểm (bội số của 16), hai bên bị cắt bớt một chút, trang này căn lại chỗ đã cắt để so sánh.</p>
+    <div class="bars" id="b3"></div>
+  </div>
+  <div class="sol"><p><b>Đo bằng số.</b> So từng điểm với ảnh gốc (số màu 0 đến 255) thì trung bình trung bình 8×8 lệch <b>9,81</b>, còn VAE nén rồi đưa về lệch <b>1,91</b>. Để so sánh công bằng, trung bình 4×4 (giảm 16 lần) lệch <b>7,06</b>. VAE giảm 12 lần mà sai số chỉ bằng khoảng một phần tư trung bình 4×4 (7,06 ÷ 1,91 ≈ 3,7).</p>
+  <p><b>Giải.</b> Nếu chỉ giữ trung bình, mỗi cụm thành một màu nên trông như bậc thang. VAE ghi 16 số cho cụm cùng kích thước, lưu thông tin như "đường nét đi theo hướng nào, phía nào sáng hơn". Nhờ vậy giảm 12 lần vẫn đưa về được ảnh.</p>
+  <p><b>Diễn giải.</b> Mô hình vẽ thực sự trên số làm việc, còn VAE là bước phiên dịch cuối cùng chuyển kết quả thành ảnh mà ta nhìn thấy.</p></div>
+  <div class="limit"><b>Giới hạn của bước này</b> VAE cũng không hoàn hảo. Trên máy chủ, chỗ thay đổi nhiều nhất là sợi tóc mảnh trên đầu và quanh dây giày. Những đường rất mảnh và chữ nhỏ không đủ chỗ trong 16 số nên sẽ hơi khác khi đưa về.</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bước 4</span> Chi tiết nhỏ thì ít chỗ<span class="tag">Thiết lập: kích thước mặt và ô làm việc</span></h2>
+  <p><b>Tình huống.</b> Quay lại lời thầy Tác họa nói ban đầu: "Mắt trong ảnh toàn thân trông hơi nhòe." Nhìn theo số thì sẽ thấy nguyên nhân.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Thầy Tác họa</i>Trong ảnh toàn thân 832×1216, mặt Haru cao khoảng 120 điểm (ước lượng khi xem ảnh). Mắt khoảng 25 điểm.</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="Haru"><div><i>Haru</i>Vậy trong số làm việc thì mắt tôi chiếm bao nhiêu ô?</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Thí nghiệm 4 · Kích thước chi tiết → số ô làm việc</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="Kích thước chi tiết (điểm)"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">Mắt 25 điểm</button><button data-p="120" class="on">Mặt 120 điểm</button><button data-p="300">Mặt trong ảnh nửa thân 300 điểm</button><button data-p="24">Một chữ nhỏ 24 điểm</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>Giải.</b> Mặt 120 điểm là 120 ÷ 8 = 15, tức khoảng 15 ô làm việc mỗi chiều. Mắt 25 điểm chỉ khoảng 3 ô, gần như không đủ chỗ cho hình dạng và phản quang của con ngươi.</p>
+    <p><b>Vì vậy đã làm thế này.</b> Khi tạo ảnh tham khảo cục bộ, ảnh nửa thân và mặt không cắt từ ảnh toàn thân. Thay vào đó, dùng một ảnh toàn thân làm đầu vào và yêu cầu "đổi bố cục, phóng to rồi vẽ lại". Vẽ mặt lớn thì mặt được phân bổ nhiều ô làm việc hơn (<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · ảnh tham khảo cục bộ</a>).</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="Tác giả tranh"><div><i>Thầy Tác họa</i>Chữ trong ảnh cục bộ cũng yếu vì cùng lý do. Một chữ 24 điểm chỉ có ô 3×3. Vì vậy câu lệnh cục bộ có quy tắc "bảng và màn hình không có chữ, chỉ hình lớn".</div></div></div>
+  <p class="calm">Đến đây có thể dừng một chút. Chỉ cần nhớ mối liên hệ "chi tiết nhỏ của ảnh = phần ít ô làm việc".</p>
+  <div class="quiz" data-ans="0"><b>Kiểm tra 3.</b> Khi mắt trong ảnh toàn thân bị nhòe, cách nào hiệu quả nhất?
+    <div class="opts"><button>Vẽ lại khuôn mặt thật lớn để tăng ô làm việc</button><button>Vẽ xong rồi chỉ phóng to toàn bộ ảnh gấp đôi</button><button>Ghi 'sharp eyes' trong câu lệnh mười lần</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Bước 5</span> Vẽ xong rồi phóng to<span class="tag">Thiết lập: 4x-AnimeSharp · 2 lần</span></h2>
+  <p><b>Tình huống.</b> Ảnh sẽ trình chiếu lớn thì làm thế nào? Khi chạy cục bộ, ta <b>vẽ xong rồi mới</b> phóng to bằng mô hình (4x-AnimeSharp) gấp 4, rồi thu lại còn một nửa để được gấp 2. 832×1216 → 1664×2432.</p>
+  <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Khác gì với việc vẽ thẳng 1664×2432 từ đầu?</div></div>
+    <div class="calc">Vẽ lớn từ đầu: 208 × 304 × 16 = <b>1.011.712</b> số làm việc, phải sửa 25 lần<br>
+      Vẽ nhỏ rồi phóng to: 104 × 152 × 16 = <b>252.928</b> số, sửa 25 lần, còn phóng to <b>một lần</b><br>
+      Tỉ lệ số làm việc: 1.011.712 ÷ 252.928 = <b>4 lần</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Vậy thay vì tăng số lần lặp lên 4, chỉ phóng to một lần ở cuối.</div></div>
+  </div>
+  <div class="sol"><p><b>Diễn giải.</b> Mô hình phóng to làm việc làm rõ các đường nét và màu đã có hơn là bịa thêm nội dung mới. Vì vậy mắt vẽ nhỏ từ đầu như bước 4 có thể thành "mắt to nhòe" khi phóng. Cách đã dùng thực tế: vẽ lại phần chi tiết quan trọng thật lớn, còn kích thước toàn ảnh thì để phóng to căn chỉnh.</p></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Ảnh tham khảo drawing_lab_16 được tạo với tắt phóng to (--upscale 0) để tiết kiệm thời gian. Thời gian phóng to chưa được đo thực tế.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Đối đầu</span> Vẽ 2048 ngay từ đầu, hay vẽ 1024 rồi phóng to</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Vẽ lớn ngay từ đầu"</h4><p>Vẽ lớn thì số làm việc nhiều hơn nên mắt cũng rõ hơn chứ. Không cần mẹo phóng to đâu!</p></div>
+    <div class="side"><h4>Nhà nghiên cứu Ruồi giấm · "Vẽ nhỏ rồi phóng to phần cần thiết"</h4><p>2048 có số làm việc gấp 4. Lặp 25 lần đều nặng hơn và 16GB cũng căng. Vẽ lại riêng mặt thật lớn, phần còn lại phóng to là đủ.</p></div>
+  </div>
+  <div class="verdictbox"><b>Phán quyết của Tiến sĩ</b> Với điều kiện bài giảng này (một máy chủ 16GB, qua đêm, 71 ảnh), phía Nhà nghiên cứu Ruồi giấm đúng. AbaBot nói đúng là vẽ lớn thì mắt có thêm chỗ. Nhưng cùng hiệu quả đó đạt được với ít con số hơn nhiều bằng cách vẽ lại mặt thật lớn. Việc vẽ 2048 mất bao nhiêu giây sẽ kiểm chứng ở đo đạc 7-5.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Thầy Tác họa</i>Thêm một điều từ phía ảnh: vẽ người vượt quá kích thước mô hình đã học thì thường bị hai người hoặc bố cục rối. "Vẽ lớn" và "hiển thị lớn" là hai vấn đề khác nhau.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Tóm tắt</span> Năm bước vẽ nhỏ rồi phóng to sau</h2>
+  <table class="sum">
+    <tr><th>bước</th><th>Việc làm</th><th>Số</th></tr>
+    <tr><td>1 Ảnh là số</td><td>Một điểm = 3 số đỏ, xanh lục, xanh lam</td><td>Ảnh 1024×1024 = 3.145.728 số</td></tr>
+    <tr><td>2 Số làm việc</td><td>Nén cụm 8×8 còn 16 số rồi vẽ trên đó (không gian tiềm ẩn)</td><td>128×128×16 = 262.144 số, ít hơn 12 lần · độ phân giải gấp 2 thì gấp 4</td></tr>
+    <tr><td>3 Đưa về bằng VAE</td><td>Cuối cùng đưa về ảnh một lần</td><td>VAE 644MB · sai số khứ hồi trung bình 1,91 (trung bình 8×8 là 9,81) · 3,0 giây (đo thực tế)</td></tr>
+    <tr><td>4 Chi tiết nhỏ</td><td>Chi tiết nhỏ có ít ô làm việc nên yếu</td><td>Mặt 120 điểm ≈ 15 ô, mắt 25 điểm ≈ 3 ô</td></tr>
+    <tr><td>5 Phóng to</td><td>Vẽ xong rồi dùng mô hình phóng to để chỉnh kích thước</td><td>832×1216 → 1664×2432; vẽ lớn từ đầu sẽ có số làm việc gấp 4</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Ba người biết ảnh được vẽ với số ít hơn 12 lần</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Mắt tôi chỉ có 3 ô sao! Vậy nên mặt được vẽ riêng cho lớn.</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="Sia"><p><b>Sia</b><br>Nếp tạp dề to nên chắc có nhiều chỗ. May quá.</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="Moa"><p><b>Moa</b><br>Vậy lần sau số nhỏ đó bắt đầu từ nhiễu hả? Hồi hộp quá!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>262.144 số làm việc ban đầu đều là nhiễu. Ở 7-3 ta sẽ xem quá trình nhiễu thành Haru sau 25 bước, qua các ảnh thật chụp dừng ở từng bước trên máy chủ.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>Sau hậu trường, X1 đặt sáu màn hình cho 7-3, X2 ghi 12 lần và 4 lần vào sổ, X3 chuyển script lưu ảnh từng bước sang máy chủ.</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">Danh sách nhiệm vụ</a><a class="pbtn" href="7-3_noise_to_image.html">7-3 Từ nhiễu đến ảnh ▶</a><a class="pbtn" href="dashboard.html">Bảng đồng hồ ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, chỉ số và giới hạn xuất hiện trên trang này. Tìm kiếm, bấm vào mục để xem quan hệ với các mục lân cận, và "Xem giải thích" để quay lại nội dung chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng file. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 예시 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">로컬 전용 참고 그림</a>(RTX 5060 Ti 16GB, 로컬 Qwen) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>작업용 숫자 16개·8배 줄이기는 이 서버의 VAE(WanVAE) 같은 모델에서 널리 쓰는 값으로 계산했습니다. 얼굴·눈 픽셀 크기는 그림을 보고 잰 어림값입니다(832×1216 기준).</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+var rt=new Image();rt.src="assets/img/ex/haru_roundtrip.webp";var curZ="face";rt.onload=function(){zoom(curZ)};
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="Điểm trên cùng bên trái: đỏ <b>"+d[0]+"</b> · xanh lục <b>"+d[1]+"</b> · xanh lam <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>Số ảnh</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'triệu</span></div>'+
+   '<div class="brow"><span>Số làm việc</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'triệu</span></div>';
+  $("o2").innerHTML="Số ảnh <b>"+fmt(pix)+"</b> số · số làm việc <b>"+fmt(lat)+"</b> số ("+(s/8)+"×"+(s/8)+"× 16) · so với 1024 <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"lần</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 막대: 서버 실측 오차 */
+$("b3").innerHTML=[["Trung bình 8×8",9.81,"#b8860b"],["Trung bình 4×4",7.06,"#2f6fd6"],["Khứ hồi VAE",1.91,"#6b4fd8"]].map(function(r){return '<div class="brow"><span>'+r[0]+'</span><span class="btrack"><i style="width:'+(r[1]/10*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1]+'</span></div>'}).join("");
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){curZ=k;var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512);
+  if(rt.complete&&rt.naturalWidth){var c=$("c3c").getContext("2d");c.imageSmoothingEnabled=true;c.drawImage(rt,sx-6,sy,175,256,0,0,350,512)}}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"điểm";var s=v/8;
+  $("o4").innerHTML=v+"điểm ÷ 8 = <b>"+s.toFixed(1)+"</b> → ô làm việc khoảng <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b> × <b>"+fmt(Math.round(s*s*16))+"</b> ô"+(s<3?" — rất sát để chứa hình dạng.":s<16?" — hình lớn đủ, chi tiết còn sát.":" — còn chỗ cho chi tiết.")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Đúng rồi.":"Cùng xem lại nhé? Đáp án là '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-2_small_then_large", "nodes": [{"id": "lab:concept/pixel-rgb", "type": "Concept", "label": {"ko": "픽셀과 RGB", "en": "Pixel and RGB", "vi": "Điểm ảnh và RGB"}, "page": "7-2_small_then_large", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개.", "vi": "Một điểm là ba số đỏ, xanh lục, xanh lam. Ảnh 1024×1024 có 3.145.728 số."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간(작업용 숫자)", "en": "Latent space", "vi": "Không gian tiềm ẩn (số làm việc)"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개.", "vi": "Bộ số làm việc nén mỗi cụm 8×8 điểm còn 16 số. Với 1024×1024 là 128×128×16 = 262.144."}}, {"id": "lab:metric/compression-ratio", "type": "Metric", "label": {"ko": "줄인 비율", "en": "Compression ratio", "vi": "Tỉ lệ nén"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배.", "vi": "192 ÷ 16 = 12 lần. Tăng độ phân giải gấp 2 thì số làm việc gấp 4."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder", "vi": "VAE (bộ mã hóa·giải mã)"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.", "vi": "Mạng nơ-ron thu ảnh về số làm việc và đưa lại thành ảnh. WanVAE trên máy chủ này 644MB."}}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균으로 줄이기", "en": "Average pooling", "vi": "Thu nhỏ bằng trung bình"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용.", "vi": "Giữ một màu trung bình cho mỗi cụm. Phương pháp đơn giản để so với VAE."}}, {"id": "lab:limitation/small-detail", "type": "Limitation", "label": {"ko": "작은 부분의 손실", "en": "Small-detail loss", "vi": "Mất mát ở chi tiết nhỏ"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다.", "vi": "Mặt 120 điểm ≈ 15 ô, mắt 25 điểm ≈ 3 ô. Chi tiết nhỏ và chữ trong ảnh yếu."}}, {"id": "lab:method/redraw-closeup", "type": "Method", "label": {"ko": "확대해 다시 그리기", "en": "Close-up redraw", "vi": "Vẽ lại phóng to"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다.", "vi": "Dùng ảnh toàn thân làm tham khảo, đổi bố cục để vẽ lại khuôn mặt lớn hơn."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling", "vi": "Phóng to (upscale)"}, "page": "7-2_small_then_large", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.", "vi": "Dùng 4x-AnimeSharp phóng gấp 4 rồi thu một nửa để được gấp 2. 832×1216 → 1664×2432."}}, {"id": "lab:claim/small-then-large", "type": "Claim", "label": {"ko": "작게 그리고 필요한 곳만 크게", "en": "Draw small, enlarge where needed", "vi": "Vẽ nhỏ rồi phóng phần cần thiết"}, "page": "7-2_small_then_large", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다.", "vi": "Vẽ lớn từ đầu thì số làm việc gấp 4. Vẽ lại riêng mặt lớn hợp với máy chủ 16GB hơn."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:concept/pixel-rgb", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/redraw-closeup", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/small-then-large", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-2 Vẽ nhỏ rồi phóng to sau — Vì sao không vẽ thẳng ảnh 1024×1024? | Loạt AI tạo sinh 03", "number": "7-2", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/latent-space", "lab:method/vae", "lab:limitation/small-detail", "lab:method/upscale"], "basedOn": ["ref-ldm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-2 Vẽ nhỏ rồi phóng to sau — Vì sao không vẽ thẳng ảnh 1024×1024? | Loạt AI tạo sinh 03, v1.0.", "title_ko": "7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "7-2_small_then_large.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

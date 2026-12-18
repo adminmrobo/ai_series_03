@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-4_one_step_gpu.html", "en": "7-4_one_step_gpu.en.html", "zh": "7-4_one_step_gpu.zh.html", "ja": "7-4_one_step_gpu.ja.html", "uz": "7-4_one_step_gpu.uz.html", "ru": "7-4_one_step_gpu.ru.html", "vi": "7-4_one_step_gpu.vi.html"}, "cur": "zh", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-4 一步之内 GPU 里发生了什么——一步为何要花一秒？| 生成式 AI 系列 03</title>
+<meta name="description" content="一步为何约需一秒。读取图像模型一次仅需 0.015 秒，但一步需 1.03 秒。依据 RTX 5060 Ti 16GB 的功耗、温度、时钟实测，判断罪魁是计算还是内存。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-4 一步之内 GPU 里发生了什么——一步为何要花一秒？| 生成式 AI 系列 03">
+<meta property="og:description" content="读取 0.015 秒，计算 1.03 秒。罪魁是计算，上限是功耗 180W。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-4_one_step_gpu.html"><link rel="alternate" hreflang="en" href="7-4_one_step_gpu.en.html"><link rel="alternate" hreflang="zh-CN" href="7-4_one_step_gpu.zh.html"><link rel="alternate" hreflang="ja" href="7-4_one_step_gpu.ja.html"><link rel="alternate" hreflang="uz" href="7-4_one_step_gpu.uz.html"><link rel="alternate" hreflang="ru" href="7-4_one_step_gpu.ru.html"><link rel="alternate" hreflang="vi" href="7-4_one_step_gpu.vi.html"><link rel="alternate" hreflang="x-default" href="7-4_one_step_gpu.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 系列首页 · 任务 7-1~7-7</a><span>任务 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 从噪声到图像</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="打开的显卡上，6×6共36个方块发出绿光，果蝇研究员拿着放大镜仔细查看。算盘宝拿着温度计看仪表指针。"></figure>
+  <div class="mtag"><b>任务 7-4</b><span>生成式 AI 系列 03 · 一张图穿过 GPU 的一分钟</span></div>
+  <h1>一步之内 GPU 里发生了什么<small>一步为何要花一秒？</small></h1>
+  <p class="lede">在 7-3 中，去除一次噪声花了约 1 秒。这 1 秒里 RTX 5060 Ti 16GB 在做什么？分别测量<b>读取</b>模型的时间与<b>计算</b>的时间，并用功耗、温度、时钟记录判断罪魁。</p>
+  <p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初次阅读的朋友——三句话看本页</h2>
+  <div class="pbox three"><ol>
+    <li><b>看什么：</b>① 一步中读取模型的时间 ② 计算的时间 ③ 功耗上限与时钟 ④ 早上逐渐变慢的原因。</li>
+    <li><b>为何重要：</b>若罪魁是计算，答案是更快的显卡或更小的图像；若是内存，答案是节省内存的设置。对策各不相同。</li>
+    <li><b>在工作中：</b>购买本地服务器时，判断应该看“内存带宽”还是“运算性能”的依据。</li></ol>
+    <p class="ok">只用到除法与比例。</p>
+    <details><summary>生词解释</summary><dl>
+      <dt>SM</dt><dd>GPU 内的计算单元组。这张卡有 36 个。</dd>
+      <dt>内存带宽</dt><dd>每秒能从显存读取的数据量。这张卡为 448GB/s。</dd>
+      <dt>时钟</dt><dd>计算单元每秒跳动多少次（MHz）。越高越快。</dd>
+      <dt>功耗上限</dt><dd>显卡可用的最大功率。这张卡为 180W。</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 算盘宝的断言：“罪魁是内存！”</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="算盘宝"><div><i>算盘宝</i>AI 的命门是内存！448GB/s 看着就慢。一步的 1 秒全都是读模型的时间吧！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>算过了吗？模型大小写在日志里。一次除法就够了。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>那先测读取时间。今天只用数字来判断罪魁。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文字 → 数字</span><em>→</em><span>7-2 小图绘制</span><em>→</em><span>7-3 去除噪声</span><em>→</em><span class="on">7-4 GPU 一步</span><em>→</em><span>7-5 适配 16GB</span><em>→</em><span>7-6 只换人物</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">步骤 1</span> 读取 0.015 秒<span class="tag">实测：模型 6,920MB</span></h2>
+  <p><b>情境。</b>博士问：“如果每一步都要把整个图像模型读一遍，那次读取要花多少秒？”</p>
+  <div class="pair">
+    <div class="why"><h4>为何先测读取</h4>
+      <p><b>问题：</b>一步要让整个图像模型过一遍，必须从显存取出模型的全部数字。</p>
+      <p><b>解法：</b>取数据所需时间 = 模型大小 ÷ 内存带宽。若该值接近 1 秒，罪魁就是内存。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>算盘宝：</b>MB 怎么除以 GB/s 呢？</div></div>
+      <p><b>用小学数学看：</b>距离 ÷ 速度 = 时间。只需统一单位。</p>
+      <div class="calc"><b>试算一次</b>（日志·显卡规格）<br>
+        6,920MB = 6.92GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154 秒</b><br>
+        在一步实测 1.03 秒中所占比例：0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>算盘宝：</b>1 秒里读取只占 0.015 秒。剩下 98% 以上是别的工作。</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">实验 1 · 把一步的 1.03 秒拆开看</div>
+    <div class="bigbar"><span>读取模型</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015 秒</span></div>
+    <div class="bigbar"><span>其余</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015 秒</span></div>
+    <p class="note">这是模型已全部装入显存时的估算。若显存溢出而从系统内存取数，情况就不同了（步骤 4，7-5）。</p></div>
+  <div class="sol"><p><b>解读。</b>若内存带宽是罪魁，一步应接近 0.015 秒。实际约为其 70 倍，因此 1 秒的大部分是<b>计算</b>。</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">步骤 2</span> 读一次，用几千次<span class="tag">方法：每个图像块做同样的计算</span></h2>
+  <p><b>情境。</b>作画先生问：“读取既然那么快，计算为什么那么慢？”</p>
+  <div class="pair">
+    <div class="why"><h4>为何计算量大</h4>
+      <p><b>问题：</b>图像模型把作业用数字（7-2）分成小块处理。832×1216 图像时，把作业用的 104×152 以 2×2 合并，得到约 3,952 个图像块（估算）。</p>
+      <p><b>解法兼原因：</b>读取模型的一个数字后，要把它<b>用于所有图像块</b>。读一次，就要做约 4,000 次乘加。因此计算远多于读取。</p>
+      <p><b>简单说：</b>读一份菜谱很快，但用它做 4,000 人份的菜就要很久。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>算盘宝：</b>把图像放大，计算会增加多少？</div></div>
+      <div class="calc"><b>试算一次</b><br>
+        832×1216 → 块数 (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952 个</b><br>
+        长宽各 2 倍（1664×2432）→ 104 × 152 = <b>15,808 个</b>（4 倍）<br>
+        读取的模型大小不变，计算至少增加 4 倍</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>算盘宝：</b>所以 7-2 先小图绘制，之后再放大，就是这个道理。</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">实验 2 · 改变图像尺寸会怎样（估算模型）</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="长边像素"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">假设纵横比为 2:3。计算时间以实测 1.0 秒（832×1216）乘以块数比例得到的简单估算；实际上块与块之间互相关注的计算（注意力）存在，尺寸越大增加得比这更多。</p></div>
+  <div class="limit"><b>本步骤的局限</b>图像块 2×2 与模型结构假设为 Qwen-Image 系列的一般方式。精确运算量因模型配置而异。</div>
+  <div class="quiz" data-ans="1"><b>确认 1。</b>长宽各放大 2 倍，一步的“模型读取”时间会怎样？
+    <div class="opts"><button>变为 4 倍</button><button>几乎不变（因模型大小相同）</button><button>变为一半</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">步骤 3</span> 贴着 180W 功耗上限运行<span class="tag">实测：nvidia-smi</span></h2>
+  <p><b>情境。</b>算盘宝拿起温度计。“如果计算是罪魁，GPU 就一直没停下来吧？”以下是绘制图像期间每秒记录的数值。</p>
+  <div class="lab" id="lab3"><div class="lt">实验 3 · 22 分钟内绘制 22 张场景图（实测 1,148 秒，使用率 95% 以上）</div>
+    <table class="tbl"><tr><th>项目</th><th>中位数</th><th>范围·比例</th></tr>
+      <tr><td>功耗</td><td>178W</td><td>170W 以上占 79%</td></tr>
+      <tr><td>SM 时钟</td><td>2,737MHz</td><td>10% 低于 2,700MHz</td></tr>
+      <tr><td>温度</td><td>79°C</td><td>最高 81°C</td></tr>
+      <tr><td>前 1.5 分钟 → 最后 2 分钟</td><td colspan="2">温度 77.4 → 78.7°C，时钟 2,741 → 2,737MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="绘制一张图的 43 秒内的功耗与时钟"></svg>
+    <p class="note">下图是 01:34 起每 2 秒测得的 22 个数值（一张图的量）。橙色 = 功耗（W），蓝色 = 时钟（MHz）。</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>上限是 180W，却达到 178W……几乎满负荷了。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>所以时钟没能冲到最高 2,850MHz，停在 2,700 多。电都用光了，当然跑不快。</div></div>
+  </div>
+  <div class="sol"><p><b>解读。</b>忙碌时 GPU 从不停歇（使用率 95% 以上），贴着功耗上限（178W），时钟略降地运行。罪魁是计算，计算速度的天花板是<b>功耗 180W</b>。22 分钟内每张耗时稳定在 30.4 秒左右，当天下午并没有出现因发热而逐渐变慢的情况。</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">步骤 4</span> 早上为何逐渐变慢<span class="tag">实测：1.07 → 1.28 秒</span></h2>
+  <p><b>情境。</b>初次设置后的前三张，一步分别为 1.07 → 1.13 → 1.28 秒，逐渐变长。博士问：“是时钟下降的缘故吗？”</p>
+  <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>算盘宝：</b>请用比例说明，时钟下降是否能解释。</div></div>
+    <div class="calc"><b>试算一次</b>（实测）<br>
+      变慢的比例：1.28 ÷ 1.07 ≈ <b>1.20</b>（慢了 20%）<br>
+      时钟下降：2,850 → 2,685MHz，2,685 ÷ 2,850 ≈ 0.94（下降 6%）→ 变慢最多为 1 ÷ 0.94 ≈ 1.06<br>
+      无法解释的部分：1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>算盘宝：</b>时钟只能解释 6%，剩下的 13% 是别的罪魁。</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 判断专区</b>算盘宝再次大喊：“所以罪魁果然是内存！”需要确认的是：① 当时显存在 16GB 上下、约 15.4GB（事实）② 来回装入模型块增多时可能变慢（可能性）③ 同一设置的后续记录又回到 1.03 秒（事实）。依目前资料，只能说“显存换入换出是剩余 13% 的有力候选”。明确因溢出而成为罪魁的例子，是 7-7 参考图 9 张实验（单张 157.6 秒），将在 7-5 详细看。</div>
+  <div class="sol"><p><b>解读。</b>模型全部装入显存时，罪魁是计算（以及功耗上限）。一旦显存溢出、开始从系统内存取数，搬运通道（PCIe 5.0 x8，约 32GB/s）就成了新的瓶颈。若每一步都要通过该通道搬运 6.92GB，则增加约 6.92 ÷ 32 ≈ 0.22 秒（估算）。</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">对决</span> 罪魁是内存还是计算？</h2>
+  <div class="duel">
+    <div class="side"><h4>算盘宝 · “内存”</h4><p>448GB/s 看着就慢。而且早上显存快满时也变慢了！</p></div>
+    <div class="side"><h4>果蝇研究员 · “计算”</h4><p>读取 0.015 秒，一步 1.03 秒。功耗贴着 180W 上限，全都是计算在耗电。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士的判定</b>平时果蝇研究员说得对。模型全部装入显存时，一步的 98% 以上是计算，天花板是功耗 180W。但显存一旦溢出，算盘宝的话就成立了。因此对策有二：要快，就把图画小（7-2）、减少步数（7-3）；要不慢下来，就别让显存溢出（7-5）。</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">整理</span></h2>
+  <table class="sum">
+    <tr><th>步</th><th>我们发现的</th><th>数字</th></tr>
+    <tr><td>1 读取</td><td>读取一次模型占一步的 1.5%</td><td>6.92GB ÷ 448GB/s ≈ 0.015 秒</td></tr>
+    <tr><td>2 计算</td><td>读一次的数字要用于几千个图像块</td><td>832×1216 → 3,952 个图像块</td></tr>
+    <tr><td>3 功耗</td><td>贴着功耗上限，降低时钟运行</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 变慢</td><td>时钟只能解释 6%，其余 13% 是内存候选</td><td>1.07 → 1.28 秒</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">仪表前的三个人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>小晴</b><br>我画一张脸，显卡就耗了 178W 呢，谢谢你们。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>西娅</b><br>那把我的图画小，是不是也能省电？</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>茉雅</b><br>16GB 满了会怎样？我好奇起来了！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>茉雅问出了下一集的问题。模型块合计 24.9GB 如何在 16GB 显卡上运行，我们在 7-5 中看。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>后台，X1 整理了每秒记录的 2,030 行，X2 重新计算了 0.0154，X3 擦拭显卡旁的温度计。</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">任务列表</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 放不进 16GB 时 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>知识索引 — 在本页查找</h2><p class="kgx-sub">本页出现的概念、方法、指标与局限，汇总于此。</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>本体·文献包 — 带走本页的知识</h2><p class="kgx-sub">将知识索引连同出处下载为文件。</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">文：安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>）· (株)M-Robo · CC BY-NC 4.0 · 实测：RTX 5060 Ti 16GB、ComfyUI 2.1、Qwen-Image-2.1，2026-12-17（<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">原始记录</a>）· 角色图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情库</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=[[80.0,175.77,15392.0,100.0,2745.0],[80.0,175.94,10960.0,100.0,2745.0],[59.0,49.25,10224.0,4.0,2850.0],[74.0,127.82,12304.0,100.0,2730.0],[75.0,179.85,15088.0,100.0,2692.0],[78.0,179.07,15540.0,100.0,2692.0],[76.0,141.04,14676.0,100.0,2722.0],[79.0,178.5,15159.0,100.0,2700.0],[78.0,179.92,14231.0,100.0,2685.0],[63.0,135.11,15573.0,97.0,2820.0],[70.0,113.28,15381.0,94.0,2775.0],[77.0,116.88,15781.0,100.0,2760.0],[67.0,145.88,15493.0,100.0,2797.0],[77.0,147.77,15487.0,100.0,2812.0],[76.0,159.92,15479.0,99.0,2752.0],[79.0,164.48,15502.0,100.0,2752.0],[78.0,174.15,15501.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[80.0,174.83,15470.0,100.0,2752.0],[80.0,174.74,15467.0,100.0,2745.0],[79.0,173.95,15467.0,100.0,2745.0]];
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["模型读取",read,"#2f6fd6"],["计算（估算）",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'秒</span></div>'}).join("");
+  $("o2").innerHTML="约 <b>"+t.toLocaleString()+"</b> 个图像块（832×1216 的"+(t/base).toFixed(2)+"倍）· 读取占比"+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">功耗上限 180W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">从 01:34:06 起每 2 秒 22 次</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"对了。":"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-4_one_step_gpu", "nodes": [{"id": "lab:metric/read-time", "type": "Metric", "label": {"ko": "모델 읽기 시간", "en": "Weight read time", "zh": "模型读取时间"}, "page": "7-4_one_step_gpu", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6.92GB ÷ 448GB/s ≈ 0.015초, 한 단계 1.03초의 1.5%.", "zh": "6.92GB ÷ 448GB/s ≈ 0.015 秒，占一步 1.03 秒的 1.5%。"}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 범인(계산 한계)", "en": "Compute-bound", "zh": "罪魁是计算（计算上限）"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 번 읽은 숫자를 그림 조각 약 3,952개에 모두 쓰므로 계산이 압도적.", "zh": "读一次的数字要用于约 3,952 个图像块，因此计算占绝对多数。"}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches", "zh": "图像块"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.", "zh": "把作业用的小单元以 2×2 合并的单位（估算）。832×1216 → 3,952 个，长宽各 2 倍则为 4 倍。"}}, {"id": "lab:concept/power-limit", "type": "Concept", "label": {"ko": "전력 상한", "en": "Power limit", "zh": "功耗上限"}, "page": "7-4_one_step_gpu", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "180W. 바쁠 때 178W, 클럭 2,737MHz로 상한에 붙어 달림.", "zh": "180W。忙碌时 178W、时钟 2,737MHz，贴着上限运行。"}}, {"id": "lab:finding/slowdown", "type": "Claim", "label": {"ko": "아침의 느려짐", "en": "Morning slowdown", "zh": "早上的变慢"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "1.07→1.28초(20%) 중 클럭 감소로 6%만 설명, 남은 13%는 메모리 옮겨 싣기가 후보.", "zh": "1.07→1.28 秒（20%）中，时钟下降只解释 6%，其余 13% 的内存换入换出为候选。"}}, {"id": "lab:concept/pcie", "type": "Concept", "label": {"ko": "PCIe 통로", "en": "PCIe link", "zh": "PCIe 通道"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "메모리가 넘치면 PCIe 5.0 x8(약 32GB/s)이 새 병목. 6.92GB면 단계당 약 0.22초 추가(어림).", "zh": "显存溢出时，PCIe 5.0 x8（约 32GB/s）成为新瓶颈。若为 6.92GB，每步增加约 0.22 秒（估算）。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:metric/read-time", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/power-limit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/pcie", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/read-time", "p": "lab:supports", "o": "lab:concept/compute-bound", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:hasLimitation", "o": "lab:concept/power-limit", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:relatedTo", "o": "lab:concept/pcie", "anchor": "#s4", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-roofline","type":"article-journal","title":"Roofline: An Insightful Visual Performance Model for Multicore Architectures","author":[{"family":"Williams","given":"S."},{"family":"Waterman","given":"A."},{"family":"Patterson","given":"D."}],"issued":{"date-parts":[[2009]]},"container-title":"Communications of the ACM 52(4)","URL":"https://doi.org/10.1145/1498765.1498785","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-4 一步之内 GPU 里发生了什么——一步为何要花一秒？| 生成式 AI 系列 03", "number": "7-4", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/compute-bound", "lab:concept/power-limit"], "basedOn": ["ref-roofline"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安相善（2026）。7-4 一步之内 GPU 里发生了什么——一步为何要花一秒？| 生成式 AI 系列 03，v1.0。", "title_ko": "7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-4_one_step_gpu.html"}</script>
+<script src="kg/kgx.zh.js"></script>
+</body>
+</html>

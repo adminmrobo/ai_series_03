@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-3_noise_to_image.html", "en": "7-3_noise_to_image.en.html", "zh": "7-3_noise_to_image.zh.html", "ja": "7-3_noise_to_image.ja.html", "uz": "7-3_noise_to_image.uz.html", "ru": "7-3_noise_to_image.ru.html", "vi": "7-3_noise_to_image.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 Từ nhiễu đến ảnh — Nhiễu biến thành Haru như thế nào? | Loạt AI tạo sinh 03</title>
+<meta name="description" content="Mô hình tạo ảnh lấp đầy 252.928 số làm việc bằng nhiễu rồi gỡ dần trong 25 bước. Trên máy chủ phòng thí nghiệm, ta xem ảnh thật được chụp dừng ở các bước 1, 5, 10, 15, 20, 25 để thấy bố cục định hình trước, chi tiết định hình sau.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 Từ nhiễu đến ảnh — Nhiễu biến thành Haru như thế nào? | Loạt AI tạo sinh 03">
+<meta property="og:description" content="Tiếng ồn trở thành Haru sau 25 bước. Các ảnh thực được chụp dừng lại ở từng bước trên máy chủ.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+<link rel="alternate" hreflang="ko" href="7-3_noise_to_image.html"><link rel="alternate" hreflang="en" href="7-3_noise_to_image.en.html"><link rel="alternate" hreflang="zh-CN" href="7-3_noise_to_image.zh.html"><link rel="alternate" hreflang="ja" href="7-3_noise_to_image.ja.html"><link rel="alternate" hreflang="uz" href="7-3_noise_to_image.uz.html"><link rel="alternate" hreflang="ru" href="7-3_noise_to_image.ru.html"><link rel="alternate" hreflang="vi" href="7-3_noise_to_image.vi.html"><link rel="alternate" hreflang="x-default" href="7-3_noise_to_image.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Trang đầu loạt bài · Nhiệm vụ 7-1~7-6</a><span>NHIỆM VỤ 7-3 Tạo ảnh · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 Vẽ nhỏ rồi phóng to</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="Sáu màn hình đặt cạnh nhau: bên trái là nhiễu, sang phải khuôn mặt Haru dần rõ. Haru nhìn với đôi mắt sáng, còn Họa sĩ cầm bút chì."></figure>
+  <div class="mtag"><b>NHIỆM VỤ 7-3</b><span>Loạt AI tạo sinh 03 · Một phút để một bức ảnh đi qua GPU</span></div>
+  <h1>Từ tiếng ồn đến ảnh<small>Tiếng ồn sẽ thành Haru bằng cách nào?</small></h1>
+  <p class="lede">Mô hình vẽ không bắt đầu từ tờ giấy trắng mà từ <b>một mảng số đầy nhiễu</b>. Trong 25 bước, nó gạt bỏ nhiễu dần dần và ra được Haru. Trên máy chủ của phòng thí nghiệm, chúng ta xem quá trình đó qua các ảnh thực được chụp dừng lại ở bước 1, 5, 10, 15, 20 và 25.</p>
+  <p class="byline">Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo) · 2026-12-17 · v1.1</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Dành cho người mới — bài này trong 3 dòng</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nội dung:</b> ① Vì sao ảnh bắt đầu từ tiếng ồn và hạt giống ② Cách gạt bớt nhiễu trong một bước ③ Ảnh trung gian chụp dừng lại trên máy chủ ④ Thứ tự bố cục và chi tiết được quyết định ⑤ Số bước và thời gian.</li>
+      <li><b>Vì sao quan trọng:</b> Số bước gắn trực tiếp với thời gian (trên máy này, một bước khoảng 1 giây). Biết bước nào quyết định điều gì sẽ cho cơ sở để chọn số bước.</li>
+      <li><b>Trong công việc:</b> Phân biệt "bố cục sai từ đầu" với "chỉ có chi tiết chưa ưng" để quyết định đổi hạt giống, tăng số bước, hay chỉ vẽ lại phần cần sửa.</li>
+    </ol>
+    <p class="ok">Không cần biết mã hay công thức. Chỉ dùng trừ, nhân và tỉ lệ.</p>
+    <details><summary>Chú thích thuật ngữ tiếng Anh và từ lạ (nhấn để mở)</summary>
+      <dl>
+        <dt>Nhiễu</dt><dd>Các số rải rác không theo quy luật nào. Giống tiếng rè khi tín hiệu tivi bị mất.</dd>
+        <dt>Hạt giống</dt><dd>Số khởi đầu tạo ra tiếng ồn. Cùng số thì ra cùng tiếng ồn.</dd>
+        <dt>Bước (step)</dt><dd>Một lần gạt bớt nhiễu. Cài đặt của máy chủ này là 25 bước.</dd>
+        <dt>Bộ lấy mẫu (sampler)</dt><dd>Bộ phận chạy các bước lần lượt. Trong ComfyUI là nút KSampler.</dd>
+        <dt>Khử nhiễu (denoising)</dt><dd>Thuật ngữ chuyên môn, nghĩa là gạt bỏ (de-) nhiễu (noise).</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Sự kiện</span> Câu hỏi của Moa: "Con được sinh ra từ tiếng ồn ạ?"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="Moa"><div><i>Moa</i>Hồi bài 7-2, thầy bảo lúc đầu mọi số trong mảng làm việc đều là nhiễu. Vậy làm sao từ cái rè rè đó lại ra khuôn mặt con?</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>Dễ mà! 25 bước thì mỗi bước vẽ thêm đúng 4% thôi. Tới bước 12 là Haru hiện ra được một nửa!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>"Đúng 4%" thì đã kiểm tra chưa? X3 cho máy chủ dừng lại ở từng bước và chụp ảnh rồi. Nhìn ảnh đó rồi hãy nói.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Được. Trước hết xem vì sao lại bắt đầu từ tiếng ồn. Mọi ảnh hôm nay đều là kết quả thực, chạy lại trên máy chủ của phòng thí nghiệm với cùng một hạt giống.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Chữ → số</span><em>→</em><span>7-2 Vẽ nhỏ</span><em>→</em><span class="on">7-3 Gạt bỏ nhiễu</span><em>→</em><span>7-4 Một bước trên GPU</span><em>→</em><span>7-5 Vừa 16GB</span><em>→</em><span>7-6 Chỉ đổi nhân vật</span></div>
+  <p class="sub">"Số từ yêu cầu" ở 7-1 chỉ hướng, còn "số làm việc" ở 7-2 là chỗ ảnh được vẽ. Bài này là nơi hai thứ đó gặp nhau và lặp lại 25 lần, là thanh dài nhất trên bảng đồng hồ.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bước 1</span> Bắt đầu là tiếng ồn<span class="tag">Cài đặt: hạt giống</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ hỏi: "Ngay trước khi vẽ ảnh 832×1216, trong 252.928 số làm việc có gì?" Đáp án là <b>tiếng ồn</b>. Mô hình vẽ không kẻ nét trên tờ giấy trắng, mà gạt bỏ "phần không phải Haru" khỏi tiếng ồn.</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao bắt đầu từ tiếng ồn</h4>
+      <p><b>Tình huống:</b> Muốn cùng một yêu cầu nhưng mỗi lần ra một bức khác, và bức ưng ý phải làm lại y hệt được.</p>
+      <p><b>Hạn chế của cách trước:</b> Nếu mọi số bắt đầu từ 0 (tờ giấy trắng), điểm khởi đầu luôn giống nhau, nên cùng yêu cầu luôn ra cùng một bức.</p>
+      <p><b>Giải pháp:</b> Lấp đầy điểm khởi đầu bằng tiếng ồn. Tiếng ồn khác thì ảnh cũng khác. Tiếng ồn được tạo từ một số khởi đầu gọi là <b>hạt giống</b>, nên chỉ cần ghi lại số đó là có thể tạo lại đúng tiếng ồn ấy bất cứ lúc nào.</p>
+      <p><b>Nói bằng số:</b> Hạt giống của thí nghiệm hôm nay là 931928598. Hai lần chạy 25 bước riêng biệt với cùng số này cho ra ảnh giống nhau đến từng điểm ảnh (ảnh ① và ② ở 25 bước trong bước 3).</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Con số 252.928 lấy từ đâu ra vậy ạ?</div></div>
+      <p><b>Nhìn bằng toán lớp học</b> vẫn là phép chia và nhân như đã thấy ở 7-2.</p>
+      <div class="calc"><b>Tự tính thử</b><br>
+        Ngang: 832 ÷ 8 = <b>104</b> · Dọc: 1216 ÷ 8 = <b>152</b><br>
+        Số làm việc: 104 × 152 × 16 = <b>252.928</b><br>
+        252.928 số này ban đầu đều là tiếng ồn lấy từ hạt giống 931928598.</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Vậy hạt giống giống nhau thì tiếng ồn ban đầu giống nhau, nên ra cùng một bức ảnh.</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Tiếng ồn thì chỉ là thứ lộn xộn, số nào chẳng được?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Nhập một số rồi bấm hai lần thử xem.</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">Thí nghiệm 1 · Tạo tiếng ồn từ hạt giống</div>
+    <div class="seedbox ctrl"><label for="seed">Hạt giống</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">Tạo tiếng ồn từ số này</button><button id="seedNew">Rút số khác</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="Tiếng ồn tạo từ hạt giống"></canvas><figcaption>Tiếng ồn vừa tạo</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="Tiếng ồn lúc đầu"></canvas><figcaption>Tiếng ồn ban đầu từ 931928598</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">Thí nghiệm này tạo tiếng ồn 52 × 76 ô bằng một quy tắc đơn giản chạy trên trang (bằng 1/4 kích thước làm việc thực tế 104×152). Quy tắc nhiễu khác với máy chủ, nhưng tính chất "cùng số thì cùng nhiễu" thì giống nhau.</p>
+  </div>
+  <div class="sol"><p><b>Giải thích.</b> Nhập cùng số thì hai bức giống nhau; đổi chỉ một chữ số là ra tiếng ồn hoàn toàn khác. Tiếng ồn trông như "tùy tiện", nhưng khi có số thì nó được xác định đúng một cách.</p>
+  <p><b>Diễn giải.</b> Khi làm ảnh cục bộ, bạn có thể nói "bức này được, chỉnh nhẹ thôi" là vì đã ghi lại hạt giống. Đổi hạt giống thì dù yêu cầu giống nhau vẫn ra bức khác.</p></div>
+  <div class="daily"><div><b>Đời thường:</b>Rút hai tờ vé số có cùng số thì hoa văn cũng giống nhau. Con số quyết định hoa văn.</div><div><b>Trong làm ảnh cục bộ:</b>ComfyUI lưu hạt giống trong lịch sử chạy. Ảnh từng bước của thí nghiệm này cũng được chạy lại từ cùng điểm xuất phát bằng cách đọc "hạt giống của lần chạy cuối".</div></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Ngay cả khi hạt giống giống nhau, đổi mô hình, cài đặt hay loại card đồ họa thì kết quả có thể khác. "Cùng một bức" chỉ nên mong đợi trên cùng máy chủ, cùng cài đặt.</div>
+  <div class="quiz" data-ans="2"><b>Kiểm tra 1.</b> Giữ nguyên yêu cầu và cài đặt, chỉ đổi hạt giống thì sao?
+    <div class="opts"><button>Ra đúng bức ảnh y hệt</button><button>Không ra ảnh nào</button><button>Tiếng ồn xuất phát khác nên ra bức ảnh khác</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bước 2</span> Mỗi bước gạt bớt một chút<span class="tag">Phương pháp: khử nhiễu</span></h2>
+  <p><b>Tình huống.</b> Họa sư hỏi: "Sao không lấy Haru ra khỏi tiếng ồn chỉ trong một lần?" Mô hình làm hai việc ở mỗi bước: ① Nhìn số hiện tại và đưa ra <b>"ảnh hoàn chỉnh dự đoán"</b> khi xong việc. ② Dịch số hiện tại <b>một chút</b> về phía dự đoán đó.</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao dùng cách này</h4>
+      <p><b>Tình huống:</b> Dự đoán ban đầu chỉ từ tiếng ồn thì rất mờ. Nếu coi dự đoán mờ đó là đáp án, kết quả cuối cũng mờ.</p>
+      <p><b>Hạn chế của cách trước:</b> Cách làm một lần không có cơ hội sửa lỗi của dự đoán đầu.</p>
+      <p><b>Giải pháp:</b> Dịch về phía dự đoán một chút, rồi nhìn số đã bớt mờ và dự đoán lại. Dự đoán ngày càng chính xác, và ở bước cuối số hiện tại trùng với dự đoán.</p>
+      <p><b>Nói bằng số:</b> Máy chủ này làm việc đó 25 lần. Mỗi lần khoảng 1 giây (bước 5).</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> "Dịch một chút" có thể cho thấy bằng một con số không ạ?</div></div>
+      <p><b>Nhìn bằng toán lớp học</b> đó là điểm chia đoạn giữa hai số theo một tỉ lệ, gọi là điểm chia trong.</p>
+      <table><tr><th>Công thức</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>Giá trị hiện tại</td><td>Giá trị hiện tại của một số trong mảng làm việc</td></tr>
+        <tr><td>Giá trị dự đoán</td><td>Giá trị "khi xong sẽ là" mà mô hình đưa ra ở bước này (số của ảnh hoàn chỉnh dự đoán)</td></tr>
+        <tr><td>Tỉ lệ</td><td>Phần chênh lệch sẽ dịch chuyển ở bước này. Mỗi bước có một lịch định sẵn</td></tr></table>
+      <div class="calc"><b>Tự tính thử</b> (giá trị ví dụ để giải thích)<br>
+        Giá trị mới = giá trị hiện tại + (giá trị dự đoán − giá trị hiện tại) × tỉ lệ<br>
+        Lần 1: 2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        Lần 2: mô hình dự đoán lại là 0.6 → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        Lần cuối: tỉ lệ thành 1 nên giá trị mới = giá trị dự đoán</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Dự đoán đổi từ 0.5 thành 0.6. Nếu dịch một lần thì chắc đã bị kẹt ở 0.5.</div></div>
+    </div>
+  </div>
+  <p class="calm">Ở đây đơn giản hóa. Mô hình Qwen-Image của máy chủ học "con đường thẳng từ tiếng ồn đến ảnh" nên công thức thực hơi khác, nhưng luồng "dự đoán, dịch một chút, rồi dự đoán lại" thì giống nhau.</p>
+  <div class="lab" id="lab2">
+    <div class="lt">Thí nghiệm 2 · Gạt nhiễu trên bức ảnh nhỏ (mô hình đồ chơi)</div>
+    <p class="note">Bắt đầu từ tiếng ồn ở thí nghiệm 1, hướng tới bức ảnh đáp án (khuôn mặt cười) trong 10 bước. "Dự đoán" của mô hình đồ chơi này cố tình mờ và lẫn nhiễu ở các bước đầu.</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="bước"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ Phát lại từ đầu</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="Số hiện tại"></canvas><figcaption><b>Số hiện tại</b> Trạng thái còn lẫn nhiễu</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="Tranh dự đoán hoàn thành"></canvas><figcaption><b>Ảnh hoàn chỉnh dự đoán</b> Dự đoán của bước này</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="Ảnh đáp án"></canvas><figcaption><b>Đáp án</b> Bức ảnh mà mô hình hướng tới</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>Giải thích.</b> Vài bước đầu, "số hiện tại" vẫn rè, nhưng "ảnh hoàn chỉnh dự đoán" đã có vòng lớn của khuôn mặt. Số hiện tại từng chút bị kéo về phía dự đoán, và đến bước 10 thì trùng với đáp án.</p>
+  <p><b>Diễn giải.</b> Trạng thái giữa có thể xem theo hai cách: "số hiện tại" còn nhiễu, và "ảnh hoàn chỉnh dự đoán" mà mô hình nghĩ lúc đó. Ở bước 3, chúng ta xem ảnh thực của máy chủ theo hai cách này.</p></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Mô hình đồ chơi biết trước đáp án nên dự đoán dễ. Mô hình thật không biết đáp án, chỉ dự đoán từ số yêu cầu (7-1). Phép tính đưa ra dự đoán đó là việc GPU làm trong 1 giây, sẽ xem ở 7-4.</div>
+  <div class="quiz" data-ans="0"><b>Kiểm tra 2.</b> Trong một bước, mô hình làm việc nào sau đây là đúng?
+    <div class="opts"><button>Dự đoán ảnh hoàn chỉnh rồi dịch số hiện tại về phía đó một chút</button><button>Gạt bớt nhiễu đều 4% mỗi lần</button><button>Lấy ảnh đáp án rồi ghi đè lên</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bước 3</span> Chụp dừng ở từng bước trên máy chủ<span class="tag">Thực đo: cùng hạt giống, sáu thời điểm</span></h2>
+  <p><b>Tình huống.</b> X3 chạy lại công việc bảng thiết lập Haru trên máy chủ phòng thí nghiệm (RTX 5060 Ti 16GB) với cùng hạt giống, và dừng ở bước 1, 5, 10, 15, 20, 25. Ở mỗi thời điểm dừng, anh lưu hai loại ảnh đã giải mã bằng VAE.</p>
+  <div class="lab" id="lab3">
+    <div class="lt">Thí nghiệm 3 · Chọn bước và so sánh hai ảnh</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① Giữ nguyên tiếng ồn còn lại</b> Giải mã số hiện tại bằng VAE</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② Ảnh hoàn chỉnh dự đoán</b> Dự đoán tại thời điểm đã gạt bỏ phần nhiễu còn lại</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">Ảnh 832×1216 được thu nhỏ thành 416×608 khi đăng. Ảnh máy chủ lưu có thêm một số độ trong suốt ngoài 3 số màu, nhưng ở đây chỉ hiện số màu. Nền tím ở ① là màu thô do đó mà hiện ra.</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>Nhìn ① đi! Đến bước 20 vẫn chỉ toàn vết loang, rồi bước 25 Haru đột nhiên hiện ra. Vậy là ảnh được vẽ hết trong bước cuối!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>① là VAE cố biến "số lẫn nhiễu", thứ nó chưa từng học, thành ảnh. Như thấy ở 7-2, VAE chỉ được học khôi phục số làm việc sạch. Nhìn ②: ở bước 5 Haru đã đứng đó rồi.</div></div>
+  </div>
+  <div class="ai"><b class="h">Góc phán đoán AI</b> AbaBot (vai AI) chỉ nhìn ① và kết luận "vẽ hết trong bước cuối". <b>Cần kiểm tra:</b> ① Ảnh này cho thấy gì (số còn nhiễu được giải mã nguyên trạng) ② Bộ phận giải mã (VAE) có được học để xử lý số như thế không ③ Có khớp với kết quả đo bằng cách khác (②) không. Cùng một thời điểm mà nhìn theo cách khác có thể hoàn toàn khác. Phải đặt hai thứ cạnh nhau rồi mới kết luận.</div>
+  <div class="sol"><p><b>Giải thích.</b> Nhìn ②, bước 1 chỉ là một cột hồng-tím mờ; bước 5 đã có khuôn mặt lớn ở trên, năm toàn thân ở dưới, và bảng màu bên phải, tức là <b>bố cục đã định</b>. Từ bước 10, nhìn bằng mắt gần giống ảnh hoàn chỉnh, còn ở 15, 20, 25 tóc và mặt dần rõ hơn.</p>
+  <p><b>Diễn giải.</b> Khi gạt nhiễu, "dự đoán" của mô hình đông cứng rất sớm. Các bước sau dùng để tinh chỉnh dự đoán đó. Sớm đến mức nào thì đo bằng số ở bước 4.</p></div>
+  <div class="daily"><div><b>Đời thường:</b>Hôm sương mù, tòa nhà xa hiện đường nét trước, lại gần mới thấy cửa sổ. ① là chính bức ảnh sương mù, ② là bức ảnh đoán rằng "đó là tòa nhà bệnh viện".</div><div><b>Trong làm ảnh cục bộ:</b>Cửa sổ xem trước của ComfyUI cho thấy ảnh mờ dần rõ, cũng chính là cách hiển thị gọn "dự đoán tại thời điểm đó" như ②.</div></div>
+  <details><summary>Nếu xem code Python trong giáo án (không cần hiểu)</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # Bộ lấy mẫu chọn được bước dừng
+inputs["steps"], inputs["end_at_step"] = 25, k     # Giữ lịch 25 bước, dừng ở bước k
+inputs["return_with_leftover_noise"] = "enable"    # ① Giữ nguyên tiếng ồn còn lại
+inputs["return_with_leftover_noise"] = "disable"   # ② Ảnh hoàn chỉnh dự đoán sau khi gạt nhiễu còn lại</pre>
+  <p class="note">Toàn bộ script: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a> (<code>--mode noise</code> / <code>--mode guess</code>)</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>Kiểm tra 3.</b> Vì sao ở ① (giữ nguyên tiếng ồn còn lại) đến bước 20 chỉ thấy vết loang?
+    <div class="opts"><button>Vì mô hình không làm gì đến bước 20</button><button>Vì VAE chưa được học biến số lẫn nhiễu thành ảnh</button><button>Vì bộ nhớ card đồ họa không đủ</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bước 4</span> Bố cục trước, chi tiết sau<span class="tag">Thực đo: chênh lệch với ảnh hoàn chỉnh</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ hỏi: "Ảnh bước 5 "gần giống" ảnh hoàn chỉnh thì giống đến mức nào?" Ở mỗi bước, chúng tôi so ảnh ② với ảnh bước 25 từng điểm và đo độ lệch trung bình của số màu (0~255).</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao đo thành hai loại</h4>
+      <p><b>Tình huống:</b> Chỉ một số chênh lệch thì không biết "chỗ nào" khác. Bố cục sai và tóc chưa đủ mịn thì cách sửa khác nhau.</p>
+      <p><b>Giải pháp:</b> ① <b>Chênh lệch bố cục</b> — làm mờ hai ảnh như nhau rồi so. Khi mờ, nét mảnh biến mất và chỉ còn mảng màu và vị trí. ② <b>Chênh lệch chi tiết</b> — so các phần bị mờ đi (nét mảnh, sợi tóc).</p>
+      <p><b>Nói bằng số:</b> Ở bước 5, chênh lệch bố cục giảm 82%, còn chênh lệch chi tiết chỉ giảm 29%.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> 82% và 29% tính ra thế nào ạ?</div></div>
+      <p><b>Nhìn bằng toán lớp học</b> là tỉ lệ giảm, (trước − sau) ÷ trước.</p>
+      <div class="calc"><b>Tự tính thử</b> (số đo thực trên máy chủ)<br>
+        Bố cục: bước 1 28.01 → bước 5 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → khoảng 82%</b><br>
+        Chi tiết: bước 1 14.05 → bước 5 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Chỉ đi được 5 trên 25 bước, tức 20% thôi mà bố cục đã xong 82% rồi!</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Thí nghiệm 4 · Biểu đồ chênh lệch theo bước</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>Chênh lệch bố cục</span><span><i style="background:#e07b39"></i>Chênh lệch chi tiết</span><span><i style="background:#c9cfdc"></i>Dự đoán của AbaBot (đều 4%)</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="Biểu đồ chênh lệch với ảnh hoàn chỉnh theo bước" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>Bước dừng</th><th>Chênh lệch bố cục</th><th>Tỉ lệ giảm</th><th>Chênh lệch chi tiết</th><th>Tỉ lệ giảm</th><th>Thời gian</th></tr></table>
+    <p class="note">Chênh lệch = trung bình của độ lệch số đỏ·lục·lam tại từng điểm so với ảnh bước 25 (toàn bộ 832×1216). Làm mờ bán kính 8 điểm ảnh, khớp với khối 8×8 ở 7-2. Đường xám là giả định giảm đều từ giá trị bước 1 đến bước 25.</p>
+  </div>
+  <div class="sol"><p><b>Giải thích.</b> Đường tím (bố cục) đã xuống gần đáy ở bước 5, đường cam (chi tiết) xuống chậm. Cả hai đều giảm nhiều hơn hẳn đường xám (đều 4%) ở phía trước. Chênh lệch giữa các ảnh liên tiếp là 6.95 mỗi bước từ 1→5, và khoảng 0.7 mỗi bước từ 10 trở đi.</p>
+  <p><b>Diễn giải.</b> Các bước đầu quyết định <b>bố cục và mảng màu</b>; các bước sau quyết định <b>nét mảnh và sợi</b>. "Đều 4%" của AbaBot không khớp với thực tế.</p></div>
+  <h3>Phần họa sư phóng to</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Họa sư</i>Đây là khuôn mặt lớn ở trên. Đến bước 5 vị trí mắt và miệng đã định, nhưng nét còn rè. Từ bước 10 nét được chỉnh, nhưng từ bước 20 má phải có vệt xám trông thấy, và vệt đó còn lại đến bước 25. Các bước sau không phải lúc nào cũng làm mọi thứ tốt lên.</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="Tác giả tranh"><div><i>Họa sư</i>Toàn thân thứ ba ở dưới rất thú vị. Ở bước 5 và 10 nó là <b>lưng</b> không thấy mặt, nhưng đến bước 15 nó quay lại thành <b>nghiêng</b> thấy được mặt. Nên trong bảng thiết lập hoàn chỉnh không có lưng.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Có số để xem: chênh lệch ở phần này tại bước 1, 5, 10, 15, 20 là 46.9, 27.4, 17.4, 12.3, 6.8, và sau bước 5 giảm chậm hơn khuôn mặt phía trên (76.6, 18.2, 13.3, 10.4, 6.8). Đó là chỗ bố cục thay đổi muộn.</div></div>
+  </div>
+  <p class="calm">Có thể dừng lại ở đây. Chỉ cần nhớ ba điều: "bước trước = bố cục, bước sau = chi tiết, nhưng đôi khi giữa chừng đổi ý".</p>
+  <div class="limit"><b>Giới hạn của bước này</b> Đây là kết quả đo trên một bức, một hạt giống. Đổi bán kính làm mờ thì tỉ lệ cũng đổi. Cần đo thêm trên ảnh khác và hạt giống khác để xem có cùng hình dạng không.</div>
+  <div class="quiz" data-ans="2"><b>Kiểm tra 4.</b> Ở ảnh bước 5, nếu thấy "bố cục ổn nhưng tóc chưa đẹp" thì nên làm gì trước?
+    <div class="opts"><button>Đổi hạt giống và vẽ lại từ đầu</button><button>Viết lại toàn bộ yêu cầu</button><button>Giữ nguyên hạt giống, chạy hết các bước xem chi tiết có được bổ sung không</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Bước 5</span> Số bước và thời gian<span class="tag">Thực đo: khoảng 1 giây mỗi bước</span></h2>
+  <p><b>Tình huống.</b> AbaBot nhìn đồng hồ: "Số bước tăng thì thời gian tăng bao nhiêu?" Đây là bản ghi chạy ở bước 3.</p>
+  <table class="tbl"><tr><th>Bước dừng</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① Giữ nguyên tiếng ồn còn lại (giây)</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② Ảnh hoàn chỉnh dự đoán (giây)</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Làm sao biết mỗi bước mất bao nhiêu giây?</div></div>
+    <p><b>Nhìn bằng toán lớp học</b> đó là hàm bậc nhất y = ax + b, độ dốc của đường thẳng qua hai điểm.</p>
+    <div class="calc"><b>Tự tính thử</b> (bản ghi ②)<br>
+      Hệ số góc a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01 giây</b> (một bước)<br>
+      Hệ số chặn b = 4.5 − 1.01 × 1 ≈ <b>3.5 giây</b> (thời gian không phụ thuộc số bước)<br>
+      Đường thẳng khớp nhất với cả sáu điểm: <b>3.7 giây + 1.00 giây × số bước</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Một bước khoảng 1 giây, gần giống 1.03 giây ở bản ghi trước.</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Ơ, lúc nãy một tấm mất 43 giây mà 25 bước chỉ 28.7 giây, không khớp!</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Vì lời yêu cầu giống nhau nên ComfyUI không làm lại phần "đổi chữ thành số" (7-1) và nạp mô hình, chỉ tính lại phần thay đổi. Khoảng thời gian thiếu đó khoảng 15 giây (43.4 − 28.7).</div></div></div>
+  <div class="sol"><p><b>Diễn giải.</b> Trên máy chủ này, số bước gần như bằng thời gian. Giảm từ 25 xuống 15 bước tiết kiệm khoảng 10 giây cho mỗi lần lặp. Khoảng 3.7 giây còn lại là giải mã VAE và lưu (ước chừng). Trong 1 giây đó GPU làm gì bên trong, sẽ xem ở 7-4.</p></div>
+  <div class="daily"><div><b>Đời thường:</b>Giống cấu trúc giá taxi: cước mở đầu (hệ số chặn) và giá theo km (hệ số góc).</div><div><b>Trong làm ảnh cục bộ:</b>Khi chạy 71 ảnh × 2 loại qua đêm, số bước quyết định gần hết thời gian. Với 142 ảnh, chênh 10 bước khoảng 24 phút (142 × 10 giây = 1.420 giây).</div></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Số đo thời gian lấy từ ảnh 832×1216 với một ảnh tham chiếu. Đổi kích thước hoặc số ảnh tham chiếu thì thời gian mỗi bước cũng đổi (7-5).</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Đối đầu</span> 10 bước có đủ không</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Giảm xuống 10 bước đi"</h4><p>Ở 10 bước, chênh lệch bố cục đã giảm 91%. 15 bước còn lại gần như lãng phí. Giảm 25 xuống 10 thì thời gian lặp giảm 60%!</p></div>
+    <div class="side"><h4>Nhà nghiên cứu Ruồi giấm · "Chi tiết mới được nửa"</h4><p>Chênh lệch chi tiết ở 10 bước mới giảm 49% thôi. Khuôn mặt phía trên còn chênh 13.3. Và "ảnh dừng ở bước 10 trong lịch 25 bước" không phải là "ảnh chạy từ đầu với 10 bước". Lịch gạt nhiễu khác nhau.</p></div>
+  </div>
+  <div class="verdictbox"><b>Phán quyết của Tiến sĩ</b> Ban đầu chưa phán quyết và đo thêm sau đó (cùng hạt giống, ảnh quán cà phê của Haru, chỉ đổi số bước 10·15·20·25 và chạy từ đầu đến cuối).
+    <ul>
+      <li><b>Ảnh chạy từ đầu với 10 bước cũng là ảnh hoàn chỉnh</b>. Thời gian 10.6 giây, chưa bằng nửa 22.7 giây của 25 bước. Điểm này AbaBot đúng.</li>
+      <li>Nhưng <b>cùng hạt giống mà đổi số bước thì ra ảnh khác</b>. Đo chênh lệch bố cục với ảnh 25 bước, ảnh chạy 10 bước là 21.8, còn lớn hơn cả "ảnh dự đoán dừng ở bước 10 trong lịch 25 bước" (4.3). Điểm này Ruồi giấm đúng.</li>
+    </ul>
+    <b>Phán quyết:</b> Khi thử bố cục và làm nhiều ảnh, chạy 10~15 bước từ đầu. Khi đã có ảnh ưng ý, đừng đổi số bước nữa, mà chỉnh tinh trong cùng cài đặt. (Một bước trong lần chạy này khoảng 0.81 giây; điều kiện yêu cầu và ảnh tham chiếu khác với bản ghi ở bước 5.)</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="Tác giả tranh"><div><i>Họa sư</i>Về phía vẽ thì tôi tóm lại thế này. Bố cục không ưng thì tăng số bước cũng vô ích, hãy đổi hạt giống. Bố cục ổn nhưng tay, mắt chưa đẹp thì khi đó hãy dùng số bước hoặc phóng to và vẽ lại (7-2).</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Tóm tắt</span> Năm bước từ tiếng ồn đến ảnh</h2>
+  <table class="sum">
+    <tr><th>bước</th><th>Việc làm</th><th>Số</th></tr>
+    <tr><td>1 Bắt đầu từ tiếng ồn</td><td>Lấp đầy mảng làm việc bằng tiếng ồn tạo từ hạt giống</td><td>104×152×16 = 252.928 số · hạt giống 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>Dự đoán ảnh hoàn chỉnh, dịch về phía đó một chút, rồi dự đoán lại</td><td>Giá trị mới = hiện tại + (dự đoán − hiện tại) × tỉ lệ · 25 lần</td></tr>
+    <tr><td>3 Chụp dừng để xem</td><td>Xem hai cách: giữ nguyên tiếng ồn còn lại và ảnh hoàn chỉnh dự đoán</td><td>Bước 1·5·10·15·20·25 (đo thực trên máy chủ)</td></tr>
+    <tr><td>4 Bố cục trước</td><td>Các bước đầu là bố cục, các bước sau là chi tiết. Đôi khi giữa chừng đổi ý</td><td>Bước 5: bố cục giảm 82%, chi tiết giảm 29%</td></tr>
+    <tr><td>5 Số bước và thời gian</td><td>Số bước gần như bằng thời gian</td><td>3.7 giây + 1.00 giây × số bước</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Ba người đã thấy ảnh của chính mình hiện ra từ tiếng ồn</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Đến bước 5 đã có hai cái đầu của con rồi! Bước 1 là cột mờ mà hóa ra là con, tim con đập nhanh quá.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>Lần sau con cũng muốn chụp từng bước bảng thiết lập của con. Tạp dề của con sẽ hiện ra ở bước mấy ạ?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>Lưng đổi thành nghiêng giữa chừng, ảnh cũng đổi ý giữa chừng ha. Nơ của con thì nhớ giữ cho con nhé!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Một bước mất khoảng 1 giây. Trong 1 giây đó GPU đọc và tính một mô hình nặng 6.920MB. Việc đọc hay việc tính chiếm phần nào trong 1 giây đó, chúng ta sẽ cùng AbaBot đi vào bên trong GPU ở 7-4.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Hậu trường: X1 cắt sáu tấm tranh cùng kích cỡ rồi ghép lại, X2 chép 82% và 29% vào sổ ghi chép, X3 đặt kết quả chạy riêng ở 10, 15, 20 bước cạnh phần phán quyết.</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">Danh sách nhiệm vụ</a><span class="pbtn off" aria-disabled="true">7-4 GPU một bước (đang chuẩn bị)</span><a class="pbtn" href="dashboard.html">Bảng đồng hồ ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, chỉ số và giới hạn xuất hiện trên trang này. Tìm kiếm, bấm vào mục để xem quan hệ với các mục lân cận, và "Xem giải thích" để quay lại nội dung chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng file. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 단계별 그림: 연구실 서버 RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 시드 931928598, 2026-12-17 실측(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>실험 1·2의 잡음과 장난감 모형은 이 페이지가 직접 계산한 설명용 예시입니다. Qwen-Image-2.1은 연구·평가용 이용 조건으로 쓰였습니다.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="Hạt giống <b>"+s+"</b> · ba số đầu: "+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — giống nhiễu ban đầu "+(same?"<b>hoàn toàn giống</b>":"<b>khác</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"bước";
+  $("o2").innerHTML="Khác với đáp án — số hiện tại: <b>"+diff(s[0],target).toFixed(2)+"</b> · tranh dự đoán hoàn thành: <b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?" (xuất phát: số hiện tại vẫn là nhiễu hạt giống)":k===T?" (kết thúc: hai bức tranh giống đáp án)":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["Nền tím có đốm xanh lá nhỏ rải rác","Nền tím có đốm xanh lá nhỏ rải rác","Nền tím có đốm xanh lá tăng nhẹ","Đốm xanh lá nhiều rõ rệt","Nền xanh lá đầy chấm tím và trắng","Hoàn thành tờ thiết lập Haru"];
+var AG=["Nền trắng, một cột hồng·tím ở giữa, đường nét nhân vật còn mờ","Bố cục đã định: mặt lớn phía trên, năm toàn thân phía dưới, bảng màu bên phải. Toàn thân thứ ba và mặt bên phải còn mờ","Gần giống bản hoàn thành. Toàn thân thứ ba vẫn quay lưng","Toàn thân thứ ba quay sang dáng nghiêng thấy mặt","Kết cấu tóc rõ hơn, má phải của mặt phía trên xuất hiện đốm xám","Hoàn thành tờ thiết lập Haru"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"bước";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"bước, nhiễu còn nguyên: "+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"bước, tranh dự đoán hoàn thành: "+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25 bước</b> · thời gian ① "+TN[i]+"giây ② "+TG[i]+"giây · khác với tranh hoàn thành <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?" (① và ② giống nhau đến từng điểm ảnh)":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">Bước dừng</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">Bước 5 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"giây</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'bước '+lab+'"><figcaption>'+s+'bước</figcaption>';el.appendChild(f)})}
+crops("cf","face","Phóng to mặt lớn phía trên");crops("ct","turn","Phóng to toàn thân thứ ba");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Đúng rồi.":"Cùng xem lại nhé? Đáp án là '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-3_noise_to_image", "nodes": [{"id": "lab:concept/noise-start", "type": "Concept", "label": {"ko": "잡음에서 시작", "en": "Starting from noise", "vi": "Bắt đầu từ nhiễu"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다.", "vi": "Điền toàn bộ 104×152×16 = 252,928 ô làm việc bằng nhiễu ngay từ đầu."}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Random seed", "vi": "Hạt giống"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598).", "vi": "Số khởi tạo tạo nhiễu. Cùng máy chủ và cài đặt, cùng hạt giống sẽ cho cùng bức tranh (đo thực tế 931928598)."}}, {"id": "lab:method/denoising-step", "type": "Method", "label": {"ko": "한 단계 걷어내기(디노이징)", "en": "Denoising step", "vi": "Một bước gỡ nhiễu (khử nhiễu)"}, "page": "7-3_noise_to_image", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이.", "vi": "Dự đoán tranh hoàn thành rồi dịch số hiện tại về phía đó một chút. Lặp 25 lần."}}, {"id": "lab:concept/predicted-clean", "type": "Concept", "label": {"ko": "예상 완성 그림", "en": "Predicted clean image", "vi": "Tranh dự đoán hoàn thành"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐.", "vi": "Dự đoán của mô hình về tranh sau khi gỡ phần nhiễu còn lại ở bước đó. Đến bước 5 bố cục đã định."}}, {"id": "lab:method/step-snapshot", "type": "Method", "label": {"ko": "단계마다 멈춰 찍기", "en": "Step snapshots", "vi": "Dừng chụp theo từng bước"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림.", "vi": "Dùng end_at_step của KSamplerAdvanced để dừng ở bước 1·5·10·15·20·25 rồi giải mã qua VAE."}}, {"id": "lab:finding/coarse-to-fine", "type": "Claim", "label": {"ko": "큰 모양 먼저, 세부 나중", "en": "Coarse to fine", "vi": "Hình lớn trước, chi tiết sau"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장).", "vi": "Đến bước 5, sai khác hình lớn giảm 82%, chi tiết giảm 29% (đo máy chủ, một bức tranh)."}}, {"id": "lab:metric/diff-to-final", "type": "Metric", "label": {"ko": "완성 그림과의 차이", "en": "Difference to final", "vi": "Khác với tranh hoàn thành"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86.", "vi": "Trung bình chênh lệch giá trị màu (0~255) từng điểm so với tranh bước 25. Bước 1 29.57 → bước 5 10.86."}}, {"id": "lab:observation/view-flip", "type": "Concept", "label": {"ko": "중간에 바뀐 방향", "en": "Mid-run view flip", "vi": "Hướng thay đổi giữa chừng"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜.", "vi": "Toàn thân thứ ba quay lưng đến bước 10, đến bước 15 quay sang dáng nghiêng."}}, {"id": "lab:metric/seconds-per-step", "type": "Metric", "label": {"ko": "단계당 시간", "en": "Seconds per step", "vi": "Thời gian mỗi bước"}, "page": "7-3_noise_to_image", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216).", "vi": "3.7 giây + 1.00 giây × số bước (RTX 5060 Ti 16GB, 832×1216)."}}, {"id": "lab:limitation/stop-vs-short-run", "type": "Limitation", "label": {"ko": "멈춘 그림 ≠ 짧게 돌린 그림", "en": "Stopped run vs short run", "vi": "Tranh dừng ≠ tranh chạy ngắn"}, "page": "7-3_noise_to_image", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초).", "vi": "Tranh bước 10 trong lịch 25 bước khác tranh chạy thẳng 10 bước (đo: sai khác hình lớn 4.3 so với 21.8, chạy 10 bước 10.6 giây)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:concept/noise-start", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:limitation/stop-vs-short-run", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/noise-start", "p": "lab:derivedFrom", "o": "lab:concept/seed", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:derivedFrom", "o": "lab:method/denoising-step", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:measuredBy", "o": "lab:metric/diff-to-final", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:demonstratedBy", "o": "lab:concept/predicted-clean", "anchor": "#s3", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:supports", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:contrastsWith", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:hasLimitation", "o": "lab:limitation/stop-vs-short-run", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-3 Từ nhiễu đến ảnh — Nhiễu biến thành Haru như thế nào? | Loạt AI tạo sinh 03", "number": "7-3", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/seed", "lab:method/denoising-step", "lab:finding/coarse-to-fine", "lab:metric/seconds-per-step"], "basedOn": ["ref-ddpm", "ref-fm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-3 Từ nhiễu đến tranh — nhiễu sẽ thành Haru như thế nào | Loạt Generative AI 03, v1.0.", "title_ko": "7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "7-3_noise_to_image.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-6_swap_person.html", "en": "7-6_swap_person.en.html", "zh": "7-6_swap_person.zh.html", "ja": "7-6_swap_person.ja.html", "uz": "7-6_swap_person.uz.html", "ru": "7-6_swap_person.ru.html", "vi": "7-6_swap_person.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-6 受け取った絵で人物だけ変える — 服・ポーズ・背景はそのまま | 生成AIシリーズ03</title>
+<meta name="description" content="受け取った絵の服・ポーズ・背景はそのままに、人物だけ変える画像編集。222枚の1回目の検収で214枚が合格、不合格8枚の原因とプロンプトの直し方、編集が何を残し何を変えるかをローカルの実測で見る。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-6 受け取った絵で人物だけ変える — 服・ポーズ・背景はそのまま | 生成AIシリーズ03">
+<meta property="og:description" content="222枚中214枚が合格。外れたらプロンプトを見る。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-6.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.cmp{position:relative;max-width:420px;margin:10px auto;border:2px solid var(--hair);aspect-ratio:2/3;overflow:hidden;background:var(--soft)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .top{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#6b4fd8;left:50%}
+input[type=range]{width:100%;max-width:420px;display:block;margin:0 auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.duo2 figure{margin:0;border:2px solid var(--hair);background:#fff}.duo2 img{width:100%;height:auto;display:block}
+.duo2 figcaption{font-size:12.5px;padding:6px 8px}
+@media (max-width:640px){.duo2{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="ko" href="7-6_swap_person.html"><link rel="alternate" hreflang="en" href="7-6_swap_person.en.html"><link rel="alternate" hreflang="zh-CN" href="7-6_swap_person.zh.html"><link rel="alternate" hreflang="ja" href="7-6_swap_person.ja.html"><link rel="alternate" hreflang="uz" href="7-6_swap_person.uz.html"><link rel="alternate" hreflang="ru" href="7-6_swap_person.ru.html"><link rel="alternate" hreflang="vi" href="7-6_swap_person.vi.html"><link rel="alternate" hreflang="x-default" href="7-6_swap_person.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ シリーズの最初の画面 · ミッション 7-1〜7-7</a><span>MISSION 7-6 最終ミッション · ★★★★★</span><a href="7-5_fit_16gb.html">◀ 7-5 16GBに入りきらないとき</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-6.webp" alt="イーゼルの上の額縁の中の人物の位置に、セナとモアが両腕を上げて立ち、作画先生が丸い合格の札を掲げる。"></figure>
+  <div class="mtag"><b>MISSION 7-6 最終ミッション</b><span>生成AIシリーズ03 · 絵1枚がGPUを通る1分</span></div>
+  <h1>受け取った絵で人物だけ変える<small>服・ポーズ・背景はそのまま、人だけハル・セナ・モアに</small></h1>
+  <p class="lede">作画先生の特講ギャラリーは、受け取った絵の人物だけを研究室の仲間に変えた絵です。ローカルのサーバーが222枚をそれぞれ候補2枚ずつ描き、1回目の検収で<b>214枚が合格</b>しました。編集が何を残し何を変えるか、落ちた8枚は何を直す必要があったかを見ます。</p>
+  <p class="byline">執筆 安相宣（(株)M-Robo 代表） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three"><ol>
+    <li><b>何を:</b> ① 編集が新規描画とどう違うか ② 下地の絵から何がついてくるか ③ 222枚の検収結果と不合格の原因 ④ プロンプトを直す方法を見ます。</li>
+    <li><b>なぜ大切か:</b> 編集は速く、構図が安定していますが、下地の絵の文字・背景・構図までついてきます。だから検収が欠かせません。</li>
+    <li><b>仕事では:</b> 商品写真のモデルだけ、または背景だけを変える作業で、「外れたらプロンプトを見る」という順で直します。</li></ol>
+    <p class="ok">割合の計算だけを使います。</p>
+    <details><summary>用語解説</summary><dl>
+      <dt>画像編集</dt><dd>下地の絵を最初の参考画像として入れ、変えたいことだけを言葉で指示して新しい絵を受け取る方式。</dd>
+      <dt>候補(v1・v2)</dt><dd>同じ依頼でシードだけ変えて取った絵。ローカルは費用がかからないので2枚ずつ取りました。</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 作画先生の最終依頼</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>作画先生</i>講義で見せる絵です。服・ポーズ・光・背景はそのままで、人だけ私たちの仲間に変えてください。学校のように見える背景と服は、私たちの基準に合わせてください。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="アバボット"><div><i>アバボット</i>顔だけ変えるんですから、全部一度で合格ですよね!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>下地の絵から顔だけがついてこないことは7-5で見ただろう。まず数字を見よう。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文章</span><em>→</em><span>7-2 圧縮</span><em>→</em><span>7-3 生成</span><em>→</em><span>7-4 GPU</span><em>→</em><span>7-5 メモリ</span><em>→</em><span class="on">7-6 編集</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">段階 1</span> 編集は下地の絵から始まる<span class="tag">方法: 参考画像1 = 下地</span></h2>
+  <div class="pair">
+    <div class="why"><h4>なぜ新しく描かず編集するのか</h4>
+      <p><b>問題:</b> 同じ服・ポーズ・光を文章だけで説明して新しく描くと、構図が毎回変わります(7-3: 構図は前の段階で決まる)。</p>
+      <p><b>解決策:</b> 下地の絵を最初の参考画像に、変える人物の顔の絵を2番目に入れます。モデルは両方の絵を数字として読み(7-1)、下地の構図に従いながら人物だけを変えます。</p>
+      <p><b>設定:</b> 出力サイズを下地の絵に合わせます(keep_ref_size)。合わせないと、背景に紙のようなくすみが出ました。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 特講の絵はいくつこの方法で作ったんですか?</div></div>
+      <div class="calc"><b>数字で一度やってみる</b> (drawing_lab_16の記録)<br>
+        特講の絵303枚 = ローカル293枚 + GPT 10枚(複数人が写る絵)<br>
+        ローカル 293 ÷ 303 ≈ <b>97%</b><br>
+        ギャラリー2回目: 222枚 × 候補2枚 = <b>444枚</b>を描いて選ぶ</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 444枚描いても費用は0円だったんですね。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">段階 2</span> 下地から何がついてくるか<span class="tag">実測: ローカル編集 2種</span></h2>
+  <p><b>状況.</b> 受け取った絵は他の人の作品なので、このページには載せません。代わりに私たちの絵で同じ編集をしました。下地は7-7の雪のカフェのハル、指示は「同じ絵、服だけ変えて」です。</p>
+  <div class="lab" id="lab2"><div class="lt">実験 1 · 下地と編集結果を重ねて見る</div>
+    <div class="cmp" id="cmp"><img src="assets/img/77/m09.webp" alt="下地: 雪のカフェ前、クリームのカーディガン姿のハル"><img class="top" id="ctop" src="assets/img/77/x_h1b.webp" alt="編集: 同じポーズ、紺のダッフルコートとチェックのマフラー、背景は白"><span class="bar" id="cbar"></span></div>
+    <input type="range" id="r2" min="0" max="100" value="50" aria-label="重ねて見る位置">
+    <p class="note">左が下地、右が編集結果です。バーを動かして見てください。</p></div>
+  <div class="sol"><p><b>解説.</b> ポーズ・顔・髪・ズボン・靴はそのままついてきて、服は指示どおり変わりました。ところが<b>カフェの背景が丸ごと消えました</b>(候補2枚とも)。依頼文の「同じ背景」と一緒に入れた「背景をきれいに(clean)、くすみなく」という文を、モデルが「背景を空にしろ」と受け取ったと見られます(推定)。編集では<b>一つの文章の中の食い違う指示</b>が結果を揺らします。</p></div>
+  <div class="duo2">
+    <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="手が三本あった最初の絵" loading="lazy"><figcaption><b>API下地</b> 作画先生の手が三本</figcaption></figure>
+    <figure><img src="assets/img/77/sc77_2_caught.webp" alt="手を二本に直した絵" loading="lazy"><figcaption><b>API編集</b>「腕だけ直して」、13.2秒。残りはそのまま</figcaption></figure>
+  </div>
+  <div class="quiz" data-ans="0"><b>確認 1.</b> 編集で下地の絵からもっともよくついてくるものは?
+    <div class="opts"><button>ポーズと構図</button><button>指示していない新しい背景</button><button>参考画像にない人物</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">段階 3</span> 222枚の1回目の検収<span class="tag">実測: 作画先生の検収記録</span></h2>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 合格率は?</div></div>
+    <div class="calc"><b>数字で一度やってみる</b><br>
+      合格 214枚 ÷ 222枚 ≈ <b>96.4%</b><br>
+      不合格 8枚 ÷ 222枚 ≈ 3.6%<br>
+      2番目の候補(v2)を選んだ絵: 4枚 → 候補を2枚ずつ取ったおかげで、描き直さずに解決</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 候補が1枚だけだったら、不合格は12枚になっていたんですね。</div></div>
+  </div>
+  <div class="lab" id="lab3"><div class="lt">実験 2 · 不合格8枚、何が間違っていたか</div>
+    <div class="cats ctrl" id="cats"></div>
+    <div class="verdict" id="cout" aria-live="polite" style="padding:10px;border:2px dashed var(--hair)"></div>
+    <p class="note">出典: <a href="https://github.com/adminmrobo/drawing_lab_16/blob/main/docs/gallery2_review.md">drawing_lab_16 ギャラリー2 検収記録</a>。依頼主の指示で、規定の範囲に入らなかった不合格8枚も1回目の結果のまま載せ、描き直した絵は修正の例として別に示します。</p></div>
+  <div class="ai"><b class="h">AI判断コーナー</b> アバボットは「96.4%ならほぼ完璧」と言います。確認すべきことは: ① 不合格8枚のうち6枚は<b>下地から来たもの</b>(学校の背景3、文字3)だった ② 下地の絵の下から見上げる構図も6枚でそのまま残った(規定の範囲内なので掲載) ③ これらは顔だけを見る検収では見逃しやすい。だから7-7の依頼文・骨組み・ビジョンモデルの検査を合わせて付けます。</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">段階 4</span> 外れたらプロンプトを見る<span class="tag">修正: 3回目で合格</span></h2>
+  <table class="tbl">
+    <tr><th>間違っていたこと</th><th>原因</th><th>直した箇所</th></tr>
+    <tr><td>服はそのままと言ったのに白衣が出た</td><td>参考画像がハルの全身(パーカー+白衣)だった。ローカルは参考画像の服に従って描いた。顔の絵にも白衣の襟が見えた</td><td>首から下を切り取った頭の絵だけを貼り、'lab assistant'を'adult woman'に</td></tr>
+    <tr><td>教室の背景が変わらなかった</td><td>'背景はそのまま'と'教室ならカフェに'が一つの段落に。モデルは前の言葉により従った</td><td>教室の絵では前の文を'光はそのまま'に変え、場所のルールを前に</td></tr>
+    <tr><td>教室ではない絵に教室が出た</td><td>教室のルールを全部の絵に入れた</td><td>教室の絵だけに入れた</td></tr>
+    <tr><td>服・看板・ロゴの文字が残った</td><td>文字を消せという一行がなかった</td><td>'文字・ロゴ・看板は消して無地に'の一行を追加</td></tr>
+    <tr><td>顔が複数あるうち一つだけ変わった</td><td>全部の顔を変えろという言葉が弱かった</td><td>'全部の顔を同じ人物に、元の顔は一つも残さない'を一番前に</td></tr>
+  </table>
+  <p class="note">例ごとの1・2・3回目の絵は<a href="https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html">構造を先に描く研究室16 · 8部 不合格と修正</a>にあります。</p>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画先生"><div><i>作画先生</i>絵が外れたら、筆を責める前に依頼文を見ます。参考画像に何が写っているか、一つの段落に食い違う言葉が混じっていないか、ルールを全部の絵にばらまいていないか。</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">対決</span> 受け取った絵を下地に使い続けるか</h2>
+  <div class="duel">
+    <div class="side"><h4>アバボット · 「編集が一番速い」</h4><p>構図はもうあるから96.4%で合格! 受け取った絵で編集を続ければいいです。</p></div>
+    <div class="side"><h4>ショウジョウバエ研究員 · 「ついてくるものが多すぎる」</h4><p>文字・学校の背景・構図までついてきた。それに下地が他人の絵なら、公開するたびに出典と権利を確認しないといけないよ。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士の判定</b> 両方とも正しいです。編集は構図を守る最も確実な方法で、だからこそ下地の問題もそのまま守ってしまいます。このシリーズは今後の方針をこう決めました。他人の絵を下地に使う代わりに、その絵が持つ<b>場面・光・季節・手つきだけを生かして最初から新しく描き</b>(7-7 5部)、同じ場面で一つだけ変える編集は<b>私たちの絵を下地に</b>使います。</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">まとめ</span></h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>分かったこと</th><th>Numbers</th></tr>
+    <tr><td>1 編集</td><td>下地の絵を最初の参考画像に、大きさを下地に合わせる</td><td>特講303枚のうちローカル293枚(97%)</td></tr>
+    <tr><td>2 ついてくるもの</td><td>ポーズ・構図は確実に、食い違う指示は結果を揺らす</td><td>服だけ変える → 背景も消える</td></tr>
+    <tr><td>3 検収</td><td>候補2枚が不合格を減らす</td><td>214 / 222 = 96.4%、v2を選んだ4枚</td></tr>
+    <tr><td>4 修正</td><td>外れたら参考画像・段落・ルールの範囲を見る</td><td>3回目で合格</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">額縁の中の三人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="ハル"><p><b>ハル</b><br>白衣がずっとついてきたのは、私の顔の絵の襟のせいだったなんて!</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="シア"><p><b>セナ</b><br>文字を消せという一行がなくて、落ちた絵が三枚も出ましたね。</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="モア"><p><b>モア</b><br>次は他人の絵じゃなくて、私たちの場面を下地に編集しようね!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>六編をすべて読み終えました。特別編7-7では、検閲フィルターのないローカルで線をどう引くかを法廷で扱います。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>舞台裏でX1は顔の絵の首から下を切り取り、X2は「文字は無地で」の一行を依頼文の枠に入れ、X3は合格した214枚をギャラリーに掲載します。</span></div>
+  <div class="next"><a class="pbtn" href="7-5_fit_16gb.html">◀ 7-5</a><a class="pbtn" href="index.html#missions">ミッション一覧</a><a class="pbtn" href="7-7_lab_court.html">特別編 7-7 研究所の法廷 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>知識索引 — このページで探す</h2><p class="kgx-sub">このページに出てきた概念・方法・指標・限界を一か所にまとめました。</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2><p class="kgx-sub">知識索引を出典付きのファイルとしてダウンロードします。</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">文 · アン・サンソン (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">紹介サイト</a>) · (株)M-Robo · CC BY-NC 4.0 · 検収記録: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a> · 編集例: RTX 5060 Ti 16GB、Qwen-Image-2.1、GPT画像API(2026-12-17) · 受け取った絵は他人の作品なので載せません · キャラクター画: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">ショウジョウバエ研究室の表情ライブラリ</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+$("r2").addEventListener("input",function(){var v=+$("r2").value;$("ctop").style.clipPath="inset(0 0 0 "+v+"%)";$("cbar").style.left=v+"%"});
+var C=[["学校の背景が残った",3,"g185 · g199 · g207 — 学校のロッカーの廊下がそのまま","教室のルールを教室の絵だけに入れたが、ロッカーの廊下は教室のリストになかった → ロッカーの廊下の絵も場所のルールのリストに入れる"],
+ ["絵の中の文字が残った",3,"g186 · g220 · g224 — 服の文字、駅の案内板、作品のロゴ","文字を消せという一行がなかった → '文字・ロゴ・看板を消して無地に'の一行をその絵に入れる"],
+ ["人物が全部変わらなかった",1,"g89 — 複数の顔のうち一つだけ変わった","'全部の顔を同じ人物に、元の顔は一つも残さない'を一番前に強く書く"],
+ ["受け取った絵の服が変わった",1,"g253 — メイド服が黒いワンピースに","'メイド服・エプロン禁止'の一行が、受け取った絵がメイド服のときにも入っていた → その絵では'メイド服とエプロンもそのまま'に変える"]];
+C.forEach(function(c,i){var b=document.createElement("button");b.textContent=c[0]+" "+c[1]+"枚";b.addEventListener("click",function(){$("cats").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});$("cout").innerHTML="<b>"+c[0]+" · "+c[1]+"枚</b><br>"+c[2]+"<br><b>直す箇所:</b> "+c[3]});$("cats").appendChild(b)});
+$("cats").querySelector("button").click();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-6_swap_person", "nodes": [{"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집", "en": "Image editing", "ja": "画像編集"}, "page": "7-6_swap_person", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "바탕 그림을 첫 참고 그림으로, 바꿀 인물 얼굴을 둘째로. 출력 크기는 바탕에 맞춤.", "ja": "下地の絵を最初の参考画像に、変える人物の顔を2番目に。出力サイズは下地に合わせる。"}}, {"id": "lab:concept/carry-over", "type": "Concept", "label": {"ko": "바탕에서 따라오는 것", "en": "Carry-over from base", "ja": "下地からついてくるもの"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자세·구도는 확실히 따라오고 글자·학교 배경·올려다보는 구도도 따라온다.", "ja": "ポーズ・構図は確実についてくる。文字・学校の背景・見上げる構図もついてくる。"}}, {"id": "lab:limitation/conflicting-instructions", "type": "Limitation", "label": {"ko": "한 문단의 서로 다른 지시", "en": "Conflicting instructions", "ja": "一つの段落の食い違う指示"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'같은 배경'과 '배경을 깨끗하게'를 함께 넣자 배경이 사라짐. 모델은 앞 문장을 더 따르기도 함.", "ja": "'同じ背景'と'背景をきれいに'を一緒に入れると背景が消えた。モデルは前の文をより従うこともある。"}}, {"id": "lab:metric/pass-rate", "type": "Metric", "label": {"ko": "1회 합격률", "en": "First-pass rate", "ja": "1回目の合格率"}, "page": "7-6_swap_person", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "222장 중 214장(96.4%), 두 번째 후보로 해결 4장.", "ja": "222枚中214枚(96.4%)、2番目の候補で解決した4枚。"}}, {"id": "lab:method/prompt-fix", "type": "Method", "label": {"ko": "틀리면 프롬프트를 본다", "en": "Fix the prompt", "ja": "外れたらプロンプトを見る"}, "page": "7-6_swap_person", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "참고 그림에 보이는 것, 문단 안 지시 충돌, 규칙을 뿌린 범위를 고쳐 3회 만에 합격.", "ja": "参考画像に写っているもの、段落内の指示の食い違い、ルールをばらまいた範囲を直し、3回目で合格。"}}, {"id": "lab:claim/mood-not-base", "type": "Claim", "label": {"ko": "남의 그림 대신 분위기만", "en": "Mood instead of base", "ja": "他人の絵の代わりに雰囲気だけ"}, "page": "7-6_swap_person", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "이후 받은 그림을 바탕으로 쓰지 않고 장면·빛·계절·손짓만 살려 새로 그림(7-7).", "ja": "以後、受け取った絵を下地にはせず、場面・光・季節・手つきだけを生かして新しく描く(7-7)。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/pass-rate", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/prompt-fix", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:claim/mood-not-base", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:hasLimitation", "o": "lab:concept/carry-over", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:measuredBy", "o": "lab:metric/pass-rate", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:addressedBy", "o": "lab:method/prompt-fix", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:addressedBy", "o": "lab:claim/mood-not-base", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-6 受け取った絵で人物だけ変える — 服・ポーズ・背景はそのまま | 生成AIシリーズ03", "number": "7-6", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/image-edit", "lab:metric/pass-rate"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "アン・サンソン (2026). 7-6 受け取った絵で人物だけ変える — 服・ポーズ・背景はそのまま | 生成AIシリーズ03, v1.0.", "title_ko": "7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-6_swap_person.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

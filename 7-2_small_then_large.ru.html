@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_small_then_large.html", "en": "7-2_small_then_large.en.html", "zh": "7-2_small_then_large.zh.html", "ja": "7-2_small_then_large.ja.html", "uz": "7-2_small_then_large.uz.html", "ru": "7-2_small_then_large.ru.html", "vi": "7-2_small_then_large.vi.html"}, "cur": "ru", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 Сначала рисовать мало, потом увеличивать — почему не рисовать 1024×1024 сразу | Серия о генеративном ИИ 03</title>
+<meta name="description" content="Модель рисования не рисует картинку 1024×1024 сразу. Вместо 3 145 728 чисел она считает 262 144 рабочих чисел, а в конце VAE возвращает картинку. Пример — полноростовый рисунок Хару, сделанный локально.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 Сначала рисовать мало, потом увеличивать — почему не рисовать 1024×1024 сразу | Серия о генеративном ИИ 03">
+<meta property="og:description" content="Рисуем в 12 раз меньше, в конце возвращаем. Рабочие числа и VAE — на локальной картинке.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-2_small_then_large.html"><link rel="alternate" hreflang="en" href="7-2_small_then_large.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_small_then_large.zh.html"><link rel="alternate" hreflang="ja" href="7-2_small_then_large.ja.html"><link rel="alternate" hreflang="uz" href="7-2_small_then_large.uz.html"><link rel="alternate" hreflang="ru" href="7-2_small_then_large.ru.html"><link rel="alternate" hreflang="vi" href="7-2_small_then_large.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_small_then_large.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Первая страница серии · Миссии 7-1–7-6</a><span>MISSION 7-2 Сжатие · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 Как текст становится числами</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="Доктор показывает на маленькую рамку, заполненную шумом; за пунктирной стрелкой большая рамка с ясным пейзажем замка. Бот-счёты держит большую рамку."></figure>
+  <div class="mtag"><b>MISSION 7-2</b><span>Серия о генеративном ИИ 03 · минута, за которую картинка проходит через GPU</span></div>
+  <h1>Сначала рисовать мало, потом увеличивать<small>Почему не рисовать 1024×1024 сразу?</small></h1>
+  <p class="lede">За 25 повторов модель не обрабатывает 3 145 728 чисел картинки. Она работает с <b>рабочими числами в 12 раз меньше</b> и в конце один раз возвращает картинку. На локальном сервере мы смотрим этот процесс на полноростовом рисунке Хару.</p>
+  <p class="byline">Текст · Ан Сансун (генеральный директор M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Если вы здесь впервые — три строки о странице</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Что:</b> ① считаем, сколько чисел в картинке ② смотрим, зачем сжимать до рабочих чисел ③ нейросеть VAE, которая возвращает числа в картинку ④ почему мелкие детали слабеют ⑤ как увеличить уже готовый рисунок.</li>
+      <li><b>Зачем:</b> при двукратном увеличении разрешения чисел, с которыми работаем, становится в 4 раза больше. Зная, где растут время и память, можно выбирать настройки.</li>
+      <li><b>На работе:</b> вы видите «лицо смазалось» или «мелкий текст поплыл» и решаете: перерисовать или увеличить и перерисовать.</li>
+    </ol>
+    <p class="ok">Код и формулы знать не нужно. Нужны только умножение и деление.</p>
+    <details><summary>Расшифровка английских сокращений (нажмите, чтобы раскрыть)</summary>
+      <dl>
+        <dt>пикселей</dt><dd>Одна точка, из которых состоит картинка. Цвет записывается тремя числами: красный, зелёный, синий.</dd>
+        <dt>RGB</dt><dd>Красный (R), зелёный (G), синий (B). Каждое число от 0 до 255.</dd>
+        <dt>VAE</dt><dd>Нейросеть, которая сжимает картинку в рабочие числа (энкодер) и разворачивает обратно (декодер). На этом сервере — 644 МБ.</dd>
+        <dt>Апскейл</dt><dd>Увеличение готовой картинки. Здесь используется модель 4x-AnimeSharp.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Случай</span> Предложение АбаБота: «Давайте сразу рисовать большое!»</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Художник-наставник"><div><i>Художник-учитель</i>Для специального показа картинку будут выводить на экран крупно. На полноростовом рисунке Хару лицо маленькое, и глаза немного смазаны.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="АбаБот"><div><i>АбаБот</i>Всё просто! Вместо 1024 рисуем 2048 — в 2 раза больше, значит, в 2 раза чётче, и времени тоже в 2 раза больше — и всё!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Сначала давай проверим, правда ли «в 2 раза». И учти: модель работает не с числами картинки, а с рабочими числами.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Доктор"><div><i>Доктор</i>Хорошо. Начнём с подсчёта чисел в картинке. Тут всё сводится к умножению.</div></div>
+  </div>
+  <div class="flow"><span>7-1 текст → числа</span><em>→</em><span class="on">7-2 рисуем мало</span><em>→</em><span>7-3 очистка от шума</span><em>→</em><span>7-4 один шаг GPU</span><em>→</em><span>7-5 уложиться в 16 ГБ</span><em>→</em><span>7-6 замена персонажа</span></div>
+  <p class="sub">В 7-1 запрос превратился в числа. Теперь речь о числах картинки. Эти рабочие числа в следующей серии начинаются с шума и 25 раз уточняются.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Шаг 1</span> Картинка — это числа<span class="tag">Бытовой пример: пиксели и RGB</span></h2>
+  <p><b>Ситуация.</b> Доктор спрашивает: «Сколько чисел в одной картинке 1024×1024?» Одна точка (пиксель) — это три числа: красный, зелёный, синий. Значит, 1024 × 1024 × 3 = <b>3 145 728</b>.</p>
+  <div class="lab" id="lab1">
+    <div class="lt">Опыт 1 · Посмотрим на одну точку картинки Хару</div>
+    <p class="note">Ниже — полноростовый рисунок Хару, сделанный на лабораторном сервере локальной моделью Qwen (сначала 832×1216, потом уменьшен для показа). Нажмите на картинку — появятся блоки 8×8 точек и их числа.</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="Полноростовый рисунок, сделанный локально"></canvas><figcaption>В нажатом месте появится красный квадрат</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">Нажмите на картинку.</p><p class="note">8×8 = 64 точки × 3 числа = <b>192 числа</b> в этом маленьком квадрате.</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 그림은 결국 숫자의 큰 표입니다. 1024×1024 그림이면 3,145,728개, 그림을 만드는 동안 이 숫자를 25번 고친다면 7천만 번이 넘는 숫자를 다뤄야 합니다(3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>В быту:</b> почему размер фото на телефоне в мегабайтах? Потому что за этими числами. Несжатое фото 1024×1024 — около 3 МБ (по одному байту на число).</div><div><b>В локальной работе с картинками:</b> чем больше чисел, тем больше памяти и времени. Поэтому модель не меняет числа картинки напрямую (шаг 2).</div></div>
+  <div class="quiz" data-ans="1"><b>Проверка 1.</b> Сколько чисел в картинке 512×512?
+    <div class="opts"><button>262 144</button><button>786 432</button><button>3 145 728</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Шаг 2</span> Рисуем в рабочих числах<span class="tag">Метод: скрытое пространство</span></h2>
+  <p><b>Ситуация.</b> Модель рисования работает с «рабочими числами»: блок 8×8 точек (192 числа) сжат в <b>16 чисел</b>. Для картинки 1024×1024 это сетка 128×128, где в каждой клетке 16 чисел.</p>
+  <div class="pair">
+    <div class="why"><h4>Зачем нужен этот метод</h4>
+      <p><b>Проблема:</b> убрать шум нужно за 25 шагов. Если на каждом шаге обрабатывать 3 145 728 чисел, это слишком долго и требует много памяти.</p>
+      <p><b>Ограничение прежних методов:</b> ранние модели рисования работали с числами картинки напрямую, и большие картинки были им не по силам.</p>
+      <p><b>Решение:</b> сжать картинку в маленький набор чисел, в котором записано, какие формы, цвета и фактуры где находятся, и рисовать уже на нём. Место, где лежат эти рабочие числа, называется <b>скрытым пространством</b>.</p>
+      <p><b>В числах:</b> 192 → 16, то есть <b>в 12 раз меньше</b>.</p>
+    </div>
+    <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Хару:</b> а откуда 128 и 12 раз?</div></div>
+      <p><b>С точки зрения школьной математики:</b> это деление и пропорции.</p>
+      <div class="calc"><b>Посчитаем:</b><br>
+        Ширина и высота: 1024 ÷ 8 = <b>128</b> → сетка рабочих чисел 128 × 128<br>
+        Рабочие числа: 128 × 128 × 16 = <b>262 144</b><br>
+        Отношение: 3 145 728 ÷ 262 144 = <b>12</b> (если смотреть на один блок: 192 ÷ 16 = 12)</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Хару:</b> та же картинка, но в 12 раз меньше чисел!</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="АбаБот"><div><i>АбаБот</i>Но если рисовать 2048, чисел ведь всего в 2 раза больше?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Двигай ползунок и посчитай сам.</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">Опыт 2 · Если менять разрешение, во сколько раз вырастет число?</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="Разрешение"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">Длина полоски взята по 2048×2048 (12 582 912 чисел). Рабочие числа считаются по 16 на блок 8×8.</p>
+  </div>
+  <div class="ai"><b class="h">Угол проверки ИИ</b> АбаБот (роль ИИ) ответил: «1024 → 2048 — это в 2 раза». <b>Что проверить:</b> ① выросла одна сторона или обе ② во сколько раз выросло число чисел. Если растут и ширина, и высота, то чисел становится 2 × 2 = <b>в 4 раза</b> больше. Вычисления, где фрагменты сравниваются друг с другом, растут ещё быстрее. Реальное время замерим в 7-4 и 7-5 на сервере.</div>
+  <div class="limit"><b>Ограничение этого шага:</b> если блок 8×8 сжат в 16 чисел, очень мелкие детали (волосок, мелкий текст) передать трудно. Эта потеря — тема шага 4.</div>
+  <div class="quiz" data-ans="2"><b>Проверка 2.</b> Во сколько раз рабочих чисел у картинки 2048×2048 больше, чем у 1024×1024?
+    <div class="opts"><button>В 2 раза</button><button>В 3 раза</button><button>В 4 раза</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Шаг 3</span> В конце возвращаем в картинку<span class="tag">Метод: VAE</span></h2>
+  <p><b>Ситуация.</b> Рабочие числа, уточнённые 25 раз, ещё не картинка. В самом конце декодер VAE (задняя часть нейросети) превращает 128×128×16 в картинку 1024×1024×3. На приборной панели это шаг «возврат чисел в картинку».</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Если просто сжать и растянуть обратно, будет только размыто. VAE — нейросеть, которая заранее научилась записывать, «здесь была такая линия» в 16 чисел, а потом восстанавливать её.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="АбаБот"><div><i>АбаБот</i>По железу VAE весит всего 644 МБ, и работает он один раз на картинку, так что быстро.</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">Опыт 3 · Просто сжать-растянуть или вернуть через VAE</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="Оригинал"></canvas><figcaption><b>Оригинал</b> полноростовый рисунок, сделанный локально (увеличенный фрагмент 1/8)</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="Простое усреднение"></canvas><figcaption><b>Уменьшили усреднением по 8×8 и растянули обратно</b> на каждый блок остаётся только 3 числа</figcaption></figure>
+      <figure><canvas id="c3c" width="350" height="512" aria-label="Сжато и возвращено через VAE"></canvas><figcaption><b>Сжато и возвращено через VAE</b> в каждом блоке 16 чисел (замер на сервере, 3,0 с)</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">Вид на лицо</button><button data-z="hand">Вид на руки и карман</button><button data-z="shoe">Вид на обувь</button></div>
+    <p class="note">Средняя картинка заполнена этой страницей по средним цветам 8×8 точек. Справа — тот же рисунок, сжатый и возвращённый VAE (WanVAE) на лабораторном сервере. Сервер подогнал ширину 701 пиксель к 688 (кратно 16), поэтому края немного обрезаны; страница показывает это в том же объёме.</p>
+    <div class="bars" id="b3"></div>
+  </div>
+  <div class="sol"><p><b>Измерим числами.</b> Средняя разница по числам цвета (0–255) между оригиналом и точками: для усреднения 8×8 — <b>9,81</b>, для VAE — <b>1,91</b>. Для честного сравнения посчитано ещё усреднение 4×4 (сжатие в 16 раз) — <b>7,06</b>. VAE сжимает в 12 раз и при этом ошибка примерно в 3,7 раза меньше, чем у усреднения 4×4 (7,06 ÷ 1,91 ≈ 3,7).</p>
+  <p><b>Решение.</b> Если оставить только среднее, каждый блок становится одним цветом, похожим на ступеньки. VAE в том же блоке хранит 16 чисел, где записано, куда идёт линия и какая сторона светлее. Поэтому даже при сжатии в 12 раз картинка возвращается.</p>
+  <p><b>Вывод.</b> Модель рисования реально «рисует» в рабочих числах, а VAE — последний переводчик, который переносит результат в картинку, которую мы видим.</p></div>
+  <div class="limit"><b>Ограничение этого шага:</b> VAE тоже не идеален. По замерам сервера сильнее всего отличались тонкие волосы над головой и место у шнурков. Очень тонкие линии и мелкий текст, которые не поместились в 16 чисел, при возврате немного меняются.</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Шаг 4</span> У мелких деталей мало места<span class="tag">Настройка: размер лица и рабочие клетки</span></h2>
+  <p><b>Ситуация.</b> Возвращаемся к тому, что сказал художник в начале: «На полноростовом рисунке глаза немного смазаны». Если посмотреть на свойства картинки через числа, причина видна.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Художник-наставник"><div><i>Художник-учитель</i>На полноростовом рисунке 832×1216 лицо Хару около 120 пикселей в высоту (прикидка по картинке). Глаза примерно 25 пикселей.</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="Хару"><div><i>Хару</i>Тогда сколько рабочих клеток занимают мои глаза?</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Опыт 4 · Размер фрагмента → количество рабочих клеток</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="Размер фрагмента (пиксели)"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">Глаз 25 px</button><button data-p="120" class="on">Лицо 120 px</button><button data-p="300">Лицо на поясном портрете 300 px</button><button data-p="24">Один мелкий символ 24 px</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>Решение.</b> Лицо 120 пикселей: 120 ÷ 8 = 15, рабочих ячеек примерно 15 по каждой стороне. Глаз 25 пикселей — это всего около 3 ячеек, места для формы радужки и блика почти нет.</p>
+    <p><b>Что сделали на практике.</b> Для локальных опорных рисунков поясные портреты и лица не вырезались из полноростового рисунка. Был взят один полноростовой рисунок, и модели говорилось: «измени кадрирование и нарисуй заново крупнее». Тогда лицу выделяется больше рабочих клеток (<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · локальные опорные рисунки</a>).</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="Художник-наставник"><div><i>Художник-учитель</i>Именно поэтому в локальных рисунках надписи были слабыми. Один символ 24 пикселя — это всего 3×3 клетки. Поэтому в запрос для локальной модели добавлено правило: «На доске и экране — без надписей, только крупные фигуры».</div></div></div>
+  <p class="calm">Тут можно остановиться. Достаточно запомнить связь: «маленькая деталь = мало рабочих клеток».</p>
+  <div class="quiz" data-ans="0"><b>Проверка 3.</b> Если глаза на полноростовом рисунке смазаны, какой способ даст самый большой эффект?
+    <div class="opts"><button>Перерисовать лицо крупнее, чтобы увеличить количество рабочих клеток</button><button>После рисования просто увеличить всю картинку в 2 раза</button><button>Написать в запросе «sharp eyes» десять раз</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Шаг 5</span> Увеличить после рисования<span class="tag">Настройка: 4x-AnimeSharp · 2 раза</span></h2>
+  <p><b>Ситуация.</b> Как быть с картинкой, которую нужно показать крупно? В локальной работе сначала картинка <b>рисуется</b>, а потом увеличивается моделью 4x-AnimeSharp в 4 раза, после чего уменьшается вдвое — итог в 2 раза. 832×1216 → 1664×2432.</p>
+  <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Хару:</b> А чем это отличается от того, чтобы сразу рисовать 1664×2432?</div></div>
+    <div class="calc">Сразу крупно: рабочие числа 208 × 304 × 16 = <b>1 011 712</b> на каждом из 25 шагов<br>
+      Сначала мелко, потом увеличить: 104 × 152 × 16 = <b>252 928</b> на каждом из 25 шагов, а увеличение — <b>один раз</b><br>
+      Отношение рабочих чисел: 1 011 712 ÷ 252 928 = <b>4</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Хару:</b> то есть вместо того, чтобы в 4 раза увеличивать число действий, в конце просто один раз увеличиваем.</div></div>
+  </div>
+  <div class="sol"><p><b>Вывод.</b> Модель увеличения не придумывает новое, а делает более чёткими уже существующие линии и цвета. Поэтому глаза, нарисованные мелкими, как в шаге 4, после увеличения станут просто большими смазанными глазами. Важные детали надо перерисовать крупно, а общий размер картинки — увеличить. Именно эту комбинацию мы и использовали.</p></div>
+  <div class="limit"><b>Ограничение этого шага:</b> специальный рисунок drawing_lab_16 был сделан без увеличения (--upscale 0), чтобы сэкономить время. Время увеличения пока не замерено.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Поединок</span> Сразу 2048 или 1024 и потом увеличить</h2>
+  <div class="duel">
+    <div class="side"><h4>АбаБот · «Сразу крупно»</h4><p>Если рисовать крупнее, рабочих ячеек становится больше, и глаза тоже будут чётче. Никаких хитростей с увеличением не нужно!</p></div>
+    <div class="side"><h4>Исследователь-дрозофила · «Рисовать мало и увеличивать только нужное»</h4><p>При 2048 рабочих чисел в 4 раза больше. Все 25 шагов станут тяжелее, и 16 ГБ будет не хватать. Перерисуй только лицо крупнее, а остальное увеличь.</p></div>
+  </div>
+  <div class="verdictbox"><b>Решение Доктора.</b> В условиях этого спецпоказа (один сервер с 16 ГБ, одна ночь, 71 рисунок) прав Исследователь-дрозофила. Как говорит АбаБот, крупно нарисованный глаз получает больше клеток. Но тот же эффект дало перерисовывание лица крупнее — при гораздо меньшем количестве чисел. Сколько секунд реально занимает 2048, проверим замером в 7-5.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Художник-наставник"><div><i>Художник-учитель</i>И ещё: если рисовать гораздо крупнее, чем модель училась, часто получаются два человека или сбитая композиция. «Нарисовать крупно» и «показать крупно» — разные задачи.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Итог</span> Пять шагов: рисуем мало, потом увеличиваем</h2>
+  <table class="sum">
+    <tr><th>Шаг</th><th>Что делает</th><th>Числа</th></tr>
+    <tr><td>1 Картинка — это числа</td><td>Одна точка = 3 числа: красный, зелёный, синий</td><td>Картинка 1024×1024 = 3 145 728 чисел</td></tr>
+    <tr><td>2 Рабочие числа</td><td>Блок 8×8 сжимаем в 16 чисел и рисуем на них (скрытое пространство)</td><td>128×128×16 = 262 144 чисел, в 12 раз меньше · при 2× разрешении — в 4 раза</td></tr>
+    <tr><td>3 Возврат через VAE</td><td>В самом конце один раз возвращаем в картинку</td><td>VAE 644 МБ · средняя ошибка при возврате 1,91 (усреднение 8×8 — 9,81) · 3,0 с (замер)</td></tr>
+    <tr><td>4 Мелкие детали</td><td>Для мелких деталей мало рабочих клеток, поэтому они слабее</td><td>Лицо 120 px ≈ 15 клеток, глаз 25 px ≈ 3 клетки</td></tr>
+    <tr><td>5 Увеличение</td><td>После рисования размер подгоняется моделью увеличения</td><td>832×1216 → 1664×2432; сразу крупно означает в 4 раза больше рабочих чисел</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Трое, которые поняли, что картинка рисуется в 12 раз меньше</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Хару"><p><b>Хару</b><br>Мои глаза занимают всего 3 клетки! Поэтому лицо надо было рисовать отдельно и крупнее.</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="Сия"><p><b>Сия</b><br>Складки фартука большие, места им хватает. Хорошо.</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="Моа"><p><b>Моа</b><br>А в следующий раз эти маленькие числа начнутся с шума? Ой, как волнительно!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Доктор"><div><i>Доктор</i>262 144 рабочих числа сначала целиком состоят из шума. Как этот шум за 25 шагов превращается в Хару, мы посмотрим в 7-3 — на реальных картинках, снятых с сервера на каждом шаге.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>За сценой Х1 ставит шесть мониторов для 7-3, Х2 записывает 12 раз и 4 раза в журнал, а Х3 переносит на сервер скрипт сохранения по этапам.</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">Список миссий</a><a class="pbtn" href="7-3_noise_to_image.html">7-3 От шума к картинке ▶</a><a class="pbtn" href="dashboard.html">Приборная панель ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Понятия, методы, показатели и ограничения, которые встречаются на этой странице, собраны в одном месте. Ищите, нажимайте на пункт, чтобы увидеть связи с соседями, и через «Перейти к объяснению» возвращайтесь к тексту.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Индекс знаний можно скачать вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j и Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Автор: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">сайт о себе</a>) · (ООО) M-Robo · CC BY-NC 4.0 (некоммерческое использование, указание источника) · Примеры картинок: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">справочные картинки только для локального использования</a> (RTX 5060 Ti 16GB, локальная Qwen) · Картинки персонажей: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">библиотека выражений лаборатории дрозофилы</a> · Галерея: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">галерея семьи Ahn-boat Lab</a><br>16 рабочих чисел и уменьшение в 8 раз посчитаны по значениям, которые обычно берут для VAE этого сервера (WanVAE) и похожих моделей. Размеры лица и глаз в пикселях — прикидка по картинке (для 832×1216).</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+var rt=new Image();rt.src="assets/img/ex/haru_roundtrip.webp";var curZ="face";rt.onload=function(){zoom(curZ)};
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="Верхняя левая точка: красный <b>"+d[0]+"</b> · зелёный <b>"+d[1]+"</b> · синий <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>Числа картинки</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'млн</span></div>'+
+   '<div class="brow"><span>Рабочие числа</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'млн</span></div>';
+  $("o2").innerHTML="Числа картинки <b>"+fmt(pix)+"</b> ячеек · рабочих чисел <b>"+fmt(lat)+"</b> шт. ("+(s/8)+"×"+(s/8)+"×16) · относительно 1024 <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"×</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 막대: 서버 실측 오차 */
+$("b3").innerHTML=[["Усреднение 8×8",9.81,"#b8860b"],["Усреднение 4×4",7.06,"#2f6fd6"],["Возврат через VAE",1.91,"#6b4fd8"]].map(function(r){return '<div class="brow"><span>'+r[0]+'</span><span class="btrack"><i style="width:'+(r[1]/10*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1]+'</span></div>'}).join("");
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){curZ=k;var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512);
+  if(rt.complete&&rt.naturalWidth){var c=$("c3c").getContext("2d");c.imageSmoothingEnabled=true;c.drawImage(rt,sx-6,sy,175,256,0,0,350,512)}}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"пикселей";var s=v/8;
+  $("o4").innerHTML=v+"пикселей ÷ 8 = <b>"+s.toFixed(1)+"</b> → рабочих ячеек примерно <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b> ячеек, чисел примерно <b>"+fmt(Math.round(s*s*16))+"</b> ячеек"+(s<3?" — форма едва помещается.":s<16?" — крупная форма передаётся, но детали тесно.":" — для деталей есть место.")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Верно.":"Давайте посмотрим ещё раз. Правильный ответ — «"+bs[ans].textContent+"»."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-2_small_then_large", "nodes": [{"id": "lab:concept/pixel-rgb", "type": "Concept", "label": {"ko": "픽셀과 RGB", "en": "Pixel and RGB", "ru": "Пиксели и RGB"}, "page": "7-2_small_then_large", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개.", "ru": "Одна точка — 3 числа: красный, зелёный, синий. Картинка 1024×1024 — 3 145 728 чисел."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간(작업용 숫자)", "en": "Latent space", "ru": "Скрытое пространство (рабочие числа)"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개.", "ru": "Блок точек 8×8, сжатый в 16 чисел. Для 1024×1024 это 128×128×16 = 262 144."}}, {"id": "lab:metric/compression-ratio", "type": "Metric", "label": {"ko": "줄인 비율", "en": "Compression ratio", "ru": "Коэффициент сжатия"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배.", "ru": "192 ÷ 16 = в 12 раз. При удвоении разрешения рабочие числа вырастают в 4 раза."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder", "ru": "VAE (энкодер и декодер)"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.", "ru": "Нейросеть, которая сжимает картинку в рабочие числа и возвращает обратно. WanVAE на этом сервере — 644 МБ."}}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균으로 줄이기", "en": "Average pooling", "ru": "Сжатие усреднением"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용.", "ru": "В каждом блоке остаётся одно среднее значение цвета. Простой способ сжатия, для сравнения с VAE."}}, {"id": "lab:limitation/small-detail", "type": "Limitation", "label": {"ko": "작은 부분의 손실", "en": "Small-detail loss", "ru": "Потеря мелких деталей"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다.", "ru": "Лицо 120 px ≈ 15 клеток, глаз 25 px ≈ 3 клетки. Мелкие детали и надписи на картинке слабеют."}}, {"id": "lab:method/redraw-closeup", "type": "Method", "label": {"ko": "확대해 다시 그리기", "en": "Close-up redraw", "ru": "Перерисовка крупнее"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다.", "ru": "Полноростовый рисунок подаётся как опорный, меняется кадрирование, и лицо рисуется заново крупнее."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling", "ru": "Увеличение (апскейл)"}, "page": "7-2_small_then_large", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.", "ru": "4x-AnimeSharp увеличивает в 4 раза, затем уменьшаем вдвое — итог ×2. 832×1216 → 1664×2432."}}, {"id": "lab:claim/small-then-large", "type": "Claim", "label": {"ko": "작게 그리고 필요한 곳만 크게", "en": "Draw small, enlarge where needed", "ru": "Рисовать мало и увеличивать только нужное"}, "page": "7-2_small_then_large", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다.", "ru": "Сразу крупно — в 4 раза больше рабочих чисел. Крупное лицо и увеличение всей картинки подошли серверу на 16 ГБ."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ru": "Генерация изображений"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ru": "Блок тем: генерация изображений"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ru": "Аппаратное обеспечение GPU"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ru": "Блок тем: аппаратное обеспечение GPU"}}], "edges": [{"s": "lab:concept/pixel-rgb", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/redraw-closeup", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/small-then-large", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-2 Сначала рисовать мало, потом увеличивать — почему не рисовать 1024×1024 сразу | Серия о генеративном ИИ 03", "number": "7-2", "series": "Серия о генеративном ИИ 03 — минута, за которую картинка проходит через GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/latent-space", "lab:method/vae", "lab:limitation/small-detail", "lab:method/upscale"], "basedOn": ["ref-ldm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-2 Сначала рисовать мало, потом увеличивать — почему не рисовать 1024×1024 сразу | Серия о генеративном ИИ 03, v1.0.", "title_ko": "7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ru"], "translationOf": "7-2_small_then_large.html"}</script>
+<script src="kg/kgx.ru.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-5_fit_16gb.html", "en": "7-5_fit_16gb.en.html", "zh": "7-5_fit_16gb.zh.html", "ja": "7-5_fit_16gb.ja.html", "uz": "7-5_fit_16gb.uz.html", "ru": "7-5_fit_16gb.ru.html", "vi": "7-5_fit_16gb.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-5 16GBに入りきらないとき — 24.9GBが16GBのカードで動く仕組み | 生成AIシリーズ03</title>
+<meta name="description" content="モデル四つの合計24.9GBを16GBのグラフィックカードでどう動かすか。交互に載せ替える方法、メモリがあふれた時の実測（参考絵9枚で一枚157.6秒）、600秒のタイムアウト事件の解決法。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-5 16GBに入りきらないとき — 24.9GBが16GBのカードで動く仕組み | 生成AIシリーズ03">
+<meta property="og:description" content="24.9GBを16GBに。あふれると5倍遅くなる。参考絵は5枚、長辺1024px。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-5.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.vbox{border:3px solid #2b2f3a;height:64px;position:relative;background:#f6f7fb;margin:10px 0 4px}
+.vbox .cap{position:absolute;right:-2px;top:-22px;font-size:12px}
+.vbox .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.vbox .over{position:absolute;top:-6px;bottom:-6px;border:3px dashed #b3261e;pointer-events:none}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+input[type=range]{width:100%;max-width:440px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+</style>
+<link rel="alternate" hreflang="ko" href="7-5_fit_16gb.html"><link rel="alternate" hreflang="en" href="7-5_fit_16gb.en.html"><link rel="alternate" hreflang="zh-CN" href="7-5_fit_16gb.zh.html"><link rel="alternate" hreflang="ja" href="7-5_fit_16gb.ja.html"><link rel="alternate" hreflang="uz" href="7-5_fit_16gb.uz.html"><link rel="alternate" hreflang="ru" href="7-5_fit_16gb.ru.html"><link rel="alternate" hreflang="vi" href="7-5_fit_16gb.vi.html"><link rel="alternate" hreflang="x-default" href="7-5_fit_16gb.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ シリーズトップ · ミッション7-1〜7-7</a><span>MISSION 7-5 メモリ · ★★★★☆</span><a href="7-4_one_step_gpu.html">◀ 7-4 1ステップの間のGPU内部</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-5.webp" alt="目盛り付きの箱に、ハルが紫と青のブロックを押し込んでいる。赤いブロックは箱の縁にかかっている。水色とオレンジのブロックは下の棚で待ち、アバボットが砂時計を持つ。"></figure>
+  <div class="mtag"><b>MISSION 7-5</b><span>生成AIシリーズ03 · 一枚の絵がGPUを通り抜ける1分</span></div>
+  <h1>16GBに収まらないとき<small>24.9GBが16GBのカードでどう動くか？</small></h1>
+  <p class="lede">このサーバーのモデルは四つの束、合計約24.9GBです。グラフィックメモリは16GB。一度に全部は載せられないので、<b>交互に載せ替えます</b>。それがあふれるとどうなるのか、600秒のタイムアウト事件と参考絵9枚の実験で見ていきます。</p>
+  <p class="byline">執筆 安相宣（(株)M-Robo 代表） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three"><ol>
+    <li><b>何を:</b> ① 四つの束をいつ載せ、いつ降ろすか ② あふれると、なぜ遅くなるか ③ 参考絵の枚数と時間 ④ あふれないようにする処方を見ます。</li>
+    <li><b>なぜ大事か:</b>エラーなしで、ただ遅くなるので気づきにくいのです。一枚30秒が157秒になり、ひどい時は600秒のタイムアウトになります。</li>
+    <li><b>仕事では:</b>グラフィックカードのメモリより大きいモデルを動かす時、「遅くなったらまずメモリを疑う」習慣と基準（一枚3分）が身につきます。</li></ol>
+    <p class="ok">足し算と割り算だけを使います。</p>
+    <details><summary>用語解説</summary><dl>
+      <dt>VRAM</dt><dd>グラフィックカード内のメモリ。このカードは16GB。</dd>
+      <dt>システムメモリ</dt><dd>コンピュータ本体のメモリ（RAM）。大きいが、グラフィックカードから遠いので遅い。</dd>
+      <dt>交互に載せる</dt><dd>今必要な束だけVRAMに載せ、使い終わった束は降ろす方式。ComfyUIのログのdynamic VRAM loading。</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 600秒のタイムアウト</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画先生"><div><i>作画先生</i>特別講座の絵を夜通し回していたら、参考絵を6〜7枚添えた絵だけが600秒を過ぎても終わらず止まったんです。エラーメッセージもなく。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="アバボット"><div><i>アバボット</i>参考絵が多いほど似せて描けるじゃないですか。ただ長く待てばいいんですよ！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>一枚30秒が600秒になったなら、待つ問題じゃないよ。まずメモリの箱を見よう。</div></div>
+  </div>
+  <div class="flow"><span>7-3 ノイズを取り除く</span><em>→</em><span>7-4 GPU 1ステップ</span><em>→</em><span class="on">7-5 16GBに合わせる</span><em>→</em><span>7-6 人物だけ変える</span><em>→</em><span>7-7 特別編</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">ステップ1</span> 四つの束、24.9GB<span class="tag">実測：ComfyUIのログ</span></h2>
+  <p><b>状況。</b>博士がログを開きます。「Staged」と書かれた束四つの大きさを足してみましょう。</p>
+  <div class="pair">
+    <div class="why"><h4>なぜ交互に載せるのか</h4>
+      <p><b>問題：</b>四つの束を全部載せると24.9GB。16GBの箱には入りません。</p>
+      <p><b>解き方：</b>一枚を描く間、四つの束が同時に必要なわけではありません。①文章を数字に変える時（7-1）はテキストエンコーダ ②ノイズを取り除く時（7-3）は絵のモデルと一緒に使う束 ③最後にVAE（7-2）。必要なものだけ載せ、使い終わったものは降ろします。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル：</b>どれくらいあふれるんですか？</div></div>
+      <div class="calc"><b>数字で一度やってみる</b>（ログ）<br>
+        6,920 + 8,916 + 8,411 + 644 = <b>24,891MB</b> ≈ 24.9GB<br>
+        24.9 ÷ 16 ≈ <b>1.56倍</b> → 一度には載らない<br>
+        ノイズを取り除く間だけ：6,920 + 8,411 = 15,331MB ≈ 15.3GB → ぎりぎり入る</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル：</b>だからnvidia-smiはいつも15.4GB前後だったんですね。</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab1"><div class="lt">実験1 · 16GBの箱に何が載っているか（目安モデル）</div>
+    <div class="stages ctrl" id="st1"></div>
+    <div class="vbox" id="vb"><span class="cap">16GB</span></div>
+    <p id="o1" class="rgb" aria-live="polite"></p>
+    <p class="note">バッチのサイズはログの実測値です。各段階でどのバッチが載っているかはログとVRAMの記録からの推定です。8,411MBのバッチ(KVCacheModel)は実行ごとに8,381〜8,473MBと変わるため、リクエスト内容で大きさが変わるバッチと見られますが、正確な役割はさらに確認が必要です。</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">段階 2</span> あふれたら遠回りする<span class="tag">方法: システムメモリを借りて使う</span></h2>
+  <p><b>状況.</b> 作画先生が尋ねます。「あふれたら、なぜエラーではなく遅くなるだけなんですか?」</p>
+  <div class="pair">
+    <div class="why"><h4>なぜ遅くなるだけなのか</h4>
+      <p><b>問題:</b> 16GBを超えた瞬間、Windowsのグラフィックドライバはエラーを出す代わりに本体のメモリを借りて使います。</p>
+      <p><b>結果:</b> 借りた側のデータは、グラフィックカードと本体をつなぐ経路(PCIe)を行き来します。この経路はグラフィックメモリ内よりずっと狭いです。</p>
+      <p><b>簡単に言うと:</b> 机の上の本はすぐ取れますが、別の部屋の本棚の本は取りに行って戻ってこなければなりません。仕事はできますが遅いです。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> どれくらい狭いんですか?</div></div>
+      <div class="calc"><b>数字で一度やってみる</b>(仕様)<br>
+        グラフィックメモリ内: 448GB/s<br>
+        PCIe 5.0 x8 の経路: 約32GB/s<br>
+        448 ÷ 32 = <b>14倍</b> 狭い → 1GB運ぶのに 1 ÷ 32 ≈ 0.031秒</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 段階ごとに何GBずつ行き来すると、25段階で積み重なるわけですね。</div></div>
+    </div>
+  </div>
+  <div class="limit"><b>この段階の限界</b> 経路の速さは仕様上の目安で、実際に段階ごとどれだけ行き来したかは記録から直接測れていません。段階3の時間記録が間接的な証拠です。</div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">段階 3</span> 参考画像の数と時間<span class="tag">実測: 2026-12-17 生成ログ</span></h2>
+  <p><b>状況.</b> 同じサーバー、同じ25段階で、参考画像の数だけ変えた絵の時間です(いずれも約100万画素)。</p>
+  <table class="tbl"><tr><th>Reference image</th><th>画像数</th><th>1枚あたりの中央値</th><th>例</th></tr>
+    <tr><td>0枚</td><td>1(候補3枚は同じ結果)</td><td>21.2秒</td><td>表紙 実験B</td></tr>
+    <tr><td>1枚</td><td>38</td><td>30.4秒</td><td>一人の場面</td></tr>
+    <tr><td>2枚</td><td>6</td><td>42.7秒</td><td>二人の場面</td></tr>
+    <tr><td>9枚</td><td>3</td><td>157.6秒</td><td>表紙 実験A</td></tr></table>
+  <div class="lab" id="lab3"><div class="lt">実験 2 · 参考画像の数を変えると (実測の点 + 推定の線)</div>
+    <input type="range" id="r3" min="0" max="10" step="1" value="2" aria-label="参考画像の数"><span id="r3l" class="rgb"></span>
+    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="参考画像の数に応じた1枚あたりの時間"></svg>
+    <p id="o3" class="rgb" aria-live="polite"></p>
+    <p class="note">点は実測、灰色の線は0〜2枚で増えた幅(1枚あたり約10.8秒)をそのままつないだ推定です。赤い点線は「1枚あたり3分」の境界です。</p></div>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 9枚のとき、「本来なら」何秒のはずでしたか?</div></div>
+    <div class="calc"><b>数字で一度やってみる</b><br>
+      0枚 → 2枚で増えた幅: (42.7 − 21.2) ÷ 2 ≈ <b>10.8秒/枚</b><br>
+      9枚の推定: 21.2 + 9 × 10.75 ≈ <b>118.0秒</b><br>
+      実測 157.6秒 − 118.0秒 ≈ <b>39.6秒</b> 余分にかかった(約34%)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 参考画像の分だけ増えた計算以外に、40秒ほどの余分があるんですね。それがあふれた分の値なんですね。</div></div>
+  </div>
+  <div class="ai"><b class="h">AI判断コーナー</b> アバボットは「9枚でも終わったから問題ない」と言います。確認すべきことは: ① 同じ時間にVRAMが11.4〜15.8GBを行き来し、1枚ごとに1.4GBまで空けてまた埋めていた(7-7の記録) ② 電力の中央値は152Wで、ふだんの177Wより低かった — 計算より待ちが多かったサイン ③ 結果の絵も人物が重なるなど、さらに悪かった(7-7)。終わったから良いわけではありません。夜通し元サイズの参考画像6〜7枚を付けたときは、600秒を超えてしまいました。</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">段階 4</span> あふれないようにする対策<span class="tag">解決: 時間切れ 0件</span></h2>
+  <table class="tbl"><tr><th>対策</th><th>理由</th></tr>
+    <tr><td>参考画像は最大5枚</td><td>参考画像ごとに一緒に計算する数字が増え、メモリを占める</td></tr>
+    <tr><td>参考画像は長辺1024pxに縮めて入れる</td><td>大きな元画像をそのまま入れると、その分数字が多くなる。夜通しの実行の時間切れをこの方法で解決</td></tr>
+    <tr><td>画像サイズ約100万画素</td><td>画像のかけらの数が、そのまま計算量とメモリになる(7-4)</td></tr>
+    <tr><td>1枚3分を超えたらあふれを疑う</td><td>エラーなく遅くなるので、時間が唯一の警報になる</td></tr>
+    <tr><td>必要ならシステムメモリの借用をオフにする</td><td>NVIDIAコントロールパネルの Prefer No Sysmem Fallback: 遅くなる代わりにメモリ不足のエラーをすぐ出す</td></tr>
+    <tr><td>人物や参考画像が多い場面はAPIで</td><td>7-7 判決の追加の結論</td></tr></table>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>作画先生</i>参考画像を5枚に減らして1024pxに合わせ、もう一度動かすと、時間切れは一度もありませんでした。最初の実行で作り直した絵も、次の実行でほとんど通過しました。</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">対決</span> 参考画像は多いほど良いのか</h2>
+  <div class="duel">
+    <div class="side"><h4>アバボット · 「多いほど似る」</h4><p>人物ごとに設定シートを全部貼れば、もっと正確に描けますよね。時間は少々かかっても!</p></div>
+    <div class="side"><h4>ショウジョウバエ研究員 · 「あふれると壊れる」</h4><p>9枚貼った表紙は157.6秒で人物が重なった。参考画像なしで文章だけで描いた方がむしろ良かったよ。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士の判定</b> ショウジョウバエ研究員の側です。16GBのサーバーでは、参考画像が3枚を超えると時間が大きく増え、9枚では約40秒(推定)のあふれ分が加わり、結果も悪くなりました。参考画像は本当に必要な人物の顔だけ、最大5枚、長辺1024pxに。それ以上必要な場面はAPIに任せます。</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">まとめ</span></h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>分かったこと</th><th>Numbers</th></tr>
+    <tr><td>1 四つの塊</td><td>必要な塊だけを交互に載せる</td><td>24.9GB、ノイズを取る間に15.3GB</td></tr>
+    <tr><td>2 あふれ</td><td>エラーの代わりに本体のメモリを借り、遅くなる</td><td>448 対 約32GB/s、14倍</td></tr>
+    <tr><td>3 参考画像</td><td>1枚あたり約10秒ずつ増え、あふれるとさらに大きく</td><td>0枚 21.2 · 1枚 30.4 · 2枚 42.7 · 9枚 157.6秒</td></tr>
+    <tr><td>4 対策</td><td>最大5枚 · 1024px · 1枚3分の警報</td><td>時間切れ 0件</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">箱の前の三人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="ハル"><p><b>ハル</b><br>私の顔の絵1枚で十分だったんですね。設定シートを全部貼る必要はありませんでした。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="シア"><p><b>セナ</b><br>二人の場面は42.7秒。一人(30.4秒)より12秒ほど多くかかるんですね。</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="モア"><p><b>モア</b><br>箱がいっぱいになったら、まず時計を見ればいいんですよね? 3分!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>受け取った絵を下地に、人物だけを変える編集を見る番です。参考画像を入れる仕事なので、今日学んだ対策がそのまま使われます。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>舞台裏でX1は参考画像を1024pxに縮め、X2は「3分」のタイマーを合わせ、X3はサーバーの横に「参考画像は5枚まで」と貼ります。</span></div>
+  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">ミッション一覧</a><a class="pbtn" href="7-6_swap_person.html">7-6 受け取った絵で人物だけ変える ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>知識索引 — このページで探す</h2><p class="kgx-sub">このページに出てきた概念・方法・指標・限界を一か所にまとめました。</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2><p class="kgx-sub">知識索引を出典付きのファイルとしてダウンロードします。</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">文 · アン・サンソン (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">紹介サイト</a>) · (株)M-Robo · CC BY-NC 4.0 · 実測: RTX 5060 Ti 16GB、ComfyUI 2.1、Qwen-Image-2.1、2026-12-16〜17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">元の記録</a>) · キャラクター画: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">ショウジョウバエ研究室の表情ライブラリ</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var B=[["Text encoder",8916,"#6b4fd8"],["画像モデル",6920,"#2f6fd6"],["一緒に載せる塊",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
+var ST=[["① 文章 → 数字",[0]],["② ノイズ除去 25段階",[1,2]],["③ VAE 復元",[3]],["全部載せると?",[0,1,2,3]]];
+function draw(i){var on=ST[i][1],tot=0,h="",cap=16384,scale=Math.max(cap,24891);
+  on.forEach(function(k){var w=B[k][1]/cap*100;h+='<div class="seg" style="left:'+(tot/cap*100)+'%;width:'+w+'%;background:'+B[k][2]+'">'+B[k][0]+' '+(B[k][1]/1000).toFixed(1)+'GB</div>';tot+=B[k][1]});
+  h+='<span class="cap">16GB</span>';if(tot>cap)h+='<div class="over" style="left:100%;width:'+((tot-cap)/cap*100)+'%"></div>';
+  $("vb").innerHTML=h;$("vb").style.width=(cap/scale*100)+"%";$("vb").style.overflow="visible";
+  $("o1").innerHTML=ST[i][0]+" · 載った塊の合計 <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB あふれ</b>(本体のメモリを借りて使う)":" — 入った");
+  $("st1").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)})}
+ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.addEventListener("click",function(){draw(i)});$("st1").appendChild(b)});draw(1);
+var P=[[0,21.2],[1,30.4],[2,42.7],[9,157.6]],slope=10.75;
+function run3(){var n=+$("r3").value,s=$("g3"),L=56,R=610,T=14,Bt=220;function X(r){return L+r/10*(R-L)}function Y(t){return Bt-t/200*(Bt-T)}
+  var h="";[0,60,120,180].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'秒</text>'});
+  for(var r=0;r<=10;r++)h+='<text x="'+X(r)+'" y="'+(Bt+16)+'" font-size="11" text-anchor="middle" fill="#667">'+r+'</text>';
+  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">1枚3分</text>';
+  h+='<line x1="'+X(0)+'" y1="'+Y(21.2)+'" x2="'+X(10)+'" y2="'+Y(21.2+10*slope)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+  P.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#6b4fd8"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[1])-6)+'" font-size="11" fill="#6b4fd8">'+p[1]+'</text>'});
+  h+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+Bt+'" stroke="#e07b39" stroke-width="2"/>';
+  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">参考画像の数</text>';s.innerHTML=h;
+  $("r3l").textContent="  "+n+"枚";var est=21.2+n*slope,m=P.filter(function(p){return p[0]===n})[0];
+  $("o3").innerHTML=(m?"実測 <b>"+m[1]+"秒</b>":"実測なし")+" · 増える幅だけで推定 "+est.toFixed(1)+"蝿"+(m&&m[1]>est+10?" · 差 "+(m[1]-est).toFixed(1)+"秒 = あふれの値(推定)":"")+(n>5?" · <b style='color:#b3261e'>対策の基準(5枚)を超える</b>":"")}
+$("r3").addEventListener("input",run3);run3();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-5_fit_16gb", "nodes": [{"id": "lab:concept/four-bundles", "type": "Concept", "label": {"ko": "모델 네 묶음", "en": "Four model bundles", "ja": "画像モデルの四つの塊"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 16GB의 1.56배.", "ja": "6,920 + 8,916 + 8,411 + 644 = 24,891MB、16GBの1.56倍。"}}, {"id": "lab:method/dynamic-loading", "type": "Method", "label": {"ko": "번갈아 올리기", "en": "Dynamic VRAM loading", "ja": "交互に載せる"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필요한 묶음만 올리고 다 쓴 묶음은 내림. 잡음 걷는 동안 약 15.3GB.", "ja": "必要な塊だけを載せ、使い終えた塊は下ろす。ノイズを取る間は約15.3GB。"}}, {"id": "lab:concept/sysmem-fallback", "type": "Concept", "label": {"ko": "본체 메모리 빌려 쓰기", "en": "System memory fallback", "ja": "本体のメモリを借りて使う"}, "page": "7-5_fit_16gb", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "넘치면 오류 대신 PCIe(약 32GB/s)로 오가며 느려짐. 그래픽 메모리 안(448GB/s)보다 14배 좁음.", "ja": "あふれるとエラーの代わりにPCIe(約32GB/s)で行き来して遅くなる。グラフィックメモリ内(448GB/s)より14倍狭い。"}}, {"id": "lab:metric/time-per-ref", "type": "Metric", "label": {"ko": "참고 그림 한 장당 시간", "en": "Seconds per reference", "ja": "参考画像1枚あたりの時間"}, "page": "7-5_fit_16gb", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0장 21.2 · 1장 30.4 · 2장 42.7초, 약 10.8초/장. 9장은 157.6초로 어림보다 약 40초 더.", "ja": "0枚 21.2 · 1枚 30.4 · 2枚 42.7秒、約10.8秒/枚。9枚は157.6秒で推定より約40秒多い。"}}, {"id": "lab:limitation/timeout", "type": "Limitation", "label": {"ko": "600초 시간 초과", "en": "Timeout", "ja": "600秒の時間切れ"}, "page": "7-5_fit_16gb", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "원본 크기 참고 그림 6~7장에서 발생. 5장·1024px로 줄여 해결.", "ja": "元サイズの参考画像6〜7枚で発生。5枚・1024pxに縮めて解決。"}}, {"id": "lab:claim/three-minute-rule", "type": "Claim", "label": {"ko": "장당 3분 경보", "en": "Three-minute rule", "ja": "1枚3分の警報"}, "page": "7-5_fit_16gb", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "오류 없이 느려지므로, 장당 3분을 넘으면 메모리 넘침을 의심.", "ja": "エラーなく遅くなるので、1枚3分を超えたらメモリあふれを疑う。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:concept/four-bundles", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/sysmem-fallback", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#why", "confidence": "high"}, {"s": "lab:claim/three-minute-rule", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/four-bundles", "p": "lab:addressedBy", "o": "lab:method/dynamic-loading", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:hasLimitation", "o": "lab:concept/sysmem-fallback", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:addressedBy", "o": "lab:claim/three-minute-rule", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:supports", "o": "lab:claim/three-minute-rule", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-5 16GBに入りきらないとき — 24.9GBが16GBのカードで動く仕組み | 生成AIシリーズ03", "number": "7-5", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dynamic-loading", "lab:claim/three-minute-rule"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "アン・サンソン (2026). 7-5 16GBに入りきらないとき — 24.9GBが16GBのカードで動く仕組み | 生成AIシリーズ03, v1.0.", "title_ko": "7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-5_fit_16gb.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

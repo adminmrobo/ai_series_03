@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-1_text_to_numbers.html", "en": "7-1_text_to_numbers.en.html", "zh": "7-1_text_to_numbers.zh.html", "ja": "7-1_text_to_numbers.ja.html", "uz": "7-1_text_to_numbers.uz.html", "ru": "7-1_text_to_numbers.ru.html", "vi": "7-1_text_to_numbers.vi.html"}, "cur": "zh", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-1 文字如何变成数字——画画老师的请求文本以什么形态进入 GPU？| 生成式 AI 系列 03</title>
+<meta name="description" content="作画先生的请求文本的一行，不会以原文字的形式直接进入 GPU。它会被切成词片，每个词片附上一组数字，连参考图也会变成数字。我们将用在本地实际出现白大褂的案例来跟踪这个过程。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-1 文字如何变成数字——画画老师的请求文本以什么形态进入 GPU？| 生成式 AI 系列 03">
+<meta property="og:description" content="一个词召来了白大褂。用本地实测案例看请求文本变成数字的过程。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="7-1_text_to_numbers.html"><link rel="alternate" hreflang="en" href="7-1_text_to_numbers.en.html"><link rel="alternate" hreflang="zh-CN" href="7-1_text_to_numbers.zh.html"><link rel="alternate" hreflang="ja" href="7-1_text_to_numbers.ja.html"><link rel="alternate" hreflang="uz" href="7-1_text_to_numbers.uz.html"><link rel="alternate" hreflang="ru" href="7-1_text_to_numbers.ru.html"><link rel="alternate" hreflang="vi" href="7-1_text_to_numbers.vi.html"><link rel="alternate" hreflang="x-default" href="7-1_text_to_numbers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 系列首页 · 任务 7-1~7-6</a><span>MISSION 7-1 文字 · ★☆☆☆☆</span><a href="dashboard.html">单张图仪表盘 ▶</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-1.webp" alt="作画先生递来的纸条被分成许多彩色小方块，飞进显示器，Haru 用手指一个个数。"></figure>
+  <div class="mtag"><b>MISSION 7-1</b><span>生成式 AI 系列 03 · 一张图穿过 GPU 的 1 分钟</span></div>
+  <h1>文字变成数字<small>作画先生的请求文本进入 GPU 时是什么形态？</small></h1>
+  <p class="lede">图像模型读不懂文字。请求文本先被切成词片，每个词片附上一组数字后才进入 GPU。本篇跟随本地实际发生的事件——<b>“只换人物”，结果白大褂跟了过来</b>——看这个过程。</p>
+  <p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初次阅读的朋友——三句话看本页</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>做什么：</b>看请求文本进入 GPU 前经过 ① 切成词片 ② 每个词片附上数字 ③ 整句乃至参考图一起变成数字的过程。</li>
+      <li><b>为什么重要：</b>图像模型遵循的不是“你的意思”，而是“进来的是什么数字”。所以一个词就可能召来错误的衣服或场景。</li>
+      <li><b>在工作中：</b>用生成式 AI 作图时，结果异常就先怀疑请求文本的词和参考图，养成这个习惯。</li>
+    </ol>
+    <p class="ok">不懂代码和公式也没关系，需要的数字会用小例子一起算。</p>
+    <details><summary>英文缩写注释（点击展开）</summary>
+      <dl>
+        <dt>GPU</dt><dd>显卡上的计算单元，负责图像模型的计算。</dd>
+        <dt>VRAM</dt><dd>GPU 内的显存。本服务器的 RTX 5060 Ti 为 16GB。</dd>
+        <dt>MB · GB</dt><dd>文件大小单位。1GB 约为 1,000MB。</dd>
+        <dt>PCIe</dt><dd>连接主机与显卡的通道。</dd>
+        <dt>Qwen-Image-2.1</dt><dd>在本服务器上作图的本地图像模型。</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">登场人物</h2>
+  <div class="castg">
+    <div class="cm"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><b>作画先生</b><span>委托人·审核者。指出画面特征</span></div></div>
+    <div class="cm"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><b>博士</b><span>综合讲解。亲切的教育者</span></div></div>
+    <div class="cm"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><b>果蝇研究员</b><span>负责算法·神经网络。多疑</span></div></div>
+    <div class="cm"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div><b>算盘宝</b><span>负责硬件。容易急于下结论</span></div></div>
+    <div class="cm"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru（助手）</b><span>负责实习进行。遇到公式会替大家提问</span></div></div>
+    <div class="cm"><img src="assets/cast/sia_E09.webp" alt="西娅与茉雅"><div><b>西娅·茉雅</b><span>模型。看着自己的画被生成</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 只让换人物，为什么来了白大褂？</h2>
+  <p class="sub">这是在 drawing_lab_16 特训中，本地生成图时实际发生的事。拿到的图是海边穿冬装外套的人，要求是“衣服和场景不变，只把人物换成 Haru”。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画老师"><div><i>作画先生</i>看第 1 次结果。Haru 是对了，但冬装外套不见了，穿上了白大褂。我明明写了保持衣服不变。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E20.webp" alt="算盘宝"><div><i>算盘宝</i>模型没听话啊！换个更强的模型就行了！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>等等。模型不听“话”，它只接收<b>数字</b>。你的请求文本里写了 'adult lab assistant（成年实验室助手）'。先看这个词变成数字后指向哪里。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>好。今天我们分四步看请求文本进入 GPU 前变成什么样子。第五步还会看这件事花了 GPU 多少力气。</div></div>
+  </div>
+  <div class="shots" id="shots0">
+    <figure><img src="assets/img/ex/g34_r1.webp" alt="第 1 次：海边背景中，Haru 穿着白大褂站着。冬装外套不见了。"><figcaption><span class="verdict no">第 1 次 · 不合格</span><br>出现白大褂，外套消失</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r2.webp" alt="第 2 次：Haru 仍穿白大褂，背景从海边变成了教室。"><figcaption><span class="verdict no">第 2 次 · 不合格</span><br>仍是大褂，海边变成教室</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r3.webp" alt="第 3 次：Haru 穿着灰色冬装外套和围巾站在海边。"><figcaption><span class="verdict yes">第 3 次 · 合格</span><br>外套·围巾·海边保持，只换人物为 Haru</figcaption></figure>
+  </div>
+  <p class="note">三张图都是在研究室服务器（RTX 5060 Ti 16GB）上用 Qwen-Image-2.1 生成的实际结果。拿到的图是他人作品，不予附上。原始案例：<a href="https://github.com/adminmrobo/drawing_lab_16">结构先画 研究室 16 · 第 8 部 不合格与修正</a>。</p>
+</section>
+
+<section class="wrap" id="map" aria-labelledby="map-h">
+  <h2 id="map-h">大图——现在在哪一段</h2>
+  <div class="flow"><span class="on">7-1 文字 → 数字</span><em>→</em><span>7-2 先小画</span><em>→</em><span>7-3 去除噪声</span><em>→</em><span>7-4 GPU 一步</span><em>→</em><span>7-5 对齐 16GB</span><em>→</em><span>7-6 只换人物</span></div>
+  <p class="sub">放大看一张图生成的七个步骤中第二步“把文字变成数字”。这组数字决定了下一篇起去除噪声的方向。</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">步骤 1</span> 请求文本被切成词片<span class="tag">方法：词片切分</span></h2>
+  <p><b>情境。</b>博士问：“请求文本很长，图像模型会把它当一整块读吗？”不会。它先按固定规则切成<b>短词片</b>。常见词整体成为一片，生僻词会切成几片。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>按空格切不就行了？词数 = 片数！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>是吗？下面放了第 3 次请求文本的一行。比较一下词数和片数。</div></div>
+  </div>
+  <div class="lab" id="lab1">
+    <div class="lt">实验 1 · 切分请求文本</div>
+    <div class="ctrl"><input type="text" id="t1in" value="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" aria-label="请求文本"></div>
+    <div class="ctrl"><button data-t1="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" class="on">第 3 次请求文本一行</button><button data-t1="Character: Haru, adult lab assistant in her twenties">第 1 次人物行</button><button data-t1="하루는 겨울 코트를 입고 바닷가에 서 있다">中文句子</button></div>
+    <div class="pieces" id="t1out" aria-live="polite"></div>
+    <p id="t1cnt"></p>
+    <p class="note">这个实验用简单的示例规则切分（长英文词每 4 个字符一片，中文每 2 个字符一片）。真正的模型是用从大量文本中挑出的、常见字符组合构成的“词片词典”来切分，所以结果会不同。</p>
+  </div>
+  <div class="sol">
+    <p><b>解读。</b>第 3 次请求文本一行共 13 个词，但片数更多。'IMPORTANT'、'exactly'、'clothes'、'Picture' 这些长词被切成了多片。逗号、冒号等标点也各自成为一片。</p>
+    <p><b>解读。</b>图像模型接收的不是句子，而是<b>词片的序列</b>。这些词片的每一个，在术语上称为<b>词元（token）</b>。</p>
+  </div>
+  <div class="daily"><div><b>用日常来比喻：</b>就像手机短信按字数计费，生成式 AI 服务也按词元数计费并限制长度。</div><div><b>在本地作图中：</b>请求文本太长，后面的词片也可能被截掉。把重要的话放在前面的习惯，就从这里开始。</div></div>
+  <div class="limit"><b>本步骤的局限：</b>仅切分还没有“意思”。'coat' 和 'jacket' 相似，它还不知道。这件事在步骤 2 做。</div>
+  <details><summary>用教学用的 Python 代码看（看不懂也没关系）</summary>
+<pre class="code">pieces = tokenizer("she wears exactly the clothes")   # 把请求文本变成词片编号的序列
+print(len(pieces))                                     # 数一数词片数</pre>
+  </details>
+  <div class="quiz" data-ans="1"><b>确认 1.</b>请求文本 "Haru wears a winter coat" 刚进入图像模型时是什么形态？
+    <div class="opts"><button>原样文字</button><button>按固定规则切分后的词片序列</button><button>一张图</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <p><b>情境。</b>作画先生问：“只写了 'lab assistant'，为什么偏偏是白大褂？”每个词片都附有<b>一组数字</b>，意思相近的词片，数字也相近。</p>
+  <div class="pair">
+    <div class="why"><h4>为什么用这个方法</h4>
+      <p><b>问题背景：</b>GPU 只会加法和乘法，无法直接计算文字。</p>
+      <p><b>上一方法的局限：</b>如果只给每个词片编个号（1 号、2 号…），'coat' 可能是 37，'jacket' 是 38,912，编号与意思毫无关系。</p>
+      <p><b>解决办法：</b>给每个词片附上多个数字，并预先调整，使经常一起出现的词片数字相近。这样“接近”就可以用距离来衡量。</p>
+      <p><b>用数字说：</b>下例中，'lab assistant' 与 'lab coat' 的距离是 0.447，'adult woman' 是 0.640。越近的越容易被拉进画面。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>两组数字“接近”是怎么算出来的？</div></div>
+      <p><b>用中学数学看：</b>就是平面坐标上两点间的距离，即勾股定理。</p>
+      <table><tr><th>算式部分</th><th>读法与含义</th></tr>
+        <tr><td>(x, y)</td><td>数字向量的第一、第二个数。这里 x = 实验室感，y = 服装感</td></tr>
+        <tr><td>平均</td><td>把两个词片的数字相加再除以 2。即把两个词当成一个点</td></tr>
+        <tr><td>√(Δx² + Δy²)</td><td>“根号（Δx 的平方 加 Δy 的平方）”。用横向差与纵向差求对角线长度</td></tr></table>
+      <div class="calc"><b>用数字试算一次</b>（说明用示例值）<br>
+        lab = (0.9, 0.1), assistant = (0.6, 0.1) → 平均 (0.75, 0.10)<br>
+        lab = (0.9, 0.1), coat = (0.2, 0.9) → 平均 (0.55, 0.50)<br>
+        距离 = √(0.20² + 0.40²) = √0.20 ≈ <b>0.447</b><br>
+        adult woman 平均 (0.05, 0.10) → 到 lab coat 为 √(0.50² + 0.40²) = √0.41 ≈ <b>0.640</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>'lab assistant' 比 'lab coat' 更近，所以白大褂被拉过来了！</div></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><i>博士</i>按按钮，看看由两个词组成的语句在地图上落在哪里，与 'lab coat' 有多近。</div></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lt">实验 2 · 数字向量地图（只画两个数字的示例）</div>
+    <div class="ctrl" id="t2btn"></div>
+    <svg class="map" id="t2map" viewBox="0 0 520 380" role="img" aria-label="词的数字向量地图"></svg>
+    <p id="t2out" aria-live="polite"></p>
+    <p class="note">真正的数字向量由数千个数字构成，且没有标签。这里为了理解，只挑了两个数字，并命名为“实验室感”“服装感”，数值也是为说明而定的示例值。</p>
+  </div>
+  <div class="sol"><p><b>解读。</b>模型并不单独知道 “lab assistant = 职业”。如果在经常与白大褂同时出现的图片中，该词常出现在白大褂旁边，它的数字向量就会落在白大褂一侧。这种数字向量在术语上称为<b>嵌入</b>。</p></div>
+  <div class="limit"><b>本步骤的局限：</b>如果只给每个词片单独附数字，就不知道 'no lab coat（没有白大褂）' 中的 'no' 会颠倒后面的词。整句读懂的事在步骤 3 做。</div>
+  <div class="quiz" data-ans="2"><b>确认 2.</b>在示例地图上，与 'lab coat' 最近的词是？
+    <div class="opts"><button>adult woman (0.640)</button><button>winter coat (0.492)</button><button>white coat (0.335)</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">步骤 3</span> 整句一起读<span class="tag">方法：文本编码器</span></h2>
+  <p><b>情境。</b>第 2 次中，海边变成了教室。当时每个请求文本都加了这样一行：<i>"If Picture 1 is in a classroom, the place becomes a bright cafe."</i>（如果参考图是教室，把场所改为明亮的咖啡馆）。对海边的图则不适用这一行。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>既然写了“如果是教室”这个条件，对海边的图就应该没有任何影响才对。</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>但是 'classroom' 这个词片仍然被转成了数字。文本编码器虽然会读整句并调整数字，却没能阻止数字偏向教室。结果就是这样。</div></div>
+  </div>
+  <div class="pair">
+    <div class="why"><h4>为什么用这个方法</h4>
+      <p><b>问题背景：</b>同一个词，随句子不同含义也会改变。'white coat' 和 'no white coat' 恰好相反。</p>
+      <p><b>上一方法的局限：</b>像步骤 2 那样给每个词片单独附数字，就无法体现这种差别。</p>
+      <p><b>解决办法：</b>把各词片的数字一起放进神经网络，让每个词片参考前后的词片来修正自己的数字。这个神经网络就是<b>文本编码器</b>，在本服务器上仅模型文件就有 8,916MB。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>用数字看“参考前后词片来修正”是怎么回事？</div></div>
+      <p><b>用中学数学看：</b>是加权平均。像成绩按期中 40%、期末 60% 相乘再相加一样，把其他词片的数字按比例混合。</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
+        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
+        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="q"><img src="assets/cast/haru_E19.webp" alt="荷鲁"><div><b>Haru：</b>0.9 降到 0.66 是降了，但并没有消失。所以教室就悄悄出现了啊。</div></div>
+    </div>
+  </div>
+  <div class="ai"><b class="h">AI 判断角</b>算盘宝（AI 角色）坚信“条件句只影响符合条件的图”。那么看看第 2 次的实际结果如何？<b>需要确认：</b>① 不相关的图是否也带入了那个词 ② 结果中是否看到了该词的痕迹（教室的桌子、窗户）。第 2 次的图里两者都是“是”。第 3 次则是把教室规则只放进了教室图的请求文本里，从而解决了问题。</div>
+  <p class="calm">在这里停一下也没关系。“说的意思”与“进入的数字”不同，这是本篇最陌生的部分。</p>
+  <div class="quiz" data-ans="0"><b>确认 3.</b>在海边图的请求文本里加入“如果是教室就改成咖啡馆”的一行，可能会发生什么？
+    <div class="opts"><button>'教室'词片的数字进入后，可能出现教室的痕迹</button><button>条件不符，所以那一行被完全忽略</button><button>海边必定变成咖啡馆</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">步骤 4</span> 参考图也变成数字<span class="tag">设置：参考图 · 词 · 规则</span></h2>
+  <p><b>情境。</b>第 1 次加入了 Haru 的<b>全身参考图</b>（连帽衫上穿白大褂）。参考图和文字一样变成数字一起进入。所以召来白大褂的不只是一个词。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>作画先生</i>从画面特征看，本地模型很擅长照搬参考图的<b>服装</b>。想只借用脸，就得给只露出脸的图。第 2 次的脸部图下方，衣领还隐约露出了白大褂的领口。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><i>博士</i>一边改变三样东西，一边看数字往哪里偏。下面实际跑了三种组合，实际图片会随之出现。</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">实验 4 · 什么召来了白大褂（综合）</div>
+    <div class="ctrl" role="group" aria-label="人物词"><span class="note" style="align-self:center">人物词</span><button data-k="word" data-v="lab" class="on">adult lab assistant</button><button data-k="word" data-v="woman">adult woman</button></div>
+    <div class="ctrl" role="group" aria-label="Reference images"><span class="note" style="align-self:center">参考图</span><button data-k="ref" data-v="full" class="on">全身（白大褂）</button><button data-k="ref" data-v="face">脸部（露出领口）</button><button data-k="ref" data-v="head">只到头部（颈下裁掉）</button></div>
+    <div class="ctrl" role="group" aria-label="教室规则"><span class="note" style="align-self:center">教室规则</span><button data-k="rule" data-v="none" class="on">不加入</button><button data-k="rule" data-v="all">加在所有图上</button></div>
+    <div class="bars" id="t4bars"></div>
+    <p id="t4out" aria-live="polite"></p>
+    <div class="shots" id="shots4">
+      <figure data-r="1"><img src="assets/img/ex/g34_r1.webp" alt="第 1 次结果：海边，Haru 穿着白大褂"><figcaption><span class="verdict no">第 1 次</span> lab assistant · 全身 · 无规则</figcaption></figure>
+      <figure data-r="2"><img src="assets/img/ex/g34_r2.webp" alt="第 2 次结果：教室，Haru 穿着白大褂"><figcaption><span class="verdict no">第 2 次</span> lab assistant · 脸部 · 规则加在所有图上</figcaption></figure>
+      <figure data-r="3"><img src="assets/img/ex/g34_r3.webp" alt="第 3 次结果：海边，Haru 穿着冬装外套"><figcaption><span class="verdict yes">第 3 次</span> adult woman · 仅头部 · 无规则</figcaption></figure>
+    </div>
+    <p class="note">柱状图的数值是说明用示例值。拿到的图（外套·海边）的份额始终不变，只把改动项的份额加上去。“白大褂一侧”大于“外套一侧”就会出白大褂，“教室一侧”大于“海边一侧”就会变成教室。实际跑过的只有上面三种组合，其余组合的预测是未经验证的推测。</p>
+  </div>
+  <div class="sol">
+    <p><b>解读。</b>第 1 次中，词和参考图都偏向白大褂（白大褂 1.8 对外套 0.8）。第 2 次把参考图换成脸部，但领口和词仍在，依旧偏向白大褂（1.3 对 0.8），而教室规则把教室一侧提高到 1.0，超过了海边（0.9）。第 3 次三处都改了，白大褂一侧变为 0。</p>
+    <p><b>解读。</b>结果异常时，不要说“模型没听话”，而要看<b>进入了什么数字</b>。词、参考图、加在所有图上的规则，是三个候选。</p>
+  </div>
+  <div class="limit"><b>本步骤的局限：</b>第 3 次的请求文本里还有 'no lab coat' 这句话。否定的话在词片层面仍包含 'lab'、'coat'，有时反而会召来白大褂。这次配合其他修改取得了效果，但我们并不只相信否定词。</div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">步骤 5</span> 这件事 GPU 花了多少力气？<span class="tag">设置：RTX 5060 Ti 16GB 实测</span></h2>
+  <p><b>情境。</b>算盘宝举手：“硬件的部分轮到我了！”文本编码器也是神经网络，在 GPU 上运行。本服务器的运行记录中，这个模型标注为 <b>8,916MB</b>。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div><i>算盘宝</i>8,916MB 就超过 16GB 显存的一半了。不过请求文本每张图只要转换<b>一次</b>。去除噪声要重复 25 次呢。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>即便如此，8.9GB 搬到显卡的时间也要算一下。通道慢的话，那可能就是罪魁祸首。</div></div>
+  </div>
+  <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>搬运时间怎么估算？</div></div>
+    <p><b>用中学数学看：</b>距离 ÷ 速度 = 时间。这里就是 大小 ÷ 通道速度 = 时间。</p>
+    <div class="calc">
+      从显卡内存读一次：8,916MB ÷ 448,000MB/秒 ≈ <b>0.020 秒</b>（显存带宽 448GB/s）<br>
+      从主机搬到显卡：8,916MB ÷ 约 31,500MB/秒 ≈ <b>0.28 秒</b>（PCIe 5.0 x8 的理论最大速度，实际更慢）<br>
+      对比：去除噪声 25 步 = 25 × 1.03 秒 ≈ <b>25.8 秒</b>（实测）</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>搬运不到 1 秒，重复计算却超过 25 秒。罪魁祸首应该在后面的篇章里。</div></div>
+  </div>
+  <div class="sol"><p><b>解读。</b>把文字变成数字的工作由大模型（8,916MB）完成，但每张图只做一次，所以在总时间中占比不大。不过它和图像模型无法同时全部放进 16GB 显存，所以完成这一步后该模型会移到系统内存，再把图像模型调上来。这种“轮换加载”将在 7-5 详细讲解。一张图的全过程（约 43 秒）各步骤的耗时，可以在<a href="dashboard.html">单张图仪表盘</a>中重新播放查看。</p></div>
+  <div class="limit"><b>本步骤的局限：</b>运行记录只有整张图的时间（43～51 秒）和重复计算的时间，没有单独记录把文字变成数字所花的时间。上面的 0.28 秒是理论最小值，并非实际时间。</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">对决</span> 请求文本，写长还是写短？</h2>
+  <div class="duel">
+    <div class="side"><h4>算盘宝 · “越长越详细越好”</h4><p>说明越多，模型画得越准确。像 'adult lab assistant' 这样人物设定全写上，所有情况的规则也都加进去！</p></div>
+    <div class="side"><h4>果蝇研究员 · “只写必要的词，重要的话放前面”</h4><p>每个词都会附上数字，那些对这张图没用的词，会召来不相关的东西。不适用的规则删掉，必须遵守的话放在最前面。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士的裁定</b>这件事情上，判定偏向果蝇研究员。第 3 次中，把 'lab assistant' 换成 'adult woman'，把教室规则只放进教室图里，再用 "MOST IMPORTANT" 把必须遵守的话放在最前面，才合格。不过算盘宝的话也有对的地方。服装、场所这些<b>必须遵守的内容</b>，写得越详细越好。总结就是“需要的写详细，不需要的干脆去掉”。</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画老师"><div><i>作画先生</i>从画面角度再补充一点。参考图的力量比词还强。想只借用脸，就把脖子以下裁掉。第 3 次合格，有一半要归功于此。</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">总结</span> 文字变成数字的四步</h2>
+  <table class="sum">
+    <tr><th>步</th><th>做什么</th><th>本事件中所见</th></tr>
+    <tr><td>1 조각 나누기</td><td>按固定规则把请求文本切成短词片（词元）</td><td>长词切成多片，标点也各成一片</td></tr>
+    <tr><td>2 数字向量</td><td>每个词片附上数字向量（嵌入）。意思接近则数字也接近</td><td>'lab assistant' 接近 'lab coat'（示例距离 0.447）</td></tr>
+    <tr><td>3 整句阅读</td><td>文本编码器参考前后修正数字</td><td>即使加了条件，'classroom' 的数字仍在，教室就出现了</td></tr>
+    <tr><td>4 参考图也变数字</td><td>参考图也变成数字向量一起进入</td><td>全身·露领口的脸部图召来了白大褂</td></tr>
+    <tr><td>5 GPU 一侧</td><td>8,916MB 模型每张图只工作一次</td><td>搬运理论 0.28 秒，与重复计算 25.8 秒相比很小</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">看到自己的画变成数字的三个人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E16.webp" alt="荷鲁"><p><b>Haru</b><br>我的名字也被切成词片变成了数字吧？有点自豪呢。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>西娅</b><br>我的围裙是 'apron' 这个词片召来的啊。有点小激动。</p></div>
+    <div><img src="assets/cast/moa_E19.webp" alt="莫雅"><p><b>茉雅</b><br>接下来是用这些数字画图的部分吧？好想快点看到！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>今天变成数字的请求文本，决定了下一篇起去除噪声的方向。不过图像模型并不是从一开始就画 1024×1024 的图。为什么要先画小图？7-2 中见分晓。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E16.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>后台，X1 在搬 7-2 实验用的大画框与小画框，X2 把今天的距离 0.447·0.640 记到记录卡上，X3 在准备下一张幻灯片。</span></div>
+  <div class="next"><a class="pbtn" href="index.html#missions">◀ 任务列表</a><a class="pbtn" href="7-2_small_then_large.html">7-2 先小画，再放大 ▶</a><a class="pbtn" href="dashboard.html">仪表盘 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇集本页出现的概念、方法、指标与局限于一处。可以搜索，点击条目查看邻接关系，并通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">文 · 安尚善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>) · (株)M-Robo · CC BY-NC 4.0（非商业用途，注明出处） · 示例图：<a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a>（本地 Qwen-Image-2.1） · 角色图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情库</a> · 画廊：<a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 成员画廊</a><br>实验中的数字组是说明用的示例值。模型大小和各步耗时是 2026-12-17 同一台服务器的实测记录。</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* ---- 실험 1: 조각 나누기 (예시 규칙) ---- */
+function pieces(text){
+  var out=[],m=text.match(/[A-Za-z]+|[0-9]+|[가-힣]+|[^\sA-Za-z0-9가-힣]/g)||[];
+  m.forEach(function(w){
+    if(/^[A-Za-z]+$/.test(w)&&w.length>6){for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4))}
+    else if(/^[가-힣]+$/.test(w)&&w.length>2){for(var j=0;j<w.length;j+=2)out.push(w.slice(j,j+2))}
+    else out.push(w)});
+  return out}
+function words(text){return (text.match(/[A-Za-z0-9가-힣]+/g)||[]).length}
+function run1(){var t=$("t1in").value,p=pieces(t);$("t1out").innerHTML="";p.forEach(function(x){var s=document.createElement("span");s.textContent=x;$("t1out").appendChild(s)});
+  $("t1cnt").textContent="个词 "+words(t)+"个 → 碎片 "+p.length+"个";}
+$("t1in").addEventListener("input",run1);
+document.querySelectorAll("[data-t1]").forEach(function(b){b.addEventListener("click",function(){$("t1in").value=b.dataset.t1;document.querySelectorAll("[data-t1]").forEach(function(x){x.classList.toggle("on",x===b)});run1()})});
+run1();
+/* ---- 실험 2: 숫자 묶음 지도 ---- */
+var V={lab:[0.9,0.1],assistant:[0.6,0.1],coat:[0.2,0.9],white:[0.3,0.4],winter:[0,0.5],adult:[0,0.1],woman:[0.1,0.1]};
+var P={"lab assistant":["lab","assistant"],"adult woman":["adult","woman"],"white coat":["white","coat"],"winter coat":["winter","coat"]};
+function avg(a){return[(V[a[0]][0]+V[a[1]][0])/2,(V[a[0]][1]+V[a[1]][1])/2]}
+var LC=avg(["lab","coat"]);
+function dist(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))}
+var map=$("t2map"),NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||map).appendChild(e);return e}
+function X(v){return 60+v*420}function Y(v){return 330-v*290}
+function drawMap(sel){map.innerHTML="";
+  mk("line",{x1:60,y1:330,x2:500,y2:330,stroke:"#8b93a7"});mk("line",{x1:60,y1:330,x2:60,y2:20,stroke:"#8b93a7"});
+  var t=mk("text",{x:500,y:358,"text-anchor":"end","font-size":13,fill:"#5b6478"});t.textContent="实验室感 →";
+  t=mk("text",{x:66,y:32,"font-size":13,fill:"#5b6478"});t.textContent="↑ 服装感";
+  var OFF={adult:[-46,4],woman:[6,-10],assistant:[-30,-12],lab:[8,4]};Object.keys(V).forEach(function(k){var o=OFF[k]||[8,4];mk("circle",{cx:X(V[k][0]),cy:Y(V[k][1]),r:5,fill:"#8b93a7"});var tt=mk("text",{x:X(V[k][0])+o[0],y:Y(V[k][1])+o[1],"font-size":13,fill:"#5b6478"});tt.textContent=k});
+  mk("rect",{x:X(LC[0])-8,y:Y(LC[1])-8,width:16,height:16,fill:"#c0392b"});var lt=mk("text",{x:X(LC[0])+12,y:Y(LC[1])-10,"font-size":14,"font-weight":700,fill:"#c0392b"});lt.textContent="lab coat";
+  var p=avg(P[sel]);mk("line",{x1:X(p[0]),y1:Y(p[1]),x2:X(LC[0]),y2:Y(LC[1]),stroke:"#6b4fd8","stroke-width":2.5,"stroke-dasharray":"6 5"});
+  mk("circle",{cx:X(p[0]),cy:Y(p[1]),r:9,fill:"#6b4fd8"});var st=mk("text",{x:X(p[0])+12,y:Y(p[1])+20,"font-size":14,"font-weight":700,fill:"#6b4fd8"});st.textContent=sel;
+  $("t2out").innerHTML="<b>"+sel+"</b>的平均点（"+p[0].toFixed(2)+", "+p[1].toFixed(2)+") → lab coat ("+LC[0].toFixed(2)+", "+LC[1].toFixed(2)+"）到距离 <b>"+dist(p,LC).toFixed(3)+"</b>";}
+Object.keys(P).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.addEventListener("click",function(){document.querySelectorAll("#t2btn button").forEach(function(x){x.classList.toggle("on",x===b)});drawMap(k)});$("t2btn").appendChild(b)});
+drawMap("lab assistant");
+/* ---- 실험 4: 무엇이 가운을 불렀나 ---- */
+var BASE=[0,0.8,0.9,0]; /* 가운, 코트, 바닷가, 교실: 받은 그림의 몫 */
+var ADD={word:{lab:[0.9,0,0,0.1],woman:[0,0,0,0]},ref:{full:[0.9,0,0,0],face:[0.4,0,0,0],head:[0,0,0,0]},rule:{none:[0,0,0,0],all:[0,0,0,0.9]}};
+var S={word:"lab",ref:"full",rule:"none"};
+var NAMES=["白大褂一侧","大衣一侧","海边一侧","教室一侧"],COL=["#c0392b","#2f6fd6","#18a0a8","#b7791f"];
+function score(){var v=BASE.slice();["word","ref","rule"].forEach(function(k){ADD[k][S[k]].forEach(function(x,i){v[i]+=x})});return v.map(function(x){return Math.round(x*10)/10})}
+function run4(){var v=score(),b=$("t4bars");b.innerHTML="";
+  v.forEach(function(x,i){var r=document.createElement("div");r.className="brow";r.innerHTML='<span>'+NAMES[i]+'</span><span class="btrack"><i style="width:'+Math.min(100,x/2*100)+'%;background:'+COL[i]+'"></i></span><span>'+x.toFixed(1)+'</span>';b.appendChild(r)});
+  var coat=v[0]>v[1]?"穿白大褂的":"穿冬季大衣的",place=v[3]>v[2]?"教室":"海边";
+  var real={"lab|full|none":1,"lab|face|all":2,"woman|head|none":3}[S.word+"|"+S.ref+"|"+S.rule];
+  $("t4out").innerHTML="预测：<b>"+coat+"</b> 穿着的 Haru，地点是 <b>"+place+"</b>"+(real?" — 实际跑过的 "+real+"次同样组合。":" — 这个组合实际上没有跑过（仅为预测）。");
+  document.querySelectorAll("#shots4 figure").forEach(function(f){var on=+f.dataset.r===real;f.classList.toggle("on",on);f.classList.toggle("dim",!!real&&!on)})}
+document.querySelectorAll("#lab4 [data-k]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.k]=b.dataset.v;document.querySelectorAll('#lab4 [data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle("on",x===b)});run4()})});
+run4();
+/* ---- 퀴즈 ---- */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"对了。"+(q.dataset.why||""):"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
+window.__lab={pieces:pieces,dist:dist,avg:avg,score:score,S:S,run4:run4};
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-1_text_to_numbers", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰(낱말 조각)", "en": "Token", "zh": "词元（词片段）"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 정해진 규칙으로 자른 짧은 조각. 긴 낱말은 여러 조각, 문장 부호도 한 조각.", "zh": "把请求文本按固定规则切成的短片段。长词会切成多段，标点也算一段。"}}, {"id": "lab:method/tokenization", "type": "Method", "label": {"ko": "조각 나누기", "en": "Tokenization", "zh": "切分片段"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자주 나온 글자 조합을 모은 조각 사전으로 글을 자른다.", "zh": "用常见字符组合构成的片段词典来切分文本。"}}, {"id": "lab:concept/embedding", "type": "Concept", "label": {"ko": "숫자 묶음(임베딩)", "en": "Embedding", "zh": "数字组（嵌入）"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각마다 붙는 숫자 여러 개. 함께 자주 나오는 조각끼리 숫자가 가깝다.", "zh": "每个片段附带的多个数字。经常一起出现的片段，数字会更接近。"}}, {"id": "lab:method/euclidean-distance", "type": "Method", "label": {"ko": "두 점 사이 거리", "en": "Euclidean distance", "zh": "两点之间的距离"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가로 차이와 세로 차이로 대각선 길이를 구한다(피타고라스 정리).", "zh": "用横向差与纵向差求斜线长度（勾股定理）。"}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "zh": "Text encoder"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각들의 숫자 묶음을 한꺼번에 받아 앞뒤를 보고 고치는 신경망. 실측 모델 파일 8,916MB.", "zh": "一次接收所有片段的数字组，前后参照并修正的神经网络。实测模型文件 8,916MB。"}}, {"id": "lab:method/weighted-average", "type": "Method", "label": {"ko": "가중평균으로 섞기", "en": "Weighted mixing", "zh": "加权平均混合"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "다른 조각의 숫자를 비율대로 섞는다. 조건문을 걸어도 그 낱말의 숫자는 남는다.", "zh": "按比例混合其他片段的数字。即使加上条件句，该词的数字仍会保留。"}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "zh": "Reference images"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다.", "zh": "一起输入的参考图也会变成数字组。本地模型能很好地跟随参考图的服装。"}}, {"id": "lab:concept/prompt-leak", "type": "Limitation", "label": {"ko": "낱말이 엉뚱한 것을 부름", "en": "Unintended concept leakage", "zh": "词语调用了错误的东西"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'lab assistant'가 흰 가운을, 모든 그림에 넣은 교실 규칙이 교실을 불렀다(drawing_lab_16 g34).", "zh": "「lab assistant」调出了白大褂，而所有图里都加的教室规则又调出了教室（drawing_lab_16 g34）。"}}, {"id": "lab:limitation/negation", "type": "Limitation", "label": {"ko": "부정어의 한계", "en": "Negation weakness", "zh": "否定词的局限"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'no lab coat'도 조각으로는 lab·coat를 담아 오히려 부를 수 있다.", "zh": "「no lab coat」作为片段仍包含 lab、coat，反而可能把它们调出来。"}}, {"id": "lab:metric/transfer-time", "type": "Metric", "label": {"ko": "옮기는 시간", "en": "Transfer time", "zh": "搬运时间"}, "page": "7-1_text_to_numbers", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "크기 ÷ 통로 속도. 8,916MB ÷ 약 31,500MB/초 ≈ 0.28초(이론상 최소).", "zh": "大小 ÷ 通道速度。8,916MB ÷ 约 31,500MB/秒 ≈ 0.28 秒（理论最小值）。"}}, {"id": "lab:claim/prompt-minimal", "type": "Claim", "label": {"ko": "필요한 것은 자세히, 필요 없는 것은 빼기", "en": "Keep prompts relevant", "zh": "需要的写具体，不需要的去掉"}, "page": "7-1_text_to_numbers", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "해당 없는 규칙과 낱말을 빼고 지킬 말을 앞에 두자 g34가 3회에 합격했다.", "zh": "去掉不适用的规则和词语，把要遵守的话放在前面后，g34 在第 3 次通过。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/tokenization", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/embedding", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/weighted-average", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/negation", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/transfer-time", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/prompt-minimal", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:derivedFrom", "o": "lab:method/tokenization", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:relatedTo", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/reference-image", "p": "lab:hasLimitation", "o": "lab:concept/prompt-leak", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:addressedBy", "o": "lab:claim/prompt-minimal", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-attention","type":"paper-conference","title":"Attention Is All You Need","author":[{"family":"Vaswani","given":"A."},{"family":"Shazeer","given":"N."},{"family":"Parmar","given":"N."},{"family":"Uszkoreit","given":"J."},{"family":"Jones","given":"L."},{"family":"Gomez","given":"A. N."},{"family":"Kaiser","given":"Ł."},{"family":"Polosukhin","given":"I."}],"issued":{"date-parts":[[2017]]},"container-title":"NeurIPS 2017","URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-bpe","type":"paper-conference","title":"Neural Machine Translation of Rare Words with Subword Units","author":[{"family":"Sennrich","given":"R."},{"family":"Haddow","given":"B."},{"family":"Birch","given":"A."}],"issued":{"date-parts":[[2016]]},"container-title":"ACL 2016","URL":"https://arxiv.org/abs/1508.07909","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-word2vec","type":"article","title":"Efficient Estimation of Word Representations in Vector Space","author":[{"family":"Mikolov","given":"T."},{"family":"Chen","given":"K."},{"family":"Corrado","given":"G."},{"family":"Dean","given":"J."}],"issued":{"date-parts":[[2013]]},"URL":"https://arxiv.org/abs/1301.3781","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dl16","type":"webpage","title":"구조 먼저 그리기 연구실 16 · 8부 불합격과 교정","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026,12,15]]},"URL":"https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-1 文字如何变成数字——画画老师的请求文本以什么形态进入 GPU？| 生成式 AI 系列 03", "number": "7-1", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/embedding", "lab:method/text-encoder", "lab:concept/reference-image"], "basedOn": ["ref-dl16"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安尚善 (2026). 7-1 文字如何变成数字——画画老师的请求文本以什么形态进入 GPU？| 生成式 AI 系列 03，v1.0。", "title_ko": "7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-1_text_to_numbers.html"}</script>
+<script src="kg/kgx.zh.js"></script>
+</body>
+</html>

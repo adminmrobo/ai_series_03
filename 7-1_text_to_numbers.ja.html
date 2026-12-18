@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-1_text_to_numbers.html", "en": "7-1_text_to_numbers.en.html", "zh": "7-1_text_to_numbers.zh.html", "ja": "7-1_text_to_numbers.ja.html", "uz": "7-1_text_to_numbers.uz.html", "ru": "7-1_text_to_numbers.ru.html", "vi": "7-1_text_to_numbers.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-1 How text becomes numbers — in what form does the illustrator's request enter the GPU? | Generative AI Series 03</title>
+<meta name="description" content="作画先生の依頼文一行は、GPUにそのままの文字では入りません。単語のかけらに切られ、かけらごとに数字の並びが付き、参考画像まで数字になります。ローカルで実際に白衣がついてきた事例をたどります。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-1 How text becomes numbers — in what form does the illustrator's request enter the GPU? | Generative AI Series 03">
+<meta property="og:description" content="一語が白衣を呼んだ。依頼文が数字になる過程を、ローカルの実測事例で。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="7-1_text_to_numbers.html"><link rel="alternate" hreflang="en" href="7-1_text_to_numbers.en.html"><link rel="alternate" hreflang="zh-CN" href="7-1_text_to_numbers.zh.html"><link rel="alternate" hreflang="ja" href="7-1_text_to_numbers.ja.html"><link rel="alternate" hreflang="uz" href="7-1_text_to_numbers.uz.html"><link rel="alternate" hreflang="ru" href="7-1_text_to_numbers.ru.html"><link rel="alternate" hreflang="vi" href="7-1_text_to_numbers.vi.html"><link rel="alternate" hreflang="x-default" href="7-1_text_to_numbers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ シリーズ トップ · ミッション7-1〜7-6</a><span>MISSION 7-1 テキスト · ★☆☆☆☆</span><a href="dashboard.html">一枚の絵のダッシュボード ▶</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-1.webp" alt="作画先生が渡したメモが小さな色のブロックに分かれ、モニターへ飛び込んでいき、ハルがブロックを指で数える。"></figure>
+  <div class="mtag"><b>MISSION 7-1</b><span>生成AIシリーズ03 · 一枚の絵がGPUを通る1分</span></div>
+  <h1>テキストが数字になる<small>作画先生の依頼文はGPUにどんな形で入るのか?</small></h1>
+  <p class="lede">画像モデルは文字を読めません。依頼文は単語のかけらに切られ、かけらごとに数字の並びが付いてから、やっとGPUに入ります。この回では、ローカルで実際に起きたこと、<b>「人物だけ変えて」と頼んだのに白衣がついてきた事件</b>をたどって、その過程を見ます。</p>
+  <p class="byline">執筆 安相宣（(株)M-Robo 代表） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>何を:</b> 依頼文がGPUに入る前に ① 単語のかけらに切られ ② かけらごとに数字の並びが付き ③ 文全体と参考画像まで一緒に数字になる過程を見ます。</li>
+      <li><b>なぜ大事か:</b> 画像モデルは「どういう意味で書いたか」ではなく「どんな数字が入ったか」に従います。だから一語が、思わぬ服や場所を呼び込みます。</li>
+      <li><b>仕事では:</b> 生成AIで絵を作るとき、結果がおかしければ、まず依頼文の単語と参考画像を疑う習慣がつきます。</li>
+    </ol>
+    <p class="ok">コードや数式を知らなくても大丈夫です。必要な数字は小さな例で一緒に計算します。</p>
+    <details><summary>英語の略語の説明（押して開く）</summary>
+      <dl>
+        <dt>GPU</dt><dd>グラフィックカードの計算装置。画像モデルの計算を担います。</dd>
+        <dt>VRAM</dt><dd>GPU内のメモリ。このサーバーのRTX 5060 Ti は16GBです。</dd>
+        <dt>MB · GB</dt><dd>ファイルサイズの単位。1GBはおよそ1,000MBです。</dd>
+        <dt>PCIe</dt><dd>パソコン本体とグラフィックカードをつなぐ経路。</dd>
+        <dt>Qwen-Image-2.1</dt><dd>このサーバーで絵を作ったローカルの画像モデル。</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">登場人物</h2>
+  <div class="castg">
+    <div class="cm"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><b>作画先生</b><span>依頼主・検収役。絵の特徴を指摘する</span></div></div>
+    <div class="cm"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><b>博士</b><span>全体の解説。親切な教育者</span></div></div>
+    <div class="cm"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><b>ショウジョウバエ研究員</b><span>アルゴリズム・ニューラルネットワーク担当。疑い深い</span></div></div>
+    <div class="cm"><img src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><b>アバボット</b><span>ハードウェア担当。すぐ確信する</span></div></div>
+    <div class="cm"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル（助手）</b><span>実習の進行。数式が出ると代わりに聞く</span></div></div>
+    <div class="cm"><img src="assets/cast/sia_E09.webp" alt="シアとモア"><div><b>シア・モア</b><span>モデル。自分の絵ができるのを見守る</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 人物だけ変えろと言ったのに、なぜ白衣が？</h2>
+  <p class="sub">drawing_lab_16の講義用の絵をローカルで作ったときに、実際にあったことです。受け取った絵は海辺で冬のコートを着た人で、依頼は「服と場所はそのまま、人物をハルに」でした。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画先生"><div><i>作画先生</i>1回目の結果を見てください。ハルは合っているのに、冬のコートが消えて白衣を着ています。服はそのままと書いたのに。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E20.webp" alt="アバボット"><div><i>アバボット</i>モデルが言うことを聞かなかったんですね！ もっと強いモデルに替えればいいんです！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>ちょっと待って。モデルは「言葉」を聞いてないよ。<b>数字</b>を受け取っているんだ。依頼文に'adult lab assistant（大人の研究室助手）'と書いたでしょう。その単語が数字になったとき、どこを指していたのかをまず見よう。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>いいですね。今日は依頼文がGPUに入る前に、どんな形になるのかを4段階でたどります。5段目では、その処理にGPUがどれだけ使われるかも見ます。</div></div>
+  </div>
+  <div class="shots" id="shots0">
+    <figure><img src="assets/img/ex/g34_r1.webp" alt="1回目：海辺の背景に、ハルが白衣を着て立っている。冬のコートは消えた。"><figcaption><span class="verdict no">1回目 · 不合格</span><br>白衣が出て、コートが消えた</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r2.webp" alt="2回目：ハルがまだ白衣のまま、背景が海辺から教室に変わった。"><figcaption><span class="verdict no">2回目 · 不合格</span><br>まだ白衣、海辺が教室に</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r3.webp" alt="3回目：ハルが灰色の冬のコートとマフラーを着て、海辺に立っている。"><figcaption><span class="verdict yes">3回目 · 合格</span><br>コート・マフラー・海辺はそのまま、人物だけハル</figcaption></figure>
+  </div>
+  <p class="note">3枚はすべて、研究室のサーバー（RTX 5060 Ti 16GB）でQwen-Image-2.1により作った実際の結果です。受け取った絵は他の人の作品なので載せません。元の事例：<a href="https://github.com/adminmrobo/drawing_lab_16">構造を先に描く 研究室16 · 8部 不合格と修正</a>。</p>
+</section>
+
+<section class="wrap" id="map" aria-labelledby="map-h">
+  <h2 id="map-h">大きな地図 — 今どこにいるか</h2>
+  <div class="flow"><span class="on">7-1 テキスト → 数字</span><em>→</em><span>7-2 小さく描く</span><em>→</em><span>7-3 ノイズを取り除く</span><em>→</em><span>7-4 GPUの1ステップ</span><em>→</em><span>7-5 16GBに収める</span><em>→</em><span>7-6 人物だけ変える</span></div>
+  <p class="sub">一枚の絵ができるまでの7段階のうち、2番目の「テキストを数字にする」を拡大して見ます。この数字が、次の回からノイズを取り除く向きを決めます。</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">段階 1</span> 依頼文が単語のかけらに切られる<span class="tag">方法: 単語のかけら分け</span></h2>
+  <p><b>状況.</b> 博士が聞きます。「依頼文が長いと、画像モデルはそれを一つのかたまりとして読むのでしょうか？」 そうではありません。まず決まった規則で<b>短いかけら</b>に切ります。よく出る単語は丸ごと一つのかけらに、珍しい単語は何個かに分かれます。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>アバボット</i>スペースで切れば終わりですよね。単語の数＝かけらの数！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>そうかな？ 下に3回目の依頼文の一行を入れておいた。単語の数とかけらの数を比べてごらん。</div></div>
+  </div>
+  <div class="lab" id="lab1">
+    <div class="lt">実験1 · 依頼文を切る</div>
+    <div class="ctrl"><input type="text" id="t1in" value="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" aria-label="依頼文"></div>
+    <div class="ctrl"><button data-t1="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" class="on">3回目の依頼文の一行</button><button data-t1="Character: Haru, adult lab assistant in her twenties">1回目の人物の行</button><button data-t1="하루는 겨울 코트를 입고 바닷가에 서 있다">韓国語の文</button></div>
+    <div class="pieces" id="t1out" aria-live="polite"></div>
+    <p id="t1cnt"></p>
+    <p class="note">この実験は簡単な例の規則で切ります（長い英語の単語は4文字ずつ、韓国語は2文字ずつ）。実際のモデルは、大量の文章からよく出る文字の組み合わせを選んだ「かけら辞書」で切るので、結果は違います。</p>
+  </div>
+  <div class="sol">
+    <p><b>解説.</b> 3回目の依頼文の一行は単語が13個ですが、かけらはもっと多くなります。'IMPORTANT'、'exactly'、'clothes'、'Picture'のように長い単語が複数のかけらに分かれたからです。コンマやコロンのような句読点も、それぞれ一つのかけらになります。</p>
+    <p><b>読み方.</b> 画像モデルが受け取るのは文ではなく<b>かけらの並び</b>です。このかけら一つ一つを専門用語で<b>トークン</b>と呼びます。</p>
+  </div>
+  <div class="daily"><div><b>日常でいえば</b>携帯メールの料金を文字数で数えるように、生成AIのサービスも、かけら（トークン）の数で料金と長さの上限を数えます。</div><div><b>ローカルの絵の作業では</b>依頼文が長すぎると、後ろのかけらが切り捨てられることもあります。大事な言葉を前に置く習慣は、ここから始まります。</div></div>
+  <div class="limit"><b>この段階の限界</b> かけらに切っただけでは「意味」がありません。'coat'と'jacket'が似ていることもまだわかりません。その仕事は段階2で行います。</div>
+  <details><summary>教材のPythonコードで見ると（分からなくても大丈夫です）</summary>
+<pre class="code">pieces = tokenizer("she wears exactly the clothes")   # 依頼文をかけら番号の並びに変える
+print(len(pieces))                                     # かけらの数を数える</pre>
+  </details>
+  <div class="quiz" data-ans="1"><b>確認 1.</b> 依頼文 "Haru wears a winter coat" を画像モデルが最初に受け取るときの形は？
+    <div class="opts"><button>そのままの文</button><button>決まった規則で切ったかけらの並び</button><button>一枚の絵</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <p><b>状況.</b> 作画先生が聞きます。「'lab assistant'と書いただけなのに、なぜ白衣なんですか？」 かけらには一つ一つ<b>数字の並び</b>が付いていて、意味が近いかけら同士ほど数字の並びも近くなります。</p>
+  <div class="pair">
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
+      <p><b>問題の状況：</b> GPUは足し算とかけ算しかできないため、文字をそのまま計算することはできません。</p>
+      <p><b>前の方法の限界:</b> かけらに番号（1番、2番…）を付けるだけでは、'coat'が37番、'jacket'が38,912番のように、意味と関係ない数字になります。</p>
+      <p><b>解決策:</b> かけらごとに数字を複数付け、一緒によく出るかけら同士は数字が似るように、あらかじめ調整しておきます。そうすると「近い」を距離で測れます。</p>
+      <p><b>数字で言うと：</b> 下の例では、'lab assistant'と'lab coat'の距離は0.447、'adult woman'は0.640です。近い方が絵により強く引き寄せられます。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 数字の並びが二つ「近い」というのは、どうやって測るんですか？</div></div>
+      <p><b>学校の数学で見ると</b> 座標平面で二点の距離、ピタゴラスの定理です。</p>
+      <table><tr><th>式の部分</th><th>読み方と意味</th></tr>
+        <tr><td>(x, y)</td><td>数字の並びの1番目・2番目の数字。ここでは x＝研究室っぽさ、y＝服っぽさ</td></tr>
+        <tr><td>平均</td><td>二つのかけらの数字を足して2で割った値。二つの単語を一つの点として見る</td></tr>
+        <tr><td>√(Δx² + Δy²)</td><td>「ルート デルタx の二乗 足す デルタy の二乗」。横の差と縦の差から、対角線の長さを求める</td></tr></table>
+      <div class="calc"><b>数字で一度やってみる</b>（説明用の例の値）<br>
+        lab = (0.9, 0.1), assistant = (0.6, 0.1) → 平均 (0.75, 0.10)<br>
+        lab = (0.9, 0.1), coat = (0.2, 0.9) → 平均 (0.55, 0.50)<br>
+        距離 = √(0.20² + 0.40²) = √0.20 ≈ <b>0.447</b><br>
+        adult woman の平均 (0.05, 0.10) → lab coat まで √(0.50² + 0.40²) = √0.41 ≈ <b>0.640</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 'lab assistant'は'lab coat'により近いから、白衣が引き寄せられたんですね！</div></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><i>博士</i>ボタンを押して、単語二つの言葉が地図のどこに置かれるか、'lab coat'とどれくらい近いかを見てください。</div></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lt">実験2 · 数字の並びの地図（二つの数字だけで描いた例）</div>
+    <div class="ctrl" id="t2btn"></div>
+    <svg class="map" id="t2map" viewBox="0 0 520 380" role="img" aria-label="単語の数字の並びの地図"></svg>
+    <p id="t2out" aria-live="polite"></p>
+    <p class="note">実際の数字の並びは数千個の数字でできていて、名札もありません。ここでは理解のために二つの数字だけを選び、「研究室っぽさ」「服っぽさ」と名付けました。値も説明用に決めた例です。</p>
+  </div>
+  <div class="sol"><p><b>読み方.</b> モデルは「lab assistant＝職業」という意味を別に知っているわけではありません。一緒によく出た絵の中で、その単語が白衣の隣に多くあったなら、数字の並びも白衣の側に置かれます。この数字の並びを専門用語で<b>埋め込み</b>と呼びます。</p></div>
+  <div class="limit"><b>この段階の限界</b> かけらごとに数字を別々に付けるだけでは、'no lab coat（白衣なし）'の'no'が後ろの単語をひっくり返すことはわかりません。文全体を通して読むのは段階3で行います。</div>
+  <div class="quiz" data-ans="2"><b>確認 2.</b> 例の地図で、'lab coat'に一番近い言葉は？
+    <div class="opts"><button>adult woman (0.640)</button><button>winter coat (0.492)</button><button>white coat (0.335)</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">段階 3</span> 文全体を一緒に読む<span class="tag">方法: テキストエンコーダー</span></h2>
+  <p><b>状況.</b> 2回目では、海辺が教室に変わりました。そのとき、すべての絵の依頼文にこういう行を入れておきました。 <i>"If Picture 1 is in a classroom, the place becomes a bright cafe."</i>（受け取った絵が教室なら、明るいカフェに変えろ）。海辺の絵には当てはまらない行でした。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>アバボット</i>「教室なら」と条件を付けたんだから、海辺の絵には何の影響もないはずですよね。</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>でも'classroom'のかけらは、やっぱり数字の並びとして入っているんだ。テキストエンコーダーは文全体を読んで数字を直すけど、その数字が教室のほうに傾くのは止められなかった。結果がそれを示しているよ。</div></div>
+  </div>
+  <div class="pair">
+    <div class="why"><h4>なぜこの方法を使うのか</h4>
+      <p><b>問題の状況:</b> 同じ単語でも、文によって意味が変わります。'white coat'と'no white coat'は正反対です。</p>
+      <p><b>前の方法の限界:</b> 段階2のように、かけらごとに別々に数字を付けると、この違いを表せません。</p>
+      <p><b>解決策:</b> かけらたちの数字の並びをニューラルネットワークにまとめて入れ、各かけらが前後のかけらを見て自分の数字を直せるようにします。このネットワークが<b>テキストエンコーダー</b>で、このサーバーではモデルファイルだけで8,916MBです。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 「前後のかけらを見て直す」を数字で見るとどうなるんですか？</div></div>
+      <p><b>学校の数学で見ると</b> 加重平均です。成績で中間40％、期末60％を掛けて足すように、他のかけらの数字を割合どおりに混ぜます。</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
+        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
+        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="q"><img src="assets/cast/haru_E19.webp" alt="ハル"><div><b>ハル:</b> 0.9が0.66に減りはしたけど、消えてはいないんですね。だから教室がこっそり出てきたんだ。</div></div>
+    </div>
+  </div>
+  <div class="ai"><b class="h">AI判断コーナー</b> アバボット（AIの役）は「条件文は、その絵だけに影響する」と確信していました。実際の2回目の結果を見るとどうでしょう？ <b>確認すること:</b> ① 該当しない絵にもその単語が入っていないか ② 結果にその単語の跡（教室の机・窓）が見えないか。2回目の絵では、どちらも「はい」です。3回目では、教室のルールを教室の絵の依頼文にだけ入れて解決しました。</div>
+  <p class="calm">ここで一度立ち止まっても大丈夫です。「言った意味」と「入った数字」が違うというのが、この回で一番なじみにくいところです。</p>
+  <div class="quiz" data-ans="0"><b>確認 3.</b> 海辺の絵の依頼文に「教室なら、カフェに」という行を入れたとき、起こりうることは？
+    <div class="opts"><button>'教室'のかけらの数字が入って、教室の跡が出ることがある</button><button>条件が合わないので、その行は完全に無視される</button><button>海辺が必ずカフェに変わる</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">段階 4</span> 参考画像も数字になる<span class="tag">設定: 参考画像・単語・ルール</span></h2>
+  <p><b>状況.</b> 1回目では、ハルの<b>全身の参考画像</b>（フーディーの上に白衣）を付けていました。参考画像も、文と同じく数字の並びになって一緒に入ります。だから白衣を呼んだのは、単語一つだけではありませんでした。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画先生"><div><i>作画先生</i>絵の特徴から見ると、ローカルのモデルは参考画像の<b>服</b>をとてもよく真似します。顔だけ借りたいなら、顔だけ写っている絵を渡す必要があります。2回目の顔の絵には、下のほうに白衣の襟が少し見えていました。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="博士"><div><i>博士</i>三つのものを変えながら、数字がどこに傾くか見てください。実際に回した三つの組み合わせは、実際の絵が点灯します。</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">実験4 · 何が白衣を呼んだのか（まとめ）</div>
+    <div class="ctrl" role="group" aria-label="人物の単語"><span class="note" style="align-self:center">人物の単語</span><button data-k="word" data-v="lab" class="on">adult lab assistant</button><button data-k="word" data-v="woman">adult woman</button></div>
+    <div class="ctrl" role="group" aria-label="Reference image"><span class="note" style="align-self:center">参考画像</span><button data-k="ref" data-v="full" class="on">全身（白衣）</button><button data-k="ref" data-v="face">顔（襟が見える）</button><button data-k="ref" data-v="head">頭だけ（首の下で切る）</button></div>
+    <div class="ctrl" role="group" aria-label="教室ルール"><span class="note" style="align-self:center">教室ルール</span><button data-k="rule" data-v="none" class="on">入れない</button><button data-k="rule" data-v="all">すべての絵に</button></div>
+    <div class="bars" id="t4bars"></div>
+    <p id="t4out" aria-live="polite"></p>
+    <div class="shots" id="shots4">
+      <figure data-r="1"><img src="assets/img/ex/g34_r1.webp" alt="1回目の結果：海辺で白衣を着たハル"><figcaption><span class="verdict no">1回目</span> lab assistant · 全身 · ルールなし</figcaption></figure>
+      <figure data-r="2"><img src="assets/img/ex/g34_r2.webp" alt="2回目の結果：教室で白衣を着たハル"><figcaption><span class="verdict no">2回目</span> lab assistant · 顔 · すべての絵にルール</figcaption></figure>
+      <figure data-r="3"><img src="assets/img/ex/g34_r3.webp" alt="3回目の結果：海辺で冬のコートを着たハル"><figcaption><span class="verdict yes">3回目</span> adult woman · 頭だけ · ルールなし</figcaption></figure>
+    </div>
+    <p class="note">棒の数字は説明用の例の値です。受け取った絵（コート・海辺）の分は同じにして、変えたものの分だけを足しました。「白衣側」が「コート側」より大きければ白衣、「教室側」が「海辺側」より大きければ教室と見ます。実際に回したのは上の三つの組み合わせだけで、残りの組み合わせの予想は確認していない推測です。</p>
+  </div>
+  <div class="sol">
+    <p><b>解説.</b> 1回目は、単語も参考画像もどちらも白衣側でした（白衣1.8対コート0.8）。2回目は参考画像を顔に変えましたが、襟と単語が残り、やはり白衣側（1.3対0.8）でした。さらに教室ルールが教室側を1.0に押し上げ、海辺（0.9）を超えました。3回目は三つとも直したので、白衣側が0になりました。</p>
+    <p><b>読み方.</b> 結果がおかしいとき、「モデルが言うことを聞かなかった」ではなく<b>「どんな数字が入ったか」</b>を見ます。単語、参考画像、すべての絵に入れたルール、の三つが候補です。</p>
+  </div>
+  <div class="limit"><b>この段階の限界</b> 3回目の依頼文には'no lab coat'という言葉もありました。否定する言葉も、かけらとしては'lab'と'coat'を含むので、かえって白衣を呼ぶこともあります。今回は他の修正と一緒に効果がありましたが、否定語だけは信用しません。</div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">段階 5</span> この処理にGPUはどれくらい使われるか<span class="tag">設定: RTX 5060 Ti 16GB の実測</span></h2>
+  <p><b>状況.</b> アバボットが手を挙げます。「ハードウェアの話は、私の番ですよね！」 テキストエンコーダーもニューラルネットワークなので、GPUで動きます。このサーバーの実行記録では、このモデルは<b>8,916MB</b>と記録されています。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><i>アバボット</i>8,916MBなら、VRAM 16GBの半分を超えますね。でも依頼文は一枚につき<b>一回だけ</b>数字に変えればいいんです。ノイズを取り除く計算は25回繰り返すのに。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>一回でも、8.9GBをカードに移す時間は計算に入れないとね。経路が遅ければ、それが犯人かもしれないよ。</div></div>
+  </div>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル:</b> 移す時間は、どうやって見積もるんですか？</div></div>
+    <p><b>学校の数学で見ると</b> 距離 ÷ 速さ ＝ 時間です。ここでは サイズ ÷ 経路の速さ ＝ 時間。</p>
+    <div class="calc">
+      カード内のメモリから一度読む：8,916MB ÷ 448,000MB/秒 ≈ <b>0.020秒</b>（メモリ帯域 448GB/秒）<br>
+      本体からカードへ移す：8,916MB ÷ 約31,500MB/秒 ≈ <b>0.28秒</b>（PCIe 5.0 x8の理論上の最大速度、実際はもっと遅い）<br>
+      比較：ノイズを取り除く25段階 = 25 × 1.03秒 ≈ <b>25.8秒</b>（実測）</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル:</b> 移すのは1秒もかからないのに、繰り返しの計算は25秒以上ですね。犯人は次の回にいそうです。</div></div>
+  </div>
+  <div class="sol"><p><b>読み方.</b> 依頼文を数字に変える仕事は大きなモデル（8,916MB）が担いますが、一枚につき一回なので、時間の大きな部分ではありません。ただし16GBに画像モデルと一緒には入りきらないので、このモデルは仕事が終わるとシステムメモリに下ろされ、画像モデルが上がってきます。この「交互に上げる」は7-5で詳しく見ます。一枚全体（約43秒）の段階ごとの時間は、<a href="dashboard.html">一枚の絵のダッシュボード</a>で再生して確かめられます。</p></div>
+  <div class="limit"><b>この段階の限界</b> 実行記録には、一枚全体の時間（43〜51秒）と繰り返しの時間しかなく、テキストを数字にするのにかかった時間は別に記録されていません。上の0.28秒は理論上の最小値で、実際の時間ではありません。</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">対決</span> 依頼文、長く書くか短くするか</h2>
+  <div class="duel">
+    <div class="side"><h4>アバボット · 「長くて詳しいほど良い」</h4><p>説明が多いほど、モデルはより正確に描きます。'adult lab assistant'のように人物設定も全部書き、すべての場合のルールも全部入れましょう！</p></div>
+    <div class="side"><h4>ショウジョウバエ研究員 · 「必要な単語だけ、大事な言葉は前に」</h4><p>単語ごとに数字が入るので、その絵に必要ない単語は、余計なものを呼び込みます。当てはまらないルールは外し、必ず守らせたい言葉は一番前に。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士の判定</b> 今回の事件では、ショウジョウバエ側の勝ちです。3回目で'lab assistant'を'adult woman'に変え、教室ルールを教室の絵にだけ入れ、"MOST IMPORTANT"で守らせたい言葉を一番前に置いたら、合格しました。ただしアバボットの言葉にも当たっている部分があります。服や場所のように<b>守るべきこと</b>は、詳しく書くほど良かったのです。まとめると「必要なことは詳しく、必要ないことは最初から外す」です。</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画先生"><div><i>作画先生</i>絵の側から、もう一つ。参考画像は単語より力が強いです。顔だけ借りたいなら、首の下を切り落としてください。3回目の合格の半分は、そのおかげです。</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">まとめ</span> テキストが数字になる四つの段階</h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>すること</th><th>この事件で見たこと</th></tr>
+    <tr><td>1 조각 나누기</td><td>依頼文を決まった規則で短いかけら（トークン）に切る</td><td>長い単語は複数のかけら、句読点も一つのかけら</td></tr>
+    <tr><td>2 数字の並び</td><td>かけらごとに数字の並び（埋め込み）を付ける。意味が近いと数字も近い</td><td>'lab assistant'は'lab coat'に近い（例の距離0.447）</td></tr>
+    <tr><td>3 文全体を読む</td><td>テキストエンコーダーが前後を見て数字を直す</td><td>条件を付けても'classroom'の数字は残り、教室が出てきた</td></tr>
+    <tr><td>4 参考画像も数字に</td><td>参考画像も数字の並びになって一緒に入る</td><td>全身・襟の見える顔の絵が白衣を呼んだ</td></tr>
+    <tr><td>5 GPUの側</td><td>8,916MBのモデルが一枚につき一回働く</td><td>移す時間は理論上0.28秒、繰り返し計算25.8秒と比べれば小さい</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">自分の絵が数字になるのを見た三人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E16.webp" alt="ハル"><p><b>ハル</b><br>私の名前も、かけらに切られて数字になったんですよね？ なんだか誇らしいです。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="シア"><p><b>シア</b><br>私のエプロンは'apron'のかけらが呼んだものだったんですね。少しどきどきします。</p></div>
+    <div><img src="assets/cast/moa_E19.webp" alt="モア"><p><b>モア</b><br>次は、その数字で絵を描くんですよね？ 早く見たいです！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>今日、数字になった依頼文は、次の回からノイズを取り除く向きを決めます。でも画像モデルは1024×1024の絵を最初から描きません。なぜ小さく描くのでしょうか？ それは7-2で見ます。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E16.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>舞台裏では、X1が7-2の実験用の大きな額と小さな額を動かし、X2が今日出た距離0.447・0.640を記録用紙に書き込み、X3が次のスライドを準備します。</span></div>
+  <div class="next"><a class="pbtn" href="index.html#missions">◀ ミッション一覧</a><a class="pbtn" href="7-2_small_then_large.html">7-2 小さく描いて、あとで大きくする ▶</a><a class="pbtn" href="dashboard.html">ダッシュボード ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、指標、限界を一か所にまとめました。検索し、項目を押して隣のつながりを見たり、「説明を見に行く」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">about site</a>) · M-Robo Inc. · CC BY-NC 4.0 (non-commercial use, attribution required) · Example images: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a> (local Qwen-Image-2.1) · Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab expression library</a> · Gallery: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab family gallery</a><br>The numeric values in the experiments are illustrative examples. Model sizes and step timings are real measurements from the same server, recorded 2026-12-17.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* ---- 실험 1: 조각 나누기 (예시 규칙) ---- */
+function pieces(text){
+  var out=[],m=text.match(/[A-Za-z]+|[0-9]+|[가-힣]+|[^\sA-Za-z0-9가-힣]/g)||[];
+  m.forEach(function(w){
+    if(/^[A-Za-z]+$/.test(w)&&w.length>6){for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4))}
+    else if(/^[가-힣]+$/.test(w)&&w.length>2){for(var j=0;j<w.length;j+=2)out.push(w.slice(j,j+2))}
+    else out.push(w)});
+  return out}
+function words(text){return (text.match(/[A-Za-z0-9가-힣]+/g)||[]).length}
+function run1(){var t=$("t1in").value,p=pieces(t);$("t1out").innerHTML="";p.forEach(function(x){var s=document.createElement("span");s.textContent=x;$("t1out").appendChild(s)});
+  $("t1cnt").textContent="word "+words(t)+" pieces → fragments "+p.length+" pieces";}
+$("t1in").addEventListener("input",run1);
+document.querySelectorAll("[data-t1]").forEach(function(b){b.addEventListener("click",function(){$("t1in").value=b.dataset.t1;document.querySelectorAll("[data-t1]").forEach(function(x){x.classList.toggle("on",x===b)});run1()})});
+run1();
+/* ---- 실험 2: 숫자 묶음 지도 ---- */
+var V={lab:[0.9,0.1],assistant:[0.6,0.1],coat:[0.2,0.9],white:[0.3,0.4],winter:[0,0.5],adult:[0,0.1],woman:[0.1,0.1]};
+var P={"lab assistant":["lab","assistant"],"adult woman":["adult","woman"],"white coat":["white","coat"],"winter coat":["winter","coat"]};
+function avg(a){return[(V[a[0]][0]+V[a[1]][0])/2,(V[a[0]][1]+V[a[1]][1])/2]}
+var LC=avg(["lab","coat"]);
+function dist(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))}
+var map=$("t2map"),NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||map).appendChild(e);return e}
+function X(v){return 60+v*420}function Y(v){return 330-v*290}
+function drawMap(sel){map.innerHTML="";
+  mk("line",{x1:60,y1:330,x2:500,y2:330,stroke:"#8b93a7"});mk("line",{x1:60,y1:330,x2:60,y2:20,stroke:"#8b93a7"});
+  var t=mk("text",{x:500,y:358,"text-anchor":"end","font-size":13,fill:"#5b6478"});t.textContent="lab feel →";
+  t=mk("text",{x:66,y:32,"font-size":13,fill:"#5b6478"});t.textContent="↑ clothing feel";
+  var OFF={adult:[-46,4],woman:[6,-10],assistant:[-30,-12],lab:[8,4]};Object.keys(V).forEach(function(k){var o=OFF[k]||[8,4];mk("circle",{cx:X(V[k][0]),cy:Y(V[k][1]),r:5,fill:"#8b93a7"});var tt=mk("text",{x:X(V[k][0])+o[0],y:Y(V[k][1])+o[1],"font-size":13,fill:"#5b6478"});tt.textContent=k});
+  mk("rect",{x:X(LC[0])-8,y:Y(LC[1])-8,width:16,height:16,fill:"#c0392b"});var lt=mk("text",{x:X(LC[0])+12,y:Y(LC[1])-10,"font-size":14,"font-weight":700,fill:"#c0392b"});lt.textContent="lab coat";
+  var p=avg(P[sel]);mk("line",{x1:X(p[0]),y1:Y(p[1]),x2:X(LC[0]),y2:Y(LC[1]),stroke:"#6b4fd8","stroke-width":2.5,"stroke-dasharray":"6 5"});
+  mk("circle",{cx:X(p[0]),cy:Y(p[1]),r:9,fill:"#6b4fd8"});var st=mk("text",{x:X(p[0])+12,y:Y(p[1])+20,"font-size":14,"font-weight":700,fill:"#6b4fd8"});st.textContent=sel;
+  $("t2out").innerHTML="<b>"+sel+"</b>'s average point ("+p[0].toFixed(2)+", "+p[1].toFixed(2)+") → lab coat ("+LC[0].toFixed(2)+", "+LC[1].toFixed(2)+") distance <b>"+dist(p,LC).toFixed(3)+"</b>";}
+Object.keys(P).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.addEventListener("click",function(){document.querySelectorAll("#t2btn button").forEach(function(x){x.classList.toggle("on",x===b)});drawMap(k)});$("t2btn").appendChild(b)});
+drawMap("lab assistant");
+/* ---- 실험 4: 무엇이 가운을 불렀나 ---- */
+var BASE=[0,0.8,0.9,0]; /* 가운, 코트, 바닷가, 교실: 받은 그림의 몫 */
+var ADD={word:{lab:[0.9,0,0,0.1],woman:[0,0,0,0]},ref:{full:[0.9,0,0,0],face:[0.4,0,0,0],head:[0,0,0,0]},rule:{none:[0,0,0,0],all:[0,0,0,0.9]}};
+var S={word:"lab",ref:"full",rule:"none"};
+var NAMES=["lab-coat side","winter-coat side","seaside side","classroom side"],COL=["#c0392b","#2f6fd6","#18a0a8","#b7791f"];
+function score(){var v=BASE.slice();["word","ref","rule"].forEach(function(k){ADD[k][S[k]].forEach(function(x,i){v[i]+=x})});return v.map(function(x){return Math.round(x*10)/10})}
+function run4(){var v=score(),b=$("t4bars");b.innerHTML="";
+  v.forEach(function(x,i){var r=document.createElement("div");r.className="brow";r.innerHTML='<span>'+NAMES[i]+'</span><span class="btrack"><i style="width:'+Math.min(100,x/2*100)+'%;background:'+COL[i]+'"></i></span><span>'+x.toFixed(1)+'</span>';b.appendChild(r)});
+  var coat=v[0]>v[1]?"in a white lab coat":"in a winter coat",place=v[3]>v[2]?"classroom":"seaside";
+  var real={"lab|full|none":1,"lab|face|all":2,"woman|head|none":3}[S.word+"|"+S.ref+"|"+S.rule];
+  $("t4out").innerHTML="Predicted: <b>"+coat+"</b> — Haru in, location <b>"+place+"</b>"+(real?" — the combination I actually ran "+real+" times.":" — this combination was never actually run (prediction only).");
+  document.querySelectorAll("#shots4 figure").forEach(function(f){var on=+f.dataset.r===real;f.classList.toggle("on",on);f.classList.toggle("dim",!!real&&!on)})}
+document.querySelectorAll("#lab4 [data-k]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.k]=b.dataset.v;document.querySelectorAll('#lab4 [data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle("on",x===b)});run4()})});
+run4();
+/* ---- 퀴즈 ---- */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Correct. "+(q.dataset.why||""):"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+window.__lab={pieces:pieces,dist:dist,avg:avg,score:score,S:S,run4:run4};
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-1_text_to_numbers", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰(낱말 조각)", "en": "Token", "ja": "Token (word fragment)"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 정해진 규칙으로 자른 짧은 조각. 긴 낱말은 여러 조각, 문장 부호도 한 조각.", "ja": "A short piece of the request split by fixed rules. Long words become several pieces; punctuation is also one piece."}}, {"id": "lab:method/tokenization", "type": "Method", "label": {"ko": "조각 나누기", "en": "Tokenization", "ja": "Splitting into tokens"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자주 나온 글자 조합을 모은 조각 사전으로 글을 자른다.", "ja": "The text is cut using a dictionary of frequently occurring character combinations."}}, {"id": "lab:concept/embedding", "type": "Concept", "label": {"ko": "숫자 묶음(임베딩)", "en": "Embedding", "ja": "Number vector (embedding)"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각마다 붙는 숫자 여러 개. 함께 자주 나오는 조각끼리 숫자가 가깝다.", "ja": "Several numbers attached to each token. Tokens that often appear together have nearby numbers."}}, {"id": "lab:method/euclidean-distance", "type": "Method", "label": {"ko": "두 점 사이 거리", "en": "Euclidean distance", "ja": "Distance between two points"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가로 차이와 세로 차이로 대각선 길이를 구한다(피타고라스 정리).", "ja": "Get the diagonal length from the horizontal and vertical differences (Pythagorean theorem)."}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "ja": "Text encoder"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각들의 숫자 묶음을 한꺼번에 받아 앞뒤를 보고 고치는 신경망. 실측 모델 파일 8,916MB.", "ja": "A neural network that takes the number vectors of all tokens at once and corrects them by looking at what comes before and after. Measured model file: 8,916 MB."}}, {"id": "lab:method/weighted-average", "type": "Method", "label": {"ko": "가중평균으로 섞기", "en": "Weighted mixing", "ja": "Mixing by weighted average"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "다른 조각의 숫자를 비율대로 섞는다. 조건문을 걸어도 그 낱말의 숫자는 남는다.", "ja": "Numbers of other tokens are mixed in by proportion. Even with a condition attached, that word's numbers remain."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "ja": "Reference image"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다.", "ja": "A reference image also becomes a number vector. The local model follows the clothing of the reference image well."}}, {"id": "lab:concept/prompt-leak", "type": "Limitation", "label": {"ko": "낱말이 엉뚱한 것을 부름", "en": "Unintended concept leakage", "ja": "A word calls up the wrong thing"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'lab assistant'가 흰 가운을, 모든 그림에 넣은 교실 규칙이 교실을 불렀다(drawing_lab_16 g34).", "ja": "'lab assistant' brought in a white lab coat, and the classroom rule attached to every image pulled in a classroom (drawing_lab_16 g34)."}}, {"id": "lab:limitation/negation", "type": "Limitation", "label": {"ko": "부정어의 한계", "en": "Negation weakness", "ja": "Limits of negation"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'no lab coat'도 조각으로는 lab·coat를 담아 오히려 부를 수 있다.", "ja": "Even 'no lab coat' contains the pieces lab and coat, so it can actually summon them."}}, {"id": "lab:metric/transfer-time", "type": "Metric", "label": {"ko": "옮기는 시간", "en": "Transfer time", "ja": "Time to move the data"}, "page": "7-1_text_to_numbers", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "크기 ÷ 통로 속도. 8,916MB ÷ 약 31,500MB/초 ≈ 0.28초(이론상 최소).", "ja": "Size ÷ transfer speed. 8,916 MB ÷ about 31,500 MB/s ≈ 0.28 s (theoretical minimum)."}}, {"id": "lab:claim/prompt-minimal", "type": "Claim", "label": {"ko": "필요한 것은 자세히, 필요 없는 것은 빼기", "en": "Keep prompts relevant", "ja": "Be detailed about what you need, remove what you don't"}, "page": "7-1_text_to_numbers", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "해당 없는 규칙과 낱말을 빼고 지킬 말을 앞에 두자 g34가 3회에 합격했다.", "ja": "Removing rules and words that don't apply and putting what must be kept at the front got g34 to pass on the 3rd try."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/tokenization", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/embedding", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/weighted-average", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/negation", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/transfer-time", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/prompt-minimal", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:derivedFrom", "o": "lab:method/tokenization", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:relatedTo", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/reference-image", "p": "lab:hasLimitation", "o": "lab:concept/prompt-leak", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:addressedBy", "o": "lab:claim/prompt-minimal", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-attention","type":"paper-conference","title":"Attention Is All You Need","author":[{"family":"Vaswani","given":"A."},{"family":"Shazeer","given":"N."},{"family":"Parmar","given":"N."},{"family":"Uszkoreit","given":"J."},{"family":"Jones","given":"L."},{"family":"Gomez","given":"A. N."},{"family":"Kaiser","given":"Ł."},{"family":"Polosukhin","given":"I."}],"issued":{"date-parts":[[2017]]},"container-title":"NeurIPS 2017","URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-bpe","type":"paper-conference","title":"Neural Machine Translation of Rare Words with Subword Units","author":[{"family":"Sennrich","given":"R."},{"family":"Haddow","given":"B."},{"family":"Birch","given":"A."}],"issued":{"date-parts":[[2016]]},"container-title":"ACL 2016","URL":"https://arxiv.org/abs/1508.07909","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-word2vec","type":"article","title":"Efficient Estimation of Word Representations in Vector Space","author":[{"family":"Mikolov","given":"T."},{"family":"Chen","given":"K."},{"family":"Corrado","given":"G."},{"family":"Dean","given":"J."}],"issued":{"date-parts":[[2013]]},"URL":"https://arxiv.org/abs/1301.3781","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dl16","type":"webpage","title":"구조 먼저 그리기 연구실 16 · 8부 불합격과 교정","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026,12,15]]},"URL":"https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-1 How text becomes numbers — in what form does the illustrator's request enter the GPU? | Generative AI Series 03", "number": "7-1", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/embedding", "lab:method/text-encoder", "lab:concept/reference-image"], "basedOn": ["ref-dl16"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-1 How text becomes numbers — in what form does the illustrator's request enter the GPU? | Generative AI Series 03, v1.0.", "title_ko": "7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-1_text_to_numbers.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

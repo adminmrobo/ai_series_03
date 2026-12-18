@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-5_fit_16gb.html", "en": "7-5_fit_16gb.en.html", "zh": "7-5_fit_16gb.zh.html", "ja": "7-5_fit_16gb.ja.html", "uz": "7-5_fit_16gb.uz.html", "ru": "7-5_fit_16gb.ru.html", "vi": "7-5_fit_16gb.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-5 Khi 16GB không đủ — cách chạy 24,9GB trên card 16GB | Sê-ri AI tạo sinh 03</title>
+<meta name="description" content="Chạy làm sao bốn nhóm mô hình tổng 24.9GB trên card đồ họa 16GB. Luân phiên nạp, số đo khi bộ nhớ tràn (một tranh 9 tranh tham chiếu 157.6 giây), cách xử lý sự cố hết giờ 600 giây.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-5 Khi 16GB không đủ — cách chạy 24,9GB trên card 16GB | Sê-ri AI tạo sinh 03">
+<meta property="og:description" content="24.9GB vào 16GB. Tràn thì chậm gấp 5 lần. Tranh tham chiếu 5 bức, cạnh dài 1024px.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-5.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.vbox{border:3px solid #2b2f3a;height:64px;position:relative;background:#f6f7fb;margin:10px 0 4px}
+.vbox .cap{position:absolute;right:-2px;top:-22px;font-size:12px}
+.vbox .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.vbox .over{position:absolute;top:-6px;bottom:-6px;border:3px dashed #b3261e;pointer-events:none}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+input[type=range]{width:100%;max-width:440px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+</style>
+<link rel="alternate" hreflang="ko" href="7-5_fit_16gb.html"><link rel="alternate" hreflang="en" href="7-5_fit_16gb.en.html"><link rel="alternate" hreflang="zh-CN" href="7-5_fit_16gb.zh.html"><link rel="alternate" hreflang="ja" href="7-5_fit_16gb.ja.html"><link rel="alternate" hreflang="uz" href="7-5_fit_16gb.uz.html"><link rel="alternate" hreflang="ru" href="7-5_fit_16gb.ru.html"><link rel="alternate" hreflang="vi" href="7-5_fit_16gb.vi.html"><link rel="alternate" hreflang="x-default" href="7-5_fit_16gb.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Trang đầu loạt bài · Nhiệm vụ 7-1~7-7</a><span>NHIỆM VỤ 7-5 Bộ nhớ · ★★★★☆</span><a href="7-4_one_step_gpu.html">◀ 7-4 Trong GPU suốt một bước</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-5.webp" alt="Trong hộp có vạch chia, Haru đẩy các khối xanh dương và tím vào. Khối đỏ nằm vắt ở mép hộp. Các khối lục lam và cam chờ ở kệ dưới, AbaBot cầm đồng hồ cát."></figure>
+  <div class="mtag"><b>NHIỆM VỤ 7-5</b><span>Loạt Generative AI 03 · một phút để một bức tranh đi qua GPU</span></div>
+  <h1>Khi không vừa 16GB<small>24.9GB chạy trên card 16GB ra sao?</small></h1>
+  <p class="lede">Mô hình của máy chủ này gồm bốn nhóm, tổng khoảng 24.9GB. Bộ nhớ đồ họa 16GB. Không thể nạp hết một lúc nên phải <b>luân phiên nạp</b>. Khi tràn thì chuyện gì xảy ra, xem qua sự cố hết giờ 600 giây và thí nghiệm 9 tranh tham chiếu.</p>
+  <p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Dành cho người mới — bài này trong 3 dòng</h2>
+  <div class="pbox three"><ol>
+    <li><b>Xem gì:</b> ① khi nào nạp và gỡ bốn nhóm ② vì sao chậm khi tràn ③ số tranh tham chiếu và thời gian ④ cách tránh tràn.</li>
+    <li><b>Vì sao quan trọng:</b> không báo lỗi nên khó nhận ra. Một tranh từ 30 giây có thể thành 157 giây, nặng hơn thì hết giờ 600 giây.</li>
+    <li><b>Trong công việc:</b> khi chạy mô hình lớn hơn bộ nhớ card đồ họa, sẽ có thói quen và tiêu chuẩn "chậm thì nghi bộ nhớ trước" (3 phút mỗi tranh).</li></ol>
+    <p class="ok">Chỉ dùng cộng và chia.</p>
+    <details><summary>Giải thích từ mới</summary><dl>
+      <dt>VRAM</dt><dd>Bộ nhớ trong card đồ họa. Card này: 16GB.</dd>
+      <dt>Bộ nhớ hệ thống</dt><dd>Bộ nhớ của máy tính (RAM). Lớn hơn nhưng xa card đồ họa nên chậm.</dd>
+      <dt>Nạp lần lượt</dt><dd>Chỉ nạp nhóm đang cần vào VRAM, nhóm đã dùng xong thì gỡ ra. Là dynamic VRAM loading trong nhật ký ComfyUI.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Sự việc</span> Hết giờ 600 giây</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="Tác giả tranh"><div><i>Họa sĩ Tác-hoa</i>Tôi chạy bản vẽ đặc biệt cả đêm, mấy tranh gắn 6~7 tranh tham chiếu cứ dừng ở 600 giây mà không xong. Không có thông báo lỗi nào luôn.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>Bot bàn tính</i>Tranh tham chiếu càng nhiều càng giống mà. Chờ lâu thêm là được!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu ruồi giấm</i>Một tranh từ 30 giây thành 600 giây thì không phải chuyện chờ. Xem hộp bộ nhớ trước đã.</div></div>
+  </div>
+  <div class="flow"><span>7-3 Gỡ nhiễu</span><em>→</em><span>7-4 Một bước GPU</span><em>→</em><span class="on">7-5 Vừa 16GB</span><em>→</em><span>7-6 Chỉ đổi nhân vật</span><em>→</em><span>7-7 Bản đặc biệt</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bước 1</span> Bốn nhóm, 24.9GB<span class="tag">Đo: nhật ký ComfyUI</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ mở nhật ký: "Hãy cộng kích thước bốn nhóm ghi 'Staged' này."</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao luân phiên nạp</h4>
+      <p><b>Vấn đề:</b> nạp hết bốn nhóm thì 24.9GB. Không vừa hộp 16GB.</p>
+      <p><b>Cách giải:</b> trong một tranh, bốn nhóm không cần cùng lúc. ① Khi đổi chữ thành số (7-1) cần bộ mã hóa văn bản ② khi gỡ nhiễu (7-3) cần nhóm đi cùng mô hình tranh ③ cuối cùng là VAE (7-2). Chỉ nạp cái cần và gỡ cái đã dùng xong.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Hỏi:</b> tràn bao nhiêu?</div></div>
+      <div class="calc"><b>Thử tính bằng số</b> (nhật ký)<br>
+        6,920 + 8,916 + 8,411 + 644 = <b>24,891MB</b> ≈ 24.9GB<br>
+        24.9 ÷ 16 ≈ <b>1.56 lần</b> → không thể nạp hết cùng lúc<br>
+        Chỉ trong lúc gỡ nhiễu: 6,920 + 8,411 = 15,331MB ≈ 15.3GB → vừa sát nút</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Hỏi:</b> vậy là nvidia-smi lúc nào cũng quanh 15.4GB.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab1"><div class="lt">Thí nghiệm 1 · Trong hộp 16GB có gì (mô hình ước lượng)</div>
+    <div class="stages ctrl" id="st1"></div>
+    <div class="vbox" id="vb"><span class="cap">16GB</span></div>
+    <p id="o1" class="rgb" aria-live="polite"></p>
+    <p class="note">Kích thước lô là số đo thực tế từ nhật ký. Lô nào đang nằm trên bộ nhớ ở từng bước là ước đoán từ nhật ký và bản ghi VRAM. Lô 8.411MB (KVCacheModel) dao động 8.381~8.473MB giữa các lần chạy, nên kích thước thay đổi theo nội dung yêu cầu, nhưng vai trò chính xác cần kiểm tra thêm.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bước 2</span> Tràn thì đi đường vòng<span class="tag">Cách: mượn bộ nhớ hệ thống</span></h2>
+  <p><b>Tình huống.</b> Sakka-sensei hỏi: "Tại sao khi tràn lại không báo lỗi mà chỉ chậm đi?"</p>
+  <div class="pair">
+    <div class="why"><h4>Sao chỉ chậm mà không lỗi?</h4>
+      <p><b>Vấn đề:</b> Khi vượt 16GB, driver đồ họa của Windows không báo lỗi mà mượn bộ nhớ của máy.</p>
+      <p><b>Kết quả:</b> Phần mượn đi qua đường truyền giữa card đồ họa và máy (PCIe), đường này hẹp hơn nhiều so với bên trong bộ nhớ đồ họa.</p>
+      <p><b>Nói đơn giản:</b> Sách trên bàn thì cầm ngay, còn sách ở tủ phòng khác phải đi lấy. Việc vẫn xong nhưng chậm.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Hẹp đến mức nào ạ?</div></div>
+      <div class="calc"><b>Thử tính bằng số</b> (thông số)<br>
+        Trong bộ nhớ đồ họa: 448GB/s<br>
+        Đường PCIe 5.0 x8: khoảng 32GB/s<br>
+        448 ÷ 32 = <b>gấp 14 lần</b> hẹp hơn → chuyển 1GB mất 1 ÷ 32 ≈ 0,031 giây</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Vậy mỗi bước chuyển vài GB thì 25 bước sẽ cộng dồn lại nhỉ.</div></div>
+    </div>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Tốc độ đường truyền là ước lượng theo thông số, còn số liệu thực tế mỗi bước chuyển bao nhiêu thì không đo trực tiếp được. Thời gian ở bước 3 là bằng chứng gián tiếp.</div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bước 3</span> Số ảnh tham khảo và thời gian<span class="tag">Thực tế: nhật ký tạo ngày 2026-12-17</span></h2>
+  <p><b>Tình huống.</b> Cùng một máy chủ, cùng 25 bước, chỉ khác số ảnh tham khảo. Các thời gian dưới đây đều ứng với ảnh khoảng 1 triệu điểm ảnh.</p>
+  <table class="tbl"><tr><th>Hình tham khảo</th><th>Số ảnh</th><th>Trung vị một ảnh</th><th>Ví dụ</th></tr>
+    <tr><td>0 ảnh</td><td>1 (3 ảnh ứng viên cho kết quả giống nhau)</td><td>21,2 giây</td><td>Bìa thử nghiệm B</td></tr>
+    <tr><td>1 ảnh</td><td>38</td><td>30,4 giây</td><td>Cảnh một người</td></tr>
+    <tr><td>2 ảnh</td><td>6</td><td>42,7 giây</td><td>Cảnh hai người</td></tr>
+    <tr><td>9 ảnh</td><td>3</td><td>157,6 giây</td><td>Bìa thử nghiệm A</td></tr></table>
+  <div class="lab" id="lab3"><div class="lt">Thử nghiệm 2 · Đổi số ảnh tham khảo (chấm là đo thực tế, đường là ước tính)</div>
+    <input type="range" id="r3" min="0" max="10" step="1" value="2" aria-label="Số ảnh tham chiếu"><span id="r3l" class="rgb"></span>
+    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="Thời gian một ảnh theo số ảnh tham khảo"></svg>
+    <p id="o3" class="rgb" aria-live="polite"></p>
+    <p class="note">Chấm là số đo thực tế, đường xám là ước tính nối theo mức tăng từ 0~2 ảnh (khoảng 10,8 giây mỗi ảnh). Đường đỏ đứt nét là ngưỡng '3 phút mỗi ảnh'.</p></div>
+  <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Với 9 ảnh thì 'theo lý thuyết' phải mất bao nhiêu giây ạ?</div></div>
+    <div class="calc"><b>Thử tính bằng số</b><br>
+      Mức tăng khi 0 → 2 ảnh: (42,7 − 21,2) ÷ 2 ≈ <b>10,8 giây/ảnh</b><br>
+      Ước tính 9 ảnh: 21,2 + 9 × 10,75 ≈ <b>118,0 giây</b><br>
+      Thực tế 157,6 − 118,0 ≈ <b>39,6 giây</b> thừa (khoảng 34%)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Ngoài phần tính thêm theo số ảnh tham khảo còn có khoảng 40 giây thừa nữa. Đó chính là giá trị tràn nhỉ.</div></div>
+  </div>
+  <div class="ai"><b class="h">Góc phán đoán AI</b> AbaBot nói "9 ảnh cũng xong rồi nên không sao". Cần kiểm tra: ① Cùng lúc đó VRAM dao động 11,4~15,8GB, và mỗi lượt có lúc giải phóng 1,4GB rồi lại nạp đầy (ghi chép 7-7) ② Trung vị công suất là 152W, thấp hơn mức thường 177W — nhiều thời gian chờ hơn là tính toán ③ Ảnh kết quả cũng tệ hơn (nhân vật bị trùng, v.v.) (7-7). Hoàn thành không có nghĩa là ổn. Khi chạy suốt đêm với 6~7 ảnh tham khảo kích thước gốc, thời gian đã vượt 600 giây.</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bước 4</span> Cách tránh tràn<span class="tag">Giải quyết: 0 lần hết thời gian</span></h2>
+  <table class="tbl"><tr><th>Cách làm</th><th>Lý do</th></tr>
+    <tr><td>Tối đa 5 ảnh tham khảo</td><td>Mỗi ảnh tham khảo làm tăng số liệu phải tính và chiếm bộ nhớ</td></tr>
+    <tr><td>Thu ảnh tham khảo về cạnh dài 1024px</td><td>Đưa nguyên ảnh gốc lớn thì số liệu tăng tương ứng. Cách này đã giải quyết lỗi hết thời gian khi chạy qua đêm</td></tr>
+    <tr><td>Kích thước ảnh khoảng 1 triệu điểm ảnh</td><td>Số mảnh ảnh chính là khối lượng tính toán và bộ nhớ (7-4)</td></tr>
+    <tr><td>Quá 3 phút mỗi ảnh thì nghi tràn</td><td>Không báo lỗi mà chỉ chậm đi, nên thời gian là tín hiệu cảnh báo duy nhất</td></tr>
+    <tr><td>Nếu cần, tắt tính năng mượn bộ nhớ hệ thống</td><td>Prefer No Sysmem Fallback trong bảng điều khiển NVIDIA: thay vì chậm, nó báo lỗi thiếu bộ nhớ ngay</td></tr>
+    <tr><td>Cảnh có nhiều nhân vật hoặc ảnh tham khảo thì dùng API</td><td>Kết luận bổ sung phán quyết 7-7</td></tr></table>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Sakka-sensei</i>Sau khi giảm ảnh tham khảo xuống 5 và căn 1024px rồi chạy lại, không có lần hết thời gian nào. Các ảnh được tạo lại ở lần chạy đầu cũng phần lớn đã qua ở lần chạy sau.</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Đối đầu</span> Ảnh tham khảo càng nhiều có càng tốt không?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Càng nhiều càng giống"</h4><p>Gắn hết tờ thiết lập cho từng nhân vật thì chắc chắn vẽ đúng hơn. Thời gian có lâu hơn chút cũng được!</p></div>
+    <div class="side"><h4>Nhà nghiên cứu Ruồi giấm · "Tràn là hỏng"</h4><p>Bìa gắn 9 ảnh mất 157,6 giây và nhân vật bị trùng, còn bản vẽ chỉ bằng chữ không có ảnh tham khảo lại tốt hơn.</p></div>
+  </div>
+  <div class="verdictbox"><b>Phán quyết của tiến sĩ</b> Phía Ruồi giấm đúng. Trên máy chủ 16GB, khi ảnh tham khảo vượt 3 ảnh thời gian tăng mạnh, và với 9 ảnh còn cộng thêm khoảng 40 giây giá trị tràn (ước tính), kết quả cũng xấu đi. Ảnh tham khảo chỉ nên là ảnh mặt của nhân vật cần thiết, tối đa 5, cạnh dài 1024px. Cảnh nào cần nhiều hơn thì giao cho API.</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Tóm tắt</span></h2>
+  <table class="sum">
+    <tr><th>bước</th><th>Đã tìm ra</th><th>Số</th></tr>
+    <tr><td>1 Bốn lô</td><td>Chỉ nạp lần lượt lô cần thiết</td><td>24,9GB, khi khử nhiễu là 15,3GB</td></tr>
+    <tr><td>2 Tràn</td><td>Thay vì báo lỗi, mượn bộ nhớ máy nên chậm đi</td><td>448 so với khoảng 32GB/s, gấp 14 lần</td></tr>
+    <tr><td>3 Ảnh tham khảo</td><td>Mỗi ảnh tăng khoảng 10 giây, rồi tràn thì tăng mạnh hơn</td><td>0 ảnh 21,2 · 1 ảnh 30,4 · 2 ảnh 42,7 · 9 ảnh 157,6 giây</td></tr>
+    <tr><td>4 Cách làm</td><td>Tối đa 5 ảnh · 1024px · cảnh báo 3 phút mỗi ảnh</td><td>0 lần hết thời gian</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Ba người trước khung</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Chỉ một ảnh mặt của tôi là đủ rồi. Không cần gắn hết tờ thiết lập.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>Cảnh hai người mất 42,7 giây. Nhiều hơn cảnh một người (30,4 giây) khoảng 12 giây nhỉ.</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>Khi khung đầy thì cứ nhìn đồng hồ là được đúng không? 3 phút!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Bây giờ đến lượt chỉnh sửa ảnh đã nhận, chỉ đổi nhân vật. Việc này có ảnh tham khảo nên cách làm hôm nay áp dụng nguyên.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Hậu trường: X1 thu ảnh tham khảo về 1024px, X2 đặt bộ hẹn giờ '3 phút', X3 dán cạnh máy chủ dòng chữ "Tối đa 5 ảnh tham khảo".</span></div>
+  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">Danh sách nhiệm vụ</a><a class="pbtn" href="7-6_swap_person.html">7-6 Chỉ đổi nhân vật trên ảnh đã nhận ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Chỉ mục tri thức — tra cứu trong trang này</h2><p class="kgx-sub">Gom các khái niệm, phương pháp, chỉ số và giới hạn xuất hiện trên trang này.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2><p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 실측: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-16~17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var B=[["Bộ mã hóa văn bản",8916,"#6b4fd8"],["Mô hình ảnh",6920,"#2f6fd6"],["Lô dùng chung",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
+var ST=[["① Chữ → số",[0]],["② 25 bước khử nhiễu",[1,2]],["③ Giải mã VAE",[3]],["Nạp hết thì sao?",[0,1,2,3]]];
+function draw(i){var on=ST[i][1],tot=0,h="",cap=16384,scale=Math.max(cap,24891);
+  on.forEach(function(k){var w=B[k][1]/cap*100;h+='<div class="seg" style="left:'+(tot/cap*100)+'%;width:'+w+'%;background:'+B[k][2]+'">'+B[k][0]+' '+(B[k][1]/1000).toFixed(1)+'GB</div>';tot+=B[k][1]});
+  h+='<span class="cap">16GB</span>';if(tot>cap)h+='<div class="over" style="left:100%;width:'+((tot-cap)/cap*100)+'%"></div>';
+  $("vb").innerHTML=h;$("vb").style.width=(cap/scale*100)+"%";$("vb").style.overflow="visible";
+  $("o1").innerHTML=ST[i][0]+" · Tổng các lô đã nạp <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB tràn</b> (mượn bộ nhớ máy)":" — vừa");
+  $("st1").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)})}
+ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.addEventListener("click",function(){draw(i)});$("st1").appendChild(b)});draw(1);
+var P=[[0,21.2],[1,30.4],[2,42.7],[9,157.6]],slope=10.75;
+function run3(){var n=+$("r3").value,s=$("g3"),L=56,R=610,T=14,Bt=220;function X(r){return L+r/10*(R-L)}function Y(t){return Bt-t/200*(Bt-T)}
+  var h="";[0,60,120,180].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'giây</text>'});
+  for(var r=0;r<=10;r++)h+='<text x="'+X(r)+'" y="'+(Bt+16)+'" font-size="11" text-anchor="middle" fill="#667">'+r+'</text>';
+  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">3 phút mỗi ảnh</text>';
+  h+='<line x1="'+X(0)+'" y1="'+Y(21.2)+'" x2="'+X(10)+'" y2="'+Y(21.2+10*slope)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+  P.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#6b4fd8"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[1])-6)+'" font-size="11" fill="#6b4fd8">'+p[1]+'</text>'});
+  h+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+Bt+'" stroke="#e07b39" stroke-width="2"/>';
+  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">Số ảnh tham khảo</text>';s.innerHTML=h;
+  $("r3l").textContent="  "+n+"ảnh";var est=21.2+n*slope,m=P.filter(function(p){return p[0]===n})[0];
+  $("o3").innerHTML=(m?"Thực tế <b>"+m[1]+"giây</b>":"Không có số đo")+" · Ước tính từ mức tăng "+est.toFixed(1)+"G"+(m&&m[1]>est+10?" · Chênh lệch "+(m[1]-est).toFixed(1)+"giây = giá trị tràn (ước tính)":"")+(n>5?" · <b style='color:#b3261e'>Vượt mức cách làm (5 ảnh)</b>":"")}
+$("r3").addEventListener("input",run3);run3();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Đúng rồi.":"Cùng xem lại nhé? Đáp án là '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-5_fit_16gb", "nodes": [{"id": "lab:concept/four-bundles", "type": "Concept", "label": {"ko": "모델 네 묶음", "en": "Four model bundles", "vi": "Bốn lô mô hình"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 16GB의 1.56배.", "vi": "6.920 + 8.916 + 8.411 + 644 = 24.891MB, gấp 1,56 lần 16GB."}}, {"id": "lab:method/dynamic-loading", "type": "Method", "label": {"ko": "번갈아 올리기", "en": "Dynamic VRAM loading", "vi": "Nạp lần lượt"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필요한 묶음만 올리고 다 쓴 묶음은 내림. 잡음 걷는 동안 약 15.3GB.", "vi": "Chỉ nạp lô cần thiết và bỏ lô đã dùng xong. Trong lúc khử nhiễu khoảng 15,3GB."}}, {"id": "lab:concept/sysmem-fallback", "type": "Concept", "label": {"ko": "본체 메모리 빌려 쓰기", "en": "System memory fallback", "vi": "Mượn bộ nhớ máy"}, "page": "7-5_fit_16gb", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "넘치면 오류 대신 PCIe(약 32GB/s)로 오가며 느려짐. 그래픽 메모리 안(448GB/s)보다 14배 좁음.", "vi": "Khi tràn, thay vì báo lỗi, dữ liệu đi qua PCIe (khoảng 32GB/s) nên chậm. Hẹp hơn bộ nhớ đồ họa (448GB/s) 14 lần."}}, {"id": "lab:metric/time-per-ref", "type": "Metric", "label": {"ko": "참고 그림 한 장당 시간", "en": "Seconds per reference", "vi": "Thời gian mỗi ảnh tham khảo"}, "page": "7-5_fit_16gb", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0장 21.2 · 1장 30.4 · 2장 42.7초, 약 10.8초/장. 9장은 157.6초로 어림보다 약 40초 더.", "vi": "0 ảnh 21,2 · 1 ảnh 30,4 · 2 ảnh 42,7 giây, khoảng 10,8 giây/ảnh. 9 ảnh là 157,6 giây, nhiều hơn ước tính khoảng 40 giây."}}, {"id": "lab:limitation/timeout", "type": "Limitation", "label": {"ko": "600초 시간 초과", "en": "Timeout", "vi": "Hết thời gian 600 giây"}, "page": "7-5_fit_16gb", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "원본 크기 참고 그림 6~7장에서 발생. 5장·1024px로 줄여 해결.", "vi": "Xảy ra với 6~7 ảnh tham khảo kích thước gốc. Đã giải quyết bằng 5 ảnh và 1024px."}}, {"id": "lab:claim/three-minute-rule", "type": "Claim", "label": {"ko": "장당 3분 경보", "en": "Three-minute rule", "vi": "Cảnh báo 3 phút mỗi ảnh"}, "page": "7-5_fit_16gb", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "오류 없이 느려지므로, 장당 3분을 넘으면 메모리 넘침을 의심.", "vi": "Không báo lỗi mà chỉ chậm, nên quá 3 phút mỗi ảnh là nghi tràn bộ nhớ."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:concept/four-bundles", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/sysmem-fallback", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#why", "confidence": "high"}, {"s": "lab:claim/three-minute-rule", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/four-bundles", "p": "lab:addressedBy", "o": "lab:method/dynamic-loading", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:hasLimitation", "o": "lab:concept/sysmem-fallback", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:addressedBy", "o": "lab:claim/three-minute-rule", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:supports", "o": "lab:claim/three-minute-rule", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-5 Khi 16GB không đủ — cách chạy 24,9GB trên card 16GB | Sê-ri AI tạo sinh 03", "number": "7-5", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dynamic-loading", "lab:claim/three-minute-rule"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-5 Khi 16GB không đủ — cách chạy 24,9GB trên card 16GB | Sê-ri AI tạo sinh 03, v1.0.", "title_ko": "7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "7-5_fit_16gb.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-5_fit_16gb.html", "en": "7-5_fit_16gb.en.html", "zh": "7-5_fit_16gb.zh.html", "ja": "7-5_fit_16gb.ja.html", "uz": "7-5_fit_16gb.uz.html", "ru": "7-5_fit_16gb.ru.html", "vi": "7-5_fit_16gb.vi.html"}, "cur": "en", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-5 When it doesn't fit in 16 GB — how 24.9 GB runs on a 16 GB card | Generative AI Series 03</title>
+<meta name="description" content="How to run four model chunks totaling 24.9 GB on a 16 GB graphics card. Swapping in and out, measured overflow behavior (reference: 9 pictures, 157.6 s per picture), and the fix for the 600-second timeout incident.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-5 When it doesn't fit in 16 GB — how 24.9 GB runs on a 16 GB card | Generative AI Series 03">
+<meta property="og:description" content="24.9 GB in 16 GB. Overflow makes it 5× slower. Reference pictures: 5, long side 1024 px.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-5.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.vbox{border:3px solid #2b2f3a;height:64px;position:relative;background:#f6f7fb;margin:10px 0 4px}
+.vbox .cap{position:absolute;right:-2px;top:-22px;font-size:12px}
+.vbox .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #fff}
+.vbox .over{position:absolute;top:-6px;bottom:-6px;border:3px dashed #b3261e;pointer-events:none}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+input[type=range]{width:100%;max-width:440px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+</style>
+<link rel="alternate" hreflang="ko" href="7-5_fit_16gb.html"><link rel="alternate" hreflang="en" href="7-5_fit_16gb.en.html"><link rel="alternate" hreflang="zh-CN" href="7-5_fit_16gb.zh.html"><link rel="alternate" hreflang="ja" href="7-5_fit_16gb.ja.html"><link rel="alternate" hreflang="uz" href="7-5_fit_16gb.uz.html"><link rel="alternate" hreflang="ru" href="7-5_fit_16gb.ru.html"><link rel="alternate" hreflang="vi" href="7-5_fit_16gb.vi.html"><link rel="alternate" hreflang="x-default" href="7-5_fit_16gb.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Series home · Missions 7-1 to 7-7</a><span>MISSION 7-5 Memory · ★★★★☆</span><a href="7-4_one_step_gpu.html">◀ 7-4 One step inside the GPU</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-5.webp" alt="In a box with gridlines, Haru's purple and blue blocks are pushed in, while a red block hangs over the box edge. Teal and orange blocks wait on the shelf below, and AbaBot holds an hourglass."></figure>
+  <div class="mtag"><b>MISSION 7-5</b><span>Generative AI Series 03 · One minute for a picture to pass through the GPU</span></div>
+  <h1>When it doesn't fit in 16 GB<small>How does 24.9 GB run on a 16 GB card?</small></h1>
+  <p class="lede">This server's model is four chunks, totaling about 24.9 GB. The graphics memory is 16 GB. They can't all be loaded at once, so we <b>swap them in turn</b>. We look at what happens when it overflows, through the 600-second timeout incident and the 9-picture reference experiment.</p>
+  <p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">If this is your first visit — this page in three lines</h2>
+  <div class="pbox three"><ol>
+    <li><b>What:</b> ① when each of the four chunks is loaded and unloaded ② why it slows down when it overflows ③ the number of reference pictures and the time ④ the remedy to avoid overflow.</li>
+    <li><b>Why it matters:</b> It slows down without errors, so it's hard to notice. A 30 s picture becomes 157 s, and in bad cases it hits a 600 s timeout.</li>
+    <li><b>At work:</b> When running a model larger than the graphics card's memory, you build the habit and standard of "if it slows down, suspect memory first" (3 minutes per picture).</li></ol>
+    <p class="ok">Only addition and division are used.</p>
+    <details><summary>Glossary</summary><dl>
+      <dt>VRAM</dt><dd>Memory inside the graphics card. This card: 16 GB.</dd>
+      <dt>System memory</dt><dd>The computer's own memory (RAM). Larger, but far from the graphics card, so slower.</dd>
+      <dt>Swapping in turn</dt><dd>Loading only the chunks needed right now into VRAM, and unloading chunks once used. Called dynamic VRAM loading in the ComfyUI log.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Incident</span> 600-second timeout</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="Ssik Clipping"><div><i>Picture Sensei</i>I ran the special-feature pictures overnight, and the ones with 6 to 7 reference pictures attached stopped without finishing after 600 seconds. No error message at all.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>The more reference pictures there are, the more it resembles them. Just wait longer!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Fruit Fly Researcher"><div><i>Fruit Fly Researcher</i>If 30 s per picture turned into 600 s, it isn't a waiting problem. Let's look at the memory box first.</div></div>
+  </div>
+  <div class="flow"><span>7-3 Removing noise</span><em>→</em><span>7-4 GPU one step</span><em>→</em><span class="on">7-5 Fitting in 16 GB</span><em>→</em><span>7-6 Changing only the character</span><em>→</em><span>7-7 Special edition</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Step 1</span> Four chunks, 24.9 GB<span class="tag">Measured: ComfyUI log</span></h2>
+  <p><b>Situation.</b> The Doctor opens the log: "Let's add up the sizes of the four chunks marked 'Staged'."</p>
+  <div class="pair">
+    <div class="why"><h4>Why swap them in turn</h4>
+      <p><b>Problem:</b> Loading all four chunks takes 24.9 GB. That won't fit in the 16 GB box.</p>
+      <p><b>Method:</b> Making one picture doesn't need all four chunks at once. ① When turning text into numbers (7-1), the text encoder ② when removing noise (7-3), the chunks used with the picture model ③ at the end, the VAE (7-2). Load only what's needed, and unload what's finished.</p>
+    </div>
+    <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>AbaBot:</b> How much over is it?</div></div>
+      <div class="calc"><b>Try the numbers</b> (log)<br>
+        6,920 + 8,916 + 8,411 + 644 = <b>24,891 MB</b> ≈ 24.9 GB<br>
+        24.9 ÷ 16 ≈ <b>1.56×</b> → can't load them all at once<br>
+        Just during noise removal: 6,920 + 8,411 = 15,331 MB ≈ 15.3 GB → just barely fits</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>AbaBot:</b> So that's why nvidia-smi always showed around 15.4 GB.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab1"><div class="lt">Experiment 1 · what is loaded in the 16 GB box (rough model)</div>
+    <div class="stages ctrl" id="st1"></div>
+    <div class="vbox" id="vb"><span class="cap">16GB</span></div>
+    <p id="o1" class="rgb" aria-live="polite"></p>
+    <p class="note">The batch sizes are measured values from the log. Which batch is loaded at each step is an estimate based on the log and the VRAM record. The 8,411MB batch (KVCacheModel) varies between 8,381 and 8,473MB across runs, so it appears to change with request content, but its exact role still needs further confirmation.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Step 2</span> Overflow takes the long way<span class="tag">Method: borrowing system memory</span></h2>
+  <p><b>Situation.</b> The Assistant asks: "When it overflows, why does it just slow down instead of throwing an error?"</p>
+  <div class="pair">
+    <div class="why"><h4>Why does it only slow down?</h4>
+      <p><b>Problem:</b> The moment you pass 16GB, the Windows graphics driver borrows main system memory instead of throwing an error.</p>
+      <p><b>Result:</b> The borrowed data travels over the link between the graphics card and the motherboard (PCIe). That link is much narrower than the graphics memory itself.</p>
+      <p><b>Put simply:</b> A book on your desk is grabbed instantly, but a book on a shelf in another room has to be fetched. It still works, but it's slow.</p>
+    </div>
+    <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Assistant:</b> How narrow is it?</div></div>
+      <div class="calc"><b>Try the numbers</b> (specs)<br>
+        Inside graphics memory: 448GB/s<br>
+        PCIe 5.0 x8 link: about 32GB/s<br>
+        448 ÷ 32 = <b>14×</b> narrower → moving 1GB takes 1 ÷ 32 ≈ 0.031 seconds</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Assistant:</b> So if a few GB move each step, it piles up over 25 steps.</div></div>
+    </div>
+  </div>
+  <div class="limit"><b>Limit of this step</b> The link speed is an estimate from the specs. I did not directly measure how much moves at each step. The timing record in step 3 is indirect evidence.</div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Step 3</span> Number of reference images and time<span class="tag">Measured: 2026-12-17 generation log</span></h2>
+  <p><b>상황.</b> 같은 서버, 같은 25단계에서 참고 그림 수만 다른 그림들의 시간입니다(모두 약 100만 화소).</p>
+  <table class="tbl"><tr><th>Reference picture</th><th>Count</th><th>Per-image median</th><th>Example</th></tr>
+    <tr><td>0</td><td>1 (the 3 candidates gave the same result)</td><td>21.2 s</td><td>Cover experiment B</td></tr>
+    <tr><td>1</td><td>38</td><td>30.4 s</td><td>Single-person scene</td></tr>
+    <tr><td>2</td><td>6</td><td>42.7 s</td><td>Two-person scene</td></tr>
+    <tr><td>9</td><td>3</td><td>157.6 s</td><td>Cover experiment A</td></tr></table>
+  <div class="lab" id="lab3"><div class="lt">Experiment 2 · Changing the number of reference images (measured points + estimated line)</div>
+    <input type="range" id="r3" min="0" max="10" step="1" value="2" aria-label="Number of reference images"><span id="r3l" class="rgb"></span>
+    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="Time per image by number of reference images"></svg>
+    <p id="o3" class="rgb" aria-live="polite"></p>
+    <p class="note">Dots are measured; the grey line is the estimate extending the per-image increase from 0 to 2 images (about 10.8 s each). The red dashed line marks the 3-minutes-per-image boundary.</p></div>
+  <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Assistant:</b> With 9 images, how many seconds should it have taken 'normally'?</div></div>
+    <div class="calc"><b>Try the numbers</b><br>
+      Increase from 0 to 2 images: (42.7 − 21.2) ÷ 2 ≈ <b>10.8 s/image</b><br>
+      Estimate for 9 images: 21.2 + 9 × 10.75 ≈ <b>118.0 s</b><br>
+      Measured 157.6 s − 118.0 s ≈ <b>39.6 s</b> extra (about 34%)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Assistant:</b> Apart from the extra computation from the reference images, there's about 40 seconds more. So that's the overflow cost.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI judgment corner</b> AbaBot says "9 images finished, so no problem." Things to check: ① During the same run, VRAM swung between 11.4 and 15.8GB, freeing up to 1.4GB per image and refilling it again (7-7 record) ② The median power was 152W, lower than the usual 177W, a sign that more time was spent waiting than computing ③ The output image was also worse, with duplicated people (7-7). Finishing doesn't mean it's fine. When 6–7 full-size reference images were attached overnight, it exceeded 600 seconds outright.</div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Step 4</span> Measures to prevent overflow<span class="tag">Fix: 0 timeouts</span></h2>
+  <table class="tbl"><tr><th>Measure</th><th>Reason</th></tr>
+    <tr><td>Up to 5 reference images</td><td>Each reference image adds numbers to compute and takes up memory</td></tr>
+    <tr><td>Shrink reference images to a 1024px long side</td><td>Feeding large originals adds that many more numbers. This fixed the overnight timeouts</td></tr>
+    <tr><td>그림 크기 약 100만 화소</td><td>The number of image tiles directly sets compute and memory (7-4)</td></tr>
+    <tr><td>Over 3 minutes per image suggests overflow</td><td>It slows down without an error, so time is the only alarm</td></tr>
+    <tr><td>If needed, turn off borrowing system memory</td><td>NVIDIA Control Panel's Prefer No Sysmem Fallback: instead of slowing down, it throws an out-of-memory error right away</td></tr>
+    <tr><td>For scenes with many people or reference images, use the API</td><td>Conclusion of the 7-7 ruling addendum</td></tr></table>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ssik Clipping"><div><i>Drawing Teacher</i>After cutting the reference images to 5 and matching them to 1024px, I ran it again, and there were no timeouts at all. Most of the images regenerated on the first run also passed on the next run.</div></div></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Showdown</span> Are more reference images better?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "The more, the more it resembles"</h4><p>If I attach a full character sheet for each person, it'll be more accurate, right? Even if it takes longer!</p></div>
+    <div class="side"><h4>Fruit Fly Researcher · "Overflow breaks it"</h4><p>The cover with 9 images took 157.6 seconds and had duplicated people. The version drawn from text without reference images was actually better.</p></div>
+  </div>
+  <div class="verdictbox"><b>The Doctor's ruling</b> The fruit fly side is right. On a 16GB server, once you pass 3 reference images the time grows sharply, and at 9 images an overflow cost of about 40 seconds (estimated) is added, and the result also got worse. Reference images should be only the face drawings of the people who are essential, at most 5, with a 1024px long side. Scenes that need more than that go to the API.</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Summary</span></h2>
+  <table class="sum">
+    <tr><th>Step</th><th>What we found</th><th>Numbers</th></tr>
+    <tr><td>1 Four batches</td><td>Load only the batches needed, alternating</td><td>24.9GB, 15.3GB while denoising</td></tr>
+    <tr><td>2 Overflow</td><td>Instead of an error, borrowing main memory makes it slower</td><td>448 vs about 32GB/s, 14×</td></tr>
+    <tr><td>3 Reference images</td><td>Each adds about 10 seconds, and overflow adds more</td><td>0 images 21.2 · 1 image 30.4 · 2 images 42.7 · 9 images 157.6 s</td></tr>
+    <tr><td>4 Measure</td><td>Up to 5 images · 1024px · 3-minute alarm per image</td><td>0 timeouts</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Three people in front of the box</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Ha-ru</b><br>A single face drawing was enough. I didn't need to attach full character sheets.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>The two-person scene took 42.7 seconds. That's about 12 seconds longer than one person (30.4 seconds).</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>So when the box is full, I just check the clock? 3 minutes!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doctor"><div><i>Doctor</i>Now it's time to look at editing the image you received so that only the person changes. Since reference images are involved, the measures we learned today apply directly.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Behind the scenes, X1 shrinks the reference images to 1024px, X2 sets the '3-minute' timer, and X3 posts "up to 5 reference images" next to the server.</span></div>
+  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-6_swap_person.html">7-6 Swap the person in the received image ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Knowledge index — look things up on this page</h2><p class="kgx-sub">All the concepts, methods, metrics, and limits from this page, gathered in one place.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Ontology & bibliography package — take this page's knowledge with you</h2><p class="kgx-sub">Download the knowledge index as a file, with sources.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">Text by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">about page</a>) · M-Robo Inc. · CC BY-NC 4.0 · Measured on: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-16~17 (<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">original records</a>) · Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab expression library</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var B=[["Text encoder",8916,"#6b4fd8"],["Image model",6920,"#2f6fd6"],["Batches loaded together",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
+var ST=[["① Text → numbers",[0]],["② 25 denoising steps",[1,2]],["③ VAE decode",[3]],["Loading all?",[0,1,2,3]]];
+function draw(i){var on=ST[i][1],tot=0,h="",cap=16384,scale=Math.max(cap,24891);
+  on.forEach(function(k){var w=B[k][1]/cap*100;h+='<div class="seg" style="left:'+(tot/cap*100)+'%;width:'+w+'%;background:'+B[k][2]+'">'+B[k][0]+' '+(B[k][1]/1000).toFixed(1)+'GB</div>';tot+=B[k][1]});
+  h+='<span class="cap">16GB</span>';if(tot>cap)h+='<div class="over" style="left:100%;width:'+((tot-cap)/cap*100)+'%"></div>';
+  $("vb").innerHTML=h;$("vb").style.width=(cap/scale*100)+"%";$("vb").style.overflow="visible";
+  $("o1").innerHTML=ST[i][0]+" · Total of batches loaded <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB overflow</b> (borrows main memory)":" — fits");
+  $("st1").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)})}
+ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.addEventListener("click",function(){draw(i)});$("st1").appendChild(b)});draw(1);
+var P=[[0,21.2],[1,30.4],[2,42.7],[9,157.6]],slope=10.75;
+function run3(){var n=+$("r3").value,s=$("g3"),L=56,R=610,T=14,Bt=220;function X(r){return L+r/10*(R-L)}function Y(t){return Bt-t/200*(Bt-T)}
+  var h="";[0,60,120,180].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'s</text>'});
+  for(var r=0;r<=10;r++)h+='<text x="'+X(r)+'" y="'+(Bt+16)+'" font-size="11" text-anchor="middle" fill="#667">'+r+'</text>';
+  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">3 min per image</text>';
+  h+='<line x1="'+X(0)+'" y1="'+Y(21.2)+'" x2="'+X(10)+'" y2="'+Y(21.2+10*slope)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+  P.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#6b4fd8"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[1])-6)+'" font-size="11" fill="#6b4fd8">'+p[1]+'</text>'});
+  h+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+Bt+'" stroke="#e07b39" stroke-width="2"/>';
+  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">Number of reference images</text>';s.innerHTML=h;
+  $("r3l").textContent="  "+n+"images";var est=21.2+n*slope,m=P.filter(function(p){return p[0]===n})[0];
+  $("o3").innerHTML=(m?"Measured <b>"+m[1]+"s</b>":"No measurement")+" · Estimated from the increase only "+est.toFixed(1)+"F"+(m&&m[1]>est+10?" · Difference "+(m[1]-est).toFixed(1)+"s = overflow cost (estimated)":"")+(n>5?" · <b style='color:#b3261e'>Exceeds the measure threshold (5 images)</b>":"")}
+$("r3").addEventListener("input",run3);run3();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-5_fit_16gb", "nodes": [{"id": "lab:concept/four-bundles", "type": "Concept", "label": {"ko": "모델 네 묶음", "en": "Four model bundles"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 16GB의 1.56배.", "en": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 1.56× the 16GB."}}, {"id": "lab:method/dynamic-loading", "type": "Method", "label": {"ko": "번갈아 올리기", "en": "Dynamic VRAM loading"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필요한 묶음만 올리고 다 쓴 묶음은 내림. 잡음 걷는 동안 약 15.3GB.", "en": "Load only the batches needed and unload those no longer used. About 15.3GB while denoising."}}, {"id": "lab:concept/sysmem-fallback", "type": "Concept", "label": {"ko": "본체 메모리 빌려 쓰기", "en": "System memory fallback"}, "page": "7-5_fit_16gb", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "넘치면 오류 대신 PCIe(약 32GB/s)로 오가며 느려짐. 그래픽 메모리 안(448GB/s)보다 14배 좁음.", "en": "When it overflows, instead of an error, data moves over PCIe (about 32GB/s) and it slows down. 14× narrower than inside graphics memory (448GB/s)."}}, {"id": "lab:metric/time-per-ref", "type": "Metric", "label": {"ko": "참고 그림 한 장당 시간", "en": "Seconds per reference"}, "page": "7-5_fit_16gb", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0장 21.2 · 1장 30.4 · 2장 42.7초, 약 10.8초/장. 9장은 157.6초로 어림보다 약 40초 더.", "en": "0 images 21.2 · 1 image 30.4 · 2 images 42.7 s, about 10.8 s per image. 9 images at 157.6 s is about 40 s more than the estimate."}}, {"id": "lab:limitation/timeout", "type": "Limitation", "label": {"ko": "600초 시간 초과", "en": "Timeout"}, "page": "7-5_fit_16gb", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "원본 크기 참고 그림 6~7장에서 발생. 5장·1024px로 줄여 해결.", "en": "Occurred with 6–7 full-size reference images. Resolved by cutting to 5 images at 1024px."}}, {"id": "lab:claim/three-minute-rule", "type": "Claim", "label": {"ko": "장당 3분 경보", "en": "Three-minute rule"}, "page": "7-5_fit_16gb", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "오류 없이 느려지므로, 장당 3분을 넘으면 메모리 넘침을 의심.", "en": "It slows without an error, so exceeding 3 minutes per image suggests a memory overflow."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "en": "Image generation topic bundle"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "en": "GPU hardware topic bundle"}}], "edges": [{"s": "lab:concept/four-bundles", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/sysmem-fallback", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#why", "confidence": "high"}, {"s": "lab:claim/three-minute-rule", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/four-bundles", "p": "lab:addressedBy", "o": "lab:method/dynamic-loading", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:hasLimitation", "o": "lab:concept/sysmem-fallback", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:addressedBy", "o": "lab:claim/three-minute-rule", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:supports", "o": "lab:claim/three-minute-rule", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-5 When it doesn't fit in 16 GB — how 24.9 GB runs on a 16 GB card | Generative AI Series 03", "number": "7-5", "series": "Generative AI series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dynamic-loading", "lab:claim/three-minute-rule"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-5 When it doesn't all fit in 16GB — how 24.9GB runs on a 16GB card | Generative AI Series 03, v1.0.", "title_ko": "7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03, v1.0.", "language": ["en"], "translationOf": "7-5_fit_16gb.html"}</script>
+<script src="kg/kgx.en.js"></script>
+</body>
+</html>

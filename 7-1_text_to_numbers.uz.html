@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-1_text_to_numbers.html", "en": "7-1_text_to_numbers.en.html", "zh": "7-1_text_to_numbers.zh.html", "ja": "7-1_text_to_numbers.ja.html", "uz": "7-1_text_to_numbers.uz.html", "ru": "7-1_text_to_numbers.ru.html", "vi": "7-1_text_to_numbers.vi.html"}, "cur": "uz", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-1 Matnning raqamga aylanishi — Zakazgorning so'rovi GPU ga qanday shaklda kiradi? | Generativ AI seriyasi 03</title>
+<meta name="description" content="Zakazgorning so'rov satri GPU ga matn holida kirmaydi. U so'z bo'laklariga bo'linadi, har bir bo'lakka raqamlar to'plami qo'shiladi, mos rasm ham raqamga aylanadi. Mahalliy tajribada oq xalat qanday qilib paydo bo'lganini kuzatamiz.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-1 Matnning raqamga aylanishi — Zakazgorning so'rovi GPU ga qanday shaklda kiradi? | Generativ AI seriyasi 03">
+<meta property="og:description" content="Bitta so'z oq xalatni chaqirdi. Mahalliy amaliy holat orqali so'rovning raqamga aylanish jarayoni.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="7-1_text_to_numbers.html"><link rel="alternate" hreflang="en" href="7-1_text_to_numbers.en.html"><link rel="alternate" hreflang="zh-CN" href="7-1_text_to_numbers.zh.html"><link rel="alternate" hreflang="ja" href="7-1_text_to_numbers.ja.html"><link rel="alternate" hreflang="uz" href="7-1_text_to_numbers.uz.html"><link rel="alternate" hreflang="ru" href="7-1_text_to_numbers.ru.html"><link rel="alternate" hreflang="vi" href="7-1_text_to_numbers.vi.html"><link rel="alternate" hreflang="x-default" href="7-1_text_to_numbers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Seriya bosh sahifasi · 7-1–7-6 topshiriqlar</a><span>TOPSHIRIQ 7-1 Matn · ★☆☆☆☆</span><a href="dashboard.html">Bitta rasm asboblar paneli ▶</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-1.webp" alt="Zakazgor qo'liga berilgan qog'oz bir necha rangli blokka bo'linib monitorga uchadi, Haru bloklarni barmog'i bilan sanaydi."></figure>
+  <div class="mtag"><b>TOPSHIRIQ 7-1</b><span>Generativ AI seriyasi 03 · GPU dan o'tgan bitta rasm — 1 daqiqa</span></div>
+  <h1>Matn raqamga aylanadi<small>Zakazgorning so'rovi GPU ga qanday shaklda kiradi?</small></h1>
+  <p class="lede">Rasm modeli matnni o'qiy olmaydi. So'rov so'z bo'laklariga bo'linadi va har bir bo'lakka raqamlar to'plami berilgandan keyingina GPU ga kiradi. Bu qismda mahalliy tajribada sodir bo'lgan voqeani kuzatamiz: <b>"faqat odamni almashtiring" dedik, lekin oq xalat ham ko'chdi</b>.</p>
+  <p class="byline">Matn · Ahn Sangsun (M-Robo kompaniyasi rahbari) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nima haqida:</b> so'rov GPU ga kirishdan oldin ① so'z bo'laklariga bo'linadi ② har bir bo'lakka raqamlar to'plami qo'shiladi ③ butun gap va mos rasm ham birgalikda raqamga aylanadi.</li>
+      <li><b>Nega muhim:</b> rasm modeli "qanday ma'noda yozilganini" emas, "qanday raqamlar kelganini" kuzatadi. Shuning uchun bitta so'z kutilmagan kiyim yoki joyni chaqirib qo'yishi mumkin.</li>
+      <li><b>Ishda:</b> generativ AI bilan rasm yaratganda natija noto'g'ri chiqsa, avval so'rovdagi so'zlar va mos rasmni tekshirish odati paydo bo'ladi.</li>
+    </ol>
+    <p class="ok">Kod yoki formulani bilish shart emas. Kerakli raqamlar kichik misollar bilan birga hisoblanadi.</p>
+    <details><summary>Ingliz qisqartmalari izohi (ochish uchun bosing)</summary>
+      <dl>
+        <dt>GPU</dt><dd>Grafik karta hisoblash qurilmasi. Rasm modelining hisob-kitobini bajaradi.</dd>
+        <dt>VRAM</dt><dd>GPU ichidagi xotira. Bu serverdagi RTX 5060 Ti — 16GB.</dd>
+        <dt>MB · GB</dt><dd>Fayl hajmi birligi. 1GB taxminan 1000MB.</dd>
+        <dt>PCIe</dt><dd>Kompyuter asosiy qismini grafik karta bilan bog'lovchi yo'l.</dd>
+        <dt>Qwen-Image-2.1</dt><dd>Bu serverda rasm yaratgan mahalliy rasm modeli.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">Qatnashchilar</h2>
+  <div class="castg">
+    <div class="cm"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><b>Zakazgor</b><span>Buyurtmachi va tekshiruvchi. Rasm xususiyatlarini ko'rsatadi</span></div></div>
+    <div class="cm"><img src="assets/cast/doctor_E07.webp" alt="Doktor"><div><b>Doktor</b><span>Umumiy tushuntirish. Mehribon o'qituvchi</span></div></div>
+    <div class="cm"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><b>Meva pashshasi tadqiqotchisi</b><span>Algoritm va neyron tarmoq. Ko'p shubhalanadi</span></div></div>
+    <div class="cm"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><b>AbaBot</b><span>Apparat bo'yicha. Tez ishonib qoladi</span></div></div>
+    <div class="cm"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru (yordamchi)</b><span>Amaliyotni olib boradi. Formula chiqsa, o'rniga savol beradi</span></div></div>
+    <div class="cm"><img src="assets/cast/sia_E09.webp" alt="Sia va Moa"><div><b>Sia · Moa</b><span>Modellar. O'z rasmining yaratilishini kuzatadi</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Voqea</span> Faqat odamni almashtirish kerak edi — xalat qayerdan keldi?</h2>
+  <p class="sub">drawing_lab_16 darsi uchun rasmni mahalliy yaratganda haqiqatda sodir bo'lgan voqea. Olingan rasmda dengiz bo'yida qishki palto kiygan odam bor edi; so'rov "kiyim va joy o'zgarmasin, faqat odam Haru bo'lsin" edi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="Ustoz rassom"><div><i>Zakazgor</i>1-natijaga qarang. Haru to'g'ri, lekin qishki palto yo'qolib, oq xalat kiygan. Men kiyimni o'zgarmas deb yozgan edim.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E20.webp" alt="AbaBot"><div><i>AbaBot</i>Model gapimni tinglamadi-da! Kuchliroq modelga almashtiraylik!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Kutib tur. Model "gap"ni eshitmaydi, u <b>raqam</b>ni oladi. So'rovda 'adult lab assistant (katta yoshli laboratoriya yordamchisi)' yozgansan. Shu so'z raqamga aylanganda nimani ko'rsatganini avval ko'raylik.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Doktor"><div><i>Doktor</i>Yaxshi. Bugun so'rov GPU ga kirishdan oldin qanday shaklga kirishini to'rt bosqichda kuzatamiz. Beshinchi bosqichda shu ish uchun GPU qancha ishlatilganini ham ko'ramiz.</div></div>
+  </div>
+  <div class="shots" id="shots0">
+    <figure><img src="assets/img/ex/g34_r1.webp" alt="1-urinish: dengiz bo'yi fonida Haru oq xalatda turibdi. Qishki palto yo'qolgan."><figcaption><span class="verdict no">1-urinish · Rad etildi</span><br>Oq xalat chiqdi, palto yo'qoldi</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r2.webp" alt="2-urinish: Haru yana oq xalatda, fon dengiz bo'yidan sinfxonaga o'zgargan."><figcaption><span class="verdict no">2-urinish · Rad etildi</span><br>Yana xalat, dengiz bo'yi sinfxonaga aylandi</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r3.webp" alt="3-urinish: Haru kulrang qishki palto va sharf kiyib, dengiz bo'yida turibdi."><figcaption><span class="verdict yes">3-urinish · Qabul qilindi</span><br>Palto, sharf, dengiz bo'yi saqlandi — faqat odam Haru</figcaption></figure>
+  </div>
+  <p class="note">Uchala rasm ham laboratoriya serverida (RTX 5060 Ti 16GB) Qwen-Image-2.1 bilan yaratilgan haqiqiy natijalar. Olingan rasm boshqa muallifniki bo'lgani uchun joylanmagan. Asl holat: <a href="https://github.com/adminmrobo/drawing_lab_16">Tuzilmani avval chizish — laboratoriya 16 · 8-qism rad etish va tuzatish</a>.</p>
+</section>
+
+<section class="wrap" id="map" aria-labelledby="map-h">
+  <h2 id="map-h">Katta rasm — hozir qayerdamiz</h2>
+  <div class="flow"><span class="on">7-1 matn → raqam</span><em>→</em><span>7-2 kichik chizish</span><em>→</em><span>7-3 shovqinni olib tashlash</span><em>→</em><span>7-4 GPU bir qadam</span><em>→</em><span>7-5 16GB ga sig'dirish</span><em>→</em><span>7-6 faqat odamni almashtirish</span></div>
+  <p class="sub">Bitta rasm yaratilishining yetti bosqichidan ikkinchisi — "matnni raqamga aylantirish" — batafsil ko'riladi. Bu raqamlar keyingi qismlarda shovqinni olib tashlash yo'nalishini belgilaydi.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">1-bosqich</span> So'rov bo'laklarga bo'linadi<span class="tag">Usul: so'z bo'laklarga bo'lish</span></h2>
+  <p><b>Holat.</b> Doktor so'raydi: "So'rov uzun bo'lsa, rasm modeli uni bir butun deb o'qiydimi?" Yo'q. Avval belgilangan qoida bo'yicha <b>qisqa bo'laklar</b>ga bo'linadi. Ko'p uchraydigan so'z butunlay bitta bo'lak bo'ladi, kam uchraydigani bir necha bo'lakka bo'linadi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Bo'shliq bo'yicha kesish yetarli-ku. So'z soni = bo'lak soni!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Shundaymi? Pastda 3-urinish so'rovining bir satri turibdi. So'z soni bilan bo'lak sonini solishtirib ko'r.</div></div>
+  </div>
+  <div class="lab" id="lab1">
+    <div class="lt">1-tajriba · So'rovni kesish</div>
+    <div class="ctrl"><input type="text" id="t1in" value="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" aria-label="So'rov"></div>
+    <div class="ctrl"><button data-t1="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" class="on">3-urinishdagi so'rov satri</button><button data-t1="Character: Haru, adult lab assistant in her twenties">1-urinishdagi odam satri</button><button data-t1="하루는 겨울 코트를 입고 바닷가에 서 있다">Koreyscha gap</button></div>
+    <div class="pieces" id="t1out" aria-live="polite"></div>
+    <p id="t1cnt"></p>
+    <p class="note">Bu tajriba oddiy namunaviy qoida bilan kesadi (uzun ingliz so'zi har 4 harfda, koreyscha har 2 harfda). Haqiqiy model katta matn to'plamidan tez-tez uchraydigan harf birikmalarini tanlab tuzilgan "bo'laklar lug'ati" bilan kesadi, shuning uchun natija boshqacha.</p>
+  </div>
+  <div class="sol">
+    <p><b>Izoh.</b> 3-urinish so'rovi satrida 13 ta so'z bor, lekin bo'laklar undan ko'p. 'IMPORTANT', 'exactly', 'clothes', 'Picture' kabi uzun so'zlar bir necha bo'lakka bo'lingan. Vergul yoki ikki nuqta kabi tinish belgilari ham alohida bo'lak bo'ladi.</p>
+    <p><b>Talqin.</b> Rasm modeli gapni emas, <b>bo'laklar qatorini</b> oladi. Har bir bo'lakni texnik atama bilan <b>token</b> deb ataymiz.</p>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> SMS narxi belgilar soni bilan hisoblanganidek, generativ AI xizmatlari ham narx va uzunlik chegarasini bo'laklar (tokenlar) soni bilan belgilaydi.</div><div><b>Mahalliy rasm ishida</b> so'rov juda uzun bo'lsa, oxirgi bo'laklar kesilib tushishi mumkin. Muhim so'zni boshiga qo'yish odati shu yerdan boshlanadi.</div></div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Faqat bo'laklarga bo'lish 'ma'no'ni bermaydi. 'coat' va 'jacket' o'xshashligini hali bilmaydi. Bu 2-bosqichda hal qilinadi.</div>
+  <details><summary>Ta'lim kodi (Python) orqali ko'rish (bilmasangiz ham bo'ladi)</summary>
+<pre class="code">pieces = tokenizer("she wears exactly the clothes")   # so'rovni bo'lak raqamlari qatoriga aylantiradi
+print(len(pieces))                                     # bo'laklar sonini sanaydi</pre>
+  </details>
+  <div class="quiz" data-ans="1"><b>Savol 1.</b> "Haru wears a winter coat" so'rovini rasm modeli birinchi marta olganda qanday ko'rinishda bo'ladi?
+    <div class="opts"><button>Gap o'zicha</button><button>Qoida bo'yicha kesilgan bo'laklar qatori</button><button>Bitta rasm</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <p><b>Holat.</b> Zakazgor so'raydi: "Faqat 'lab assistant' deb yozdik, nega aynan xalat chiqdi?" Har bir bo'lakka <b>raqamlar to'plami</b> bog'langan, va ma'nosi yaqin bo'laklarning raqamlari ham yaqin bo'ladi.</p>
+  <div class="pair">
+    <div class="why"><h4>Nega bu usul tanlandi</h4>
+      <p><b>Muammo:</b> GPU faqat qo'shish va ko'paytirishni bajara oladi, shuning uchun matnni to'g'ridan-to'g'ri hisoblab bo'lmaydi.</p>
+      <p><b>Oldingi usulning chegarasi:</b> har bir bo'lakka faqat tartib raqami (1, 2, ...) berilsa, 'coat' 37 bo'lib, 'jacket' 38 912 bo'lib qoladi — ma'noga aloqasi yo'q raqamlar.</p>
+      <p><b>Yechim:</b> har bir bo'lakka bir nechta raqam beriladi va birga ko'p uchraydigan bo'laklar oldindan shunday o'rgatiladiki, raqamlari yaqinlashsin. Shunda 'yaqinlik'ni masofa bilan o'lchash mumkin.</p>
+      <p><b>Raqamlarda:</b> quyidagi misolda 'lab assistant' ning 'lab coat' dan masofasi 0.447, 'adult woman' niki 0.640. Yaqinroq bo'lgan rasmga kuchliroq tortiladi.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> ikki raqamlar to'plami "yaqin" ekanini qanday o'lchaysiz?</div></div>
+      <p><b>Maktab matematikasida</b> bu koordinata tekisligidagi ikki nuqta orasidagi masofa — Pifagor teoremasi.</p>
+      <table><tr><th>Formula bo'lagi</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>(x, y)</td><td>Raqamlar to'plamining birinchi va ikkinchi qiymati. Bu yerda x = laboratoriya hissi, y = kiyim hissi</td></tr>
+        <tr><td>O'rtacha</td><td>Ikki bo'lakning raqamlarini qo'shib, 2 ga bo'lish. Ikki so'zni bitta nuqta deb ko'radi</td></tr>
+        <tr><td>√(Δx² + Δy²)</td><td>"Kvadrat ildiz (delta x kvadrat qo'shish delta y kvadrat)". Gorizontal va vertikal farqdan diagonal uzunligi topiladi</td></tr></table>
+      <div class="calc"><b>Raqamlarda bir marta hisoblash</b> (tushuntirish uchun misol qiymatlar)<br>
+        lab = (0.9, 0.1), assistant = (0.6, 0.1) → o'rtacha (0.75, 0.10)<br>
+        lab = (0.9, 0.1), coat = (0.2, 0.9) → o'rtacha (0.55, 0.50)<br>
+        masofa = √(0.20² + 0.40²) = √0.20 ≈ <b>0.447</b><br>
+        adult woman o'rtacha (0.05, 0.10) → lab coat gacha √(0.50² + 0.40²) = √0.41 ≈ <b>0.640</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> 'lab assistant' 'lab coat' ga yaqin, shuning uchun xalat tortildi, ekan-da!</div></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="Doktor"><div><i>Doktor</i>Tugmani bosib, ikki so'zli gap raqamlar xaritasida qayerga tushishini va 'lab coat' dan qanchalik yaqinligini ko'ring.</div></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lt">2-tajriba · Raqamlar xaritasi (faqat ikki raqam bilan chizilgan misol)</div>
+    <div class="ctrl" id="t2btn"></div>
+    <svg class="map" id="t2map" viewBox="0 0 520 380" role="img" aria-label="So'zlarning raqamlar xaritasi"></svg>
+    <p id="t2out" aria-live="polite"></p>
+    <p class="note">Haqiqiy raqamlar to'plami minglab raqamdan iborat va yorliqsiz. Bu yerda tushunish uchun ikki raqam tanlab, "laboratoriya hissi" va "kiyim hissi" deb nom berildi; qiymatlar ham tushuntirish uchun belgilangan misol.</p>
+  </div>
+  <div class="sol"><p><b>Talqin.</b> Model "lab assistant = kasb" degan ma'noni alohida bilmaydi. Agar bu so'z ko'p rasmlarda oq xalat yonida kelgan bo'lsa, raqamlar to'plami ham oq xalat tomonga joylashadi. Bu raqamlar to'plami texnik atamada <b>embedding</b> deyiladi.</p></div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Har bir bo'lakka alohida raqam berish 'no lab coat' dagi 'no' keyingi so'zni teskari qilishini bilmaydi. Gapni butunlay o'qish 3-bosqichda.</div>
+  <div class="quiz" data-ans="2"><b>Savol 2.</b> Misol xaritasida 'lab coat' ga eng yaqin so'z qaysi?
+    <div class="opts"><button>adult woman (0.640)</button><button>winter coat (0.492)</button><button>white coat (0.335)</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">3-bosqich</span> Butun gap birga o'qiladi<span class="tag">Usul: matn kodlovchisi</span></h2>
+  <p><b>Holat.</b> 2-urinishda dengiz bo'yi sinfxonaga aylandi. O'sha paytda har bir rasmning so'rovida shunday satr bor edi: <i>"If Picture 1 is in a classroom, the place becomes a bright cafe."</i> (Agar 1-rasm sinfxonada bo'lsa, joy yorqin kafega aylansin). Dengiz bo'yi rasmi uchun bu shart to'g'ri kelmasdi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>"Agar sinfxona bo'lsa" deb shart qo'ydik, demak dengiz bo'yi rasmiga ta'sir qilmasligi kerak-ku.</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Lekin 'classroom' bo'lagi baribir raqamlar to'plami sifatida kirdi. Matn kodlovchisi butun gapni o'qib raqamlarni tuzatadi, lekin ular sinfxona tomonga og'ishini to'xtata olmadi. Natija shuni ko'rsatdi.</div></div>
+  </div>
+  <div class="pair">
+    <div class="why"><h4>Nega bu usul tanlandi</h4>
+      <p><b>Muammo:</b> bir xil so'z gapdagi joyiga qarab ma'no o'zgartiradi. 'white coat' va 'no white coat' teskari ma'noda.</p>
+      <p><b>Oldingi usulning chegarasi:</b> 2-bosqichdagidek har bir bo'lakka alohida raqam bersangiz, bu farqni ushlay olmaysiz.</p>
+      <p><b>Yechim:</b> bo'laklarning raqamlari bitta neyron tarmoqqa birga beriladi, shunda har bir bo'lak yonidagilarni ko'rib o'z raqamini tuzatadi. Bu neyron tarmoq <b>matn kodlovchisi</b>; bu serverda uning model fayli o'zi 8 916MB.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> "yonidagi bo'laklarni ko'rib tuzatadi" raqamda qanday ko'rinadi?</div></div>
+      <p><b>Maktab matematikasida</b> bu o'rtacha tortilgan qiymat. Imtihon bahosini o'rta 40%, yakuniy 60% bilan hisoblaganday, boshqa bo'laklarning raqamlari ulushiga qarab aralashtiriladi.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
+        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
+        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="q"><img src="assets/cast/haru_E19.webp" alt="Haru"><div><b>Haru:</b> 0.9 0.66 ga tushdi, lekin yo'qolmadi. Shuning uchun sinfxona baribir chiqib qolibdi-da.</div></div>
+    </div>
+  </div>
+  <div class="ai"><b class="h">AI hukm bo'limi</b> AbaBot (AI roli) "shart faqat o'sha rasmga ta'sir qiladi" deb ishonch bilan aytdi. Haqiqiy 2-urinish natijasiga qarasak-chi? <b>Tekshiriladigan:</b> ① bu so'z kelmagan rasmlarga ham kirdimi ② natijada shu so'zning izi (sinf stoli, deraza) ko'rinyaptimi. 2-urinish rasmida ikkalasi ham "ha". 3-urinishda sinfxona qoidasi faqat sinfxona rasmi so'roviga qo'yilib hal qilindi.</div>
+  <p class="calm">Bu yerda bir to'xtab olishingiz mumkin. "Aytilgan ma'no" va "kirgan raqam" boshqa-boshqa ekani bu qismda eng tushunarsiz joy.</p>
+  <div class="quiz" data-ans="0"><b>Savol 3.</b> Dengiz bo'yi rasmining so'roviga "agar sinfxona bo'lsa, kafega" degan satr qo'shilsa, nima bo'lishi mumkin?
+    <div class="opts"><button>'Sinfxona' bo'lagining raqami kirib, sinfxona izi paydo bo'lishi mumkin</button><button>Shart mos kelmaydi, shuning uchun bu satr butunlay e'tiborsiz qoldiriladi</button><button>Dengiz bo'yi albatta kafega aylanadi</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">4-bosqich</span> Mos rasm ham raqamga aylanadi<span class="tag">Sozlama: mos rasm · so'z · qoida</span></h2>
+  <p><b>Holat.</b> 1-urinishda Haruning <b>to'liq bo'y rasmi</b> (kapishon ustidan oq xalat) berilgan edi. Mos rasm ham matn kabi raqamlar to'plami bo'lib, birga kiradi. Demak xalatni chaqirgan faqat bitta so'z emas edi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><i>Zakazgor</i>Rasm xususiyatiga qarab, mahalliy model mos rasmning <b>kiyimini</b> juda yaxshi nusxalaydi. Faqat yuzni olmoqchi bo'lsangiz, faqat yuz ko'rinadigan rasm bering. 2-urinishdagi yuz rasmida pastda xalat yoqasi biroz ko'rinardi.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="Doktor"><div><i>Doktor</i>Uch narsani almashtirib, raqam qayerga og'ayotganini kuzating. Haqiqatda sinovdan o'tkazilgan uch kombinatsiya haqiqiy rasm bilan yoqilgan.</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">4-tajriba · Xalatni nima chaqirdi (umumiy)</div>
+    <div class="ctrl" role="group" aria-label="Odam so'zi"><span class="note" style="align-self:center">Odam so'zi</span><button data-k="word" data-v="lab" class="on">adult lab assistant</button><button data-k="word" data-v="woman">adult woman</button></div>
+    <div class="ctrl" role="group" aria-label="Mos rasm"><span class="note" style="align-self:center">Mos rasm</span><button data-k="ref" data-v="full" class="on">To'liq bo'y (oq xalat)</button><button data-k="ref" data-v="face">Yuz (yoqa ko'rinadi)</button><button data-k="ref" data-v="head">Faqat bosh (bo'yin ostidan kesilgan)</button></div>
+    <div class="ctrl" role="group" aria-label="Sinfxona qoidasi"><span class="note" style="align-self:center">Sinfxona qoidasi</span><button data-k="rule" data-v="none" class="on">Qo'shilmagan</button><button data-k="rule" data-v="all">Barcha rasmlarga</button></div>
+    <div class="bars" id="t4bars"></div>
+    <p id="t4out" aria-live="polite"></p>
+    <div class="shots" id="shots4">
+      <figure data-r="1"><img src="assets/img/ex/g34_r1.webp" alt="1-urinish natijasi: dengiz bo'yida oq xalatli Haru"><figcaption><span class="verdict no">1-urinish</span> lab assistant · to'liq bo'y · qoida yo'q</figcaption></figure>
+      <figure data-r="2"><img src="assets/img/ex/g34_r2.webp" alt="2-urinish natijasi: sinfxonada oq xalatli Haru"><figcaption><span class="verdict no">2-urinish</span> lab assistant · yuz · barcha rasmlarga qoida</figcaption></figure>
+      <figure data-r="3"><img src="assets/img/ex/g34_r3.webp" alt="3-urinish natijasi: dengiz bo'yida qishki paltoli Haru"><figcaption><span class="verdict yes">3-urinish</span> adult woman · faqat bosh · qoida yo'q</figcaption></figure>
+    </div>
+    <p class="note">Ustunlardagi raqamlar tushuntirish uchun misol qiymatlar. Olingan rasm (palto, dengiz bo'yi) ulushi har doim bir xil, faqat o'zgargan narsa ulushi qo'shildi. "Xalat tomoni" "palto tomoni"dan katta bo'lsa — xalat, "sinfxona tomoni" "dengiz bo'yi tomoni"dan katta bo'lsa — sinfxona deb hisoblanadi. Haqiqatda faqat yuqoridagi uch kombinatsiya sinab ko'rildi; qolgan kombinatsiyalar taxmin, tasdiqlanmagan.</p>
+  </div>
+  <div class="sol">
+    <p><b>Izoh.</b> 1-urinishda so'z ham, mos rasm ham xalat tomonda edi (xalat 1.8 ga qarshi palto 0.8). 2-urinishda mos rasm yuzga almashdi, lekin yoqa va so'z qolganidan xalat tomon kuchli qoldi (1.3 ga qarshi 0.8), sinfxona qoidasi esa sinfxona tomonni 1.0 ga ko'tarib, dengiz bo'yini (0.9) ortda qoldirdi. 3-urinishda uchalasi tuzatildi va xalat tomoni 0 bo'ldi.</p>
+    <p><b>Talqin.</b> Natija noto'g'ri chiqsa, "model gapni tinglamadi" emas, <b>"qanday raqam kirgan"</b>ni ko'riladi. So'z, mos rasm va barcha rasmlarga qo'yilgan qoida — uchta gumon.</p>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> 3-urinish so'rovida 'no lab coat' degan ibora ham bor edi. Inkor so'zlar ham bo'laklarga 'lab', 'coat' ni olib kiradi, ba'zan esa xalatni chaqirib qo'yadi. Bu safar boshqa tuzatishlar bilan birga samara berdi, lekin faqat inkorga ishonmaymiz.</div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">5-bosqich</span> Bu ish uchun GPU qancha ishlatiladi<span class="tag">Sozlama: RTX 5060 Ti 16GB o'lchovi</span></h2>
+  <p><b>Holat.</b> AbaBot qo'l ko'taradi. "Apparat haqida gapirish navbati menda-ku!" Matn kodlovchisi ham neyron tarmoq, u GPU da ishlaydi. Bu serverning ish jurnalida shu model <b>8 916MB</b> deb yozilgan.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>8 916MB — VRAM 16GB ning yarmidan ko'p. Lekin so'rovni bitta rasm uchun <b>bir marta</b> raqamga aylantirish kifoya. Shovqinni olib tashlash esa 25 marta takrorlanadi-ku.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E09.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Hisoblab ko'r: 8.9GB ni kartaga ko'chirish vaqti ham muhim. Yo'l sekin bo'lsa, asosiy sabab o'sha bo'lishi mumkin.</div></div>
+  </div>
+  <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> ko'chirish vaqtini qanday taxminlaymiz?</div></div>
+    <p><b>Maktab matematikasida</b> masofa ÷ tezlik = vaqt. Bu yerda: hajm ÷ yo'l tezligi = vaqt.</p>
+    <div class="calc">
+      Karta ichidagi xotiradan bir o'qish: 8 916MB ÷ 448 000MB/s ≈ <b>0.020 s</b> (xotira o'tkazuvchanligi 448GB/s)<br>
+      Asosiy qismdan kartaga ko'chirish: 8 916MB ÷ taxminan 31 500MB/s ≈ <b>0.28 s</b> (PCIe 5.0 x8 nazariy maksimal tezligi, amalda sekinroq)<br>
+      Solishtirish: shovqinni olib tashlash 25 bosqich = 25 × 1.03 s ≈ <b>25.8 s</b> (o'lchangan)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> ko'chirish 1 soniyadan kam, takroriy hisob esa 25 soniyadan oshadi. Asosiy sabab keyingi qismlarda bo'lsa kerak.</div></div>
+  </div>
+  <div class="sol"><p><b>Talqin.</b> Matnni raqamga aylantirish katta model (8 916MB) tomonidan bajariladi, lekin bir rasmga bir marta, shuning uchun vaqtning katta qismi emas. Biroq 16GB ga rasm modeli bilan birga sig'maydi: bu model ishni tugatgach tizim xotirasiga tushadi va rasm modeli chiqadi. Bu "navbatma-navbat chiqarish"ni 7-5 da batafsil ko'ramiz. Bitta rasmning to'liq vaqti (taxminan 43 s) bosqichma-bosqich <a href="dashboard.html">bitta rasm asboblar paneli</a>da qayta ko'rilishi mumkin.</p></div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Ish jurnalida faqat butun rasm vaqti (43–51 s) va takror bosqichlar vaqti bor; matnni raqamga aylantirish vaqti alohida yozilmagan. Yuqoridagi 0.28 s nazariy minimal qiymat, haqiqiy vaqt emas.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Bahs</span> So'rov, uzun yozamizmi qisqa?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Uzun va batafsil bo'lsa yaxshi"</h4><p>Tushuntirish qancha ko'p bo'lsa, model shuncha aniq chizadi. 'adult lab assistant' kabi odam sozlamasini ham, har bir holat qoidasini ham yozib qo'yaylik!</p></div>
+    <div class="side"><h4>Meva pashshasi tadqiqotchisi · "Faqat kerakli so'zlar, muhimi boshida"</h4><p>Har bir so'zga raqam beriladi, shuning uchun kerak bo'lmagan so'z o'sha rasmga begona narsani chaqiradi. Tegishli bo'lmagan qoidani olib tashlang, qat'iy kerakni boshiga qo'ying.</p></div>
+  </div>
+  <div class="verdictbox"><b>Doktorning hukmi</b> Bu holatda hukm meva pashshasi tomonida. 3-urinishda 'lab assistant' 'adult woman' ga almashtirildi, sinfxona qoidasi faqat sinfxona rasmiga qo'yildi va "MOST IMPORTANT" bilan muhim gap boshiga qo'yilgach, rasm qabul qilindi. Lekin AbaBotning gapida ham to'g'ri jihat bor: kiyim, joy kabi <b>saqlanishi kerak bo'lgan narsa</b>lar qanchalik batafsil yozilsa, shuncha yaxshi ishladi. Xulosa: "kerakli narsani batafsil, kerak bo'lmagan narsani butunlay olib tashlash".</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="Ustoz rassom"><div><i>Zakazgor</i>Rasm tomonidan yana bir narsa: mos rasm so'zdan kuchliroq ishlaydi. Faqat yuzni olmoqchi bo'lsangiz, bo'yin ostini kesib tashlang. 3-urinish qabul qilinganining yarmi shu tufayli.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Xulosa</span> Matn raqamga aylanadigan to'rt qadam</h2>
+  <table class="sum">
+    <tr><th>Bosqich</th><th>Nima qiladi</th><th>Bu holatda ko'rilgan</th></tr>
+    <tr><td>1 조각 나누기</td><td>So'rovni qoida bo'yicha qisqa bo'laklarga (tokenlarga) bo'ladi</td><td>Uzun so'z bir necha bo'lak, tinish belgisi ham bitta bo'lak</td></tr>
+    <tr><td>2 Raqamlar to'plami</td><td>Har bir bo'lakka raqamlar to'plami (embedding). Ma'no yaqin bo'lsa raqam ham yaqin</td><td>'lab assistant' 'lab coat' ga yaqin (misol masofasi 0.447)</td></tr>
+    <tr><td>3 Butun gapni o'qish</td><td>Matn kodlovchisi yonidagilarni ko'rib raqamlarni tuzatadi</td><td>Shart qo'yilsa ham 'classroom' raqami qoldi va sinfxona paydo bo'ldi</td></tr>
+    <tr><td>4 Mos rasm ham raqamga</td><td>Mos rasm ham raqamlar to'plami bo'lib birga kiradi</td><td>To'liq bo'y va yoqali yuz rasm xalatni chaqirdi</td></tr>
+    <tr><td>5 GPU tomoni</td><td>8 916MB model bitta rasm uchun bir marta ishlaydi</td><td>Ko'chirish nazariy 0.28 s, takroriy hisob 25.8 s bilan solishtirganda kichik</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">O'z rasmi raqamga aylanganini ko'rgan uch kishi</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E16.webp" alt="Haru"><p><b>Haru</b><br>Mening ismim ham bo'laklarga bo'linib raqam bo'lgandir? Biroz g'ururlanyapman.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Siya"><p><b>Sia</b><br>Mening fartugimni 'apron' bo'lagi chaqirgan ekan. Biroz hayajonlanaman.</p></div>
+    <div><img src="assets/cast/moa_E19.webp" alt="Moa"><p><b>Moa</b><br>Keyingisi o'sha raqamlar bilan rasm chizish, shunday emasmi? Tezroq ko'rgim keladi!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doktor"><div><i>Doktor</i>Bugun raqamga aylangan so'rov keyingi qismlarda shovqinni olib tashlash yo'nalishini belgilaydi. Lekin rasm modeli 1024×1024 rasmni boshidan chizmaydi. Nega kichik chizadi? 7-2 da ko'ramiz.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E16.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>Sahna ortida X1 7-2 tajribasining katta va kichik ramkalarini ko'chiradi, X2 bugungi 0.447 va 0.640 masofalarini daftarga yozadi, X3 keyingi slaydni tayyorlaydi.</span></div>
+  <div class="next"><a class="pbtn" href="index.html#missions">◀ Topshiriqlar ro'yxati</a><a class="pbtn" href="7-2_small_then_large.html">7-2 Kichik chizib, keyin kattalashtirish ▶</a><a class="pbtn" href="dashboard.html">Asboblar paneli ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada chiqqan tushuncha, usul, ko'rsatkich va chegaralar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tavsifga o'tish" orqali matnga qaytib keling.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">tanishtiruv sayti</a>) · (j.s.k.)M-Robo · CC BY-NC 4.0 (tijorat maqsadida boʻlmagan foydalanish, manba koʻrsatish) · Misol rasmlar: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a> (lokal Qwen-Image-2.1) · Qahramon rasmlari: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">meva pashshasi laboratoriyasi ifodalar kutubxonasi</a> · Galereya: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab oila galereyasi</a><br>Tajribadagi raqamlar toʻplami qiymatlari tushuntirish uchun misol qiymatlar. Model hajmi va qadam vaqtlari 2026-12-17 dagi oʻsha serverda oʻlchangan haqiqiy yozuvlar.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* ---- 실험 1: 조각 나누기 (예시 규칙) ---- */
+function pieces(text){
+  var out=[],m=text.match(/[A-Za-z]+|[0-9]+|[가-힣]+|[^\sA-Za-z0-9가-힣]/g)||[];
+  m.forEach(function(w){
+    if(/^[A-Za-z]+$/.test(w)&&w.length>6){for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4))}
+    else if(/^[가-힣]+$/.test(w)&&w.length>2){for(var j=0;j<w.length;j+=2)out.push(w.slice(j,j+2))}
+    else out.push(w)});
+  return out}
+function words(text){return (text.match(/[A-Za-z0-9가-힣]+/g)||[]).length}
+function run1(){var t=$("t1in").value,p=pieces(t);$("t1out").innerHTML="";p.forEach(function(x){var s=document.createElement("span");s.textContent=x;$("t1out").appendChild(s)});
+  $("t1cnt").textContent="so‘z "+words(t)+"ta → bo‘lak "+p.length+"ta";}
+$("t1in").addEventListener("input",run1);
+document.querySelectorAll("[data-t1]").forEach(function(b){b.addEventListener("click",function(){$("t1in").value=b.dataset.t1;document.querySelectorAll("[data-t1]").forEach(function(x){x.classList.toggle("on",x===b)});run1()})});
+run1();
+/* ---- 실험 2: 숫자 묶음 지도 ---- */
+var V={lab:[0.9,0.1],assistant:[0.6,0.1],coat:[0.2,0.9],white:[0.3,0.4],winter:[0,0.5],adult:[0,0.1],woman:[0.1,0.1]};
+var P={"lab assistant":["lab","assistant"],"adult woman":["adult","woman"],"white coat":["white","coat"],"winter coat":["winter","coat"]};
+function avg(a){return[(V[a[0]][0]+V[a[1]][0])/2,(V[a[0]][1]+V[a[1]][1])/2]}
+var LC=avg(["lab","coat"]);
+function dist(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))}
+var map=$("t2map"),NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||map).appendChild(e);return e}
+function X(v){return 60+v*420}function Y(v){return 330-v*290}
+function drawMap(sel){map.innerHTML="";
+  mk("line",{x1:60,y1:330,x2:500,y2:330,stroke:"#8b93a7"});mk("line",{x1:60,y1:330,x2:60,y2:20,stroke:"#8b93a7"});
+  var t=mk("text",{x:500,y:358,"text-anchor":"end","font-size":13,fill:"#5b6478"});t.textContent="laboratoriya kayfiyati →";
+  t=mk("text",{x:66,y:32,"font-size":13,fill:"#5b6478"});t.textContent="↑ kiyim kayfiyati";
+  var OFF={adult:[-46,4],woman:[6,-10],assistant:[-30,-12],lab:[8,4]};Object.keys(V).forEach(function(k){var o=OFF[k]||[8,4];mk("circle",{cx:X(V[k][0]),cy:Y(V[k][1]),r:5,fill:"#8b93a7"});var tt=mk("text",{x:X(V[k][0])+o[0],y:Y(V[k][1])+o[1],"font-size":13,fill:"#5b6478"});tt.textContent=k});
+  mk("rect",{x:X(LC[0])-8,y:Y(LC[1])-8,width:16,height:16,fill:"#c0392b"});var lt=mk("text",{x:X(LC[0])+12,y:Y(LC[1])-10,"font-size":14,"font-weight":700,fill:"#c0392b"});lt.textContent="lab coat";
+  var p=avg(P[sel]);mk("line",{x1:X(p[0]),y1:Y(p[1]),x2:X(LC[0]),y2:Y(LC[1]),stroke:"#6b4fd8","stroke-width":2.5,"stroke-dasharray":"6 5"});
+  mk("circle",{cx:X(p[0]),cy:Y(p[1]),r:9,fill:"#6b4fd8"});var st=mk("text",{x:X(p[0])+12,y:Y(p[1])+20,"font-size":14,"font-weight":700,fill:"#6b4fd8"});st.textContent=sel;
+  $("t2out").innerHTML="<b>"+sel+"</b>ning o‘rtacha nuqtasi ("+p[0].toFixed(2)+", "+p[1].toFixed(2)+") → lab coat ("+LC[0].toFixed(2)+", "+LC[1].toFixed(2)+") gacha masofa <b>"+dist(p,LC).toFixed(3)+"</b>";}
+Object.keys(P).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.addEventListener("click",function(){document.querySelectorAll("#t2btn button").forEach(function(x){x.classList.toggle("on",x===b)});drawMap(k)});$("t2btn").appendChild(b)});
+drawMap("lab assistant");
+/* ---- 실험 4: 무엇이 가운을 불렀나 ---- */
+var BASE=[0,0.8,0.9,0]; /* 가운, 코트, 바닷가, 교실: 받은 그림의 몫 */
+var ADD={word:{lab:[0.9,0,0,0.1],woman:[0,0,0,0]},ref:{full:[0.9,0,0,0],face:[0.4,0,0,0],head:[0,0,0,0]},rule:{none:[0,0,0,0],all:[0,0,0,0.9]}};
+var S={word:"lab",ref:"full",rule:"none"};
+var NAMES=["oshxona tomoni","kort tomoni","dengiz tomoni","sinf tomoni"],COL=["#c0392b","#2f6fd6","#18a0a8","#b7791f"];
+function score(){var v=BASE.slice();["word","ref","rule"].forEach(function(k){ADD[k][S[k]].forEach(function(x,i){v[i]+=x})});return v.map(function(x){return Math.round(x*10)/10})}
+function run4(){var v=score(),b=$("t4bars");b.innerHTML="";
+  v.forEach(function(x,i){var r=document.createElement("div");r.className="brow";r.innerHTML='<span>'+NAMES[i]+'</span><span class="btrack"><i style="width:'+Math.min(100,x/2*100)+'%;background:'+COL[i]+'"></i></span><span>'+x.toFixed(1)+'</span>';b.appendChild(r)});
+  var coat=v[0]>v[1]?"oq xalat":"qishki palto",place=v[3]>v[2]?"sinf":"dengiz qirg‘og‘i";
+  var real={"lab|full|none":1,"lab|face|all":2,"woman|head|none":3}[S.word+"|"+S.ref+"|"+S.rule];
+  $("t4out").innerHTML="Kutilmoqda: <b>"+coat+"</b> kiygan Haru, joy <b>"+place+"</b>"+(real?" — haqiqatda yugurtirilgan "+real+"-marta bu kombinatsiya bilan.":" — bu birikma haqiqatda sinab ko‘rilmagan (faqat taxmin).");
+  document.querySelectorAll("#shots4 figure").forEach(function(f){var on=+f.dataset.r===real;f.classList.toggle("on",on);f.classList.toggle("dim",!!real&&!on)})}
+document.querySelectorAll("#lab4 [data-k]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.k]=b.dataset.v;document.querySelectorAll('#lab4 [data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle("on",x===b)});run4()})});
+run4();
+/* ---- 퀴즈 ---- */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"To‘g‘ri. "+(q.dataset.why||""):"Yana ko‘rib chiqamizmi? To‘g‘ri javob — '"+bs[ans].textContent+"'."})})});
+window.__lab={pieces:pieces,dist:dist,avg:avg,score:score,S:S,run4:run4};
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-1_text_to_numbers", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰(낱말 조각)", "en": "Token", "uz": "Token (so‘z bo‘lagi)"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 정해진 규칙으로 자른 짧은 조각. 긴 낱말은 여러 조각, 문장 부호도 한 조각.", "uz": "So‘rovni belgilangan qoida bo‘yicha kesilgan qisqa bo‘lak. Uzun so‘z bir necha bo‘lakka, tinish belgisi ham alohida bo‘lakka bo‘linadi."}}, {"id": "lab:method/tokenization", "type": "Method", "label": {"ko": "조각 나누기", "en": "Tokenization", "uz": "Bo‘laklarga ajratish"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자주 나온 글자 조합을 모은 조각 사전으로 글을 자른다.", "uz": "Tez-tez uchraydigan harf birikmalari lug‘atiga qarab matn kesiladi."}}, {"id": "lab:concept/embedding", "type": "Concept", "label": {"ko": "숫자 묶음(임베딩)", "en": "Embedding", "uz": "Raqamli vektor (embedding)"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각마다 붙는 숫자 여러 개. 함께 자주 나오는 조각끼리 숫자가 가깝다.", "uz": "Har bir bo‘lakka biriktirilgan bir necha raqam. Birga tez-tez uchraydigan bo‘laklarning raqamlari yaqin bo‘ladi."}}, {"id": "lab:method/euclidean-distance", "type": "Method", "label": {"ko": "두 점 사이 거리", "en": "Euclidean distance", "uz": "Ikki nuqta orasidagi masofa"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가로 차이와 세로 차이로 대각선 길이를 구한다(피타고라스 정리).", "uz": "Gorizontal va vertikal farqdan diagonal uzunlik topiladi (Pifagor teoremasi)."}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "uz": "Matn kodlovchi"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각들의 숫자 묶음을 한꺼번에 받아 앞뒤를 보고 고치는 신경망. 실측 모델 파일 8,916MB.", "uz": "Bo‘laklarning raqamli vektorlarini birdaniga qabul qilib, oldi-orqasiga qarab tuzatadigan neyron tarmoq. Haqiqiy model fayli 8 916 MB."}}, {"id": "lab:method/weighted-average", "type": "Method", "label": {"ko": "가중평균으로 섞기", "en": "Weighted mixing", "uz": "Og‘irlikli o‘rtacha bilan aralashtirish"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "다른 조각의 숫자를 비율대로 섞는다. 조건문을 걸어도 그 낱말의 숫자는 남는다.", "uz": "Boshqa bo‘laklarning raqamlari ulush bo‘yicha aralashtiriladi. Shart qo‘yilsa ham o‘sha so‘zning raqamlari qoladi."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "uz": "Mos rasm"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다.", "uz": "Birga beriladigan rasm ham raqamli vektorga aylanadi. Mahalliy model namuna rasmdagi kiyimni yaxshi takrorlaydi."}}, {"id": "lab:concept/prompt-leak", "type": "Limitation", "label": {"ko": "낱말이 엉뚱한 것을 부름", "en": "Unintended concept leakage", "uz": "So‘z noto‘g‘ri narsani chaqiradi"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'lab assistant'가 흰 가운을, 모든 그림에 넣은 교실 규칙이 교실을 불렀다(drawing_lab_16 g34).", "uz": "'lab assistant' oq xalatni, har rasmga qo‘shilgan sinf qoidasi esa sinfni chaqirdi (drawing_lab_16 g34)."}}, {"id": "lab:limitation/negation", "type": "Limitation", "label": {"ko": "부정어의 한계", "en": "Negation weakness", "uz": "Inkor so‘zning chegarasi"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'no lab coat'도 조각으로는 lab·coat를 담아 오히려 부를 수 있다.", "uz": "'no lab coat' ham bo‘laklar sifatida lab va coat ni o‘z ichiga oladi, shuning uchun aksincha chaqirishi mumkin."}}, {"id": "lab:metric/transfer-time", "type": "Metric", "label": {"ko": "옮기는 시간", "en": "Transfer time", "uz": "Uzatish vaqti"}, "page": "7-1_text_to_numbers", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "크기 ÷ 통로 속도. 8,916MB ÷ 약 31,500MB/초 ≈ 0.28초(이론상 최소).", "uz": "Hajm ÷ kanal tezligi. 8 916 MB ÷ taxminan 31 500 MB/s ≈ 0,28 s (nazariy minimum)."}}, {"id": "lab:claim/prompt-minimal", "type": "Claim", "label": {"ko": "필요한 것은 자세히, 필요 없는 것은 빼기", "en": "Keep prompts relevant", "uz": "Kerakli narsani batafsil, keraksizini olib tashlash"}, "page": "7-1_text_to_numbers", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "해당 없는 규칙과 낱말을 빼고 지킬 말을 앞에 두자 g34가 3회에 합격했다.", "uz": "Tegishli bo‘lmagan qoida va so‘zlarni olib tashlab, saqlanishi kerak bo‘lgan gapni boshiga qo‘yganda g34 3-urinishda o‘tdi."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "uz": "Tasvir yaratish"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "uz": "Tasvir yaratish mavzulari to‘plami"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "uz": "GPU apparati"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "uz": "GPU apparati mavzulari to‘plami"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/tokenization", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/embedding", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/weighted-average", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/negation", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/transfer-time", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/prompt-minimal", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:derivedFrom", "o": "lab:method/tokenization", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:relatedTo", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/reference-image", "p": "lab:hasLimitation", "o": "lab:concept/prompt-leak", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:addressedBy", "o": "lab:claim/prompt-minimal", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-attention","type":"paper-conference","title":"Attention Is All You Need","author":[{"family":"Vaswani","given":"A."},{"family":"Shazeer","given":"N."},{"family":"Parmar","given":"N."},{"family":"Uszkoreit","given":"J."},{"family":"Jones","given":"L."},{"family":"Gomez","given":"A. N."},{"family":"Kaiser","given":"Ł."},{"family":"Polosukhin","given":"I."}],"issued":{"date-parts":[[2017]]},"container-title":"NeurIPS 2017","URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-bpe","type":"paper-conference","title":"Neural Machine Translation of Rare Words with Subword Units","author":[{"family":"Sennrich","given":"R."},{"family":"Haddow","given":"B."},{"family":"Birch","given":"A."}],"issued":{"date-parts":[[2016]]},"container-title":"ACL 2016","URL":"https://arxiv.org/abs/1508.07909","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-word2vec","type":"article","title":"Efficient Estimation of Word Representations in Vector Space","author":[{"family":"Mikolov","given":"T."},{"family":"Chen","given":"K."},{"family":"Corrado","given":"G."},{"family":"Dean","given":"J."}],"issued":{"date-parts":[[2013]]},"URL":"https://arxiv.org/abs/1301.3781","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dl16","type":"webpage","title":"구조 먼저 그리기 연구실 16 · 8부 불합격과 교정","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026,12,15]]},"URL":"https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-1 Matnning raqamga aylanishi — Zakazgorning so'rovi GPU ga qanday shaklda kiradi? | Generativ AI seriyasi 03", "number": "7-1", "series": "Generativ AI seriyasi 03 — Bitta rasm GPU orqali o‘tadigan bir daqiqa", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/embedding", "lab:method/text-encoder", "lab:concept/reference-image"], "basedOn": ["ref-dl16"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-1 Matn qanday raqamga aylanadi — Rassom o‘qituvchining so‘rovi GPU ga qanday shaklda kiradi | Generativ AI seriyasi 03, v1.0.", "title_ko": "7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03, v1.0.", "language": ["uz"], "translationOf": "7-1_text_to_numbers.html"}</script>
+<script src="kg/kgx.uz.js"></script>
+</body>
+</html>

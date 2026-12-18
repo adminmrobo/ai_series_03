@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一张图在GPU里如何生成？— 紧急任务六个</title>
+<meta name="description" content="凌晨一点，从作画老师的委托开始的六个紧急任务。用 RTX 5060 Ti 16GB 服务器上实际测得的数字，跟随一张图在 GPU 内部生成的全过程。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="一张图在GPU里如何生成？— 紧急任务六个">
+<meta property="og:description" content="凌晨一点，作画老师的委托。预算 0 元，要 71 张图。用我们自己的 GPU 来做。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_series.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+:root{--bg:#fff;--soft:#f5f7fb;--panel:#fff;--line:#2a2f45;--hair:#d9dde6;--text:#1d2433;--muted:#5b6478;--red:#c0392b;--amber:#b7791f;--green:#2e8b57;--blue:#2f6fd6;--violet:#6b4fd8;
+ --px:"Galmuri11","Galmuri9","Noto Sans KR",monospace;--sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)}
+.px{font-family:var(--px)}
+/* 경보 띠 */
+.alarm{position:sticky;top:0;z-index:20;background:repeating-linear-gradient(-45deg,#fff1ef 0 14px,#ffe3df 14px 28px);border-bottom:4px solid var(--red)}
+.alarm .wrap{display:flex;align-items:center;gap:12px;height:46px;font-family:var(--px);font-size:14px;white-space:nowrap;overflow:hidden}
+.alarm .lamp{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 2px #fff,0 0 10px var(--red);flex:none;animation:blink 1s steps(2) infinite}
+.alarm .tick{overflow:hidden;flex:1;color:#7a1f15}
+.alarm .tick span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.alarm a{color:var(--text);text-decoration:none;border:2px solid var(--line);background:#fff;padding:2px 10px;flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* 픽셀 상자 */
+.pbox{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 #c9cfdc;position:relative}
+.pbtn{display:inline-block;font-family:var(--px);font-size:15px;color:#fff;background:var(--green);border:3px solid var(--line);box-shadow:4px 4px 0 #c9cfdc;padding:8px 16px;text-decoration:none;cursor:pointer}
+.pbtn.off{background:#aab1c2;cursor:default}
+.pbtn:hover:not(.off),.pbtn:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #c9cfdc;outline:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 히어로 */
+header.hero{padding:30px 0 6px}
+.series{font-family:var(--px);font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.series .tag{background:var(--red);color:#fff;padding:1px 8px;animation:blink 1.2s steps(2) infinite}
+.scene{margin:16px auto 0;padding:0;overflow:hidden;aspect-ratio:5/4;max-height:640px;background:var(--soft)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-family:var(--px);color:var(--muted);font-size:15px;
+ background:repeating-linear-gradient(45deg,#f5f7fb 0 12px,#eef1f7 12px 24px)}
+.ph small{font-family:var(--sans);font-size:12.5px}
+.scene img+.ph,.art img+.ph{display:none}
+.scene .stamp{position:absolute;top:14px;right:14px;font-family:var(--px);font-size:clamp(14px,2.2vw,20px);color:var(--red);border:3px solid var(--red);background:rgba(255,255,255,.9);padding:4px 12px;transform:rotate(-3deg);z-index:2}
+.scene .clock{position:absolute;left:14px;bottom:14px;font-family:var(--px);font-size:clamp(13px,2vw,18px);background:rgba(255,255,255,.92);border:3px solid var(--line);padding:4px 12px;color:var(--amber);z-index:2}
+h1{font-family:var(--px);font-size:clamp(28px,5vw,50px);line-height:1.25;margin:26px 0 8px;letter-spacing:-.01em;word-break:keep-all}
+h1 .q{color:var(--violet)}
+.lede{font-size:clamp(16.5px,2vw,18.5px);color:#33394a;max-width:72ch;margin:0;word-break:keep-all}
+.byline{color:var(--muted);font-size:14.5px;margin-top:10px}
+section{padding:44px 0 6px}
+h2{font-family:var(--px);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px}
+h2 .no{color:var(--amber)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch;word-break:keep-all}
+/* LOG */
+.log{display:grid;gap:12px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.line img{width:64px;height:64px;border:3px solid var(--line);object-fit:cover;background:var(--soft)}
+.line .say{border:2px solid var(--hair);padding:10px 14px;background:#fff}
+.line .nm{font-family:var(--px);font-size:13.5px;color:var(--muted)}
+.line.sys .say{background:#fff8e6;border-color:#e8c46a;font-family:var(--px);font-size:14px}
+.line.sys{grid-template-columns:1fr}
+.line.back .say{background:var(--soft);color:var(--muted);font-size:14px}
+/* ORDER */
+.order{padding:20px 22px}
+.order .lv{font-family:var(--px);color:var(--red);margin:0 0 10px}
+.order dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}
+.order dt{font-family:var(--px);color:var(--muted)}
+.order dd{margin:0;word-break:keep-all}
+.chain{margin-top:14px;font-family:var(--px);font-size:14px;color:var(--violet);word-break:keep-all}
+/* MISSIONS */
+.mis{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mcard{display:flex;flex-direction:column}
+.mcard .art{position:relative;aspect-ratio:2/1;border-bottom:3px solid var(--line);overflow:hidden;background:var(--soft)}
+.mcard .art img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mcard .hd{font-family:var(--px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mcard .stars{color:var(--amber);letter-spacing:1px}
+.mcard h3{font-family:var(--px);font-size:21px;margin:2px 0 0}
+.mcard .one{color:var(--violet);font-size:15px;margin:0}
+.mcard p{margin:0;font-size:15px;word-break:keep-all}
+.mcard .eq{font-size:13.5px;color:var(--muted)}
+.mcard .act{margin-top:auto;padding-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.done-t{font-family:var(--px);font-size:13px;border:2px solid var(--hair);background:#fff;padding:4px 10px;cursor:pointer}
+.mcard.cleared .done-t{background:var(--green);color:#fff;border-color:var(--green)}
+.mcard.cleared .art::after{content:"CLEAR";position:absolute;top:10px;right:10px;font-family:var(--px);background:var(--green);color:#fff;padding:2px 8px;z-index:2}
+.prog{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:var(--px)}
+.prog .bar{flex:1;height:14px;border:3px solid var(--line);background:#fff}
+.prog .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+/* SIDE / KIT */
+.side{display:grid;gap:16px}
+@media(min-width:860px){.side{grid-template-columns:1.2fr .8fr}}
+.dash{padding:18px 20px;display:grid;gap:10px}
+.dash .kicker{font-family:var(--px);color:var(--red);font-size:14px}
+.dash h3{font-family:var(--px);font-size:22px;margin:0}
+.dash .nums{display:flex;flex-wrap:wrap;gap:10px}
+.dash .nums span{border:2px solid var(--hair);padding:4px 10px;font-size:14px}
+.dash .nums b{font-family:var(--px)}
+.cast{display:flex;gap:6px;flex-wrap:wrap}
+.cast img{width:44px;height:44px;border:2px solid var(--line);object-fit:cover;background:var(--soft)}
+.links{padding:16px 18px}
+.links p{margin:0 0 10px;word-break:keep-all}
+.kit{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.kit .pbox{padding:14px 16px}
+.kit b{font-family:var(--px);display:block;margin-bottom:4px}
+.kit p{margin:0;font-size:14.5px;color:#33394a}
+footer{margin:50px 0 30px;color:var(--muted);font-size:14px;border-top:2px solid var(--hair);padding-top:16px}
+.kgx-sec{padding:44px 0 6px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)} .kgx-sub{color:var(--muted)}
+.kgx-sec h2{font-family:var(--px)}
+@media(max-width:560px){.order dl{grid-template-columns:1fr}.line{grid-template-columns:48px 1fr}.line img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="alarm" role="note"><div class="wrap">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="tick"><span>!!! 紧急委托接收 !!! 凌晨 1:00 · 发件人：作画老师 · 内容："写实风动画特别讲座需要 71 张图，今晚之内，预算 0 元" · 任务 6 项 · 难度 ★ ~ ★★★★★ · 装备：RTX 5060 Ti 16GB · 研究室全员出动 !!!</span></span>
+  <a href="#missions">查看任务</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="series"><span class="tag">紧急</span><span>生成式 AI 系列 03 · 任务 7-1 ~ 7-6 · 特别篇 7-7 · 7-8</span><span>· <a href="https://adminmrobo.github.io/motion_ai_series_lab/">生成式 AI 系列研究室</a></span></div>
+  <figure class="scene pbox">
+    <img src="assets/img/cover_series.webp" alt="夜晚的研究室。作画老师拿着速写本站着，小晴坐在键盘前。显示器上，噪声中小晴的脸半隐半现，博士指着屏幕。服务器旁边是拿着算盘的珠算宝和拿着放大镜的果蝇研究员，后面是搬电缆和文件的 X1、X2、X3。" onerror="this.remove()">
+    <div class="ph" aria-hidden="true">封面图制作中<small>16 位像素画 · 用 GPT 工作包请求</small></div>
+    <span class="stamp">MISSION RECEIVED</span>
+    <span class="clock">AM 01:00 · 作画老师</span>
+  </figure>
+  <h1>凌晨一点，作画老师的委托来了<br><span class="q">"一张图在 GPU 里是怎么做出来的？"</span></h1>
+  <p class="lede">第二道指令之后，小晴、西娅、茉雅跳了同一支舞（<a href="https://adminmrobo.github.io/motion_ai_series_lab/">任务 6-1~6-6</a>）。那天夜里，绘画教室的作画老师拿着委托来了。<b>写实风动画特别讲座需要 71 张图，今晚之内，预算 0 元。</b>研究室决定不用 API，而用我们服务器上的 RTX 5060 Ti 16GB 来生成图片。文字变成数字，噪声变成图片，16GB 装不下的模型轮流加载——GPU 内部发生的一切，我们用实测数字一步步跟随。</p>
+  <p class="byline">文字 · 安相善（M-Robo 株式会社社长）</p>
+</div></header>
+
+<section id="log" aria-labelledby="log-h"><div class="wrap">
+  <h2 id="log-h"><span class="no">LOG</span> 01:03 研究室情况</h2>
+  <p class="sub">委托到达三分钟后的记录。</p>
+  <div class="log">
+    <div class="line sys"><div class="say">[SYSTEM] 作画老师的委托已到达。附件：收到的 53 张图、小晴·西娅·茉雅的设定表、两个条件——"预算 0 元"、"明早上课前"。</div></div>
+    <div class="line"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div class="say"><div class="nm">作画老师</div>写实风动画特别讲座需要 71 张图，没有预算。画面的特性我会逐一指出，合格标准只需记住三条：脸是不是那个人，衣服是不是按要求，构图对不对。</div></div>
+    <div class="line"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div class="say"><div class="nm">算盘宝</div>用 API 发过去很快吧！……每张都收费？那我们就用自己的 RTX 5060 Ti 16GB 吧。温度、功耗、显存由我来负责。</div></div>
+    <div class="line"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div class="say"><div class="nm">果蝇研究员</div>那我来讲讲 GPU 里三个神经网络各自做什么。文字变数字、噪声变图像数字、工作数字变图像。到底是不是它们耗了时间，我要用数字来算。</div></div>
+    <div class="line"><img src="assets/cast/doctor_E07.webp" alt="博士"><div class="say"><div class="nm">博士</div>一张约 43 秒。我们分六次来追踪这段时间都花在哪儿！最后会用收到的 53 张图，只替换人物的实战演练。</div></div>
+    <div class="line"><img src="assets/cast/haru_E19.webp" alt="荷鲁"><div class="say"><div class="nm">荷鲁</div>我的图片要从噪声中出来吗……？心怦怦跳。第一张让我来当模特吧！</div></div>
+    <div class="line"><img src="assets/cast/sia_E25.webp" alt="西娅"><div class="say"><div class="nm">西娅</div>我的围裙也会变成数字吧？有点期待呢。</div></div>
+    <div class="line"><img src="assets/cast/moa_E19.webp" alt="莫雅"><div class="say"><div class="nm">莫雅</div>我第二个！不，第三个也行！</div></div>
+    <div class="line back"><img src="assets/cast/x1_E13.webp" alt="X1"><div class="say"><div class="nm">后台</div>X1 整理电缆，X2 展开记录表，X3 排列幻灯片顺序。今天讲座的准备，也还是这三个人的工作。</div></div>
+  </div>
+</div></section>
+
+<section id="order" aria-labelledby="order-h"><div class="wrap">
+  <h2 id="order-h"><span class="no">ORDER</span> 作画老师的委托书</h2>
+  <div class="pbox order">
+    <p class="lv">■ 一级紧急 · 研究室全员</p>
+    <dl>
+      <dt>问题</dt><dd>一张图在 GPU 里是怎么做出来的？用 API 和用本地生成有什么不同？</dd>
+      <dt>任务</dt><dd>请查明请求文本变成数字的过程、由小到大的原因、噪声变成图片的 25 步。解释一步为什么要花 1 秒，以及 24.9GB 的模型如何在 16GB 显卡上运行，用实测数据展示。最后，只把收到的 53 张图中的人物换成小晴·西娅·茉雅，并通过作画老师的审核。</dd>
+      <dt>报告形式</dt><dd>每个任务都有可亲手操作的实习、新手讲解、练习题、你的服务器的实测记录（ComfyUI·nvidia-smi），以及研究室成员的讲解。</dd>
+      <dt>推荐顺序</dt><dd>7-1 → 7-2 → 7-3 → 7-4 → 7-5 → 7-6 → 实战练习场。没有时间的话，先看<a href="dashboard.html">一张图的仪表盘</a>。</dd>
+    </dl>
+    <p class="chain">请求文本 → 数字组 → 噪声 → 去噪 25 次 → 图片 → 审核</p>
+  </div>
+</div></section>
+
+<section id="missions" aria-labelledby="mis-h"><div class="wrap">
+  <h2 id="mis-h"><span class="no">MISSIONS</span> 六个任务与特别篇</h2>
+  <p class="sub">完成的任务标记"完成"后会记录在这台设备上。正文按顺序开放，目前可以看 7-1、7-2 和仪表盘（SIDE）。</p>
+  <div class="mis" id="misList"></div>
+  <div class="prog"><span>进度</span><span class="bar"><i id="progBar"></i></span><span id="progTxt">0 / 6 CLEAR</span></div>
+</div></section>
+
+<section id="side" aria-labelledby="side-h"><div class="wrap">
+  <h2 id="side-h"><span class="no">SIDE</span> 特别装备与辅助任务</h2>
+  <p class="sub">可以先于任务正文打开的装备。</p>
+  <div class="side">
+    <div class="pbox dash">
+      <span class="kicker">◆ 特别装备 · 现已开放</span>
+      <h3>一张图的仪表盘</h3>
+      <p style="margin:0">用移动的点比较 API 与本地的结构，并用你的服务器上测得的数字，重放一张图的 43 秒生成过程。每一步都有珠算宝（硬件）、果蝇研究员（神经网络）、博士（综合）、作画老师（画面特性）讲解，小晴、西娅、茉雅也会看着自己的图片浮现。</p>
+      <div class="nums"><span>一步 <b>1.03 秒</b></span><span>25 步</span><span>一张 <b>约 43 秒</b></span><span>四组 <b>约 24.9GB</b> / 显存 16GB</span><span>功耗上限 <b>180W</b></span></div>
+      <div class="cast" aria-hidden="true"><img src="assets/cast/jupanbot_E07.webp" alt=""><img src="assets/cast/fruitfly_E07.webp" alt=""><img src="assets/cast/doctor_E07.webp" alt=""><img src="assets/cast/teacher_E07.webp" alt=""><img src="assets/cast/haru_E19.webp" alt=""><img src="assets/cast/sia_E25.webp" alt=""><img src="assets/cast/moa_E19.webp" alt=""></div>
+      <div><a class="pbtn" href="dashboard.html">▶ 打开仪表盘</a></div>
+    </div>
+    <div class="pbox links">
+      <p>◆ <b>实测记录</b> — <a href="data/measurements_2026-12-17.md">ComfyUI·nvidia-smi 记录整理</a> · <a href="data/measurements_2026-12-17.json">JSON</a> · <a href="data/gpu_log_2026-12-17_0134.csv">GPU 记录 CSV</a></p>
+      <p>◆ <b>前作系列</b> — 文本编码器的初次相遇见<a href="https://adminmrobo.github.io/motion_ai_series_01/">动作 AI 5-4</a>，关键姿势与中间帧从<a href="https://adminmrobo.github.io/motion_ai_series_lab/">动画生成 6-1~6-3</a>开始。</p>
+      <p>◆ <b>实战记录</b> — 7-6 不合格案例的原始资料在<a href="https://github.com/adminmrobo/drawing_lab_16">先画结构研究室 16 · 第 8 部不合格与修正</a>。</p>
+      <p>◆ <b>GPU 理论</b> — <a href="https://adminmrobo.github.io/inference_engineering_study/">推理工程学习手册</a>、<a href="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/gpu_dance_simulator.html">GPU 舞蹈模拟器</a>，小图生成再放大与<a href="https://adminmrobo.github.io/ai_rendering/">AI 渲染第 3 部</a>相连。</p>
+      <p>◆ <b>下载</b> — <a href="PLAN.md">系列策划书</a> · <a href="IMG_PROMPTS.md">封面·卡片图指令</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="kit" aria-labelledby="kit-h"><div class="wrap">
+  <h2 id="kit-h"><span class="no">KIT</span> 每个任务中的装备</h2>
+  <div class="kit">
+    <div class="pbox"><b>▣ 亲手操作的实习</b><p>数字大小比较、逐步查看、GPU 仪表盘、填满 16GB、合格判定台。亲眼看到数字变成图片的瞬间。</p></div>
+    <div class="pbox"><b>▣ 实测记录</b><p>直接使用你的服务器的 ComfyUI 记录（步骤时间、模型大小）和 nvidia-smi 记录（温度、功耗、显存、频率）。</p></div>
+    <div class="pbox"><b>▣ 计算器与记录读取代码</b><p>用分辨率、步数、参考图数量估算时间和显存的计算器，以及从 ComfyUI 记录中提取 s/it 的代码。无需 GPU 即可运行。</p></div>
+    <div class="pbox"><b>▣ 讲解与练习题</b><p>每节都有新手讲解、术语气泡、替你询问公式的助手框，以及带解析的练习题。</p></div>
+    <div class="pbox"><b>▣ 本地操作顺序</b><p>启动 ComfyUI、运行 qwen_local.py、用 --dry-run 确认引擎与端口，直到用 pick_refs.py 选参考图。</p></div>
+    <div class="pbox"><b>▣ 教育者提示</b><p>讲授型·实务 OJT·1:1 辅导的运营方案，各节问题与常见误解。</p></div>
+  </div>
+</div></section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本系列中查找</h2>
+<p class="kgx-sub">把本系列涉及的概念、方法、指标与局限汇集在一处。可以搜索，点击条目查看相邻关系。各篇公开后会链接到每篇的索引。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本系列的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">文字 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>）· M-Robo 株式会社 · CC BY-NC 4.0（非商业使用，需标注出处）· 角色图片：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇研究室表情素材库</a> · <a href="https://adminmrobo.github.io/motion_ai_series_lab/">生成式 AI 系列研究室</a><br>角色名称、设定与图片未经版权所有者安相善许可不得使用。</div></footer>
+
+<script>
+(function(){
+"use strict";
+var M=[
+ {id:"7-1",url:"7-1_text_to_numbers.html",k:"文字",stars:1,t:"文字变成数字",one:"请求文本以什么形式进入 GPU",order:"查明作画老师的一句请求文本在进入 GPU 前变成了什么。这一步就要用到 8,916MB 的神经网络。",eq:"词片 · 数字组 · 文本编码器 · 请求词与画风",img:"card_7-1",alt:"作画老师递过来的纸条被切成多个小彩色方块，飞进屏幕，小晴一个个数着。"},
+ {id:"7-2",url:"7-2_small_then_large.html",k:"压缩",stars:2,t:"小图生成，之后再放大",one:"为什么不从 1024×1024 直接开始画",order:"用数字展示为什么不用 3,145,728 个图片数字，而用 262,144 个工作数字计算。相差 12 倍。",eq:"潜空间 · VAE 644MB · 分辨率翻倍则工作数字 4 倍",img:"card_7-2",alt:"博士指着一幅充满噪点的小画框，虚线箭头另一端的大画框里，一座城堡风景清晰可见。算盘宝托着大画框。"},
+ {id:"7-3",url:"7-3_noise_to_image.html",k:"生成",stars:3,t:"从噪声到图片",one:"噪声怎样变成小晴",order:"用同一种子的 25 步中，并排放六个瞬间的中间图，找出构图与细节分别在什么时候确定。",eq:"去噪 · 种子 · 步数 · 前面的步骤是构图，后面的步骤是细节",img:"card_7-3",alt:"六台显示器并排，左边是噪声，越往右小哈的脸越清晰。小哈闪着眼睛看着，作画老师拿着铅笔。"},
+ {id:"7-4",url:"7-4_one_step_gpu.html",k:"GPU",stars:4,t:"一步期间 GPU 内部发生了什么",one:"为什么一步要花 1 秒",order:"读取模型约 0.015 秒，一步计算 1.03 秒。用实测判断罪魁祸首是计算还是内存。也追查为什么越到后面越慢，最慢到 1.28 秒。",eq:"SM 36个 · 运算量 · 显存带宽 448GB/s · 功耗上限 180W · 时钟",img:"card_7-4",alt:"打开的显卡上，6×6共36个方块发出绿光，果蝇研究员拿着放大镜仔细查看。算盘宝拿着温度计看仪表指针。"},
+ {id:"7-5",url:"7-5_fit_16gb.html",k:"显存",stars:4,t:"16GB装不下时",one:"24.9GB如何在16GB显卡上运行",order:"说明四组（6,920 + 8,916 + 8,411 + 644MB）轮流加载的顺序，并解决参考图6~7张时超过600秒时限的事件。",eq:"VRAM · 轮流加载 · 显存溢出 · 每张3分钟标准",img:"card_7-5",alt:"带刻度的箱子里，小哈鲁把紫色和蓝色方块推进去，红色方块卡在箱子边缘。青绿色和橙色方块在下方货架等待，算盘宝拿着沙漏。"},
+ {id:"7-6",url:"7-6_swap_person.html",k:"最终任务",stars:5,t:"在收到的图中只换人物",one:"222张图只把人物换成小哈鲁、西娅、茉雅",order:"保持收到的图中的服装、姿势、背景不变，只换人物。报告222张中有几张通过了作画先生的检验，未通过的图改了什么后重新合格。",eq:"图像编辑 · 参考图 · 保持构图 · 合格判定三项",img:"card_7-6",alt:"画架上画框里人物的位置，西娅和茉雅举起双臂站立，作画先生举着圆形合格牌。"},
+ {id:"7-7",url:"7-7_lab_court.html",k:"特别篇",stars:4,t:"研究所法庭 — 本地的自由与规则",one:"没有审查过滤的本地，界线由谁划定",order:"用生成日志揭发算盘宝一伙的“流量作战”，通过提示词检查、骨架检查、视觉模型审讯设计允许的界限。用同一个封面提示词分别在本地和API上绘制，找出本地做不到的事。",eq:"生成日志 · 基于规则的检查 · 火柴人骨架 · 七头身比例 · 本地对API",img:"card_7-7",alt:"在研究所设立的法庭。博士在法官席拿着法槌，被告席上算盘宝、果蝇和X1~X3冒冷汗。作画先生抱着手臂，小哈鲁、西娅、茉雅在旁听席观看。"},
+ {id:"7-8",url:"7-8_pose_exam.html",k:"特别篇",stars:4,t:"骨架检查测试卷192张",one:"标准内的图192张，为什么检查器拦下了33张",order:"不用收押的照片，而是用研究所成员制作192张测试卷放入骨架检查器。每张被拦下的图都用红线叠加显示检查器测量的结果，并从相机、姿势、同一条件两次、代码裁剪等方面找出误报原因。",eq:"测试卷 · 误报率 · 头身与相机高度 · 阈值",img:"card_7-8",alt:"用本地制作的八张测试卷。小哈鲁、西娅、茉雅、作画先生以多种姿势和相机高度绘制。"}
+];
+var KEY="ai_series_03_done";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var done=load(),list=document.getElementById("misList");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+M.forEach(function(m){
+ var a=document.createElement("article");a.className="pbox mcard";a.id="m"+m.id;
+ a.innerHTML='<div class="art"><img src="assets/img/'+m.img+'.webp" alt="'+esc(m.alt)+'" onerror="this.remove()"><div class="ph" aria-hidden="true">图片准备中<small>'+m.img+'</small></div></div>'+
+ '<div class="body"><div class="hd"><span>MISSION '+m.id+' '+esc(m.k)+'</span><span class="stars" aria-label="难度 '+m.stars+'">'+"★★★★★".slice(0,m.stars)+"☆☆☆☆☆".slice(0,5-m.stars)+'</span></div>'+
+ '<h3>'+esc(m.t)+'</h3><p class="one">'+esc(m.one)+'</p><p><b>指令</b> '+esc(m.order)+'</p><p class="eq"><b>设备</b> '+esc(m.eq)+'</p>'+
+ '<div class="act">'+(m.url?'<a class="pbtn" href="'+m.url+'">▶ 开始任务</a>':'<span class="pbtn off" aria-disabled="true">准备中</span>')+'<button class="done-t" type="button">完成</button></div></div>';
+ list.appendChild(a);
+ var btn=a.querySelector(".done-t");
+ function paint(){a.classList.toggle("cleared",!!done[m.id]);btn.setAttribute("aria-pressed",done[m.id]?"true":"false")}
+ btn.addEventListener("click",function(){done[m.id]=!done[m.id];save(done);paint();prog()});paint();
+});
+var p=document.createElement("article");p.className="pbox mcard";p.id="practice";
+p.innerHTML='<div class="art"><img src="assets/img/77/sc77_5_service.webp" alt="在研究室拍摄现场，算盘宝操作相机，X1~X3负责灯光和反光板，小哈鲁摆姿势。"><div class="ph">实战练习场</div></div><div class="body"><div class="hd"><span>PRACTICE 练习场</span><span class="stars">◆</span></div><h3>在调节盘前</h3><p class="one">在时限内完成作画先生的下一个委托</p><p><b>指令</b> 改变分辨率、步数、参考图数量，提前计算时间与VRAM如何变化，选出不溢出的设置。</p><p class="eq"><b>设备</b> 前几篇的数字 · 时间·VRAM计算器</p><div class="act"><a class="pbtn" href="practice/index.html">▶ 开始练习</a></div></div>';
+list.appendChild(p);
+function prog(){var n=M.filter(function(m){return done[m.id]}).length;document.getElementById("progBar").style.width=(n/M.length*100)+"%";document.getElementById("progTxt").textContent=n+" / "+M.length+" CLEAR"}
+prog();
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰", "en": "Token", "zh": "词元"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 잘게 나눈 낱말 조각. 조각마다 숫자 묶음이 붙는다.", "zh": "把请求文本切成的词片段。每个片段附一组数字。"}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "zh": "Text encoder"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "글 조각을 그림 모델이 읽는 숫자 묶음으로 바꾸는 신경망. 실측 8,916MB.", "zh": "把文字片段转换成图像模型能读的数字组的神经网络。实测8,916MB。"}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간", "en": "Latent space", "zh": "潜在空间"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작게 줄인 작업용 숫자. 1024×1024×3 대신 128×128×16으로 계산한다.", "zh": "把图像缩小后用于计算的数字。以128×128×16代替1024×1024×3进行计算。"}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE", "en": "Variational autoencoder"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자와 그림 사이를 오가는 신경망. 마지막에 디코더가 그림으로 되돌린다. 실측 644MB.", "zh": "在图像与工作用数字之间往返的神经网络。最后由解码器还原为图像。实测644MB。"}}, {"id": "lab:method/denoising", "type": "Method", "label": {"ko": "디노이징(잡음 걷어내기)", "en": "Denoising", "zh": "去噪（去除噪声）"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "잡음에서 시작해 걷어낼 부분을 계산해 빼는 일을 여러 번 반복한다. 실측 25단계.", "zh": "从噪声开始，反复计算并减去需要去掉的部分。实测25步。"}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Seed", "zh": "种子"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "처음 잡음을 정하는 번호. 시드가 같으면 같은 잡음에서 시작한다.", "zh": "决定初始噪声的编号。种子相同，就从相同的噪声开始。"}}, {"id": "lab:metric/sec-per-step", "type": "Metric", "label": {"ko": "단계당 시간(s/it)", "en": "Seconds per iteration", "zh": "每步耗时（s/it）"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai", "hardware"], "match": [], "definition": {"ko": "반복 한 단계에 걸린 시간. 실측 1.03~1.28초.", "zh": "重复一步所花的时间。实测1.03~1.28秒。"}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 막는 일", "en": "Compute-bound", "zh": "阻碍计算的因素"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "읽기보다 계산에 시간이 드는 일. 모델 읽기 약 0.015초 대 한 단계 계산 1.03초.", "zh": "耗时在计算而非读取上的情况。模型读取约0.015秒，一步计算1.03秒。"}}, {"id": "lab:concept/vram", "type": "Concept", "label": {"ko": "VRAM", "en": "Video memory"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "GPU의 메모리. RTX 5060 Ti는 16GB이고 네 묶음 합계 약 24.9GB를 번갈아 올린다.", "zh": "GPU的显存。RTX 5060 Ti为16GB，四组合计约24.9GB需要轮流加载。"}}, {"id": "lab:method/offloading", "type": "Method", "label": {"ko": "번갈아 올리기(오프로딩)", "en": "Offloading", "zh": "轮流加载（offloading）"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM에 다 안 들어가는 묶음을 시스템 메모리에 두었다가 필요할 때 올린다.", "zh": "把装不进VRAM的组放在系统内存中，需要时再加载。"}}, {"id": "lab:concept/oom", "type": "Concept", "label": {"ko": "메모리 넘침(OOM)", "en": "Out of memory", "zh": "显存溢出（OOM）"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM이 모자라 느려지거나 멈추는 일. 참고 그림 6~7장에서 600초 시간 초과가 났다.", "zh": "VRAM不足导致变慢或停止。参考图6~7张时出现600秒超时。"}}, {"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집(인물 바꾸기)", "en": "Image editing", "zh": "图像编辑（换人物）"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "받은 그림을 바탕으로 두고 인물만 바꾼다. 구도는 바탕을 따른다.", "zh": "以收到的图为底图，只换人物。构图跟随底图。"}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "zh": "Reference images"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "모델에 함께 넣는 그림. 옷까지 따라 그리기도 해서 머리 그림만 붙이기도 한다.", "zh": "与模型一同输入的图。有时连服装也会被照着画，因此也有只贴头部的做法。"}}, {"id": "lab:limitation/composition-kept", "type": "Limitation", "label": {"ko": "구도가 안 바뀜", "en": "Composition persists", "zh": "构图不变"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "로컬 편집 모델은 바탕 그림의 카메라 각도를 바꾸지 못했다(2회차 3장 제외).", "zh": "本地编辑模型无法改变底图的相机角度（第2轮3张除外）。"}}, {"id": "lab:concept/api-vs-local", "type": "Concept", "label": {"ko": "API와 로컬", "en": "API vs local", "zh": "API与本地"}, "page": "index", "anchor": "#side", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "계산을 회사 GPU가 하면 API, 내 GPU가 하면 로컬. 요금·시간·메모리 조건이 다르다.", "zh": "计算交给公司GPU为API，交给自己的GPU为本地。费用、时间和显存条件各不相同。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/vram", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/offloading", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:limitation/composition-kept", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/api-vs-local", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#side", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:method/text-encoder", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:addressedBy", "o": "lab:method/offloading", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:relatedTo", "o": "lab:method/image-edit", "anchor": "#m7-6", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-kiely","type":"book","title":"Inference Engineering","author":[{"family":"Kiely","given":"P."}],"issued":{"date-parts":[[2026]]},"publisher":"Baseten Books","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dit","type":"paper-conference","title":"Scalable Diffusion Models with Transformers","author":[{"family":"Peebles","given":"W."},{"family":"Xie","given":"S."}],"issued":{"date-parts":[[2023]]},"container-title":"ICCV 2023","URL":"https://arxiv.org/abs/2212.09748","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "一张图在GPU里如何生成？— 紧急任务六个", "number": "00", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/denoising", "lab:concept/vram", "lab:method/vae", "lab:concept/api-vs-local"], "basedOn": ["ref-kiely"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/motion_ai_series_lab/", "suggestedCitation": "安相善（2026）。一张图在GPU里如何生成？— 紧急任务六个。生成式AI系列03，v1.0。", "title_ko": "그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개. 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "index.html"}</script>
+<script src="kg/kgx.zh.js"></script>
+</body>
+</html>

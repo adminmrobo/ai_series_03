@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-4_one_step_gpu.html", "en": "7-4_one_step_gpu.en.html", "zh": "7-4_one_step_gpu.zh.html", "ja": "7-4_one_step_gpu.ja.html", "uz": "7-4_one_step_gpu.uz.html", "ru": "7-4_one_step_gpu.ru.html", "vi": "7-4_one_step_gpu.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-4 1ステップの間のGPU内部 — 1ステップになぜ1秒もかかるのか | 生成AIシリーズ03</title>
+<meta name="description" content="1ステップになぜ約1秒かかるのか。絵のモデルを一度読むのに0.015秒だが、1ステップは1.03秒。RTX 5060 Ti 16GBの電力・温度・クロックの実測で、犯人が計算かメモリかを見分ける。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-4 1ステップの間のGPU内部 — 1ステップになぜ1秒もかかるのか | 生成AIシリーズ03">
+<meta property="og:description" content="読み込み0.015秒、計算1.03秒。犯人は計算、上限は電力180W。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-4_one_step_gpu.html"><link rel="alternate" hreflang="en" href="7-4_one_step_gpu.en.html"><link rel="alternate" hreflang="zh-CN" href="7-4_one_step_gpu.zh.html"><link rel="alternate" hreflang="ja" href="7-4_one_step_gpu.ja.html"><link rel="alternate" hreflang="uz" href="7-4_one_step_gpu.uz.html"><link rel="alternate" hreflang="ru" href="7-4_one_step_gpu.ru.html"><link rel="alternate" hreflang="vi" href="7-4_one_step_gpu.vi.html"><link rel="alternate" hreflang="x-default" href="7-4_one_step_gpu.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ シリーズトップ · ミッション7-1〜7-7</a><span>MISSION 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 ノイズから絵へ</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="開いたグラフィックカードの上で6×6、36個のブロックが緑に光り、ショウジョウバエ研究員が虫眼鏡でのぞき込む。アバボットは温度計を持って計器の針を見る。"></figure>
+  <div class="mtag"><b>MISSION 7-4</b><span>生成AIシリーズ03 · 一枚の絵がGPUを通り抜ける1分</span></div>
+  <h1>1ステップの間のGPU内部<small>1ステップになぜ1秒もかかるのか？</small></h1>
+  <p class="lede">7-3でノイズを一度取り除くのに約1秒かかりました。その1秒の間、RTX 5060 Ti 16GBは何をしているのでしょうか？モデルを<b>読む</b>時間と<b>計算する</b>時間を分けて測り、電力・温度・クロックの記録で犯人を見分けます。</p>
+  <p class="byline">執筆 安相宣（(株)M-Robo 代表） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初めての方へ — このページを3行で</h2>
+  <div class="pbox three"><ol>
+    <li><b>何を:</b> ① 1ステップでモデルを読む時間 ② 計算する時間 ③ 電力上限とクロック ④ 朝だんだん遅くなった理由を見ます。</li>
+    <li><b>なぜ大事か:</b> 犯人が計算なら、より速いカードやより小さい絵が答えになり、メモリなら、メモリを節約する設定が答えになります。処方が違います。</li>
+    <li><b>仕事では:</b> ローカルサーバーを買うとき「メモリ帯域」と「演算性能」のどちらを見るべきかを選ぶ根拠になります。</li></ol>
+    <p class="ok">割り算と比率だけを使います。</p>
+    <details><summary>用語解説</summary><dl>
+      <dt>SM</dt><dd>GPU内部の計算のまとまり。このカードには36個あります。</dd>
+      <dt>メモリ帯域</dt><dd>グラフィックメモリから1秒に読み込める量。このカードは448GB/s。</dd>
+      <dt>クロック</dt><dd>計算のまとまりが1秒に拍を打つ回数（MHz）。高いほど速い。</dd>
+      <dt>電力上限</dt><dd>カードが使える最大の電力。このカードは180W。</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> アバボットの確信：「犯人はメモリです！」</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="アバボット"><div><i>アバボット</i>AIはメモリが命なんですって！448GB/sだなんて遅く見えるじゃないですか。1ステップの1秒は全部モデルを読む時間ですよね！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>計算してみた？モデルの大きさはログにあるよ。割り算一回で済む。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>では読む時間から測りましょう。今日は数字だけで犯人を見分けます。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文章 → 数字</span><em>→</em><span>7-2 小さく描く</span><em>→</em><span>7-3 ノイズを取り除く</span><em>→</em><span class="on">7-4 GPU 1ステップ</span><em>→</em><span>7-5 16GBに合わせる</span><em>→</em><span>7-6 人物だけ変える</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">ステップ1</span> 読み込みは0.015秒<span class="tag">実測：モデル 6,920MB</span></h2>
+  <p><b>状況。</b>博士が尋ねます。「1ステップごとに絵のモデル全体を一度読むとしたら、その読み込みに何秒かかるでしょうか？」</p>
+  <div class="pair">
+    <div class="why"><h4>なぜ読み込みから測るのか</h4>
+      <p><b>問題：</b>1ステップは絵のモデル全体を一度通過します。モデルの数字をすべてメモリから取り出さなければなりません。</p>
+      <p><b>解き方：</b>取り出しにかかる時間 = モデルの大きさ ÷ メモリ帯域。この値が1秒に近ければ、メモリが犯人です。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル：</b>MBをGB/sでどうやって割るんですか？</div></div>
+      <p><b>学校の数学で見ると</b> 距離 ÷ 速さ = 時間。単位だけ揃えます。</p>
+      <div class="calc"><b>数字で一度やってみる</b>（ログ・カードの仕様）<br>
+        6,920MB = 6.92GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154秒</b><br>
+        1ステップ実測1.03秒のうちの割合：0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル：</b>1秒のうち読み込みは0.015秒だけですね。残りの98%以上は別の仕事です。</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">実験1 · 1ステップ1.03秒を分けてみる</div>
+    <div class="bigbar"><span>モデル読み込み</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015秒</span></div>
+    <div class="bigbar"><span>残り</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015秒</span></div>
+    <p class="note">モデルがグラフィックメモリの中に全部載っているときの目安です。メモリがあふれてシステムメモリから取ってくると話が変わります（ステップ4、7-5）。</p></div>
+  <div class="sol"><p><b>解釈。</b>メモリ帯域が犯人なら、1ステップは0.015秒前後のはずです。実際はその約70倍なので、1秒の大部分は<b>計算</b>です。</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">ステップ2</span> 一度読んで数千回使う<span class="tag">方法：絵の欠片ごとに同じ計算</span></h2>
+  <p><b>状況。</b>作画先生が尋ねます。「読み込みがそんなに速いなら、計算はなぜそんなに長くかかるんですか？」</p>
+  <div class="pair">
+    <div class="why"><h4>なぜ計算が多いのか</h4>
+      <p><b>問題：</b>絵のモデルは作業用の数字（7-2）を小さな欠片にまとめて扱います。832×1216の絵なら、作業用の場所104×152を2×2ずつまとめ、絵の欠片は約3,952個です（目安）。</p>
+      <p><b>解き方であり原因：</b>モデルの数字を一つ読むと、その数字を<b>すべての絵の欠片に</b>使います。一度読んで約4,000回掛けたり足したりするわけです。だから読み込みより計算がはるかに多くなります。</p>
+      <p><b>やさしく言うと：</b>レシピ一枚を読むのはすぐですが、そのレシピで4,000人分を作るには時間がかかります。</p>
+    </div>
+    <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル：</b>絵を大きくすると、計算はどれだけ増えるんですか？</div></div>
+      <div class="calc"><b>数字で一度やってみる</b><br>
+        832×1216 → 欠片 (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952個</b><br>
+        縦横2倍（1664×2432）→ 104 × 152 = <b>15,808個</b>（4倍）<br>
+        読むモデルの大きさは同じで、計算は少なくとも4倍</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル：</b>だから7-2では小さく描いて、後で大きくしたんですね。</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">実験2 · 絵の大きさを変えると（目安モデル）</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="長辺のピクセル"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">縦横比2:3の絵を想定します。計算時間は実測1.0秒（832×1216）に欠片数の比率を掛けた単純な目安で、実際には欠片同士が互いを見る計算（アテンション）があるため、大きさが増すほどこれより増えます。</p></div>
+  <div class="limit"><b>この段階の限界</b> 絵の欠片2×2とモデル構造はQwen-Image系の一般的な方式を想定しています。正確な計算量はモデルの構成によって異なります。</div>
+  <div class="quiz" data-ans="1"><b>確認1.</b> 縦横を2倍にすると、1ステップの「モデル読み込み」時間は？
+    <div class="opts"><button>4倍になる</button><button>ほぼそのまま（モデルの大きさが同じだから）</button><button>半分になる</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">ステップ3</span> 電力上限180Wにくっついて走る<span class="tag">実測：nvidia-smi</span></h2>
+  <p><b>状況。</b>アバボットが温度計を取り出します。「計算が犯人なら、GPUはずっと休まず動いているはずですよね？」絵を作る間、1秒ごとに記録した値です。</p>
+  <div class="lab" id="lab3"><div class="lt">実験3 · 22分間に場面22枚を描いたとき（実測1,148秒、使用率95%以上）</div>
+    <table class="tbl"><tr><th>項目</th><th>中央値</th><th>範囲・割合</th></tr>
+      <tr><td>電力</td><td>178W</td><td>170W以上が79%</td></tr>
+      <tr><td>SMクロック</td><td>2,737MHz</td><td>下位10%が2,700MHz</td></tr>
+      <tr><td>温度</td><td>79°C</td><td>最高81°C</td></tr>
+      <tr><td>最初の1.5分 → 最後の2分</td><td colspan="2">温度 77.4 → 78.7°C、クロック 2,741 → 2,737MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="一枚を描く43秒間の電力とクロック"></svg>
+    <p class="note">下のグラフは01:34から2秒間隔で測った22回（一枚分）です。橙 = 電力（W）、青 = クロック（MHz）。</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="アバボット"><div><i>アバボット</i>上限は180Wなのに178Wですか…ほぼ目一杯使ってますね。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><i>ショウジョウバエ研究員</i>だからクロックが最高2,850MHzまで届かず、2,700台にとどまってるんだよ。電気を使い切ってるから、それ以上速く打てないの。</div></div>
+  </div>
+  <div class="sol"><p><b>解釈。</b>忙しい間、GPUは休まず（使用率95%以上）、電力上限に張り付き（178W）、クロックを少し下げて走ります。計算が犯人で、計算速度の天井は<b>電力180W</b>です。22分の間、一枚あたりの時間は30.4秒前後で安定しており、熱のせいで次第に遅くなる様子はこの日の午後にはありませんでした。</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">ステップ4</span> 朝はなぜだんだん遅くなったのか<span class="tag">実測：1.07 → 1.28秒</span></h2>
+  <p><b>状況。</b>最初の設定直後の三枚は、1ステップが1.07 → 1.13 → 1.28秒と増えました。博士が尋ねます。「クロックが下がったせいでしょうか？」</p>
+  <div class="mathbox"><h4>数式が苦手な助手が代わりに聞きます</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="ハル"><div><b>ハル：</b>クロックの低下で説明がつくか、比率で見せてください。</div></div>
+    <div class="calc"><b>数字で一度やってみる</b>（実測）<br>
+      遅くなった比率：1.28 ÷ 1.07 ≈ <b>1.20</b>（20%遅くなった）<br>
+      クロックの低下：2,850 → 2,685MHz、2,685 ÷ 2,850 ≈ 0.94（6%減）→ 遅くなりは最大 1 ÷ 0.94 ≈ 1.06<br>
+      説明できない分：1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="ハル"><div><b>ハル：</b>クロックで説明できるのは6%だけですね。残りの13%は別の犯人です。</div></div>
+  </div>
+  <div class="ai"><b class="h">AI判断コーナー</b> アバボットは「やっぱりメモリが犯人だったんですよ！」と再び叫びます。確認すべきこと：① その時VRAMは15.4GB前後で16GBにぴったり迫っていた（事実） ② 欠片の出し入れが増えると遅くなりうる（可能性） ③ 同じ設定の後の記録は1.03秒に戻って速くなった（事実）。今の資料で言えるのは「メモリの出し入れが残り13%の有力な候補」までです。あふれが確実に犯人となった例は7-7の参考絵9枚の実験（一枚157.6秒）で、7-5で詳しく見ます。</div>
+  <div class="sol"><p><b>解釈。</b>メモリにモデルが全部載っているなら、犯人は計算（と電力上限）です。メモリがあふれてシステムメモリから取り始めると、そこからは運ぶ通り道（PCIe 5.0 x8、約32GB/s）が新しい犯人になります。6.92GBを毎ステップその通り道で運ぶなら、6.92 ÷ 32 ≈ 0.22秒が加わる計算です（目安）。</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">対決</span> 犯人はメモリか、計算か</h2>
+  <div class="duel">
+    <div class="side"><h4>アバボット · 「メモリ」</h4><p>448GB/sは遅いです。それに朝、VRAMがいっぱいだった時に遅くなったじゃないですか！</p></div>
+    <div class="side"><h4>ショウジョウバエ研究員 · 「計算」</h4><p>読み込みは0.015秒、1ステップは1.03秒。電力は上限180Wに張り付いていたよ。計算が全部食べてるの。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士の判定</b> 普段はショウジョウバエの言う通りです。モデルがメモリに全部載っていれば、1ステップの98%以上が計算で、天井は電力180Wです。ただしメモリがあふれた瞬間、アバボットの言葉が正しくなります。だから処方は二つです。速くするには絵を小さく（7-2）、ステップを少なく（7-3）。遅くならないようにするにはメモリをあふれさせない（7-5）。</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">まとめ</span></h2>
+  <table class="sum">
+    <tr><th>ステップ</th><th>分かったこと</th><th>Numbers</th></tr>
+    <tr><td>1 読み込み</td><td>モデルを一度読むのは1ステップの1.5%</td><td>6.92GB ÷ 448GB/s ≈ 0.015秒</td></tr>
+    <tr><td>2 計算</td><td>一度読んだ数字を絵の欠片数千個に使う</td><td>832×1216 → 欠片3,952個</td></tr>
+    <tr><td>3 電力</td><td>電力上限に張り付き、クロックを下げて走る</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 遅くなり</td><td>クロックで6%だけ説明、残り13%はメモリ候補</td><td>1.07 → 1.28秒</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">計器盤の前の三人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="ハル"><p><b>ハル</b><br>私の顔一つを描くのにグラフィックカードが178Wも使っていたなんて、ありがとうございます。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="シア"><p><b>シア</b><br>じゃあ私の絵を小さく描けば、電気も少なくて済むんですね？</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="モア"><p><b>モア</b><br>16GBがいっぱいになったらどうなるのか気になってきました！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>モアが次回の質問をしましたね。モデル束の合計24.9GBを16GBのカードでどう回すかは、7-5で見ましょう。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>舞台裏ではX1が1秒間隔の記録2,030行を整理し、X2は0.0154を計算し直し、X3はカード横の温度計を拭きます。</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">ミッション一覧</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 16GBに収まらないとき ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>知識索引 — このページで探す</h2><p class="kgx-sub">このページに出てきた概念・方法・指標・限界を一か所にまとめました。</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2><p class="kgx-sub">知識索引を出典付きのファイルとしてダウンロードします。</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">執筆 · Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">紹介サイト</a>）· (株)M-Robo · CC BY-NC 4.0 · 実測：RTX 5060 Ti 16GB、ComfyUI 2.1、Qwen-Image-2.1、2026-12-17（<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">元の記録</a>）· キャラクターの絵：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">ショウジョウバエ研究室の表情ライブラリ</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=[[80.0,175.77,15392.0,100.0,2745.0],[80.0,175.94,10960.0,100.0,2745.0],[59.0,49.25,10224.0,4.0,2850.0],[74.0,127.82,12304.0,100.0,2730.0],[75.0,179.85,15088.0,100.0,2692.0],[78.0,179.07,15540.0,100.0,2692.0],[76.0,141.04,14676.0,100.0,2722.0],[79.0,178.5,15159.0,100.0,2700.0],[78.0,179.92,14231.0,100.0,2685.0],[63.0,135.11,15573.0,97.0,2820.0],[70.0,113.28,15381.0,94.0,2775.0],[77.0,116.88,15781.0,100.0,2760.0],[67.0,145.88,15493.0,100.0,2797.0],[77.0,147.77,15487.0,100.0,2812.0],[76.0,159.92,15479.0,99.0,2752.0],[79.0,164.48,15502.0,100.0,2752.0],[78.0,174.15,15501.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[80.0,174.83,15470.0,100.0,2752.0],[80.0,174.74,15467.0,100.0,2745.0],[79.0,173.95,15467.0,100.0,2745.0]];
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["モデル読み込み",read,"#2f6fd6"],["計算（目安）",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'秒</span></div>'}).join("");
+  $("o2").innerHTML="絵の欠片 約 <b>"+t.toLocaleString()+"</b>個（832×1216の"+(t/base).toFixed(2)+"倍）· 読み込みの割合"+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">電力上限 180W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">01:34:06から2秒間隔で22回</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-4_one_step_gpu", "nodes": [{"id": "lab:metric/read-time", "type": "Metric", "label": {"ko": "모델 읽기 시간", "en": "Weight read time", "ja": "モデル読み込み時間"}, "page": "7-4_one_step_gpu", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6.92GB ÷ 448GB/s ≈ 0.015초, 한 단계 1.03초의 1.5%.", "ja": "6.92GB ÷ 448GB/s ≈ 0.015秒、1ステップ1.03秒の1.5%。"}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 범인(계산 한계)", "en": "Compute-bound", "ja": "計算が犯人（計算の限界）"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 번 읽은 숫자를 그림 조각 약 3,952개에 모두 쓰므로 계산이 압도적.", "ja": "一度読んだ数字を絵の欠片約3,952個すべてに使うので、計算が圧倒的。"}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches", "ja": "絵の欠片"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.", "ja": "作業用の場所を2×2にまとめた単位（目安）。832×1216 → 3,952個、縦横2倍なら4倍。"}}, {"id": "lab:concept/power-limit", "type": "Concept", "label": {"ko": "전력 상한", "en": "Power limit", "ja": "電力上限"}, "page": "7-4_one_step_gpu", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "180W. 바쁠 때 178W, 클럭 2,737MHz로 상한에 붙어 달림.", "ja": "180W。忙しい時は178W、クロック2,737MHzで上限に張り付いて走る。"}}, {"id": "lab:finding/slowdown", "type": "Claim", "label": {"ko": "아침의 느려짐", "en": "Morning slowdown", "ja": "朝の遅くなり"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "1.07→1.28초(20%) 중 클럭 감소로 6%만 설명, 남은 13%는 메모리 옮겨 싣기가 후보.", "ja": "1.07→1.28秒（20%）のうち、クロック低下で6%だけ説明、残り13%はメモリの出し入れが候補。"}}, {"id": "lab:concept/pcie", "type": "Concept", "label": {"ko": "PCIe 통로", "en": "PCIe link", "ja": "PCIe の通り道"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "메모리가 넘치면 PCIe 5.0 x8(약 32GB/s)이 새 병목. 6.92GB면 단계당 약 0.22초 추가(어림).", "ja": "メモリがあふれるとPCIe 5.0 x8（約32GB/s）が新たなボトルネック。6.92GBなら1ステップあたり約0.22秒追加（目安）。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ja": "Image generation"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ja": "Image generation topic cluster"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ja": "GPU hardware"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ja": "GPU hardware topic cluster"}}], "edges": [{"s": "lab:metric/read-time", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/power-limit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/pcie", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/read-time", "p": "lab:supports", "o": "lab:concept/compute-bound", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:hasLimitation", "o": "lab:concept/power-limit", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:relatedTo", "o": "lab:concept/pcie", "anchor": "#s4", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-roofline","type":"article-journal","title":"Roofline: An Insightful Visual Performance Model for Multicore Architectures","author":[{"family":"Williams","given":"S."},{"family":"Waterman","given":"A."},{"family":"Patterson","given":"D."}],"issued":{"date-parts":[[2009]]},"container-title":"Communications of the ACM 52(4)","URL":"https://doi.org/10.1145/1498765.1498785","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-4 1ステップの間のGPU内部 — 1ステップになぜ1秒もかかるのか | 生成AIシリーズ03", "number": "7-4", "series": "Generative AI Series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/compute-bound", "lab:concept/power-limit"], "basedOn": ["ref-roofline"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-4 1ステップの間のGPU内部 — 1ステップになぜ1秒もかかるのか | 生成AIシリーズ03, v1.0.", "title_ko": "7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ja"], "translationOf": "7-4_one_step_gpu.html"}</script>
+<script src="kg/kgx.ja.js"></script>
+</body>
+</html>

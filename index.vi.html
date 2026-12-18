@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Một bức ảnh được tạo ra trong GPU như thế nào? — Sáu nhiệm vụ khẩn</title>
+<meta name="description" content="Một giờ sáng, nhiệm vụ khẩn bắt đầu từ yêu cầu của Họa sĩ. Theo các con số đo thật trên máy chủ RTX 5060 Ti 16GB, xem một bức tranh được tạo ra bên trong GPU như thế nào.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Một bức ảnh được tạo ra trong GPU như thế nào? — Sáu nhiệm vụ khẩn">
+<meta property="og:description" content="Một giờ sáng, yêu cầu của Họa sĩ. Phí 0 won, 71 bức tranh. Đi bằng GPU của chúng ta.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_series.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+:root{--bg:#fff;--soft:#f5f7fb;--panel:#fff;--line:#2a2f45;--hair:#d9dde6;--text:#1d2433;--muted:#5b6478;--red:#c0392b;--amber:#b7791f;--green:#2e8b57;--blue:#2f6fd6;--violet:#6b4fd8;
+ --px:"Galmuri11","IBM Plex Sans","Galmuri9","Noto Sans KR",monospace;--sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)}
+.px{font-family:var(--px)}
+/* 경보 띠 */
+.alarm{position:sticky;top:0;z-index:20;background:repeating-linear-gradient(-45deg,#fff1ef 0 14px,#ffe3df 14px 28px);border-bottom:4px solid var(--red)}
+.alarm .wrap{display:flex;align-items:center;gap:12px;height:46px;font-family:var(--px);font-size:14px;white-space:nowrap;overflow:hidden}
+.alarm .lamp{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 2px #fff,0 0 10px var(--red);flex:none;animation:blink 1s steps(2) infinite}
+.alarm .tick{overflow:hidden;flex:1;color:#7a1f15}
+.alarm .tick span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.alarm a{color:var(--text);text-decoration:none;border:2px solid var(--line);background:#fff;padding:2px 10px;flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* 픽셀 상자 */
+.pbox{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 #c9cfdc;position:relative}
+.pbtn{display:inline-block;font-family:var(--px);font-size:15px;color:#fff;background:var(--green);border:3px solid var(--line);box-shadow:4px 4px 0 #c9cfdc;padding:8px 16px;text-decoration:none;cursor:pointer}
+.pbtn.off{background:#aab1c2;cursor:default}
+.pbtn:hover:not(.off),.pbtn:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #c9cfdc;outline:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 히어로 */
+header.hero{padding:30px 0 6px}
+.series{font-family:var(--px);font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.series .tag{background:var(--red);color:#fff;padding:1px 8px;animation:blink 1.2s steps(2) infinite}
+.scene{margin:16px auto 0;padding:0;overflow:hidden;aspect-ratio:5/4;max-height:640px;background:var(--soft)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-family:var(--px);color:var(--muted);font-size:15px;
+ background:repeating-linear-gradient(45deg,#f5f7fb 0 12px,#eef1f7 12px 24px)}
+.ph small{font-family:var(--sans);font-size:12.5px}
+.scene img+.ph,.art img+.ph{display:none}
+.scene .stamp{position:absolute;top:14px;right:14px;font-family:var(--px);font-size:clamp(14px,2.2vw,20px);color:var(--red);border:3px solid var(--red);background:rgba(255,255,255,.9);padding:4px 12px;transform:rotate(-3deg);z-index:2}
+.scene .clock{position:absolute;left:14px;bottom:14px;font-family:var(--px);font-size:clamp(13px,2vw,18px);background:rgba(255,255,255,.92);border:3px solid var(--line);padding:4px 12px;color:var(--amber);z-index:2}
+h1{font-family:var(--px);font-size:clamp(28px,5vw,50px);line-height:1.25;margin:26px 0 8px;letter-spacing:-.01em;word-break:keep-all}
+h1 .q{color:var(--violet)}
+.lede{font-size:clamp(16.5px,2vw,18.5px);color:#33394a;max-width:72ch;margin:0;word-break:keep-all}
+.byline{color:var(--muted);font-size:14.5px;margin-top:10px}
+section{padding:44px 0 6px}
+h2{font-family:var(--px);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px}
+h2 .no{color:var(--amber)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch;word-break:keep-all}
+/* LOG */
+.log{display:grid;gap:12px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.line img{width:64px;height:64px;border:3px solid var(--line);object-fit:cover;background:var(--soft)}
+.line .say{border:2px solid var(--hair);padding:10px 14px;background:#fff}
+.line .nm{font-family:var(--px);font-size:13.5px;color:var(--muted)}
+.line.sys .say{background:#fff8e6;border-color:#e8c46a;font-family:var(--px);font-size:14px}
+.line.sys{grid-template-columns:1fr}
+.line.back .say{background:var(--soft);color:var(--muted);font-size:14px}
+/* ORDER */
+.order{padding:20px 22px}
+.order .lv{font-family:var(--px);color:var(--red);margin:0 0 10px}
+.order dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}
+.order dt{font-family:var(--px);color:var(--muted)}
+.order dd{margin:0;word-break:keep-all}
+.chain{margin-top:14px;font-family:var(--px);font-size:14px;color:var(--violet);word-break:keep-all}
+/* MISSIONS */
+.mis{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mcard{display:flex;flex-direction:column}
+.mcard .art{position:relative;aspect-ratio:2/1;border-bottom:3px solid var(--line);overflow:hidden;background:var(--soft)}
+.mcard .art img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mcard .hd{font-family:var(--px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mcard .stars{color:var(--amber);letter-spacing:1px}
+.mcard h3{font-family:var(--px);font-size:21px;margin:2px 0 0}
+.mcard .one{color:var(--violet);font-size:15px;margin:0}
+.mcard p{margin:0;font-size:15px;word-break:keep-all}
+.mcard .eq{font-size:13.5px;color:var(--muted)}
+.mcard .act{margin-top:auto;padding-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.done-t{font-family:var(--px);font-size:13px;border:2px solid var(--hair);background:#fff;padding:4px 10px;cursor:pointer}
+.mcard.cleared .done-t{background:var(--green);color:#fff;border-color:var(--green)}
+.mcard.cleared .art::after{content:"CLEAR";position:absolute;top:10px;right:10px;font-family:var(--px);background:var(--green);color:#fff;padding:2px 8px;z-index:2}
+.prog{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:var(--px)}
+.prog .bar{flex:1;height:14px;border:3px solid var(--line);background:#fff}
+.prog .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+/* SIDE / KIT */
+.side{display:grid;gap:16px}
+@media(min-width:860px){.side{grid-template-columns:1.2fr .8fr}}
+.dash{padding:18px 20px;display:grid;gap:10px}
+.dash .kicker{font-family:var(--px);color:var(--red);font-size:14px}
+.dash h3{font-family:var(--px);font-size:22px;margin:0}
+.dash .nums{display:flex;flex-wrap:wrap;gap:10px}
+.dash .nums span{border:2px solid var(--hair);padding:4px 10px;font-size:14px}
+.dash .nums b{font-family:var(--px)}
+.cast{display:flex;gap:6px;flex-wrap:wrap}
+.cast img{width:44px;height:44px;border:2px solid var(--line);object-fit:cover;background:var(--soft)}
+.links{padding:16px 18px}
+.links p{margin:0 0 10px;word-break:keep-all}
+.kit{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.kit .pbox{padding:14px 16px}
+.kit b{font-family:var(--px);display:block;margin-bottom:4px}
+.kit p{margin:0;font-size:14.5px;color:#33394a}
+footer{margin:50px 0 30px;color:var(--muted);font-size:14px;border-top:2px solid var(--hair);padding-top:16px}
+.kgx-sec{padding:44px 0 6px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)} .kgx-sub{color:var(--muted)}
+.kgx-sec h2{font-family:var(--px)}
+@media(max-width:560px){.order dl{grid-template-columns:1fr}.line{grid-template-columns:48px 1fr}.line img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="alarm" role="note"><div class="wrap">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="tick"><span>!!! NHẬN YÊU CẦU KHẨN !!! 01:00 sáng · Người gửi: Họa sĩ · Nội dung: "71 tranh phong cách bán thực cho bài giảng đặc biệt, đêm nay phải xong, phí 0 won" · 6 nhiệm vụ · Độ khó ★ ~ ★★★★★ · Thiết bị: RTX 5060 Ti 16GB · Toàn phòng lab xuất quân !!!</span></span>
+  <a href="#missions">Xem nhiệm vụ</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="series"><span class="tag">Khẩn</span><span>AI sinh tạo · Phần 03 · Nhiệm vụ 7-1 ~ 7-6 · Đặc biệt 7-7 · 7-8</span><span>· <a href="https://adminmrobo.github.io/motion_ai_series_lab/">Phòng lab loạt AI sinh tạo</a></span></div>
+  <figure class="scene pbox">
+    <img src="assets/img/cover_series.webp" alt="Phòng lab ban đêm. Họa sĩ cầm sổ phác thảo đứng đó, Haru ngồi trước bàn phím. Trên màn hình, khuôn mặt Haru hiện nửa vời trong nhiễu, và Tiến sĩ đang chỉ vào màn hình. Bên cạnh máy chủ có AbaBot và Nhà nghiên cứu Ruồi giấm cầm kính lúp, phía sau là X1·X2·X3 đang mang dây cáp và tài liệu." onerror="this.remove()">
+    <div class="ph" aria-hidden="true">Đang chuẩn bị ảnh bìa<small>Pixel art 16-bit · Yêu cầu qua gói công việc GPT</small></div>
+    <span class="stamp">MISSION RECEIVED</span>
+    <span class="clock">01:00 · Họa sĩ</span>
+  </figure>
+  <h1>Một giờ sáng, yêu cầu của Họa sĩ đến<br><span class="q">"Một bức tranh được tạo ra thế nào bên trong GPU?"</span></h1>
+  <p class="lede">Sau chỉ thị thứ hai, Haru, Sia và Moa đã phải nhảy cùng một điệu (<a href="https://adminmrobo.github.io/motion_ai_series_lab/">Nhiệm vụ 6-1~6-6</a>). Đêm đó, Họa sĩ của lớp vẽ mang yêu cầu đến. <b>71 bức tranh cho bài giảng phong cách bán thực, phải xong trong đêm nay, phí 0 won.</b> Phòng lab quyết định không dùng API mà vẽ bằng RTX 5060 Ti 16GB trên máy chủ của mình. Chúng ta sẽ theo dõi, bằng các con số đo thật, những gì xảy ra bên trong GPU khi chữ thành số, nhiễu thành ảnh, và mô hình không vừa 16GB phải luân phiên được đưa lên.</p>
+  <p class="byline">Văn bản · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+</div></header>
+
+<section id="log" aria-labelledby="log-h"><div class="wrap">
+  <h2 id="log-h"><span class="no">LOG</span> 01:03 Tình hình phòng lab</h2>
+  <p class="sub">Ghi chép ba phút sau khi yêu cầu đến.</p>
+  <div class="log">
+    <div class="line sys"><div class="say">[SYSTEM] Yêu cầu từ Họa sĩ đã đến. Đính kèm: 53 bức tranh đã nhận, bảng thiết lập của Haru·Sia·Moa, hai điều kiện — "phí 0 won", "xong trước giờ học sáng mai".</div></div>
+    <div class="line"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div class="say"><div class="nm">Tác giả tranh</div>Cần 71 bức tranh phong cách bán thực cho bài giảng đặc biệt. Không có ngân sách. Tôi sẽ chỉ từng điểm về đặc điểm tranh, còn tiêu chí đạt chỉ có ba điều: khuôn mặt có đúng là nhân vật đó không, trang phục có đúng yêu cầu không, bố cục có đúng không.</div></div>
+    <div class="line"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div class="say"><div class="nm">AbaBot</div>Gửi qua API là xong ngay! …Nhưng mỗi bức đều tính phí à? Vậy thì dùng RTX 5060 Ti 16GB của chúng ta. Nhiệt độ, công suất, VRAM để tôi lo.</div></div>
+    <div class="line"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div class="say"><div class="nm">Ruồi giấm</div>Vậy để tôi giải thích ba mạng nơ-ron trong GPU đang làm gì. Chữ thành số, nhiễu thành số ảnh, số làm việc thành ảnh. Tôi sẽ tính bằng số xem có thật sự chiếm thời gian không.</div></div>
+    <div class="line"><img src="assets/cast/doctor_E07.webp" alt="Tiến sĩ"><div class="say"><div class="nm">Tiến sĩ</div>Khoảng 43 giây một bức. Chúng ta sẽ chia thời gian đó thành sáu phần để theo dõi! Cuối cùng là thực hành: đổi người trong 53 bức tranh đã nhận thành Haru, Sia, Moa.</div></div>
+    <div class="line"><img src="assets/cast/haru_E19.webp" alt="Haru"><div class="say"><div class="nm">Haru</div>Bức tranh của tôi sẽ hình thành từ nhiễu sao…? Hồi hộp quá. Tôi làm người mẫu đầu tiên nhé!</div></div>
+    <div class="line"><img src="assets/cast/sia_E25.webp" alt="Sia"><div class="say"><div class="nm">Sia</div>Tạp dề của tôi cũng thành số à? Hơi hồi hộp đấy.</div></div>
+    <div class="line"><img src="assets/cast/moa_E19.webp" alt="Moa"><div class="say"><div class="nm">Moa</div>Tôi làm lượt thứ hai! À không, lượt thứ ba cũng được!</div></div>
+    <div class="line back"><img src="assets/cast/x1_E13.webp" alt="X1"><div class="say"><div class="nm">Hậu trường</div>X1 sắp xếp dây cáp, X2 mở tờ ghi chép, X3 sắp xếp thứ tự slide. Hôm nay việc chuẩn bị bài giảng vẫn là phần của ba bạn này.</div></div>
+  </div>
+</div></section>
+
+<section id="order" aria-labelledby="order-h"><div class="wrap">
+  <h2 id="order-h"><span class="no">ORDER</span> Yêu cầu của Họa sĩ</h2>
+  <div class="pbox order">
+    <p class="lv">■ Khẩn cấp hạng 1 · Toàn phòng lab</p>
+    <dl>
+      <dt>Hỏi</dt><dd>Một bức tranh được tạo ra thế nào bên trong GPU? Khi vẽ bằng API và khi vẽ bằng máy local khác nhau ở điểm nào?</dd>
+      <dt>Nhiệm vụ</dt><dd>Hãy làm rõ cách câu lệnh thành số, vì sao vẽ nhỏ rồi phóng to, và 25 bước biến nhiễu thành ảnh. Chứng minh bằng số đo thật vì sao một bước mất 1 giây và mô hình 24,9GB chạy được trên card 16GB. Cuối cùng, chỉ đổi người trong 53 bức tranh đã nhận thành Haru·Sia·Moa và vượt qua kiểm duyệt của Họa sĩ.</dd>
+      <dt>Hình thức báo cáo</dt><dd>Thực hành trực tiếp trong từng nhiệm vụ, lời giải cho người mới, câu hỏi kiểm tra, nhật ký đo trên máy chủ của bạn (ComfyUI·nvidia-smi), và lời giải thích của các thành viên phòng lab</dd>
+      <dt>Thứ tự khuyến nghị</dt><dd>7-1 → 7-2 → 7-3 → 7-4 → 7-5 → 7-6 → Bãi thực hành. Nếu không có thời gian, hãy xem <a href="dashboard.html">đồng hồ một bức tranh</a> trước.</dd>
+    </dl>
+    <p class="chain">Câu lệnh → cụm số → nhiễu → gỡ 25 lần → ảnh → kiểm duyệt</p>
+  </div>
+</div></section>
+
+<section id="missions" aria-labelledby="mis-h"><div class="wrap">
+  <h2 id="mis-h"><span class="no">MISSIONS</span> Sáu nhiệm vụ và bản đặc biệt</h2>
+  <p class="sub">Đánh dấu "hoàn thành" cho nhiệm vụ đã làm xong, và thiết bị này sẽ ghi nhớ. Nội dung được mở dần từng phần. Hiện tại có thể xem 7-1, 7-2 và đồng hồ (SIDE).</p>
+  <div class="mis" id="misList"></div>
+  <div class="prog"><span>Tiến độ</span><span class="bar"><i id="progBar"></i></span><span id="progTxt">0 / 6 HOÀN THÀNH</span></div>
+</div></section>
+
+<section id="side" aria-labelledby="side-h"><div class="wrap">
+  <h2 id="side-h"><span class="no">SIDE</span> Thiết bị đặc biệt và nhiệm vụ phụ</h2>
+  <p class="sub">Đây là thiết bị có thể mở trước cả phần nội dung nhiệm vụ.</p>
+  <div class="side">
+    <div class="pbox dash">
+      <span class="kicker">◆ Thiết bị đặc biệt · Mở ngay bây giờ</span>
+      <h3>Bảng đồng hồ một ảnh</h3>
+      <p style="margin:0">So sánh cấu trúc API và local bằng các chấm chuyển động, và phát lại 43 giây một bức tranh được tạo ra với số đo thật trên máy chủ của bạn. Ở mỗi bước, AbaBot (phần cứng), Nhà nghiên cứu Ruồi giấm (mạng nơ-ron), Tiến sĩ (tổng hợp) và Họa sĩ (đặc điểm tranh) đều giải thích, còn Haru, Sia và Moa theo dõi bức tranh của chính mình hiện ra.</p>
+      <div class="nums"><span>Một bước <b>1,03 giây</b></span><span>25 bước</span><span>Một bức <b>khoảng 43 giây</b></span><span>Bốn cụm <b>khoảng 24,9GB</b> / VRAM 16GB</span><span>Giới hạn công suất <b>180W</b></span></div>
+      <div class="cast" aria-hidden="true"><img src="assets/cast/jupanbot_E07.webp" alt=""><img src="assets/cast/fruitfly_E07.webp" alt=""><img src="assets/cast/doctor_E07.webp" alt=""><img src="assets/cast/teacher_E07.webp" alt=""><img src="assets/cast/haru_E19.webp" alt=""><img src="assets/cast/sia_E25.webp" alt=""><img src="assets/cast/moa_E19.webp" alt=""></div>
+      <div><a class="pbtn" href="dashboard.html">▶ Mở đồng hồ</a></div>
+    </div>
+    <div class="pbox links">
+      <p>◆ <b>Nhật ký đo</b> — <a href="data/measurements_2026-12-17.md">Tổng hợp nhật ký ComfyUI·nvidia-smi</a> · <a href="data/measurements_2026-12-17.json">JSON</a> · <a href="data/gpu_log_2026-12-17_0134.csv">CSV nhật ký GPU</a></p>
+      <p>◆ <b>Loạt bài trước</b> — Lần đầu gặp bộ mã hóa văn bản ở <a href="https://adminmrobo.github.io/motion_ai_series_01/">Nhận diện chuyển động 5-4</a>, còn khung khóa và khung trung gian bắt đầu ở <a href="https://adminmrobo.github.io/motion_ai_series_lab/">Tạo hoạt họa 6-1~6-3</a>.</p>
+      <p>◆ <b>Ghi chép thực chiến</b> — Bản gốc ví dụ không đạt ở 7-6 là <a href="https://github.com/adminmrobo/drawing_lab_16">Phòng lab vẽ 16 · Bản 8 không đạt và sửa lại</a>.</p>
+      <p>◆ <b>Lý thuyết GPU</b> — <a href="https://adminmrobo.github.io/inference_engineering_study/">Sách học suy luận</a>, <a href="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/gpu_dance_simulator.html">Mô phỏng vũ đạo GPU</a>. Vẽ nhỏ rồi phóng to liên hệ với <a href="https://adminmrobo.github.io/ai_rendering/">Kết xuất AI phần 3</a>.</p>
+      <p>◆ <b>Tải về</b> — <a href="PLAN.md">Kế hoạch loạt bài</a> · <a href="IMG_PROMPTS.md">Chỉ dẫn vẽ bìa và thẻ</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="kit" aria-labelledby="kit-h"><div class="wrap">
+  <h2 id="kit-h"><span class="no">KIT</span> Thiết bị đi kèm từng nhiệm vụ</h2>
+  <div class="kit">
+    <div class="pbox"><b>▣ Thực hành chạm tay</b><p>So sánh kích thước số, lật từng bước, đồng hồ GPU, lấp đầy 16GB, bảng phán định đạt. Bạn sẽ tận mắt thấy khoảnh khắc số biến thành tranh.</p></div>
+    <div class="pbox"><b>▣ Nhật ký đo</b><p>Dùng nguyên nhật ký ComfyUI (thời gian bước, kích thước mô hình) và nhật ký nvidia-smi (nhiệt độ, công suất, VRAM, xung nhịp) trên máy chủ của bạn.</p></div>
+    <div class="pbox"><b>▣ Máy tính và mã đọc nhật ký</b><p>Máy tính ước lượng thời gian và VRAM theo độ phân giải, số bước, số ảnh tham chiếu; mã lấy s/it từ nhật ký ComfyUI. Chạy được cả khi không có GPU.</p></div>
+    <div class="pbox"><b>▣ Lời giải và câu hỏi kiểm tra</b><p>Mỗi phần có lời giải cho người mới, bong bóng giải thích thuật ngữ, hộp trợ lý để hỏi thay các công thức, và câu hỏi kiểm tra có giải thích.</p></div>
+    <div class="pbox"><b>▣ Trình tự làm việc trên máy local</b><p>Bật ComfyUI, chạy qwen_local.py, kiểm tra engine và cổng bằng --dry-run, chọn ảnh tham chiếu (pick_refs.py).</p></div>
+    <div class="pbox"><b>▣ Mẹo cho người dạy</b><p>Kế hoạch vận hành cho lớp học, OJT thực tế và kèm 1:1, câu hỏi theo từng phần, các hiểu lầm thường gặp.</p></div>
+  </div>
+</div></section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong loạt bài này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, chỉ số và giới hạn của loạt bài này ở một nơi. Tìm kiếm và bấm mục để xem các mục lân cận. Khi các phần được công bố, chúng sẽ liên kết tới chỉ mục của từng phần.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang kiến thức của loạt bài này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng file. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Văn bản · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">Trang giới thiệu</a>) · M-Robo · CC BY-NC 4.0 (sử dụng phi thương mại, ghi nguồn) · Hình nhân vật: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Thư viện biểu cảm phòng lab ruồi giấm</a> · <a href="https://adminmrobo.github.io/motion_ai_series_lab/">Phòng lab loạt AI sinh tạo</a><br>Tên, thiết lập và hình ảnh nhân vật không được sử dụng khi chưa có sự cho phép của tác giả Ahn Sangsun.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var M=[
+ {id:"7-1",url:"7-1_text_to_numbers.html",k:"Chữ",stars:1,t:"Biến chữ thành số",one:"Câu lệnh đi vào GPU dưới dạng nào?",order:"Hãy làm rõ câu lệnh một dòng của Họa sĩ được biến thành gì trước khi vào GPU. Chỉ một việc này đã dùng đến mạng 8.916MB.",eq:"Mảnh từ · cụm số · bộ mã hóa văn bản · từ trong câu lệnh và phong cách tranh",img:"card_7-1",alt:"Tờ ghi chú của Họa sĩ được chia thành nhiều khối màu nhỏ bay vào màn hình, và Haru đếm từng khối."},
+ {id:"7-2",url:"7-2_small_then_large.html",k:"Nén",stars:2,t:"Vẽ nhỏ rồi phóng to sau",one:"Vì sao không vẽ 1024×1024 ngay từ đầu?",order:"Hãy chứng minh bằng số vì sao tính với 262.144 số làm việc thay vì 3.145.728 số ảnh. Chênh lệch là 12 lần.",eq:"Không gian tiềm ẩn · VAE 644MB · độ phân giải gấp đôi thì số làm việc gấp 4",img:"card_7-2",alt:"Tiến sĩ chỉ vào một khung ảnh nhỏ bị phủ nhiễu, qua đường chấm mũi tên là khung lớn có phong cảnh lâu đài rõ nét. AbaBot đỡ khung lớn."},
+ {id:"7-3",url:"7-3_noise_to_image.html",k:"Sinh tạo",stars:3,t:"Từ nhiễu thành ảnh",one:"Nhiễu thành Haru thế nào?",order:"Đặt cạnh nhau ảnh trung gian của sáu thời điểm trong 25 bước với cùng seed, và xác định bố cục và chi tiết được quyết định vào lúc nào.",eq:"Khử nhiễu · seed · số bước · bước đầu là bố cục, bước sau là chi tiết",img:"card_7-3",alt:"Sáu màn hình đặt cạnh nhau: bên trái là nhiễu, sang phải khuôn mặt Haru dần rõ. Haru nhìn với đôi mắt sáng, còn Họa sĩ cầm bút chì."},
+ {id:"7-4",url:"7-4_one_step_gpu.html",k:"GPU",stars:4,t:"Trong một bước, GPU làm gì",one:"Vì sao một bước mất một giây?",order:"Đọc mô hình khoảng 0,015 giây, tính một bước 1,03 giây. Hãy xác định bằng số đo xem thủ phạm là tính toán hay bộ nhớ. Đồng thời truy tìm nguyên nhân khiến về sau nó chậm đến 1,28 giây.",eq:"36 SM · Lượng tính toán · Băng thông bộ nhớ 448GB/s · Giới hạn công suất 180W · Xung nhịp",img:"card_7-4",alt:"Trên card đồ họa đã mở, 36 khối dạng 6×6 phát sáng xanh lục; Tiến sĩ Ruồi giấm soi bằng kính lúp. AbaBot cầm nhiệt kế xem kim đồng hồ."},
+ {id:"7-5",url:"7-5_fit_16gb.html",k:"Bộ nhớ",stars:4,t:"Khi 16GB không đủ chứa hết",one:"24,9GB chạy trên card 16GB bằng cách nào?",order:"Hãy làm rõ thứ tự nạp luân phiên bốn khối (6.920 + 8.916 + 8.411 + 644MB), rồi xử lý sự cố hết thời gian 600 giây khi dùng 6–7 ảnh tham chiếu.",eq:"VRAM · Nạp luân phiên · Tràn bộ nhớ · Chuẩn 3 phút mỗi ảnh",img:"card_7-5",alt:"Trong hộp có vạch chia, Haru đẩy các khối xanh dương và tím vào. Khối đỏ nằm vắt ở mép hộp. Các khối lục lam và cam chờ ở kệ dưới, AbaBot cầm đồng hồ cát."},
+ {id:"7-6",url:"7-6_swap_person.html",k:"Nhiệm vụ cuối",stars:5,t:"Thay người trong ảnh đã nhận",one:"222 ảnh chỉ đổi người thành Haru, Sia và Moa",order:"Giữ nguyên trang phục, tư thế và nền của ảnh đã nhận, chỉ đổi người. Hãy báo cáo có bao nhiêu trong 222 ảnh qua kiểm duyệt của Họa sư, và ảnh bị loại đã sửa gì để đạt.",eq:"Chỉnh sửa ảnh · Ảnh tham chiếu · Giữ bố cục · Ba tiêu chí đạt",img:"card_7-6",alt:"Trên giá vẽ, Sia và Moa giơ hai tay đứng ở chỗ người trong khung ảnh. Họa sư cầm tấm biển đạt hình tròn."},
+ {id:"7-7",url:"7-7_lab_court.html",k:"Đặc biệt",stars:4,t:"Phiên tòa của viện nghiên cứu — Tự do và luật lệ của máy cục bộ",one:"Máy cục bộ không có bộ lọc kiểm duyệt, ai vạch ranh giới?",order:"Hãy phát hiện 'chiến dịch lưu lượng' của nhóm AbaBot qua nhật ký sinh ảnh, rồi thiết kế giới hạn chấp nhận bằng kiểm tra yêu cầu, kiểm tra khung xương và thẩm vấn mô hình thị giác. Vẽ cùng một yêu cầu bìa bằng máy cục bộ và API, rồi tìm việc máy cục bộ không làm được.",eq:"Nhật ký sinh ảnh · Kiểm tra theo luật · Khung xương hình que · Tỷ lệ 7 đầu · Cục bộ so với API",img:"card_7-7",alt:"Phiên tòa được dựng trong viện nghiên cứu. Tiến sĩ cầm búa gỗ ngồi ghế thẩm phán, AbaBot, Ruồi giấm và X1–X3 đổ mồ hôi ở ghế bị cáo. Họa sư khoanh tay, Haru, Sia và Moa theo dõi từ ghế khán giả."},
+ {id:"7-8",url:"7-8_pose_exam.html",k:"Đặc biệt",stars:4,t:"192 ảnh thử kiểm tra khung xương",one:"192 ảnh trong chuẩn, vì sao máy kiểm tra gắn cờ 33 ảnh?",order:"Thay vì ảnh thu giữ, hãy tạo 192 ảnh thử từ các thành viên viện rồi cho vào máy kiểm tra khung xương. Với mỗi ảnh bị gắn cờ, hãy xếp chồng số máy đo lên bằng đường đỏ, rồi tìm nguyên nhân cảnh báo nhầm qua camera, tư thế, hai lần cùng điều kiện và cắt theo mã.",eq:"Ảnh thử · Tỷ lệ cảnh báo nhầm · Đầu và độ cao camera · Ngưỡng",img:"card_7-8",alt:"Tám ảnh thử tạo bằng máy cục bộ. Haru, Sia, Moa và Họa sư được vẽ với nhiều tư thế và độ cao camera."}
+];
+var KEY="ai_series_03_done";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var done=load(),list=document.getElementById("misList");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+M.forEach(function(m){
+ var a=document.createElement("article");a.className="pbox mcard";a.id="m"+m.id;
+ a.innerHTML='<div class="art"><img src="assets/img/'+m.img+'.webp" alt="'+esc(m.alt)+'" onerror="this.remove()"><div class="ph" aria-hidden="true">Ảnh đang chuẩn bị<small>'+m.img+'</small></div></div>'+
+ '<div class="body"><div class="hd"><span>MISSION '+m.id+' '+esc(m.k)+'</span><span class="stars" aria-label="Độ khó '+m.stars+'">'+"★★★★★".slice(0,m.stars)+"☆☆☆☆☆".slice(0,5-m.stars)+'</span></div>'+
+ '<h3>'+esc(m.t)+'</h3><p class="one">'+esc(m.one)+'</p><p><b>Chỉ thị</b> '+esc(m.order)+'</p><p class="eq"><b>Thiết bị</b> '+esc(m.eq)+'</p>'+
+ '<div class="act">'+(m.url?'<a class="pbtn" href="'+m.url+'">▶ Bắt đầu nhiệm vụ</a>':'<span class="pbtn off" aria-disabled="true">Đang chuẩn bị</span>')+'<button class="done-t" type="button">Hoàn thành</button></div></div>';
+ list.appendChild(a);
+ var btn=a.querySelector(".done-t");
+ function paint(){a.classList.toggle("cleared",!!done[m.id]);btn.setAttribute("aria-pressed",done[m.id]?"true":"false")}
+ btn.addEventListener("click",function(){done[m.id]=!done[m.id];save(done);paint();prog()});paint();
+});
+var p=document.createElement("article");p.className="pbox mcard";p.id="practice";
+p.innerHTML='<div class="art"><img src="assets/img/77/sc77_5_service.webp" alt="Tại trường quay phòng thí nghiệm, AbaBot cầm máy quay, X1–X3 giữ đèn và tấm phản xạ, Haru tạo dáng."><div class="ph">Sân tập thực hành</div></div><div class="body"><div class="hd"><span>PRACTICE Sân tập</span><span class="stars">◆</span></div><h3>Trước bảng điều chỉnh</h3><p class="one">Hoàn thành yêu cầu tiếp theo của Họa sư trong thời gian cho phép</p><p><b>Chỉ thị</b> Thay đổi độ phân giải, số bước và số ảnh tham chiếu, tính trước thời gian và VRAM thay đổi thế nào, rồi chọn thiết lập không bị tràn.</p><p class="eq"><b>Thiết bị</b> Các con số của các phần trước · Máy tính thời gian và VRAM</p><div class="act"><a class="pbtn" href="practice/index.html">▶ Bắt đầu luyện tập</a></div></div>';
+list.appendChild(p);
+function prog(){var n=M.filter(function(m){return done[m.id]}).length;document.getElementById("progBar").style.width=(n/M.length*100)+"%";document.getElementById("progTxt").textContent=n+" / "+M.length+" CLEAR"}
+prog();
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰", "en": "Token", "vi": "token"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 잘게 나눈 낱말 조각. 조각마다 숫자 묶음이 붙는다.", "vi": "Các mảnh từ được cắt nhỏ từ yêu cầu văn bản. Mỗi mảnh được gắn một dãy số."}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "vi": "Bộ mã hóa văn bản"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "글 조각을 그림 모델이 읽는 숫자 묶음으로 바꾸는 신경망. 실측 8,916MB.", "vi": "Mạng nơ-ron chuyển các mảnh chữ thành dãy số mà mô hình ảnh đọc được. Thực đo 8.916MB."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간", "en": "Latent space", "vi": "Không gian tiềm ẩn"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작게 줄인 작업용 숫자. 1024×1024×3 대신 128×128×16으로 계산한다.", "vi": "Các số làm việc của ảnh đã được thu nhỏ. Thay vì 1024×1024×3, tính bằng 128×128×16."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE", "en": "Variational autoencoder"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자와 그림 사이를 오가는 신경망. 마지막에 디코더가 그림으로 되돌린다. 실측 644MB.", "vi": "Mạng nơ-ron đi qua lại giữa các số làm việc và ảnh. Cuối cùng bộ giải mã đưa về ảnh. Thực đo 644MB."}}, {"id": "lab:method/denoising", "type": "Method", "label": {"ko": "디노이징(잡음 걷어내기)", "en": "Denoising", "vi": "Khử nhiễu (loại bỏ nhiễu)"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "잡음에서 시작해 걷어낼 부분을 계산해 빼는 일을 여러 번 반복한다. 실측 25단계.", "vi": "Bắt đầu từ nhiễu, tính phần cần loại bỏ và trừ đi, lặp lại nhiều lần. Thực đo 25 bước."}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Seed", "vi": "Hạt giống"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "처음 잡음을 정하는 번호. 시드가 같으면 같은 잡음에서 시작한다.", "vi": "Con số quyết định nhiễu ban đầu. Cùng hạt giống thì bắt đầu từ cùng một nhiễu."}}, {"id": "lab:metric/sec-per-step", "type": "Metric", "label": {"ko": "단계당 시간(s/it)", "en": "Seconds per iteration", "vi": "Thời gian mỗi bước (s/it)"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai", "hardware"], "match": [], "definition": {"ko": "반복 한 단계에 걸린 시간. 실측 1.03~1.28초.", "vi": "Thời gian của một bước lặp. Thực đo 1,03–1,28 giây."}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 막는 일", "en": "Compute-bound", "vi": "Việc làm nghẽn"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "읽기보다 계산에 시간이 드는 일. 모델 읽기 약 0.015초 대 한 단계 계산 1.03초.", "vi": "Việc tốn thời gian ở tính toán hơn là đọc dữ liệu. Đọc mô hình khoảng 0,015 giây so với tính một bước 1,03 giây."}}, {"id": "lab:concept/vram", "type": "Concept", "label": {"ko": "VRAM", "en": "Video memory"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "GPU의 메모리. RTX 5060 Ti는 16GB이고 네 묶음 합계 약 24.9GB를 번갈아 올린다.", "vi": "Bộ nhớ của GPU. RTX 5060 Ti có 16GB, tổng bốn khối khoảng 24,9GB được nạp luân phiên."}}, {"id": "lab:method/offloading", "type": "Method", "label": {"ko": "번갈아 올리기(오프로딩)", "en": "Offloading", "vi": "Nạp luân phiên (offloading)"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM에 다 안 들어가는 묶음을 시스템 메모리에 두었다가 필요할 때 올린다.", "vi": "Khối không vừa VRAM được giữ trong bộ nhớ hệ thống và nạp vào khi cần."}}, {"id": "lab:concept/oom", "type": "Concept", "label": {"ko": "메모리 넘침(OOM)", "en": "Out of memory", "vi": "Tràn bộ nhớ (OOM)"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM이 모자라 느려지거나 멈추는 일. 참고 그림 6~7장에서 600초 시간 초과가 났다.", "vi": "VRAM không đủ nên chạy chậm hoặc dừng. Với 6–7 ảnh tham chiếu đã xảy ra hết thời gian 600 giây."}}, {"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집(인물 바꾸기)", "en": "Image editing", "vi": "Chỉnh sửa ảnh (đổi người)"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "받은 그림을 바탕으로 두고 인물만 바꾼다. 구도는 바탕을 따른다.", "vi": "Lấy ảnh đã nhận làm nền và chỉ đổi người. Bố cục theo nền."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "vi": "Hình tham khảo"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "모델에 함께 넣는 그림. 옷까지 따라 그리기도 해서 머리 그림만 붙이기도 한다.", "vi": "Ảnh được đưa vào mô hình cùng lúc. Có khi cả trang phục được sao chép, nên cũng có khi chỉ dán phần đầu."}}, {"id": "lab:limitation/composition-kept", "type": "Limitation", "label": {"ko": "구도가 안 바뀜", "en": "Composition persists", "vi": "Bố cục không đổi"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "로컬 편집 모델은 바탕 그림의 카메라 각도를 바꾸지 못했다(2회차 3장 제외).", "vi": "Mô hình chỉnh sửa cục bộ không đổi được góc camera của ảnh nền (trừ 3 ảnh ở lần 2)."}}, {"id": "lab:concept/api-vs-local", "type": "Concept", "label": {"ko": "API와 로컬", "en": "API vs local", "vi": "API và cục bộ"}, "page": "index", "anchor": "#side", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "계산을 회사 GPU가 하면 API, 내 GPU가 하면 로컬. 요금·시간·메모리 조건이 다르다.", "vi": "Nếu GPU của công ty tính toán là API, nếu GPU của bạn tính toán là cục bộ. Chi phí, thời gian và điều kiện bộ nhớ khác nhau."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/vram", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/offloading", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:limitation/composition-kept", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/api-vs-local", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#side", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:method/text-encoder", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:addressedBy", "o": "lab:method/offloading", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:relatedTo", "o": "lab:method/image-edit", "anchor": "#m7-6", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-kiely","type":"book","title":"Inference Engineering","author":[{"family":"Kiely","given":"P."}],"issued":{"date-parts":[[2026]]},"publisher":"Baseten Books","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dit","type":"paper-conference","title":"Scalable Diffusion Models with Transformers","author":[{"family":"Peebles","given":"W."},{"family":"Xie","given":"S."}],"issued":{"date-parts":[[2023]]},"container-title":"ICCV 2023","URL":"https://arxiv.org/abs/2212.09748","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Một bức ảnh được tạo ra trong GPU như thế nào? — Sáu nhiệm vụ khẩn", "number": "00", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/denoising", "lab:concept/vram", "lab:method/vae", "lab:concept/api-vs-local"], "basedOn": ["ref-kiely"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/motion_ai_series_lab/", "suggestedCitation": "Ahn Sangsun (2026). Một bức ảnh được tạo ra trong GPU như thế nào? — Sáu nhiệm vụ khẩn. Loạt AI tạo sinh 03, v1.0.", "title_ko": "그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개. 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "index.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

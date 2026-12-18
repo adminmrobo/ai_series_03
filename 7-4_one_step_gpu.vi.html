@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-4_one_step_gpu.html", "en": "7-4_one_step_gpu.en.html", "zh": "7-4_one_step_gpu.zh.html", "ja": "7-4_one_step_gpu.ja.html", "uz": "7-4_one_step_gpu.uz.html", "ru": "7-4_one_step_gpu.ru.html", "vi": "7-4_one_step_gpu.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-4 Một bước trong GPU — vì sao một bước mất một giây | Loạt Generative AI 03</title>
+<meta name="description" content="Vì sao một bước mất khoảng một giây. Đọc mô hình tranh một lần mất 0.015 giây, nhưng một bước mất 1.03 giây. Dùng số đo điện năng·nhiệt độ·xung nhịp RTX 5060 Ti 16GB để tìm thủ phạm là tính toán hay bộ nhớ.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-4 Một bước trong GPU — vì sao một bước mất một giây | Loạt Generative AI 03">
+<meta property="og:description" content="Đọc 0.015 giây, tính toán 1.03 giây. Thủ phạm là tính toán, giới hạn là điện năng 180W.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-4_one_step_gpu.html"><link rel="alternate" hreflang="en" href="7-4_one_step_gpu.en.html"><link rel="alternate" hreflang="zh-CN" href="7-4_one_step_gpu.zh.html"><link rel="alternate" hreflang="ja" href="7-4_one_step_gpu.ja.html"><link rel="alternate" hreflang="uz" href="7-4_one_step_gpu.uz.html"><link rel="alternate" hreflang="ru" href="7-4_one_step_gpu.ru.html"><link rel="alternate" hreflang="vi" href="7-4_one_step_gpu.vi.html"><link rel="alternate" hreflang="x-default" href="7-4_one_step_gpu.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Trang đầu loạt bài · Nhiệm vụ 7-1~7-7</a><span>NHIỆM VỤ 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 Từ nhiễu đến tranh</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="Trên card đồ họa đã mở, 36 khối dạng 6×6 phát sáng xanh lục; Tiến sĩ Ruồi giấm soi bằng kính lúp. AbaBot cầm nhiệt kế xem kim đồng hồ."></figure>
+  <div class="mtag"><b>NHIỆM VỤ 7-4</b><span>Loạt Generative AI 03 · một phút để một bức tranh đi qua GPU</span></div>
+  <h1>Trong GPU một bước<small>Vì sao một bước mất một giây?</small></h1>
+  <p class="lede">Ở 7-3, gỡ nhiễu một lần mất khoảng 1 giây. Trong 1 giây đó RTX 5060 Ti 16GB làm gì? Đo riêng thời gian <b>đọc</b> mô hình và thời gian <b>tính toán</b>, rồi dùng số đo điện năng·nhiệt độ·xung nhịp để tìm thủ phạm.</p>
+  <p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Dành cho người mới — bài này trong 3 dòng</h2>
+  <div class="pbox three"><ol>
+    <li><b>Xem gì:</b> ① thời gian đọc mô hình trong một bước ② thời gian tính toán ③ giới hạn điện năng và xung nhịp ④ vì sao buổi sáng chậm dần.</li>
+    <li><b>Vì sao quan trọng:</b> nếu thủ phạm là tính toán thì card nhanh hơn hoặc tranh nhỏ hơn là đáp án; nếu là bộ nhớ thì tiết kiệm bộ nhớ là đáp án. Cách xử lý khác nhau.</li>
+    <li><b>Trong công việc:</b> khi mua máy chủ cục bộ, đây là cơ sở để chọn xem nên nhìn "băng thông bộ nhớ" hay "hiệu năng tính toán".</li></ol>
+    <p class="ok">Chỉ dùng phép chia và tỷ lệ.</p>
+    <details><summary>Giải thích từ mới</summary><dl>
+      <dt>SM</dt><dd>Khối tính toán trong GPU. Card này có 36 khối.</dd>
+      <dt>Băng thông bộ nhớ</dt><dd>Lượng dữ liệu đọc được từ bộ nhớ đồ họa trong 1 giây. Card này: 448GB/s.</dd>
+      <dt>Xung nhịp</dt><dd>Số nhịp mỗi giây của khối tính toán (MHz). Càng cao càng nhanh.</dd>
+      <dt>Giới hạn điện năng</dt><dd>Điện năng tối đa card có thể dùng. Card này: 180W.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Sự việc</span> Phỏng đoán của bot bàn tính: "Thủ phạm là bộ nhớ!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>Bot bàn tính</i>AI sống nhờ bộ nhớ mà! 448GB/s nghe chậm lắm. Một giây một bước chắc toàn là thời gian đọc mô hình!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu ruồi giấm</i>Tính thử chưa? Kích thước mô hình có trong nhật ký. Một phép chia là xong.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Vậy đo việc đọc trước. Hôm nay chỉ dùng số để tìm thủ phạm.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Chữ → số</span><em>→</em><span>7-2 Vẽ nhỏ</span><em>→</em><span>7-3 Gỡ nhiễu</span><em>→</em><span class="on">7-4 Một bước GPU</span><em>→</em><span>7-5 Vừa 16GB</span><em>→</em><span>7-6 Chỉ đổi nhân vật</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bước 1</span> Đọc mất 0.015 giây<span class="tag">Đo: mô hình 6,920MB</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ hỏi: "Nếu mỗi bước đọc toàn bộ mô hình tranh một lần, việc đọc đó mất bao nhiêu giây?"</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao đo việc đọc trước</h4>
+      <p><b>Vấn đề:</b> một bước cho cả mô hình tranh chạy qua một lần. Phải lấy toàn bộ các số của mô hình ra khỏi bộ nhớ.</p>
+      <p><b>Cách giải:</b> thời gian lấy ra = kích thước mô hình ÷ băng thông bộ nhớ. Nếu giá trị này gần 1 giây thì bộ nhớ là thủ phạm.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Hỏi:</b> chia MB cho GB/s thế nào?</div></div>
+      <p><b>Nhìn bằng toán học phổ thông:</b> quãng đường ÷ tốc độ = thời gian. Chỉ cần đổi đơn vị cho khớp.</p>
+      <div class="calc"><b>Thử tính bằng số</b> (nhật ký·thông số card)<br>
+        6,920MB = 6.92GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154 giây</b><br>
+        Phần của việc đọc trong một bước đo được 1.03 giây: 0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Hỏi:</b> trong 1 giây, đọc chỉ có 0.015 giây. Hơn 98% còn lại làm việc khác.</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">Thí nghiệm 1 · Chia một bước 1.03 giây</div>
+    <div class="bigbar"><span>Đọc mô hình</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015 giây</span></div>
+    <div class="bigbar"><span>Phần còn lại</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015 giây</span></div>
+    <p class="note">Đây là ước lượng khi mô hình đã nằm đủ trong bộ nhớ đồ họa. Nếu bộ nhớ tràn và phải lấy từ bộ nhớ hệ thống thì câu chuyện khác (bước 4, 7-5).</p></div>
+  <div class="sol"><p><b>Diễn giải.</b> Nếu băng thông bộ nhớ là thủ phạm thì một bước phải gần 0.015 giây. Thực tế gấp khoảng 70 lần, nên phần lớn 1 giây là <b>tính toán</b>.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bước 2</span> Đọc một lần, dùng hàng nghìn lần<span class="tag">Cách làm: cùng một phép tính cho mỗi khối tranh</span></h2>
+  <p><b>Tình huống.</b> Họa sĩ Tác-hoa hỏi: "Đọc nhanh vậy, sao tính toán lại lâu thế?"</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao tính toán nhiều</h4>
+      <p><b>Vấn đề:</b> mô hình tranh xử lý các số làm việc (7-2) theo khối nhỏ. Với tranh 832×1216, ô làm việc 104×152 gộp mỗi 2×2 thành khoảng 3,952 khối tranh (ước lượng).</p>
+      <p><b>Cũng là nguyên nhân:</b> đọc một số của mô hình rồi dùng nó cho <b>mọi khối tranh</b>. Đọc một lần, nhân và cộng khoảng 4,000 lần. Vì vậy tính toán áp đảo đọc.</p>
+      <p><b>Nói dễ hiểu:</b> đọc một công thức nấu ăn thì nhanh, nhưng nấu 4,000 suất theo công thức đó thì lâu.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Hỏi:</b> tranh lớn hơn thì tính toán tăng bao nhiêu?</div></div>
+      <div class="calc"><b>Thử tính bằng số</b><br>
+        832×1216 → khối (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952 khối</b><br>
+        Cạnh gấp đôi (1664×2432) → 104 × 152 = <b>15,808 khối</b> (gấp 4)<br>
+        Kích thước mô hình đọc giữ nguyên, tính toán ít nhất gấp 4</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Hỏi:</b> vậy là ở 7-2 vẽ nhỏ rồi phóng to sau.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">Thí nghiệm 2 · Đổi kích thước tranh (mô hình ước lượng)</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="Cạnh dài (px)"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">Giả định tranh tỷ lệ dọc 2:3. Thời gian tính toán là ước lượng đơn giản: thời gian đo 1.0 giây (832×1216) nhân với tỷ lệ số khối; thực tế có phép tính các khối nhìn nhau (attention), nên khi tranh lớn lên sẽ tăng nhiều hơn số này.</p></div>
+  <div class="limit"><b>Giới hạn của bước này:</b> khối 2×2 và cấu trúc mô hình giả định theo cách chung của họ Qwen-Image. Số phép tính chính xác phụ thuộc cấu hình mô hình.</div>
+  <div class="quiz" data-ans="1"><b>Kiểm tra 1.</b> Nếu cạnh tranh gấp đôi, thời gian "đọc mô hình" trong một bước thế nào?
+    <div class="opts"><button>Gấp 4</button><button>Gần như giữ nguyên (kích thước mô hình không đổi)</button><button>Giảm một nửa</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bước 3</span> Chạy sát giới hạn điện năng 180W<span class="tag">Đo: nvidia-smi</span></h2>
+  <p><b>Tình huống.</b> Bot bàn tính cầm nhiệt kế: "Nếu tính toán là thủ phạm thì GPU chắc chạy không ngừng nhỉ?" Đây là giá trị ghi mỗi giây khi đang vẽ tranh.</p>
+  <div class="lab" id="lab3"><div class="lt">Thí nghiệm 3 · Khi vẽ 22 cảnh trong 22 phút (đo thực tế 1,148 giây, mức sử dụng trên 95%)</div>
+    <table class="tbl"><tr><th>Hạng mục</th><th>Giá trị giữa</th><th>Khoảng·tỷ lệ</th></tr>
+      <tr><td>Điện năng</td><td>178W</td><td>79% trên 170W</td></tr>
+      <tr><td>Xung nhịp SM</td><td>2,737MHz</td><td>10% dưới 2,700MHz</td></tr>
+      <tr><td>Nhiệt độ</td><td>79°C</td><td>Cao nhất 81°C</td></tr>
+      <tr><td>1.5 phút đầu → 2 phút cuối</td><td colspan="2">Nhiệt độ 77.4 → 78.7°C, xung nhịp 2,741 → 2,737MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="Điện năng và xung nhịp trong 43 giây vẽ một tranh"></svg>
+    <p class="note">Biểu đồ dưới là 22 lần đo cách nhau 2 giây từ 01:34 (một tranh). Cam = điện năng (W), xanh = xung nhịp (MHz).</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>Bot bàn tính</i>Tối đa là 180W mà 178W… gần như dùng hết rồi.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu ruồi giấm</i>Vì vậy xung nhịp không lên tới 2,850MHz mà quanh 2,700. Điện đã dùng hết nên không thể đánh nhanh hơn.</div></div>
+  </div>
+  <div class="sol"><p><b>Diễn giải.</b> Khi bận, GPU không nghỉ (mức sử dụng trên 95%), sát giới hạn điện (178W), và chạy với xung nhịp thấp hơn một chút. Thủ phạm là tính toán, và trần tốc độ tính toán là <b>điện năng 180W</b>. Suốt 22 phút thời gian mỗi tranh ổn định quanh 30.4 giây, nên chiều hôm đó không có cảnh chậm dần vì nóng.</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bước 4</span> Vì sao buổi sáng chậm dần<span class="tag">Đo: 1.07 → 1.28 giây</span></h2>
+  <p><b>Tình huống.</b> Ba tranh đầu sau khi thiết lập: một bước tăng 1.07 → 1.13 → 1.28 giây. Tiến sĩ hỏi: "Có phải do xung nhịp giảm không?"</p>
+  <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Hỏi:</b> hãy cho xem bằng tỷ lệ xem xung nhịp giảm có giải thích được không.</div></div>
+    <div class="calc"><b>Thử tính bằng số</b> (đo thực tế)<br>
+      Tỷ lệ chậm đi: 1.28 ÷ 1.07 ≈ <b>1.20</b> (chậm 20%)<br>
+      Xung nhịp giảm: 2,850 → 2,685MHz, 2,685 ÷ 2,850 ≈ 0.94 (giảm 6%) → làm chậm tối đa 1 ÷ 0.94 ≈ 1.06<br>
+      Phần không giải thích được: 1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Hỏi:</b> xung nhịp chỉ giải thích được 6%. 13% còn lại là thủ phạm khác.</div></div>
+  </div>
+  <div class="ai"><b class="h">Góc phán đoán AI</b> Bot bàn tính lại hô: "Vậy thủ phạm là bộ nhớ!" Cần kiểm tra: ① lúc đó VRAM khoảng 15.4GB, sát 16GB (sự thật) ② khi phải đổi qua lại các nhóm nhiều hơn thì có thể chậm (khả năng) ③ các lần sau với cùng cài đặt lại nhanh về 1.03 giây (sự thật). Với dữ liệu hiện có, chỉ nói được "việc chuyển dữ liệu vào bộ nhớ là ứng viên chính cho 13% còn lại". Trường hợp tràn bộ nhớ là thủ phạm rõ ràng là thí nghiệm 9 tranh tham chiếu ở 7-7 (157.6 giây một tranh), sẽ xem kỹ ở 7-5.</div>
+  <div class="sol"><p><b>Diễn giải.</b> Khi mô hình đã nằm đủ trong bộ nhớ, thủ phạm là tính toán (và giới hạn điện năng). Khi bộ nhớ tràn và bắt đầu lấy từ bộ nhớ hệ thống, con đường chuyển (PCIe 5.0 x8, khoảng 32GB/s) thành nút thắt mới. Nếu chuyển 6.92GB qua đường đó mỗi bước thì thêm khoảng 6.92 ÷ 32 ≈ 0.22 giây (ước lượng).</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Đối đầu</span> Thủ phạm là bộ nhớ hay tính toán?</h2>
+  <div class="duel">
+    <div class="side"><h4>Bot bàn tính · "Bộ nhớ"</h4><p>448GB/s chậm mà. Và buổi sáng chậm đi đúng lúc VRAM đầy!</p></div>
+    <div class="side"><h4>Nhà nghiên cứu ruồi giấm · "Tính toán"</h4><p>Đọc 0.015 giây, một bước 1.03 giây. Điện năng đã chạm trần 180W. Tính toán ăn hết rồi.</p></div>
+  </div>
+  <div class="verdictbox"><b>Phán quyết của Tiến sĩ</b> Thông thường ruồi giấm đúng: khi mô hình đã nằm đủ trong bộ nhớ, hơn 98% một bước là tính toán và trần là điện 180W. Nhưng khi bộ nhớ tràn, lời bot bàn tính đúng. Vì vậy có hai cách xử lý: để nhanh thì vẽ nhỏ (7-2) và ít bước hơn (7-3); để không chậm dần thì không để bộ nhớ tràn (7-5).</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Tóm tắt</span></h2>
+  <table class="sum">
+    <tr><th>bước</th><th>Đã tìm ra</th><th>Số</th></tr>
+    <tr><td>1 Đọc</td><td>Đọc mô hình một lần = 1.5% của một bước</td><td>6.92GB ÷ 448GB/s ≈ 0.015 giây</td></tr>
+    <tr><td>2 Tính</td><td>Số đọc một lần được dùng cho hàng nghìn khối tranh</td><td>832×1216 → 3,952 khối</td></tr>
+    <tr><td>3 Điện năng</td><td>Sát trần điện năng, chạy với xung nhịp hạ xuống</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 Chậm dần</td><td>Xung nhịp giải thích 6%, 13% còn lại là ứng viên bộ nhớ</td><td>1.07 → 1.28 giây</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Ba người trước bảng đồng hồ</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Vẽ một khuôn mặt của tôi mà card đồ họa dùng tới 178W, cảm ơn nhé.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>Vậy nếu tôi vẽ nhỏ đi thì cũng tốn ít điện hơn nhỉ?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>Tôi tò mò nếu 16GB đầy thì sao!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Moa đã hỏi câu cho tập sau rồi. Tổng 24.9GB của bốn nhóm mô hình chạy trên card 16GB thế nào, sẽ xem ở 7-5.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Phía sau sân khấu, X1 gom 2,030 dòng ghi mỗi giây, X2 tính lại 0.0154, còn X3 lau nhiệt kế bên card.</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">Danh sách nhiệm vụ</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 Khi không vừa 16GB ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Chỉ mục tri thức — tra cứu trong trang này</h2><p class="kgx-sub">Gom các khái niệm, phương pháp, chỉ số và giới hạn xuất hiện trên trang này.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2><p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · 실측: RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-17(<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">원본 기록</a>) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=[[80.0,175.77,15392.0,100.0,2745.0],[80.0,175.94,10960.0,100.0,2745.0],[59.0,49.25,10224.0,4.0,2850.0],[74.0,127.82,12304.0,100.0,2730.0],[75.0,179.85,15088.0,100.0,2692.0],[78.0,179.07,15540.0,100.0,2692.0],[76.0,141.04,14676.0,100.0,2722.0],[79.0,178.5,15159.0,100.0,2700.0],[78.0,179.92,14231.0,100.0,2685.0],[63.0,135.11,15573.0,97.0,2820.0],[70.0,113.28,15381.0,94.0,2775.0],[77.0,116.88,15781.0,100.0,2760.0],[67.0,145.88,15493.0,100.0,2797.0],[77.0,147.77,15487.0,100.0,2812.0],[76.0,159.92,15479.0,99.0,2752.0],[79.0,164.48,15502.0,100.0,2752.0],[78.0,174.15,15501.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[80.0,174.83,15470.0,100.0,2752.0],[80.0,174.74,15467.0,100.0,2745.0],[79.0,173.95,15467.0,100.0,2745.0]];
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["Đọc mô hình",read,"#2f6fd6"],["Tính toán (ước lượng)",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'giây</span></div>'}).join("");
+  $("o2").innerHTML="Khoảng <b>"+t.toLocaleString()+"</b> khối tranh (gấp của 832×1216 "+(t/base).toFixed(2)+"lần) · tỷ lệ đọc "+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">Giới hạn điện năng 180W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">22 lần đo cách 2 giây từ 01:34:06</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Đúng rồi.":"Cùng xem lại nhé? Đáp án là '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-4_one_step_gpu", "nodes": [{"id": "lab:metric/read-time", "type": "Metric", "label": {"ko": "모델 읽기 시간", "en": "Weight read time", "vi": "Thời gian đọc mô hình"}, "page": "7-4_one_step_gpu", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6.92GB ÷ 448GB/s ≈ 0.015초, 한 단계 1.03초의 1.5%.", "vi": "6.92GB ÷ 448GB/s ≈ 0.015 giây, 1.5% của một bước 1.03 giây."}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 범인(계산 한계)", "en": "Compute-bound", "vi": "Tính toán là thủ phạm (giới hạn tính toán)"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 번 읽은 숫자를 그림 조각 약 3,952개에 모두 쓰므로 계산이 압도적.", "vi": "Số đọc một lần được dùng cho khoảng 3,952 khối tranh, nên tính toán áp đảo."}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches", "vi": "Khối tranh"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.", "vi": "Đơn vị gộp ô làm việc theo 2×2 (ước lượng). 832×1216 → 3,952 khối, cạnh gấp đôi thì gấp 4."}}, {"id": "lab:concept/power-limit", "type": "Concept", "label": {"ko": "전력 상한", "en": "Power limit", "vi": "Giới hạn điện năng"}, "page": "7-4_one_step_gpu", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "180W. 바쁠 때 178W, 클럭 2,737MHz로 상한에 붙어 달림.", "vi": "180W. Khi bận là 178W, xung nhịp 2,737MHz, chạy sát trần."}}, {"id": "lab:finding/slowdown", "type": "Claim", "label": {"ko": "아침의 느려짐", "en": "Morning slowdown", "vi": "Chậm dần buổi sáng"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "1.07→1.28초(20%) 중 클럭 감소로 6%만 설명, 남은 13%는 메모리 옮겨 싣기가 후보.", "vi": "1.07→1.28 giây (20%): xung nhịp giảm giải thích 6%, 13% còn lại là ứng viên chuyển dữ liệu bộ nhớ."}}, {"id": "lab:concept/pcie", "type": "Concept", "label": {"ko": "PCIe 통로", "en": "PCIe link", "vi": "Đường PCIe"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "메모리가 넘치면 PCIe 5.0 x8(약 32GB/s)이 새 병목. 6.92GB면 단계당 약 0.22초 추가(어림).", "vi": "Khi bộ nhớ tràn, PCIe 5.0 x8 (khoảng 32GB/s) thành nút thắt mới. Với 6.92GB thì thêm khoảng 0.22 giây mỗi bước (ước lượng)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:metric/read-time", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/power-limit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/pcie", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/read-time", "p": "lab:supports", "o": "lab:concept/compute-bound", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:hasLimitation", "o": "lab:concept/power-limit", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:relatedTo", "o": "lab:concept/pcie", "anchor": "#s4", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-roofline","type":"article-journal","title":"Roofline: An Insightful Visual Performance Model for Multicore Architectures","author":[{"family":"Williams","given":"S."},{"family":"Waterman","given":"A."},{"family":"Patterson","given":"D."}],"issued":{"date-parts":[[2009]]},"container-title":"Communications of the ACM 52(4)","URL":"https://doi.org/10.1145/1498765.1498785","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-4 Một bước trong GPU — vì sao một bước mất một giây | Loạt Generative AI 03", "number": "7-4", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/compute-bound", "lab:concept/power-limit"], "basedOn": ["ref-roofline"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-4 Một bước trong GPU — vì sao một bước mất một giây | Loạt Generative AI 03, v1.0.", "title_ko": "7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "7-4_one_step_gpu.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

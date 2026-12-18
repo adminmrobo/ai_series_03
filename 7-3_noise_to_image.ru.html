@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-3_noise_to_image.html", "en": "7-3_noise_to_image.en.html", "zh": "7-3_noise_to_image.zh.html", "ja": "7-3_noise_to_image.ja.html", "uz": "7-3_noise_to_image.uz.html", "ru": "7-3_noise_to_image.ru.html", "vi": "7-3_noise_to_image.vi.html"}, "cur": "ru", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 От шума к картинке — как шум становится днём | Серия генеративного ИИ 03</title>
+<meta name="description" content="Модель рисования начинает с того, что все 252 928 рабочих чисел заполняются шумом, и за 25 шагов понемногу его убирает. На лабораторном сервере снимались картинки на шагах 1, 5, 10, 15, 20, 25, и мы смотрим, как сначала определяется композиция, а детали — в конце.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 От шума к картинке — как шум становится днём | Серия генеративного ИИ 03">
+<meta property="og:description" content="Шум превращается в Харю за 25 шагов. Кадры, снятые на сервере после каждого шага.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+<link rel="alternate" hreflang="ko" href="7-3_noise_to_image.html"><link rel="alternate" hreflang="en" href="7-3_noise_to_image.en.html"><link rel="alternate" hreflang="zh-CN" href="7-3_noise_to_image.zh.html"><link rel="alternate" hreflang="ja" href="7-3_noise_to_image.ja.html"><link rel="alternate" hreflang="uz" href="7-3_noise_to_image.uz.html"><link rel="alternate" hreflang="ru" href="7-3_noise_to_image.ru.html"><link rel="alternate" hreflang="vi" href="7-3_noise_to_image.vi.html"><link rel="alternate" hreflang="x-default" href="7-3_noise_to_image.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Главная серии · Миссии 7-1~7-6</a><span>MISSION 7-3 Генерация · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 Рисуем маленьким, потом увеличиваем</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="Шесть мониторов стоят рядом: слева шум, справа лицо Хару становится всё чётче. Хару смотрит, блестя глазами, а художник-постановщик держит карандаш."></figure>
+  <div class="mtag"><b>MISSION 7-3</b><span>Серия генеративного ИИ 03 · Минута, в которой картинка проходит через GPU</span></div>
+  <h1>От шума к картинке<small>Как шум становится Харю?</small></h1>
+  <p class="lede">Модель изображений начинает не с пустого листа, а с <b>рабочих чисел, полных шума</b>. За 25 шагов шум понемногу убирается, и появляется Хару. На сервере лаборатории мы смотрим этот процесс по реальным картинкам, снятым после шагов 1, 5, 10, 15, 20 и 25.</p>
+  <p class="byline">Автор: Ан Сансун (генеральный директор M-Robo) · 2026-12-17 · v1.1</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Если вы здесь впервые — три строки о странице</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Что посмотрим:</b> ① почему картинка начинается с шума и что такое сид ② как за один шаг убирается немного шума ③ промежуточные кадры, снятые на сервере ④ в каком порядке задаются композиция и детали ⑤ число шагов и время.</li>
+      <li><b>Почему это важно:</b> число шагов напрямую связано со временем (на этом сервере один шаг ≈ 1 секунда). Зная, что определяется на каком шаге, можно обосновать выбор числа шагов.</li>
+      <li><b>На работе:</b> отличите «композиция с самого начала неверна» от «просто не хватает деталей» и решите: менять ли сид, увеличить ли шаги или перерисовать только нужную часть.</li>
+    </ol>
+    <p class="ok">Знать код и формулы не нужно. Нужны только вычитание, умножение и проценты.</p>
+    <details><summary>Английские сокращения и непонятные слова (нажмите, чтобы раскрыть)</summary>
+      <dl>
+        <dt>Шум</dt><dd>Беспорядочно разбросанные числа без правил. Похож на помехи «снега» на выключенном телеканале.</dd>
+        <dt>Сид</dt><dd>Стартовый номер, из которого создаётся шум. Один и тот же номер даёт один и тот же шум.</dd>
+        <dt>Шаг (step)</dt><dd>Один проход вычитания шума. В этом сервере 25 шагов.</dd>
+        <dt>Сэмплер</dt><dd>Деталь, которая проводит шаги по порядку. В ComfyUI это узел KSampler.</dd>
+        <dt>Деноизинг</dt><dd>Профессиональный термин: «убрать шум» (de-noise).</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Сцена</span> Вопрос Моа: «Я что, вылезаю из шума?»</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="Моа"><div><i>Моа</i>В конце 7-2 доктор сказал, что рабочие числа вначале — сплошной шум. Как из этого мелькания выходит моё лицо?</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="АбаБот"><div><i>АбаБот</i>Просто же! 25 шагов, по 4% за шаг — значит, на 12-м шаге Харю будет видна наполовину!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>«По 4%» — проверял ли ты это? X3 на сервере останавливал процесс на каждом шаге и сохранял картинку. Давай сначала посмотрим на неё, потом решим.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Доктор"><div><i>Доктор</i>Хорошо. Начнём с того, почему картинка стартует из шума. Все картинки сегодня — реальные результаты, полученные заново на сервере лаборатории с одним сидом.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Текст → числа</span><em>→</em><span>7-2 Рисуем маленьким</span><em>→</em><span class="on">7-3 Убираем шум</span><em>→</em><span>7-4 Один шаг на GPU</span><em>→</em><span>7-5 Вписываем в 16 ГБ</span><em>→</em><span>7-6 Меняем только персонажа</span></div>
+  <p class="sub">«Числа запроса» из 7-1 задают направление, а «рабочие числа» из 7-2 — место, где рисуется картинка. В этой части обе линии встречаются и повторяются 25 раз. Это самая длинная полоска на приборной панели.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Шаг 1</span> Старт — шум<span class="tag">Настройка: сид</span></h2>
+  <p><b>Ситуация.</b> Доктор спрашивает: «Перед рисованием 832×1216 что лежит в 252 928 рабочих числах?» Ответ — <b>шум</b>. Модель не проводит линии на пустом листе, а убирает из шума «всё, что не Харю».</p>
+  <div class="pair">
+    <div class="why"><h4>Почему начинаем с шума</h4>
+      <p><b>Ситуация:</b> хочется получать разные картинки по одному запросу, а понравившуюся — воспроизводить точно.</p>
+      <p><b>Ограничение прежнего метода:</b> если всё начинать с нулей (пустой лист), старт всегда одинаков, и по одному запросу получается всегда одна картинка.</p>
+      <p><b>Решение:</b> заполняем старт шумом. Разный шум — разная картинка. Шум создаётся по <b>сиду</b> — стартовому номеру, поэтому, записав номер, можно в любой момент получить тот же шум.</p>
+      <p><b>В цифрах:</b> сид сегодняшнего опыта — 931928598. Два прогона по 25 шагов с одним номером дали картинки, совпадающие до пикселя (блок 3, ①·② на 25 шаге).</p>
+    </div>
+    <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Харю:</b> откуда число 252 928?</div></div>
+      <p><b>Школьная математика</b> — то же деление и умножение, что в 7-2.</p>
+      <div class="calc"><b>Посчитаем:</b><br>
+        Ширина: 832 ÷ 8 = <b>104</b> · высота: 1216 ÷ 8 = <b>152</b><br>
+        Рабочие числа: 104 × 152 × 16 = <b>252 928</b><br>
+        Все 252 928 сначала — шум, рождённый сидом 931928598.</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Харю:</b> значит, при одном сиде стартовый шум один и тот же, поэтому и картинка одна.</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="АбаБот"><div><i>АбаБот</i>Шум же случайный, какая разница, какой номер?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Введи номер и нажми два раза.</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">Опыт 1 · Создаём шум по сиду</div>
+    <div class="seedbox ctrl"><label for="seed">Сид</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">Создать шум по этому номеру</button><button id="seedNew">Выбрать другой номер</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="Шум по сиду"></canvas><figcaption>Текущий шум</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="Первый шум"></canvas><figcaption>Первый шум по 931928598</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">Этот опыт создаёт шум 52 × 76 пикселей простым правилом на странице (это четверть рабочего размера 104×152). Правило не то же, что на сервере, но свойство «один номер — один шум» то же.</p>
+  </div>
+  <div class="sol"><p><b>Разбор.</b> При одном и том же номере два рисунка одинаковы, а при изменении номера на единицу шум полностью другой. Шум выглядит «как попало», но при заданном номере он определён однозначно.</p>
+  <p><b>Вывод.</b> В локальной работе «эта картинка хороша, подправим немного» возможно, потому что сид записан. Смена сида даёт другую картинку, даже при том же запросе.</p></div>
+  <div class="daily"><div><b>В быту:</b>два лотерейных билета с одинаковым номером имеют одинаковый узор. Номер задаёт узор.</div><div><b>В локальной работе с картинками:</b>ComfyUI записывает сид в журнал запусков. Пошаговые кадры этого опыта тоже взяты по «сиду последней работы» и прогнаны от той же стартовой точки.</div></div>
+  <div class="limit"><b>Ограничение этого шага:</b> даже при одном сиде результат может измениться, если сменились модель, настройки или видеокарта. «Та же картинка» ожидается лишь на том же сервере с теми же настройками.</div>
+  <div class="quiz" data-ans="2"><b>Проверка 1.</b> Запрос и настройки оставить, менять только сид. Что будет?
+    <div class="opts"><button>Получится та же картинка</button><button>Картинки не будет</button><button>Стартовый шум другой, картинка другая</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Шаг 2</span> За шаг убираем немного шума<span class="tag">Метод: деноизинг</span></h2>
+  <p><b>Ситуация.</b> Художник-постановщик спрашивает: «А нельзя из шума сразу вытащить Харю?» Модель на каждом шаге делает две вещи: ① по текущим числам оценивает <b>«как будет выглядеть итог»</b> ② сдвигает текущие числа к этой оценке только <b>немного</b>.</p>
+  <div class="pair">
+    <div class="why"><h4>Зачем нужен этот метод</h4>
+      <p><b>Ситуация:</b> первая оценка по одному лишь шуму очень размыта. Если принять её за окончательный ответ, картинка получится размытой.</p>
+      <p><b>Ограничение прежнего метода:</b> при однократном вычислении нет шанса исправить ошибку первой оценки.</p>
+      <p><b>Решение:</b> сдвигаем немного в сторону оценки, по более чистым числам снова оцениваем. Оценка становится точнее, и на последнем шаге текущие числа совпадают с оценкой.</p>
+      <p><b>В цифрах:</b> этот сервер делает это 25 раз. Один проход — около секунды (шаг 5).</p>
+    </div>
+    <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Харю:</b> можно показать «немного сдвинуть» одним числом?</div></div>
+      <p><b>Школьная математика:</b> точка, делящая отрезок между двумя числами в заданном отношении — внутреннее деление.</p>
+      <table><tr><th>Фрагмент формулы</th><th>Как читать и что значит</th></tr>
+        <tr><td>Текущее значение</td><td>Текущее значение одного рабочего числа</td></tr>
+        <tr><td>Оценка</td><td>То, что модель считает «значением по завершении» на этом шаге (число на будущей готовой картинке)</td></tr>
+        <tr><td>Доля</td><td>Какую часть разницы сдвинуть на этом шаге. Заранее задана для каждого шага</td></tr></table>
+      <div class="calc"><b>Посчитаем</b> (условные значения для объяснения)<br>
+        Новое = текущее + (оценка − текущее) × доля<br>
+        1-й: 2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        2-й: модель снова оценивает 0.6 → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        На последнем доля равна 1, и новое = оценка</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Харю:</b> оценка изменилась с 0.5 на 0.6. Если бы сдвинули разом, так и застряли бы на 0.5.</div></div>
+    </div>
+  </div>
+  <p class="calm">Здесь упрощено. Модели семейства Qwen-Image на этом сервере учатся идти от шума к картинке по прямому пути, поэтому реальная формула немного иная, но логика «оценить, немного сдвинуть, снова оценить» та же.</p>
+  <div class="lab" id="lab2">
+    <div class="lt">Опыт 2 · Шум убираем на маленькой картинке (игрушечная модель)</div>
+    <p class="note">Стартуем от шума из опыта 1 и за 10 шагов идём к эталону (улыбающееся лицо). В этой игрушечной модели «оценка» на ранних шагах нарочно размыта и шумна.</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="Шаг"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ Проиграть с начала</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="Текущие числа"></canvas><figcaption><b>Текущие числа</b> смесь с шумом</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="Ожидаемая готовая картинка"></canvas><figcaption><b>Ожидаемая картинка</b> оценка на этом шаге</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="Эталон"></canvas><figcaption><b>Эталон</b> картинка, к которой идёт модель</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>Разбор.</b> В первых шагах «текущие числа» всё ещё мерцают, но в «ожидаемой картинке» уже видны крупный круг лица. Текущие числа понемногу тянутся к ней и на 10-м шаге совпадают с эталоном.</p>
+  <p><b>Вывод.</b> Промежуточное состояние можно понимать двумя способами: «текущие числа» с шумом и «ожидаемая картинка», которую модель представляет в данный момент. На шаге 3 мы посмотрим реальные кадры сервера именно этими двумя способами.</p></div>
+  <div class="limit"><b>Ограничение этого шага:</b> в игрушечной модели эталон известен, поэтому оценку легко сделать. Настоящая модель эталона не знает и оценивает по числам запроса (7-1). Вычисление этой оценки — работа GPU за секунду, которую разберём в 7-4.</div>
+  <div class="quiz" data-ans="0"><b>Проверка 2.</b> Что делает модель на одном шаге? Выберите верное.
+    <div class="opts"><button>Оценивает готовую картинку и немного сдвигает текущие числа к ней</button><button>Стирает шум ровно по 4% за шаг</button><button>Берёт эталон и перезаписывает им картинку</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Шаг 3</span> На сервере кадры снимались на каждом шаге<span class="tag">Замер: один сид, шесть моментов</span></h2>
+  <p><b>Ситуация.</b> X3 на сервере лаборатории (RTX 5060 Ti 16 ГБ) заново прогнал рабочий лист Харю с одним сидом и остановил процесс на шагах 1, 5, 10, 15, 20 и 25. В каждый момент сохранены две картинки, восстановленные через VAE.</p>
+  <div class="lab" id="lab3">
+    <div class="lt">Опыт 3 · Выбираем шаг и сравниваем две картинки</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① Оставшийся шум как есть</b> текущие числа через VAE</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② Ожидаемая готовая картинка</b> оценка, если бы шум был убран полностью</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">Картинки 832×1216 уменьшены до 416×608. В файлах сервера есть ещё число прозрачности помимо трёх цветов, здесь показаны только цвета. Фиолетовый фон ① — сырой цвет, видимый из-за этого.</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="АбаБот"><div><i>АбаБот</i>Смотрите на ①! До 20 шага одни пятна, а на 25-м вдруг появляется Харю. Значит, картинка рисуется на последнем шаге!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>① — это VAE, которому силой скормили «числа с шумом», а VAE учили восстанавливать чистые рабочие числа (7-2). Посмотри на ②: на 5 шаге Харю уже стоит.</div></div>
+  </div>
+  <div class="ai"><b class="h">Раздел проверки ИИ</b> АбаБот (роль ИИ) сделал вывод «на последнем шаге всё рисуется» только по ①. <b>Что проверить:</b> ① что показывает эта картинка (числа с оставшимся шумом, восстановленные как есть) ② умеет ли деталь, которая восстанавливает (VAE), работать с такими числами ③ совпадает ли с результатом другого метода (②). Один и тот же момент выглядит совсем по-разному в зависимости от способа смотреть. Вывод делают, сравнив оба.</div>
+  <div class="sol"><p><b>Решение.</b> По ② на шаге 1 видна только тусклая картинка с одним розово-фиолетовым столбом, на шаге 5 уже стоят большое лицо сверху, пять фигур внизу и образцы цвета справа — <b>расположение уже определено</b>. Начиная с шага 10 картинка на глаз почти совпадает с итоговой, а на шагах 15, 20 и 25 волосы и лицо становятся постепенно чётче.</p>
+  <p><b>Вывод.</b> Пока шум убирается, «оценка» модели очень рано застывает. Остальные шаги нужны, чтобы её уточнить. Насколько рано — измерим в шаге 4.</p></div>
+  <div class="daily"><div><b>В быту:</b>в тумане далёкое здание сначала видно как силуэт, а вблизи появляются окна. ① — это снимок самого тумана, ② — картинка «похоже, это больница».</div><div><b>В локальной работе с картинками:</b>превью ComfyUI, на котором размытая картинка становится чёткой, показывает то же, что ②: «оценку на этот момент» в простом виде.</div></div>
+  <details><summary>Если посмотреть на код Python из учебника (знать его не обязательно)</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # сэмплер, который можно остановить на нужном шаге
+inputs["steps"], inputs["end_at_step"] = 25, k     # график 25 шагов, останавливаемся на шаге k
+inputs["return_with_leftover_noise"] = "enable"    # ① оставшийся шум как есть
+inputs["return_with_leftover_noise"] = "disable"   # ② оценка готовой картинки без шума</pre>
+  <p class="note">Полный скрипт: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a> (<code>--mode noise</code> / <code>--mode guess</code>)</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>Проверка 3.</b> Почему на ① (оставшийся шум как есть) до 20-го шага видны только пятна?
+    <div class="opts"><button>Модель до 20-го шага ничего не делает</button><button>VAE не учили восстанавливать картинку из чисел с шумом</button><button>Не хватает памяти видеокарты</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Шаг 4</span> Сначала большая форма, потом детали<span class="tag">Замер: разница с готовой картинкой</span></h2>
+  <p><b>Ситуация.</b> Доктор спрашивает: «Насколько “почти совпадает” кадр 5 с готовой картинкой?» На каждом шаге мы сравнили кадры ② с кадром 25-го шага по каждой точке и измерили среднюю разницу цветовых чисел (0–255).</p>
+  <div class="pair">
+    <div class="why"><h4>Зачем мерить двумя способами</h4>
+      <p><b>문제 상황:</b> 차이 하나만 보면 '어디가' 다른지 모릅니다. 구도가 틀린 것과 머리카락 결이 덜 된 것은 고치는 방법이 다릅니다.</p>
+      <p><b>Решение:</b> ① <b>разница большой формы</b> — оба кадра одинаково размываем и сравниваем. Размытие стирает тонкие линии, остаются цветовые пятна и расстановка. ② <b>разница деталей</b> — сравниваем то, что размытие стирает (тонкие линии, текстуры).</p>
+      <p><b>В цифрах:</b> на шаге 5 разница большой формы уменьшилась на 82%, разница деталей — только на 29%.</p>
+    </div>
+    <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Харю:</b> откуда 82% и 29%?</div></div>
+      <p><b>Школьная математика:</b> процент уменьшения, (было − стало) ÷ было.</p>
+      <div class="calc"><b>Посчитаем</b> (измеренные значения сервера)<br>
+        Большая форма: шаг 1 28.01 → шаг 5 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → около 82%</b><br>
+        Детали: шаг 1 14.05 → шаг 5 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Харю:</b> из 25 шагов сделано 5, то есть 20%, а большая форма уже на 82%!</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Опыт 4 · График разницы по шагам</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>Разница большой формы</span><span><i style="background:#e07b39"></i>Разница деталей</span><span><i style="background:#c9cfdc"></i>Оценка АбаБота (по 4% за шаг)</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="График разницы с готовой картинкой по шагам" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>Остановленный шаг</th><th>Разница большой формы</th><th>Доля уменьшения</th><th>Разница деталей</th><th>Доля уменьшения</th><th>Время</th></tr></table>
+    <p class="note">Разница = среднее из разниц красного, зелёного и синего чисел по каждой точке с кадром 25-го шага (всё 832×1216). Размытие — радиус 8 пикселей, подобран под блок 8×8 из 7-2. Серая линия — что было бы, если бы всё убывало одинаково от значения на шаге 1 до 25-го.</p>
+  </div>
+  <div class="sol"><p><b>Разбор.</b> Фиолетовая линия (большая форма) уже у дна на 5 шаге, оранжевая (детали) спускается медленно. Обе убывают заметно быстрее серой (по 4% за шаг). Изменение между соседними кадрами на шагах 1→5 — 6.95 за шаг, а с 10 шага — около 0.7 за шаг.</p>
+  <p><b>Вывод.</b> Ранние шаги определяют <b>композицию и цветовые пятна</b>, поздние — <b>тонкие линии и текстуры</b>. Утверждение АбаБота «по 4% за шаг» не совпадает с реальностью.</p></div>
+  <h3>Что показал художник-постановщик под увеличением</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Художник-наставник"><div><i>Художник-постановщик</i>Это большое лицо наверху. На 5 шаге глаза и рот уже на местах, но линии дрожат. С 10 шага линии собираются, а с 20 шага справа на щеке появляется серое пятно, которое остаётся до 25. Поздние шаги не всегда только улучшают.</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="Художник-наставник"><div><i>Художник-постановщик</i>Интересна третья фигура внизу. На 5 и 10 шагах это <b>вид со спины</b>, лица не видно, а на 15 шаге она повернулась в <b>профиль</b>, и лицо видно. Поэтому в готовом листе настройки нет вида со спины.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Вот цифры. Разница в этой части на шагах 1, 5, 10, 15, 20: 46.9, 27.4, 17.4, 12.3, 6.8. Для верхнего лица (76.6, 18.2, 13.3, 10.4, 6.8). Здесь после 5 шага убывает медленнее. Тут большая форма меняется до самого конца.</div></div>
+  </div>
+  <p class="calm">Можно остановиться здесь. Запомните три вещи: «ранние шаги — композиция, поздние — детали, но иногда меняется мнение посередине».</p>
+  <div class="limit"><b>Ограничение этого шага:</b> это одна картинка и один сид. При изменении радиуса размытия меняются и проценты. Нужно проверить, повторяется ли та же картина на других картинках и сидах.</div>
+  <div class="quiz" data-ans="2"><b>Проверка 4.</b> Композиция на 5 шаге хороша, но волосы недорисованы. С чего начать?
+    <div class="opts"><button>Сменить сид и начать заново</button><button>Переписать запрос целиком</button><button>Пройти шаги до конца с тем же сидом и проверить, дорисовываются ли детали</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Шаг 5</span> Число шагов и время<span class="tag">Замер: около 1 секунды на шаг</span></h2>
+  <p><b>Ситуация.</b> АбаБот смотрит на часы. «Насколько растёт время с числом шагов?» Журнал выполнения из шага 3.</p>
+  <table class="tbl"><tr><th>Остановленный шаг</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① Оставшийся шум как есть (сек.)</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② Ожидаемая готовая картинка (сек.)</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Харю:</b> откуда известно, сколько секунд на шаг?</div></div>
+    <p><b>Школьная математика:</b> линейная функция y = ax + b — прямая через две точки, наклон которой мы ищем.</p>
+    <div class="calc"><b>Посчитаем</b> (записи ②)<br>
+      Наклон a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01 сек</b> (один шаг)<br>
+      Свободный член b = 4.5 − 1.01 × 1 ≈ <b>3.5 сек</b> (время, не зависящее от шагов)<br>
+      Прямая, лучше всего подходящая ко всем шести точкам: <b>3.7 сек + 1.00 сек × число шагов</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Хару"><div><b>Харю:</b> на один шаг выходит 1 секунда, почти как 1.03 из прошлой записи.</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="АбаБот"><div><i>АбаБот</i>Постойте, раньше на картинку уходило 43 секунды, а тут 25 шагов за 28.7. Не сходится!</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div><i>Исследователь-дрозофила</i>Запрос тот же, поэтому ComfyUI не пересчитывал «перевод текста в числа» (7-1) и загрузку модели. Пересчитывается только то, что изменилось. Это как раз около 15 секунд (43.4 − 28.7).</div></div></div>
+  <div class="sol"><p><b>Вывод.</b> На этом сервере число шагов почти напрямую равно времени. Если взять 15 шагов вместо 25, повтор займёт примерно на 10 секунд меньше. Оставшиеся около 3.7 сек — перевод через VAE и сохранение (примерно). Что происходит внутри GPU за эту секунду — в 7-4.</p></div>
+  <div class="daily"><div><b>В быту:</b>как такси: базовый тариф (свободный член) и плата за километр (наклон).</div><div><b>В локальной работе с картинками:</b>при прогоне 71 картинки в двух вариантах за ночь число шагов сильно влияет на общее время. Для 142 картинок разница в 10 шагов — около 24 минут (142 × 10 с = 1420 с).</div></div>
+  <div class="limit"><b>Ограничение этого шага:</b> время измерено для размера 832×1216 и одной опорной картинки. При другом размере или числе опорных картинок время шага меняется (7-5).</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Спор</span> Достаточно ли 10 шагов</h2>
+  <div class="duel">
+    <div class="side"><h4>АбаБот · «Давайте сократим до 10»</h4><p>На 10 шаге большая форма уже уменьшилась на 91%. Оставшиеся 15 шагов почти бесполезны. Если сократить 25 до 10, время повтора уменьшится на 60%!</p></div>
+    <div class="side"><h4>Исследователь-дрозофила · «Детали ещё наполовину»</h4><p>Разница деталей на 10 шаге уменьшилась лишь на 49%. У верхнего лица ещё остаётся 13.3. А «картинка, остановленная на 10 шаге из графика на 25 шагов» — не то же самое, что «картинка, которую с самого начала прогнали за 10 шагов». Шум убирается по другому графику.</p></div>
+  </div>
+  <div class="verdictbox"><b>Решение доктора:</b> вынес вердикт не сразу, а после дополнительных измерений (тот же сид, кафе Харю, менялось только число шагов: 10, 15, 20, 25, от начала до конца).
+    <ul>
+      <li><b>Картинка, прогнанная с начала за 10 шагов, тоже получилась готовой.</b> Время — 10.6 сек, что меньше половины 22.7 сек за 25 шагов. Здесь АбаБот прав.</li>
+      <li>Но <b>при одном сиде разное число шагов даёт разную картинку</b>. Если померить разницу большой формы с картинкой на 25 шагах, прогон на 10 шагах даёт 21.8, что больше, чем «оценка на 10 шаге из графика на 25» (4.3). Здесь прав Исследователь-дрозофила.</li>
+    </ul>
+    <b>Вердикт:</b> для поиска композиции и большого количества картинок сразу ставим 10–15 шагов. Когда нашли понравившуюся, не меняем число шагов, а дорабатываем её с теми же настройками. (Один шаг в этом прогоне — около 0.81 сек, условия запроса и опорной картинки отличаются от записи шага 5.)</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="Художник-наставник"><div><i>Художник-постановщик</i>С картинкой я бы поступил так. Если композиция не нравится, добавление шагов не поможет, меняем сид. Если композиция хороша, а руки и глаза слабы, тогда добавляем шаги или увеличиваем и перерисовываем (7-2).</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Итог</span> Пять шагов от шума к картинке</h2>
+  <table class="sum">
+    <tr><th>Шаг</th><th>Что делает</th><th>Числа</th></tr>
+    <tr><td>1 Старт — шум</td><td>Рабочие числа заполняются шумом, созданным по сиду</td><td>104×152×16 = 252 928 · сид 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>Оцениваем готовую картинку, немного сдвигаем к ней, снова оцениваем</td><td>Новое = текущее + (оценка − текущее) × доля · 25 раз</td></tr>
+    <tr><td>3 Снимаем на остановках</td><td>Смотрим двумя способами: оставшийся шум и ожидаемая готовая картинка</td><td>Шаги 1, 5, 10, 15, 20, 25 (замер на сервере)</td></tr>
+    <tr><td>4 Сначала большая форма</td><td>Ранние шаги — композиция, поздние — детали, иногда меняется мнение посередине</td><td>Шаг 5: большая форма на 82%, детали на 29%</td></tr>
+    <tr><td>5 Шаги и время</td><td>Число шагов почти напрямую равно времени</td><td>3.7 сек + 1.00 сек × число шагов</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Три человека, которые увидели, как их картинка выходит из шума</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Хару"><p><b>Харю</b><br>На 5 шаге у меня уже было два рога! Как приятно, что тот мутный столб на 1 шаге — это я.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Сия"><p><b>Сия</b><br>В следующий раз снимите мой лист настроек по шагам. Интересно, на каком шаге появится мой фартук?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Моа"><p><b>Моа</b><br>Вид сзади переходит в профиль — картинка тоже меняет мнение посередине. Мой бант, пожалуйста, не забудьте!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Доктор"><div><i>Доктор</i>Один шаг занимал около секунды. За это время GPU читает модель размером 6920 МБ и считает. Что занимает секунду — чтение или вычисление — разберём в 7-4 вместе с АбаБотом, заглянув внутрь GPU.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>За сценой X1 вырезает шесть картинок одного размера и наклеивает их рядом, X2 переписывает 82% и 29% в журнал записей, а X3 отдельно прогоняет 10, 15 и 20 шагов и прикрепляет результаты рядом с вердиктом.</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">Список миссий</a><span class="pbtn off" aria-disabled="true">7-4 Один шаг GPU (скоро)</span><a class="pbtn" href="dashboard.html">Панель ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Понятия, методы, показатели и ограничения, которые встречаются на этой странице, собраны в одном месте. Ищите, нажимайте на пункт, чтобы увидеть связи с соседями, и через «Перейти к объяснению» возвращайтесь к тексту.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Индекс знаний можно скачать вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j и Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">сайт о себе</a>) · (ООО) M-Robo · CC BY-NC 4.0 (некоммерческое использование, указание источника) · Картинки по шагам: сервер лаборатории RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, сид 931928598, замер 2026-12-17 (<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">исходные записи</a>) · Картинки персонажей: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">библиотека выражений лаборатории дрозофил</a> · Галерея: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">галерея Ahn-boat Lab</a><br>Шум и игрушечная модель в экспериментах 1 и 2 — поясняющие примеры, которые эта страница вычислила сама. Qwen-Image-2.1 использовался по условиям для исследований и оценки.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="Сид <b>"+s+"</b> · первые три числа: "+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — совпадает с самым первым шумом "+(same?"<b>полностью совпадает</b>":"<b>отличается</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"Шаг";
+  $("o2").innerHTML="Отличие от ответа — текущие числа: <b>"+diff(s[0],target).toFixed(2)+"</b> · ожидаемая готовая картинка: <b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?" (старт: текущие числа — тот же исходный шум)":k===T?" (конец: обе картинки совпадают с ответом)":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["На фиолетовом фоне мелкие пятна рассыпаны","На фиолетовом фоне мелкие зелёные пятна рассыпаны","На фиолетовом фоне зелёных пятен стало немного больше","Зелёных пятен заметно больше","Зелёный фон, фиолетовые и белые точки повсюду","Лист дизайна Харю готов"];
+var AG=["Белый фон, по центру один розово-фиолетовый столб, контур фигуры размыт","Расположение уже понятно: большое лицо сверху, пять фигур в полный рост внизу, цветовой образец справа. Третья фигура в полный рост и правое лицо размыты","Почти как готовая картинка. Третья фигура в полный рост ещё стоит спиной","Третья фигура в полный рост повернулась боком, лицо теперь видно","Текстура волос стала чёткой, на правой щеке верхнего лица появилось серое пятно","Лист дизайна Харю готов"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"Шаг";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"шаг, шум остался таким же: "+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"шаг, ожидаемая готовая картинка: "+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25 шагов</b> · время ① "+TN[i]+"с ② "+TG[i]+"с · отличие ② от готовой картинки <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?" (① и ② совпадают до последней точки)":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">остановка на шаге</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">шаг 5 — 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"с</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'шаг '+lab+'"><figcaption>'+s+'шаг</figcaption>';el.appendChild(f)})}
+crops("cf","face","Увеличение: большое лицо сверху");crops("ct","turn","Увеличение: третья фигура в полный рост");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Верно.":"Давайте посмотрим ещё раз. Правильный ответ — «"+bs[ans].textContent+"»."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-3_noise_to_image", "nodes": [{"id": "lab:concept/noise-start", "type": "Concept", "label": {"ko": "잡음에서 시작", "en": "Starting from noise", "ru": "Начинаем с шума"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다.", "ru": "Все 252 928 рабочих значений (104×152×16) сначала заполняются шумом."}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Random seed", "ru": "Сид"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598).", "ru": "Стартовый номер, из которого строится шум. При том же сервере и настройках тот же сид даёт ту же картинку (замер: 931928598)."}}, {"id": "lab:method/denoising-step", "type": "Method", "label": {"ko": "한 단계 걷어내기(디노이징)", "en": "Denoising step", "ru": "Один шаг очистки (шумоподавление)"}, "page": "7-3_noise_to_image", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이.", "ru": "Ожидаем готовую картинку и немного сдвигаем текущие числа к ней. Повторяется 25 раз."}}, {"id": "lab:concept/predicted-clean", "type": "Concept", "label": {"ko": "예상 완성 그림", "en": "Predicted clean image", "ru": "Ожидаемая готовая картинка"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐.", "ru": "Прогноз модели, как выглядела бы картинка, если убрать оставшийся шум на этом шаге. На шаге 5 расположение уже определено."}}, {"id": "lab:method/step-snapshot", "type": "Method", "label": {"ko": "단계마다 멈춰 찍기", "en": "Step snapshots", "ru": "Остановка на каждом шаге"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림.", "ru": "Через end_at_step в KSamplerAdvanced остановка на шагах 1, 5, 10, 15, 20, 25 и перевод в картинку через VAE."}}, {"id": "lab:finding/coarse-to-fine", "type": "Claim", "label": {"ko": "큰 모양 먼저, 세부 나중", "en": "Coarse to fine", "ru": "Сначала большая форма, потом детали"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장).", "ru": "К шагу 5 различие большой формы уменьшилось на 82%, деталей — на 29% (замер на сервере, одна картинка)."}}, {"id": "lab:metric/diff-to-final", "type": "Metric", "label": {"ko": "완성 그림과의 차이", "en": "Difference to final", "ru": "Отличие от готовой картинки"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86.", "ru": "Среднее различие значений цвета (0–255) по каждой точке относительно картинки на шаге 25. С 1 шага 29.57 до 5 шага 10.86."}}, {"id": "lab:observation/view-flip", "type": "Concept", "label": {"ko": "중간에 바뀐 방향", "en": "Mid-run view flip", "ru": "Направление, изменившееся по ходу"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜.", "ru": "Третья фигура в полный рост стоит спиной до шага 10, на шаге 15 поворачивается боком."}}, {"id": "lab:metric/seconds-per-step", "type": "Metric", "label": {"ko": "단계당 시간", "en": "Seconds per step", "ru": "Время на шаг"}, "page": "7-3_noise_to_image", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216).", "ru": "3.7 с + 1.00 с × число шагов (RTX 5060 Ti 16GB, 832×1216)."}}, {"id": "lab:limitation/stop-vs-short-run", "type": "Limitation", "label": {"ko": "멈춘 그림 ≠ 짧게 돌린 그림", "en": "Stopped run vs short run", "ru": "Остановленная картинка ≠ короткий прогон"}, "page": "7-3_noise_to_image", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초).", "ru": "Картинка на 10-м шаге из 25-шагового расписания и картинка из прогона ровно на 10 шагов различаются (замер: отличие большой формы 4.3 против 21.8, прогон 10 шагов — 10.6 с)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ru": "Генерация изображений"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ru": "Блок тем: генерация изображений"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ru": "Аппаратное обеспечение GPU"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ru": "Блок тем: аппаратное обеспечение GPU"}}], "edges": [{"s": "lab:concept/noise-start", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:limitation/stop-vs-short-run", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/noise-start", "p": "lab:derivedFrom", "o": "lab:concept/seed", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:derivedFrom", "o": "lab:method/denoising-step", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:measuredBy", "o": "lab:metric/diff-to-final", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:demonstratedBy", "o": "lab:concept/predicted-clean", "anchor": "#s3", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:supports", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:contrastsWith", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:hasLimitation", "o": "lab:limitation/stop-vs-short-run", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-3 От шума к картинке — как шум становится днём | Серия генеративного ИИ 03", "number": "7-3", "series": "Серия о генеративном ИИ 03 — минута, за которую картинка проходит через GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/seed", "lab:method/denoising-step", "lab:finding/coarse-to-fine", "lab:metric/seconds-per-step"], "basedOn": ["ref-ddpm", "ref-fm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ан Сансон (2026). 7-3 От шума к картинке — как шум становится днём | Серия генеративного ИИ 03, v1.0.", "title_ko": "7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0.", "language": ["ru"], "translationOf": "7-3_noise_to_image.html"}</script>
+<script src="kg/kgx.ru.js"></script>
+</body>
+</html>

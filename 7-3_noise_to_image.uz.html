@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-3_noise_to_image.html", "en": "7-3_noise_to_image.en.html", "zh": "7-3_noise_to_image.zh.html", "ja": "7-3_noise_to_image.ja.html", "uz": "7-3_noise_to_image.uz.html", "ru": "7-3_noise_to_image.ru.html", "vi": "7-3_noise_to_image.vi.html"}, "cur": "uz", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 Shovqindan rasmgacha — shovqin qanday qilib Haruga aylanadi | Generativ AI seriyasi 03</title>
+<meta name="description" content="Rasm modeli 252 928 ta ishchi raqamning hammasini shovqin bilan to‘ldirib boshlaydi va 25 bosqich davomida asta-sekin tozalaydi. Laboratoriya serverida 1, 5, 10, 15, 20, 25-bosqichlarda to‘xtab olingan haqiqiy rasmlar bilan kompozitsiya oldin, tafsilot keyin aniqlanishini ko‘ramiz.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 Shovqindan rasmgacha — shovqin qanday qilib Haruga aylanadi | Generativ AI seriyasi 03">
+<meta property="og:description" content="Shovqin 25 bosqichda bir kunga aylanadi. Serverda har bosqichda toʻxtab olingan haqiqiy rasmlar bilan.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+<link rel="alternate" hreflang="ko" href="7-3_noise_to_image.html"><link rel="alternate" hreflang="en" href="7-3_noise_to_image.en.html"><link rel="alternate" hreflang="zh-CN" href="7-3_noise_to_image.zh.html"><link rel="alternate" hreflang="ja" href="7-3_noise_to_image.ja.html"><link rel="alternate" hreflang="uz" href="7-3_noise_to_image.uz.html"><link rel="alternate" hreflang="ru" href="7-3_noise_to_image.ru.html"><link rel="alternate" hreflang="vi" href="7-3_noise_to_image.vi.html"><link rel="alternate" hreflang="x-default" href="7-3_noise_to_image.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Seriyaning bosh sahifasi · 7-1~7-6 topshiriqlari</a><span>MISSION 7-3 Yaratish · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 Kichik chizib, keyin kattalashtirish</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="Oltita monitor yonma-yon turibdi: chapda shovqin, oʻngga borgan sari Kunning yuzi aniqlashadi. Kun koʻzlari yonib tomosha qiladi, rassom qalam ushlagan."></figure>
+  <div class="mtag"><b>MISSION 7-3</b><span>Generativ AI seriyasi 03 · Bir rasm GPU orqali oʻtadigan 1 daqiqa</span></div>
+  <h1>Shovqindan rasmgacha<small>Shovqin qanday qilib kunga aylanadi?</small></h1>
+  <p class="lede">Rasm modeli boʻsh qogʻozdan emas, <b>shovqinga toʻla ishchi sonlar</b>dan boshlanadi. 25 bosqich davomida shovqinni sekin-sekin olib tashlasak, kun chiqadi. Biz bu jarayonni tadqiqot serverida 1·5·10·15·20·25-bosqichlarda toʻxtab olingan haqiqiy rasmlar bilan koʻramiz.</p>
+  <p class="byline">Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · 2026-12-17 · v1.1</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nima:</b> ① Rasm nega shovqindan boshlanadi va seed ② Bitta bosqichda shovqinni qanday sekin olib tashlash ③ Serverda toʻxtab olingan oraliq rasmlar ④ Tuzilish va tafsilotlar qanday tartibda aniqlanishi ⑤ Bosqichlar soni va vaqt.</li>
+      <li><b>Nega muhim:</b> Bosqichlar soni vaqtga toʻgʻridan-toʻgʻri bogʻliq (bu serverda bir bosqich taxminan 1 soniya). Qaysi bosqichda nima aniqlanishini bilsak, bosqichlar sonini tanlashga asos boʻladi.</li>
+      <li><b>Ishda:</b> "Tuzilishi dastlabdan notoʻgʻri" va "faqat tafsilot yoqmadi"ni ajratib, seedni oʻzgartirish yoki bosqichlarni koʻpaytirish yoki faqat kerakli qismni qayta chizishni hal qilasiz.</li>
+    </ol>
+    <p class="ok">Kod va formulalarni bilish shart emas. Faqat ayirish, koʻpaytirish va foiz kerak.</p>
+    <details><summary>Ingliz qisqartmalari va nomaʼlum soʻzlar izohi (ochish uchun bosing)</summary>
+      <dl>
+        <dt>Shovqin</dt><dd>Hech qanday qoidasiz sochilgan sonlar. Televizor signali uzilganda chiqadigan gʻijirlashga oʻxshaydi.</dd>
+        <dt>Seed</dt><dd>Shovqinni yaratadigan boshlangʻich raqam. Bir xil raqam bir xil shovqin beradi.</dd>
+        <dt>Bosqich (step)</dt><dd>Shovqinni bir marta olib tashlaydigan hisoblash. Bu serverda sozlama 25 bosqich.</dd>
+        <dt>Namuna oluvchi (sampler)</dt><dd>Bosqichlarni navbat bilan ishlatadigan qism. ComfyUI da KSampler tugʻuni.</dd>
+        <dt>Denoising</dt><dd>Shovqinni olib tashlash (de-) maʼnosidagi texnik atama.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Voqea</span> Moaning savoli: "Men shovqindan chiqadimi?"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="Moa"><div><i>Moa</i>7-2 oxirida doktor aytgan edi: ishchi sonlar dastlab hammasi shovqin. Oʻsha gʻijirlashdan mening yuzim qanday chiqadi?</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>Oson! 25 bosqich boʻlsa, har bosqichda 4% bir xil chizilgan boʻladi. 12-bosqichda kun yarmi koʻrinadi!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>"Har bosqichda 4%"ni tekshirganmisan? X3 serverda har bosqichda toʻxtab rasm olib qoʻygan. Avval oʻshani koʻrib gapir.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Doktor"><div><i>Doktor</i>Yaxshi. Avval nega shovqindan boshlanishini koʻramiz. Bugungi barcha rasmlar tadqiqot serverida bir xil seed bilan qayta ishlatilgan haqiqiy natijalar.</div></div>
+  </div>
+  <div class="flow"><span>7-1 matn → raqam</span><em>→</em><span>7-2 kichik chizish</span><em>→</em><span class="on">7-3 shovqinni olib tashlash</span><em>→</em><span>7-4 GPU bir bosqich</span><em>→</em><span>7-5 16GB ga moslash</span><em>→</em><span>7-6 shaxsni almashtirish</span></div>
+  <p class="sub">7-1 dagi "soʻrov raqamlari" yoʻnalishni koʻrsatadi, 7-2 dagi "ishchi sonlar" rasm chiziladigan joy. Bu safar ikkalasi uchrashib 25 marta takrorlanadigan qism — asboblar panelidagi eng uzun chiziq.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bosqich 1</span> Boshlanish — shovqin<span class="tag">Sozlama: seed</span></h2>
+  <p><b>Vaziyat.</b> Doktor soʻraydi: "832×1216 rasm chizishdan oldin, 252 928 ta ishchi sonda nima bor?" Javob: <b>shovqin</b>. Rasm modeli boʻsh qogʻozga chiziq chizmaydi, shovqindan "kun boʻlmagan qismlarni" olib tashlaydi.</p>
+  <div class="pair">
+    <div class="why"><h4>Nega shovqindan boshlanadi</h4>
+      <p><b>Muammo:</b> Bir xil soʻrov bilan har safar boshqa rasm olishni xohlaysiz, yoqqan rasmni esa aynan qayta yarata olishingiz kerak.</p>
+      <p><b>Oldingi usulning cheklovi:</b> Hamma sonni 0 (boʻsh qogʻoz)dan boshlasak, boshlangʻich nuqta doim bir xil boʻladi va bir xil soʻrovda doim bir xil rasm chiqadi.</p>
+      <p><b>Yechim:</b> Boshlangʻich nuqtani shovqin bilan toʻldiramiz. Shovqin boshqa boʻlsa, rasm ham boshqa boʻladi. Shovqin <b>seed</b> deb ataladigan boshlangʻich raqamdan yaratiladi — raqamni yozib qoʻysangiz, aynan oʻsha shovqinni istalgan vaqtda qayta yaratish mumkin.</p>
+      <p><b>Raqam bilan:</b> Bugungi tajribaning seedi 931928598. Bir xil raqam bilan ikki marta 25 bosqichli rasm chizilganda, hatto bitta nuqtasi ham farq qilmadi (3-bosqichdagi ①·② 25-bosqich).</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Kun:</b> 252 928 soni qayerdan chiqdi?</div></div>
+      <p><b>Maktab matematikasi bilan:</b> 7-2 dagi boʻlish va koʻpaytirishning oʻzi.</p>
+      <div class="calc"><b>Raqam bilan bir marta hisoblaymiz</b><br>
+        Eni: 832 ÷ 8 = <b>104</b> · Boʻyi: 1216 ÷ 8 = <b>152</b><br>
+        Ishchi sonlar: 104 × 152 × 16 = <b>252 928 ta</b><br>
+        Bu 252 928 ta son dastlab hammasi seed 931928598 dan chiqqan shovqin.</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Kun:</b> Demak seed bir xil boʻlsa, boshlangʻich shovqin ham bir xil va shuning uchun bir xil rasm chiqadi.</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Shovqin shunchaki tasodifiy aralashgan-ku, raqam muhim emasmi?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Raqam kiritib, ikki marta bos.</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">1-tajriba · Seed bilan shovqin yaratish</div>
+    <div class="seedbox ctrl"><label for="seed">Seed</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">Bu raqam bilan shovqin yaratish</button><button id="seedNew">Boshqa raqam olish</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="Seed bilan yaratilgan shovqin"></canvas><figcaption>Hozir yaratilgan shovqin</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="Birinchi shovqin"></canvas><figcaption>Dastlabki 931928598 bilan yaratilgan shovqin</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">Bu tajriba sahifadagi oddiy qoida bilan 52 × 76 katakli shovqin yaratadi (haqiqiy ishchi 104×152 ning chorakda biri). Serverning shovqin qoidasi boshqa, lekin "bir xil raqam — bir xil shovqin" xususiyati bir xil.</p>
+  </div>
+  <div class="sol"><p><b>Izoh.</b> Bir xil raqam kiritilsa ikki rasm bir xil, raqamni bitta oʻzgartirsangiz butunlay boshqa shovqin chiqadi. Shovqin "tasodifiy"dek koʻrinadi, lekin raqam belgilansa aniq bitta natija boʻladi.</p>
+  <p><b>Talqin.</b> Mahalliy ishda "bu rasm yaxshi, bir oz tuzataylik" deyish mumkin, chunki seed yozib qoʻyilgan. Seedni oʻzgartirsangiz, soʻrov bir xil boʻlsa ham boshqa rasm chiqadi.</p></div>
+  <div class="daily"><div><b>Kundalik hayotda:</b>bir xil raqamli ikkita lotereya varaqasi olsangiz, naqsh bir xil. Naqshni raqam belgilaydi.</div><div><b>Mahalliy rasm ishida:</b>ComfyUI ijro tarixiga seedni yozadi. Bu tajribadagi bosqichma-bosqich rasmlar ham "oxirgi ishning seedi"ni oʻqib, bir xil boshlangʻich nuqtadan qayta ishlatilgan.</div></div>
+  <div class="limit"><b>Bu bosqichning cheklovi:</b> Seed bir xil boʻlsa ham model, sozlama yoki videokarta turi oʻzgarsa natija farq qilishi mumkin. "Bir xil rasm"ni faqat bir xil server va bir xil sozlamada kuting.</div>
+  <div class="quiz" data-ans="2"><b>Tekshiruv 1.</b> Soʻrov va sozlama oʻzgarmasa, faqat seedni almashtirsangiz nima boʻladi?
+    <div class="opts"><button>Bir xil rasm chiqadi</button><button>Rasm chiqmaydi</button><button>Boshlangʻich shovqin oʻzgarib, boshqa rasm chiqadi</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Bosqich 2</span> Har bosqichda sekin olib tashlash<span class="tag">Usul: denoising</span></h2>
+  <p><b>Vaziyat.</b> Rassom soʻraydi: "Shovqindan kunni bir zarbda chiqarib boʻlmaydimi?" Model har bosqichda ikki ish qiladi: ① hozirgi sonlarga qarab <b>"hammasi tugasa shunday boʻladi" deb tugagan rasmni taxmin qiladi</b>; ② hozirgi sonlarni oʻsha taxmin tomon <b>faqat ozgina</b> suradi.</p>
+  <div class="pair">
+    <div class="why"><h4>Nega bu usul tanlandi</h4>
+      <p><b>Muammo:</b> Faqat shovqinga qarab qilingan birinchi taxmin juda xira. Uni aynan javob deb olsak, xira rasm bilan tugaydi.</p>
+      <p><b>Oldingi usulning cheklovi:</b> Bir zarbda tugatish usulida birinchi taxmindagi xatoni tuzatish imkoni yoʻq.</p>
+      <p><b>Yechim:</b> Taxmin tomon ozgina suramiz, kamroq xira boʻlgan sonlarga qarab qayta taxmin qilamiz. Taxmin asta-sekin aniqlashadi, oxirgi bosqichda taxmin bilan hozirgi sonlar bir xil boʻladi.</p>
+      <p><b>Raqam bilan:</b> Bu server buni 25 marta qiladi. Bir marta taxminan 1 soniya (5-bosqich).</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Kun:</b> "Ozgina suramiz"ni bitta raqam bilan koʻrsata olasizmi?</div></div>
+      <p><b>Maktab matematikasi bilan:</b> Ikki son orasini belgilangan nisbatda boʻladigan nuqta — ichki boʻlinish nuqtasi.</p>
+      <table><tr><th>Formula bo'lagi</th><th>O'qilishi va ma'nosi</th></tr>
+        <tr><td>Hozirgi qiymat</td><td>Ishchi sonlardan birining hozirgi qiymati</td></tr>
+        <tr><td>Taxmin qiymati</td><td>Model bu bosqichda bergan "tugasa shu boʻladi" qiymat (tugagan rasmdagi son)</td></tr>
+        <tr><td>Nisbat</td><td>Bu bosqichda farqning qanchasini suramiz. Har bosqich uchun oldindan belgilangan jadval bor</td></tr></table>
+      <div class="calc"><b>Raqam bilan bir marta hisoblaymiz</b> (tushuntirish uchun misol qiymatlar)<br>
+        Yangi qiymat = hozirgi + (taxmin − hozirgi) × nisbat<br>
+        1-marta: 2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        2-marta: model yana 0.6 deb taxmin qiladi → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        Oxirida nisbat 1 boʻladi va yangi qiymat = taxmin qiymat</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Kun:</b> Taxmin 0.5 dan 0.6 ga oʻzgardi. Bir zarbda suraganimizda 0.5 da qolib ketardik.</div></div>
+    </div>
+  </div>
+  <p class="calm">Bu yerda soddalashtirdik. Serverdagi Qwen-Image turidagi model "shovqindan rasmgacha toʻgʻri yoʻlni" oʻrgangani uchun haqiqiy formula biroz boshqacha, lekin "taxmin qil, ozgina sur, qayta taxmin qil" oqimi bir xil.</p>
+  <div class="lab" id="lab2">
+    <div class="lt">2-tajriba · Kichik rasm bilan shovqinni olib tashlash (oʻyinchoq model)</div>
+    <p class="note">1-tajribadagi shovqindan boshlab, toʻgʻri rasm (kulimsiragan yuz) tomon 10 bosqichda olib tashlaymiz. Bu oʻyinchoq modelning "taxmini" dastlabki bosqichlarda xira va shovqinli qilib qoʻyilgan.</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="Bosqich"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ Boshidan koʻrsatish</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="Hozirgi sonlar"></canvas><figcaption><b>Hozirgi sonlar</b> shovqin aralashgan holat</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="Taxmin qilingan tugagan rasm"></canvas><figcaption><b>Taxmin qilingan tugagan rasm</b> bu bosqichdagi taxmin</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="To'g'ri rasm"></canvas><figcaption><b>To'g'ri javob</b> model intilayotgan rasm</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>Izoh.</b> Dastlabki bosqichlarda "hozirgi sonlar" hali ham gʻijirlaydi, lekin "taxmin qilingan tugagan rasm"da yuzning katta doirasi allaqachon koʻrinadi. Hozirgi sonlar oʻsha taxmin tomon sekin tortiladi va 10-bosqichda toʻgʻri rasm bilan bir xil boʻladi.</p>
+  <p><b>Talqin.</b> Oraliq holatni ikki xil koʻrish mumkin: shovqin qolgan "hozirgi sonlar" va oʻsha paytda model oʻylagan "taxmin qilingan tugagan rasm". 3-bosqichda serverning haqiqiy rasmini shu ikki usulda koʻramiz.</p></div>
+  <div class="limit"><b>Bu bosqichning cheklovi:</b> Oyinchoq modelda toʻgʻri javob maʼlum boʻlgani uchun taxminni osonlashtirdik. Haqiqiy modelda toʻgʻri javob nomaʼlum, faqat soʻrov raqamlaridan (7-1) taxmin qiladi. Bu taxminni hisoblash GPU ning 1 soniyada qiladigan ishi, 7-4 da koʻramiz.</div>
+  <div class="quiz" data-ans="0"><b>Tekshiruv 2.</b> Model bitta bosqichda nima qiladi? Toʻgʻri javobni tanlang.
+    <div class="opts"><button>Tugagan rasmni taxmin qilib, hozirgi sonlarni shu tomon ozgina suradi</button><button>Shovqinni har safar 4% bir xil oʻchiradi</button><button>Toʻgʻri rasmni olib, ustiga yozadi</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bosqich 3</span> Serverda har bosqichda toʻxtab olindi<span class="tag">Haqiqiy oʻlchov: bir xil seed, olti lahza</span></h2>
+  <p><b>Vaziyat.</b> X3 tadqiqot serverida (RTX 5060 Ti 16GB) bir kunlik sozlama varaqi ishini bir xil seed bilan qayta ishlatib, 1·5·10·15·20·25-bosqichlarda toʻxtadi. Har toʻxtashda ikki xil rasmni VAE orqali qaytarib saqladi.</p>
+  <div class="lab" id="lab3">
+    <div class="lt">3-tajriba · Bosqichni tanlab ikki rasmni solishtirish</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① Shovqin qolgan holati</b> hozirgi sonlar VAE orqali qaytarilgan</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② Taxmin qilingan tugagan rasm</b> qolgan shovqinni olib tashlagandagi taxmin</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">832×1216 rasm 416×608 ga kichraytirilgan. Server saqlagan rasmda 3 ta rang soniga qoʻshimcha shaffoflik soni ham bor, bu yerda faqat rang sonlari koʻrsatilgan. ① dagi binafsha fon oʻsha sababdan koʻrinadigan xom rang.</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>①ga qarang! 20-bosqichgacha faqat dogʻ, 25-bosqichda birdan kun chiqyapti. Rasm oxirgi bir bosqichda chizilarkan-da!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>①ni VAE hech qachon oʻrganmagan "shovqinli sonlar"dan zoʻrlab rasmga aylantirgan. 7-2 da koʻrdik: VAE faqat toza ishchi sonlarni qaytarishni oʻrgangan. ②ga qarang: 5-bosqichda kun allaqachon turibdi.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI hukm burchagi</b> AbaBot (AI roli) faqat ① ga qarab "oxirgi bir bosqichda chizadi" degan xulosa chiqardi. <b>Tekshirish kerak:</b> ① bu rasm nimani koʻrsatadi (shovqin qolgan sonlarni aynan qaytarilgan) ② bu sonlarni qaytaradigan qism (VAE) bunday sonlarni koʻrishni oʻrganganmi ③ boshqa usul bilan olingan natija (②) bilan mosmi. Bir xil lahza ham koʻrish usuliga qarab butunlay boshqacha koʻrinadi. Xulosa ikkalasini birga qoʻyib chiqarilishi kerak.</div>
+  <div class="sol"><p><b>Izoh.</b> ② boʻyicha 1-bosqichda faqat pushti-binafsha ustun bor xira rasm; 5-bosqichda yuqorida katta yuz, pastda beshta toʻliq boy, oʻngda rang namunasi — <b>joylashuvi hammasi aniqlangan</b>. 10-bosqichdan koʻzga tugagan rasmga deyarli oʻxshaydi, 15·20·25-bosqichda soch tuzilishi va yuz asta-sekin aniqroq boʻladi.</p>
+  <p><b>Talqin.</b> Shovqinni olib tashlash davomida modelning "taxmini" juda erta qotadi. Qolgan bosqichlar oʻsha taxminni pardozlashga ketadi. Qanchalik erta ekanini 4-bosqichda raqam bilan oʻlchaymiz.</p></div>
+  <div class="daily"><div><b>Kundalik hayotda:</b>tumanli kunda uzoqdagi bino avval konturi bilan koʻrinadi, yaqinlashgan sari derazalar chiqadi. ① — tumanning oʻzini suratga olish, ② — "bu kasalxona binosi" deb taxmin qilingan rasm.</div><div><b>Mahalliy rasm ishida:</b>ComfyUI oldindan koʻrish oynasi xira rasmdan aniqlashib borishini koʻrsatishi ham ② bilan bir xil "oʻsha paytdagi taxmin"ni oddiy koʻrsatishdir.</div></div>
+  <details><summary>Ta'lim kodi (Python) orqali ko'rish (bilmasangiz ham bo'ladi)</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # toʻxtash bosqichini tanlash mumkin boʻlgan namuna oluvchi
+inputs["steps"], inputs["end_at_step"] = 25, k     # 25 bosqich jadvali oʻsha-oʻsha, k-bosqichda toʻxtaydi
+inputs["return_with_leftover_noise"] = "enable"    # ① qolgan shovqin bilan
+inputs["return_with_leftover_noise"] = "disable"   # ② qolgan shovqinni olib tashlagan taxmin rasmi</pre>
+  <p class="note">To'liq skript: <a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a> (<code>--mode noise</code> / <code>--mode guess</code>)</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>Tekshiruv 3.</b> ① (shovqin qolgan holati) da 20-bosqichgacha faqat dogʻ koʻrinishi sababi nima?
+    <div class="opts"><button>Model 20-bosqichgacha hech narsa qilmagani uchun</button><button>VAE shovqinli sonlarni rasmga qaytarishni oʻrganmagani uchun</button><button>Videokarta xotirasi yetmagani uchun</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bosqich 4</span> Avval katta shakl, keyin tafsilot<span class="tag">Haqiqiy oʻlchov: tugagan rasmdan farq</span></h2>
+  <p><b>Vaziyat.</b> Doktor soʻraydi: "5-bosqich rasmi tugagan rasmga "deyarli oʻxshash" degani qanchalik oʻxshash?" Har bosqichdagi ② rasmni 25-bosqich rasmi bilan nuqta-nuqta solishtirib, rang sonlari (0~255) oʻrtacha qancha farq qilishini oʻlchadik.</p>
+  <div class="pair">
+    <div class="why"><h4>Nega ikki xil oʻlchaymiz</h4>
+      <p><b>Muammo:</b> Bitta farq faqat "farq bor"ni koʻrsatadi, "qayerda"sini emas. Tuzilish notoʻgʻri boʻlishi va soch tuzilishi hali yetilmagani — tuzatish usullari boshqacha.</p>
+      <p><b>Yechim:</b> ① <b>Katta shakl farqi</b> — ikki rasmni bir xil xiralashtirib solishtiramiz. Xiralashsa ingichka chiziqlar yoʻqoladi, faqat rang dogʻlari va joylashuv qoladi. ② <b>Tafsilot farqi</b> — xiralashtirishda yoʻqolgan qismlarni (ingichka chiziq, tuzilish) bir-biri bilan solishtiramiz.</p>
+      <p><b>Raqam bilan:</b> 5-bosqichda katta shakl farqi 82% kamaydi, tafsilot farqi esa atigi 29% kamaydi.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Kun:</b> 82% va 29% qanday chiqdi?</div></div>
+      <p><b>Maktab matematikasi bilan:</b> Kamayish ulushi: (oldingi − keyingi) ÷ oldingi.</p>
+      <div class="calc"><b>Raqam bilan bir marta hisoblaymiz</b> (server oʻlchovi)<br>
+        Katta shakl: 1-bosqich 28.01 → 5-bosqich 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → taxminan 82%</b><br>
+        Tafsilot: 1-bosqich 14.05 → 5-bosqich 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Kun:</b> 25 bosqichdan 5 tasi, yaʼni 20% ketdi, lekin katta shakl 82% tugabdi!</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">4-tajriba · Bosqich boʻyicha farq grafigi</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>Katta shakl farqi</span><span><i style="background:#e07b39"></i>Tafsilot farqi</span><span><i style="background:#c9cfdc"></i>AbaBot taxmini (har safar 4%)</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="Bosqich boʻyicha tugagan rasmdan farq grafigi" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>Toʻxtagan bosqich</th><th>Katta shakl farqi</th><th>Kamayish ulushi</th><th>Tafsilot farqi</th><th>Kamayish ulushi</th><th>Ketgan vaqt</th></tr></table>
+    <p class="note">Farq = 25-bosqich rasmi bilan har nuqtadagi qizil·yashil·koʻk sonlar farqining oʻrtachasi (832×1216 butun). Xiralashtirish radiusi 8 piksel, 7-2 dagi 8×8 katak hajmiga mos. Kulrang chiziq — 1-bosqich qiymatidan 25 gacha bir xil kamaygan deb olingan holat.</p>
+  </div>
+  <div class="sol"><p><b>Izoh.</b> Binafsha chiziq (katta shakl) 5-bosqichda allaqachon tubiga yaqin tushgan, sariq chiziq (tafsilot) sekin tushadi. Ikkalasi ham kulrang chiziqdan (har safar 4%) ancha oldinroq koʻp kamaygan. Rasmlar orasidagi oʻzgarish ham: 1→5-bosqich har bosqichda 6.95, 10-bosqichdan keyin har bosqichda 0.7 atrofida.</p>
+  <p><b>Talqin.</b> Oldingi bosqichlar <b>tuzilish va rang dogʻlarini</b>, keyingilari <b>ingichka chiziq va tuzilishni</b> belgilaydi. AbaBotning "har safar 4%" degani haqiqatdan farq qiladi.</p></div>
+  <h3>Rassom kattalashtirib koʻrsatgan joy</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><i>Rassom</i>Yuqoridagi katta yuz. 5-bosqichda koʻz va lab joyi aniq, lekin chiziqlar gʻijirlaydi. 10-bosqichdan chiziqlar tartibga tushadi, 20-bosqichdan oʻng yonoqda kulrang dogʻ paydo boʻlib, 25-bosqichgacha qoladi. Keyingi bosqich hamma vaqt yaxshilaydi, degani emas.</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="Ustoz rassom"><div><i>Rassom</i>Pastdagi uchinchi toʻliq boy qiziq. 5 va 10-bosqichda yuzi koʻrinmaydigan <b>orqa tomoni</b>, 15-bosqichda yuzi koʻrinadigan <b>yon tomoni</b> boʻlib burildi. Shuning uchun tayyor sozlama varaqida orqa tomon yoʻq.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Raqamda ham koʻrsataman. Bu qismning farqi 1·5·10·15·20 bosqichda 46.9·27.4·17.4·12.3·6.8, yuqoridagi yuzniki (76.6·18.2·13.3·10.4·6.8) dan 5-bosqichdan keyin sekinroq kamaygan. Katta shakl keyingacha oʻzgargan joy.</div></div>
+  </div>
+  <p class="calm">Bu yerda toʻxtab ketsak ham boʻladi. Faqat uchta narsani eslab qoling: "oldingi bosqich = tuzilish, keyingi bosqich = tafsilot, lekin ba'zan oraliqda fikr oʻzgaradi".</p>
+  <div class="limit"><b>Bu bosqichning cheklovi:</b> Bu bitta rasm, bitta seed bilan oʻlchangan natija. Xiralashtirish radiusini oʻzgartirsangiz nisbat ham oʻzgaradi. Boshqa rasm va boshqa seedda xuddi shunday shakl chiqishini yana oʻlchash kerak.</div>
+  <div class="quiz" data-ans="2"><b>Tekshiruv 4.</b> 5-bosqich rasmida "tuzilish yaxshi, lekin soch tuzilishi zaif" boʻlsa, nimadan boshlaysiz?
+    <div class="opts"><button>Seedni oʻzgartirib, boshidan qayta chizasiz</button><button>Soʻrovni butunlay qayta yozasiz</button><button>Bir xil seed bilan bosqichlarni oxirigacha ishlatib, tafsilot toʻlishini tekshirasiz</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Bosqich 5</span> Bosqichlar soni va vaqt<span class="tag">Haqiqiy oʻlchov: bir bosqich taxminan 1 soniya</span></h2>
+  <p><b>Vaziyat.</b> AbaBot soatga qaraydi: "Toʻxtagan bosqichlar koʻpaygani sari vaqt qancha koʻpaydi?" 3-bosqichdagi ijro tarixi.</p>
+  <table class="tbl"><tr><th>Toʻxtagan bosqich</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① Shovqin qolgan holati (soniya)</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② Taxmin qilingan tugagan rasm (soniya)</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Kun:</b> Bir bosqich necha soniyaligini qanday bilasiz?</div></div>
+    <p><b>Maktab matematikasi bilan:</b> Chiziqli funksiya y = ax + b, ikki nuqtadan oʻtuvchi toʻgʻri chiziqning ogʻishi.</p>
+    <div class="calc"><b>Raqam bilan bir marta hisoblaymiz</b> (② yozuvi)<br>
+      Ogʻish a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01 soniya</b> (bir bosqich)<br>
+      Kesishma b = 4.5 − 1.01 × 1 ≈ <b>3.5 soniya</b> (bosqichga bogʻliq boʻlmagan vaqt)<br>
+      Olti nuqtaga eng mos toʻgʻri chiziq: <b>3.7 soniya + 1.00 soniya × bosqichlar soni</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Kun:</b> Bir bosqich 1 soniya, oldingi yozuvdagi 1.03 soniyaga deyarli teng.</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Oh? Oldin bitta rasm 43 soniya edi, endi 25 bosqich 28.7 soniya — hisob mos kelmayapti!</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Soʻrov bir xil boʻlgani uchun ComfyUI "matnni raqamga aylantirish" (7-1) va modelni yuklashni qayta qilmagan. Faqat oʻzgargan qismni hisoblaydi. Oʻsha yoʻqolgan vaqt taxminan 15 soniya (43.4 − 28.7).</div></div></div>
+  <div class="sol"><p><b>Talqin.</b> Bu serverda bosqichlar soni deyarli vaqtning oʻzi. 25 bosqichni 15 ga tushirsak, takrorlash vaqti taxminan 10 soniya kamayadi. Qolgan 3.7 soniyasi atrofi VAE orqali qaytarish va saqlash kabi ishlar (taxminiy). Oʻsha 1 soniya ichida GPU ichida nima boʻlayotganini 7-4 da koʻramiz.</p></div>
+  <div class="daily"><div><b>Kundalik hayotda:</b>taksi tarifining boshlangʻich narxi (kesishma) va har kilometr narxi (ogʻish) bilan bir xil shakl.</div><div><b>Mahalliy rasm ishida:</b>71 rasm × 2 xil variantni bir kechada ishlatganda, bosqichlar soni butun vaqtni katta darajada belgilaydi. 142 rasmda 10 ta bosqich farqi taxminan 24 daqiqa (142 × 10 soniya = 1420 soniya).</div></div>
+  <div class="limit"><b>Bu bosqichning cheklovi:</b> Vaqt yozuvi 832×1216 oʻlchamli va 1 ta havola rasmli sozlamada olingan. Oʻlcham yoki havola rasmlar soni oʻzgarsa, bir bosqich vaqti ham oʻzgaradi (7-5).</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Bellashuv</span> 10 bosqich yetarlimi</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "10 bosqichga tushiraylik"</h4><p>10 bosqichda katta shakl farqi 91% kamaydi. Qolgan 15 bosqich deyarli bekor. 25 ni 10 ga tushirsak, takrorlash vaqti 60% kamayadi!</p></div>
+    <div class="side"><h4>Meva pashshasi tadqiqotchisi · "Tafsilot hali yarmida"</h4><p>Tafsilot farqi 10-bosqichda atigi 49% kamaydi. Yuqori yuz farqi 13.3 hali qolgan. Va "25 bosqichli jadvalda 10-bosqichda toʻxtatilgan rasm" bilan "boshidan 10 bosqichli qilib chizilgan rasm" bir xil emas — shovqinni olib tashlash jadvali farq qiladi.</p></div>
+  </div>
+  <div class="verdictbox"><b>Doktorning hukmi</b> Avval hukm kechiktirildi, keyin qoʻshimcha oʻlchandi (bir xil seed, kafe rasmi, faqat bosqichlar soni 10·15·20·25 ga oʻzgartirilib boshidan oxirigacha).
+    <ul>
+      <li><b>10 bosqich bilan boshidan chizilgan rasm ham tugagan rasm</b> boʻldi. Ketgan vaqt 10.6 soniya, 25 bosqichning 22.7 soniyasining yarmidan kam. Bu nuqtada AbaBot toʻgʻri chiqdi.</li>
+      <li>Lekin <b>seed bir xil boʻlsa ham bosqichlar sonini oʻzgartirsangiz boshqa rasm</b> chiqadi. 25 bosqichli rasm bilan katta shakl farqini oʻlchasak, 10 bosqichli ijro 21.8 chiqdi — bu "25 bosqich jadvalida 10-bosqichda toʻxtatilgan taxmin rasmi" (4.3) dan hatto kattaroq. Bu nuqtada pashsha tadqiqotchisi toʻgʻri chiqdi.</li>
+    </ul>
+    <b>Hukm:</b> Kompozitsiyani tanlash uchun sinov rasmlari va koʻp miqdordagi rasmlarni boshidanoq 10~15 bosqich bilan chizing. Yoqqan rasm topilgandan keyin bosqichlar sonini oʻzgartirmay, oʻsha sozlamada pardozlang. (Bu ijroda bir bosqich taxminan 0.81 soniya boʻldi; soʻrov va havola rasm shartlari 5-bosqich yozuvidan farq qiladi.)</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="Ustoz rassom"><div><i>Rassom</i>Rasm tomondan xulosa qilsam: kompozitsiya yoqmasa, bosqichlarni koʻpaytirish foyda bermaydi. Seedni oʻzgartiring. Kompozitsiya yaxshi, lekin qoʻl va koʻz zaif boʻlsa, shunda bosqichlarni yoki kattalashtirib qayta chizishni (7-2) ishlating.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Xulosa</span> Shovqindan rasmgacha besh qadam</h2>
+  <table class="sum">
+    <tr><th>Bosqich</th><th>Nima qiladi</th><th>Raqam</th></tr>
+    <tr><td>1 Boshlanish — shovqin</td><td>Ishchi sonlarni seed bilan yaratilgan shovqin bilan toʻldiramiz</td><td>104×152×16 = 252 928 ta · seed 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>Tugagan rasmni taxmin qilamiz, oʻsha tomon ozgina suramiz, qayta taxmin qilamiz</td><td>Yangi qiymat = hozirgi + (taxmin − hozirgi) × nisbat · 25 marta</td></tr>
+    <tr><td>3 Toʻxtab suratga olish</td><td>Shovqin qolgan holat va tugagan taxmin — ikki usulda koʻramiz</td><td>1·5·10·15·20·25 bosqich (server oʻlchovi)</td></tr>
+    <tr><td>4 Avval katta shakl</td><td>Oldingi bosqichlar — tuzilish, keyingilari — tafsilot. Ba'zan oraliqda oʻzgaradi</td><td>5-bosqich: katta shakl 82%, tafsilot 29% kamaydi</td></tr>
+    <tr><td>5 Bosqich va vaqt</td><td>Bosqichlar soni deyarli vaqtning oʻzi</td><td>3.7 soniya + 1.00 soniya × bosqichlar soni</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Oʻz rasmining shovqindan chiqishini koʻrgan uchta odam</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Kun</b><br>5-bosqichda oʻzimning ikkita boshim allaqachon bor edi! Xira ustun boʻlgan 1-bosqich men ekanman, yuragim duk-duk urdi.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Siya"><p><b>Sia</b><br>Keyingi safar mening sozlama varaqimni ham har bosqichda suratga oling. Fartugʻim qaysi bosqichda chiqadi?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>Orqa tomon yon tomonga burilibdi — rasm ham oʻrtada fikrini oʻzgartirar ekan. Mening lentamni albatta saqlab qoling!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doktor"><div><i>Doktor</i>Bir bosqich taxminan 1 soniya boʻldi. Shu 1 soniya ichida GPU 6 920 MB li modelni oʻqiydi va hisoblaydi. Oʻqish vaqti bilan hisoblash vaqtidan qaysi biri 1 soniyani egallaydi — buni 7-4 da AbaBot bilan GPU ichiga kirib koʻramiz.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Sahna orqasida X1 oltita rasmni bir xil oʻlchamda kesib yopishtiradi, X2 82% va 29% larni hisob daftariga yozib qoʻyadi, X3 10·15·20 qadamlarni alohida yurgizib natijalarni hukm yonida qoldiradi.</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">Missiyalar roʻyxati</a><span class="pbtn off" aria-disabled="true">7-4 GPU bir bosqich (tayyorlanmoqda)</span><a class="pbtn" href="dashboard.html">Boshqaruv paneli ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada chiqqan tushuncha, usul, ko'rsatkich va chegaralar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tavsifga o'tish" orqali matnga qaytib keling.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">tanishtiruv sayti</a>) · (x)M-Robo · CC BY-NC 4.0 (tijoriy boʻlmagan foydalanish, manba koʻrsatish) · bosqich rasmlari: laboratoriya serveri RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, urugʻ 931928598, 2026-12-17 oʻlchovi (<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">asl yozuv</a>) · personaj rasmlari: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">meva pashshasi laboratoriyasi ifodalar kutubxonasi</a> · galereya: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab galereyasi</a><br>1- va 2-tajribadagi shovqin va oʻyinchoq modeli bu sahifa tomonidan hisoblangan tushuntirish misollaridir. Qwen-Image-2.1 tadqiqot va baholash shartlarida ishlatilgan.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="Urugʻ <b>"+s+"</b> · birinchi uchta raqam: "+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — boshidagi shovqin bilan "+(same?"<b>butunlay bir xil</b>":"<b>farqli</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"Bosqich";
+  $("o2").innerHTML="Toʻgʻri natijadan farq — hozirgi raqamlar: <b>"+diff(s[0],target).toFixed(2)+"</b> · kutilayotgan yakuniy rasm: <b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?" (boshlanish: hozirgi raqamlar urugʻ shovqini oʻzicha)":k===T?" (oxir: ikki rasm toʻgʻri javobga teng boʻladi)":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["Binafsha fonda kichik dogʻlar sochilgan","Binafsha fonda kichik yashil dogʻlar sochilgan","Binafsha fonda yashil dogʻlar biroz koʻpaygan","Yashil dogʻlar sezilarli darajada koʻpaygan","Yashil fon, binafsha va oq nuqtalar toʻla","Haru sozlash varaqasi tayyor"];
+var AG=["Oq fon oʻrtasida pushti-binafsha ustun, figura konturi xira","Yuqorida katta yuz, pastda besh butun boʻy, oʻngda rang namunasi joylashuvi aniqlangan. Uchinchi butun boʻy va oʻng yuz hali xira","Yakuniyga deyarli oʻxshaydi. Uchinchi butun boʻy hali orqadan","Uchinchi butun boʻy yuzi koʻrinadigan yon tomonga burildi","Soch tolalari aniqlashdi, yuqori yuzning koʻrinadigan oʻng yonogʻida kulrang dogʻ paydo boʻldi","Haru sozlash varaqasi tayyor"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"Bosqich";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"bosqich, shovqin qolgan holicha: "+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"bosqich, kutilayotgan yakuniy rasm: "+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25 bosqich</b> · ① sarflangan vaqt "+TN[i]+"s ② "+TG[i]+"s · ②ning yakuniy rasmdan farqi <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?" (①va② nuqtagacha bir xil)":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">toʻxtagan bosqich</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">5-bosqich 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"s</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'bosqich '+lab+'"><figcaption>'+s+'bosqich</figcaption>';el.appendChild(f)})}
+crops("cf","face","Yuqoridagi katta yuz kattalashtirilgan");crops("ct","turn","Uchinchi butun boʻy kattalashtirilgan");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"To‘g‘ri.":"Yana ko‘rib chiqamizmi? To‘g‘ri javob — '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-3_noise_to_image", "nodes": [{"id": "lab:concept/noise-start", "type": "Concept", "label": {"ko": "잡음에서 시작", "en": "Starting from noise", "uz": "Shovqindan boshlanadi"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다.", "uz": "Ishchi raqamlar 104×152×16 = 252,928 ta dastlab hammasi shovqin bilan toʻldiriladi."}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Random seed", "uz": "Seed"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598).", "uz": "Shovqinni yaratadigan boshlangʻich raqam. Bir xil server va sozlamada bir xil urugʻ bir xil rasm beradi (oʻlchangan 931928598)."}}, {"id": "lab:method/denoising-step", "type": "Method", "label": {"ko": "한 단계 걷어내기(디노이징)", "en": "Denoising step", "uz": "Bir bosqich shovqinni olib tashlash (denoising)"}, "page": "7-3_noise_to_image", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이.", "uz": "Yakuniy rasmni taxmin qilib, hozirgi raqamlarni shu tomonga biroz suradi. 25 marta takrorlanadi."}}, {"id": "lab:concept/predicted-clean", "type": "Concept", "label": {"ko": "예상 완성 그림", "en": "Predicted clean image", "uz": "Taxmin qilingan tugagan rasm"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐.", "uz": "Shu bosqichda qolgan shovqinni olib tashlagan model taxmini. 5-bosqichda joylashuv allaqachon aniqlangan."}}, {"id": "lab:method/step-snapshot", "type": "Method", "label": {"ko": "단계마다 멈춰 찍기", "en": "Step snapshots", "uz": "Har bosqichda toʻxtab suratga olish"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림.", "uz": "KSamplerAdvanced end_at_step orqali 1·5·10·15·20·25-bosqichlarda toʻxtatib, VAE orqali qaytariladi."}}, {"id": "lab:finding/coarse-to-fine", "type": "Claim", "label": {"ko": "큰 모양 먼저, 세부 나중", "en": "Coarse to fine", "uz": "Avval katta shakl, keyin tafsilot"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장).", "uz": "5-bosqichda katta shakl farqi 82%, tafsilot farqi 29% ga kamaydi (server oʻlchovi, bitta rasm)."}}, {"id": "lab:metric/diff-to-final", "type": "Metric", "label": {"ko": "완성 그림과의 차이", "en": "Difference to final", "uz": "Yakuniy rasmdan farq"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86.", "uz": "25-bosqich rasmi bilan har nuqtadagi rang raqamlari (0~255) farqining oʻrtacha qiymati. 1-bosqich 29.57 → 5-bosqich 10.86."}}, {"id": "lab:observation/view-flip", "type": "Concept", "label": {"ko": "중간에 바뀐 방향", "en": "Mid-run view flip", "uz": "Oraliqda oʻzgargan yoʻnalish"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜.", "uz": "Uchinchi butun boʻy 10-bosqichgacha orqa tomonda, 15-bosqichda yon tomonga oʻzgardi."}}, {"id": "lab:metric/seconds-per-step", "type": "Metric", "label": {"ko": "단계당 시간", "en": "Seconds per step", "uz": "Bosqich boshiga vaqt"}, "page": "7-3_noise_to_image", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216).", "uz": "3.7 soniya + 1.00 soniya × bosqichlar soni (RTX 5060 Ti 16GB, 832×1216)."}}, {"id": "lab:limitation/stop-vs-short-run", "type": "Limitation", "label": {"ko": "멈춘 그림 ≠ 짧게 돌린 그림", "en": "Stopped run vs short run", "uz": "Toʻxtatilgan rasm ≠ qisqa ishlatilgan rasm"}, "page": "7-3_noise_to_image", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초).", "uz": "25 bosqichli jadvaldagi 10-bosqich rasmi va boshidan 10 bosqich bilan chizilgan rasm boshqacha (oʻlchov: katta shakl farqi 4.3 va 21.8, 10 bosqich 10.6 soniya)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "uz": "Tasvir yaratish"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "uz": "Tasvir yaratish mavzulari to‘plami"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "uz": "GPU apparati"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "uz": "GPU apparati mavzulari to‘plami"}}], "edges": [{"s": "lab:concept/noise-start", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:limitation/stop-vs-short-run", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/noise-start", "p": "lab:derivedFrom", "o": "lab:concept/seed", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:derivedFrom", "o": "lab:method/denoising-step", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:measuredBy", "o": "lab:metric/diff-to-final", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:demonstratedBy", "o": "lab:concept/predicted-clean", "anchor": "#s3", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:supports", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:contrastsWith", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:hasLimitation", "o": "lab:limitation/stop-vs-short-run", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-3 Shovqindan rasmgacha — shovqin qanday qilib Haruga aylanadi | Generativ AI seriyasi 03", "number": "7-3", "series": "Generativ AI seriyasi 03 — Bitta rasm GPU orqali o‘tadigan bir daqiqa", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/seed", "lab:method/denoising-step", "lab:finding/coarse-to-fine", "lab:metric/seconds-per-step"], "basedOn": ["ref-ddpm", "ref-fm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-3 Shovqindan rasmgacha — shovqin qanday qilib Haruga aylanadi | Generativ AI seriyasi 03, v1.0.", "title_ko": "7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0.", "language": ["uz"], "translationOf": "7-3_noise_to_image.html"}</script>
+<script src="kg/kgx.uz.js"></script>
+</body>
+</html>

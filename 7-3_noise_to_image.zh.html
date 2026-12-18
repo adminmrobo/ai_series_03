@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-3_noise_to_image.html", "en": "7-3_noise_to_image.en.html", "zh": "7-3_noise_to_image.zh.html", "ja": "7-3_noise_to_image.ja.html", "uz": "7-3_noise_to_image.uz.html", "ru": "7-3_noise_to_image.ru.html", "vi": "7-3_noise_to_image.vi.html"}, "cur": "zh", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-3 从噪点到图像——噪点如何变成 Haru？| 生成式 AI 系列 03</title>
+<meta name="description" content="图像模型先用 252,928 个工作用数字全部填满噪点开始，在 25 步中逐渐去除。我们在研究室服务器的第 1、5、10、15、20、25 步各停一次拍摄真实图片，看构图先定、细节后定的过程。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-3 从噪点到图像——噪点如何变成 Haru？| 生成式 AI 系列 03">
+<meta property="og:description" content="噪声在 25 步内变成了小哈。这是服务器上每一步停下来拍下的真实图片。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.seedbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seedbox input{font:inherit;width:150px;padding:6px 8px;border:2px solid var(--hair)}
+.toys{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0}
+.toys figure,.duo figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.toys canvas{width:100%;height:auto;display:block;background:var(--soft);image-rendering:auto}
+.toys figcaption,.duo figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.duo img{width:100%;height:auto;display:block;aspect-ratio:416/608;background:var(--soft)}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.steps6 button{min-width:54px}
+.crops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.crops figure{margin:0;text-align:center;font-size:12.5px}
+.crops img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+@media (max-width:640px){.crops{grid-template-columns:repeat(3,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.on td{background:#fff6d8}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle}
+</style>
+<link rel="alternate" hreflang="ko" href="7-3_noise_to_image.html"><link rel="alternate" hreflang="en" href="7-3_noise_to_image.en.html"><link rel="alternate" hreflang="zh-CN" href="7-3_noise_to_image.zh.html"><link rel="alternate" hreflang="ja" href="7-3_noise_to_image.ja.html"><link rel="alternate" hreflang="uz" href="7-3_noise_to_image.uz.html"><link rel="alternate" hreflang="ru" href="7-3_noise_to_image.ru.html"><link rel="alternate" hreflang="vi" href="7-3_noise_to_image.vi.html"><link rel="alternate" hreflang="x-default" href="7-3_noise_to_image.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 系列首页 · 任务 7-1~7-6</a><span>任务 7-3 生成 · ★★★☆☆</span><a href="7-2_small_then_large.html">◀ 7-2 先小画后放大</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-3.webp" alt="六台显示器并排，左边是噪声，越往右小哈的脸越清晰。小哈闪着眼睛看着，作画老师拿着铅笔。"></figure>
+  <div class="mtag"><b>任务 7-3</b><span>生成式 AI 系列 03 · 一张图穿过 GPU 的一分钟</span></div>
+  <h1>从噪声到图片<small>噪声怎样变成小哈？</small></h1>
+  <p class="lede">图像模型不是从白纸开始，而是从<b>充满噪声的工作用数字</b>开始。25 步中每步少量去除噪声，小哈就出来了。我们用研究室服务器在 1·5·10·15·20·25 步各停一次拍下的真实图片来看这个过程。</p>
+  <p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 2026-12-17 · v1.1</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初次阅读的朋友——三句话看本页</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>看什么：</b>① 图片为什么从噪声开始，以及种子 ② 一步中如何少量去除噪声 ③ 服务器停下来拍的中间图片 ④ 构图和细节按什么顺序确定 ⑤ 步数与时间。</li>
+      <li><b>为什么重要：</b>步数直接关系到时间（这台服务器上一步约 1 秒）。知道哪一步确定了什么，就有了选择步数的依据。</li>
+      <li><b>在工作中：</b>区分“构图一开始就错了”和“只是细节不满意”，决定是换种子、加步数，还是只重画需要改的部分。</li>
+    </ol>
+    <p class="ok">不需要懂代码和公式，只用减法、乘法和比例。</p>
+    <details><summary>英文缩写和生词解释（点击展开）</summary>
+      <dl>
+        <dt>噪声</dt><dd>没有任何规律的杂乱数字，类似电视信号中断时的雪花噪点。</dd>
+        <dt>种子</dt><dd>生成噪声的起始编号。同一编号产生同一噪声。</dd>
+        <dt>步（step）</dt><dd>把噪声去除一次的计算。这台服务器的设置是 25 步。</dd>
+        <dt>采样器</dt><dd>按顺序执行步骤的部件。在 ComfyUI 中是 KSampler 节点。</dd>
+        <dt>去噪（denoising）</dt><dd>意为“去除噪声（de-noise）”的专业术语。</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 茉雅的问题：“你说我是从噪声里出来的？”</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/moa_E19.webp" alt="莫雅"><div><i>茉雅</i>博士上次说过，作业用的数字一开始全是噪声。那我的脸是怎么从那些沙沙声里出来的？</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="算盘宝"><div><i>算盘宝</i>很简单！25 步，每步按 4% 均匀地画，第 12 步就能看到小哈一半了！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>“均匀 4%”你确认过吗？X3 在服务器上每步停下来拍了图片，先看了再说。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>好，我们先看为什么从噪声开始。今天的图都是在研究室服务器上用同一个种子重新运行的真实结果。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文字 → 数字</span><em>→</em><span>7-2 先小画</span><em>→</em><span class="on">7-3 去除噪声</span><em>→</em><span>7-4 GPU 一步</span><em>→</em><span>7-5 对齐 16GB</span><em>→</em><span>7-6 只换人物</span></div>
+  <p class="sub">7-1 的“请求数字”指明方向，7-2 的“工作用数字”是图片被画出来的地方。这一篇讲的是两者相遇、重复 25 次的部分，也就是仪表盘上最长的那根条。</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">第 1 步</span> 开始是噪声<span class="tag">设置：种子</span></h2>
+  <p><b>情境。</b>博士问：“在画 832×1216 图片之前，那 252,928 个工作用数字里装的是什么？”答案是<b>噪声</b>。图像模型不是在白纸上画线，而是从噪声中去掉“不是小哈的部分”。</p>
+  <div class="pair">
+    <div class="why"><h4>为什么从噪声开始</h4>
+      <p><b>问题情境：</b>同样的请求文字，每次都希望得到不同的图；喜欢的图又要能原样再做出来。</p>
+      <p><b>之前方法的局限：</b>如果所有数字都从 0（白纸）开始，起点总是一样，同样的请求就总得到同一张图。</p>
+      <p><b>解法：</b>用噪声填充起点。噪声不同，图也不同。噪声由<b>种子</b>这个起始编号生成，只要记下编号，就能随时重新生成同一噪声。</p>
+      <p><b>用数字说：</b>今天实验的种子是 931928598。用同一编号分别跑两次 25 步，图片连一个点都相同（第 3 节的 ①·② 25 步）。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>小哈：</b>252,928 个数字是从哪里来的？</div></div>
+      <p><b>用中学数学看：</b>就是 7-2 里的除法和乘法。</p>
+      <div class="calc"><b>用数字算一遍</b><br>
+        宽：832 ÷ 8 = <b>104</b> · 高：1216 ÷ 8 = <b>152</b><br>
+        工作用数字：104 × 152 × 16 = <b>252,928 个</b><br>
+        这 252,928 个数字一开始全都是由种子 931928598 生成的噪声。</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>小哈：</b>所以种子相同，起始噪声就相同，于是得到同一张图。</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>噪声不就是随便乱混的吗？编号有什么关系？</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>输入编号，点两次试试。</div></div></div>
+  <div class="lab" id="lab1">
+    <div class="lt">实验 1 · 用种子生成噪声</div>
+    <div class="seedbox ctrl"><label for="seed">种子</label><input id="seed" type="number" value="931928598" min="0" max="4294967295"><button id="seedGo" class="on">用这个编号生成噪声</button><button id="seedNew">抽另一个编号</button></div>
+    <div class="toys">
+      <figure><canvas id="n1" width="208" height="304" aria-label="用种子生成的噪声"></canvas><figcaption>当前生成的噪声</figcaption></figure>
+      <figure><canvas id="n0" width="208" height="304" aria-label="最初生成的噪声"></canvas><figcaption>最初用 931928598 生成的噪声</figcaption></figure>
+    </div>
+    <p id="o1" aria-live="polite" class="rgb"></p>
+    <p class="note">本实验用页面内的简单规则在 52 × 76 的区域生成噪声（是实际 104×152 工作区域的四分之一）。它与服务器的噪声规则不同，但“同一编号同一噪声”的性质相同。</p>
+  </div>
+  <div class="sol"><p><b>解读。</b>输入相同编号，两张图完全相同；只改一个编号，噪声就完全不同。噪声看似“随便”，但编号一旦确定，结果也就唯一确定。</p>
+  <p><b>解释。</b>在本地作图时能说“这张不错，稍微改改”，正是因为记下了种子。换种子，即使请求相同，也会得到不同的图。</p></div>
+  <div class="daily"><div><b>用日常来比喻：</b>抽两张编号相同的彩票，花纹就一样。编号决定花纹。</div><div><b>在本地作图中：</b>ComfyUI 会把种子记在运行记录里。这次实验的各步图片也是读取“最后一次作业的种子”，从同一起点重新运行的。</div></div>
+  <div class="limit"><b>这一步的局限：</b>即使种子相同，模型、设置或显卡型号变了，结果也可能不同。“同一张图”只在同一服务器、同一设置下才能期待。</div>
+  <div class="quiz" data-ans="2"><b>确认 1.</b>请求文字和设置都不变，只改种子会怎样？
+    <div class="opts"><button>得到完全相同的图</button><button>图片不出来</button><button>起始噪声不同，所以得到不同的图</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">第 2 步</span> 每步少量去除<span class="tag">方法：去噪</span></h2>
+  <p><b>情境。</b>作画老师问：“能不能从噪声里一次就取出小哈？”模型每步做两件事：① 看当前数字，给出<b>“全部完成后会是这样”的预测完成图</b>；② 把当前数字<b>只</b>向预测方向挪动一点点。</p>
+  <div class="pair">
+    <div class="why"><h4>为什么用这个方法</h4>
+      <p><b>问题情境：</b>只看噪声得出的第一次预测非常模糊。如果就把这个模糊预测当作正确答案，最后得到的也是模糊的图。</p>
+      <p><b>之前方法的局限：</b>一次完成的方式没有机会修正第一次预测的错误。</p>
+      <p><b>解法：</b>向预测方向只挪一点，然后看看变清楚了的数字，再重新预测。预测会越来越准，到最后一步，预测与当前数字相同。</p>
+      <p><b>用数字说：</b>这台服务器要做 25 次。一次约 1 秒（第 5 节）。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>小哈：</b>“只挪一点”能用一个数字展示吗？</div></div>
+      <p><b>用中学数学看：</b>就是在两个数之间按一定比例取点，即内分点。</p>
+      <table><tr><th>算式部分</th><th>读法与含义</th></tr>
+        <tr><td>当前值</td><td>工作用数字中某一个的当前值</td></tr>
+        <tr><td>预测值</td><td>模型在这一步给出的“完成后会是这个值”（预测完成图的数字）</td></tr>
+        <tr><td>比例</td><td>这一步要把差距的多少挪过去。每步都有预先定好的日程</td></tr></table>
+      <div class="calc"><b>用数字算一遍</b>（说明用示例值）<br>
+        新值 = 当前值 + (预测值 − 当前值) × 比例<br>
+        第 1 次：2.0 + (0.5 − 2.0) × 0.2 = 2.0 − 0.3 = <b>1.7</b><br>
+        第 2 次：模型重新预测为 0.6 → 1.7 + (0.6 − 1.7) × 0.25 = <b>1.425</b><br>
+        最后：比例变为 1，新值 = 预测值</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>小哈：</b>预测从 0.5 变成了 0.6。如果一次挪过去，就会被困在 0.5 了。</div></div>
+    </div>
+  </div>
+  <p class="calm">这里是简化讲解。这台服务器的 Qwen-Image 类模型学的是“从噪声到图片的直线路径”，实际公式略有不同，但“预测、朝它挪一点、再预测”的流程是一样的。</p>
+  <div class="lab" id="lab2">
+    <div class="lt">实验 2 · 用小图去除噪声（玩具模型）</div>
+    <p class="note">从实验 1 的噪声出发，用 10 步朝正确图（笑脸）去除噪声。这个玩具模型的“预测”在前几步故意做得模糊并带有噪声。</p>
+    <input type="range" id="r2" min="0" max="10" step="1" value="0" aria-label="步"><span id="r2l" class="rgb"></span>
+    <div class="ctrl"><button id="play2">▶ 从头播放</button></div>
+    <div class="toys">
+      <figure><canvas id="t2x" width="208" height="304" aria-label="当前数字"></canvas><figcaption><b>当前数字</b> 混入噪声的状态</figcaption></figure>
+      <figure><canvas id="t2g" width="208" height="304" aria-label="预计完成图"></canvas><figcaption><b>预测完成图</b> 这一步的预测</figcaption></figure>
+      <figure><canvas id="t2t" width="208" height="304" aria-label="正确图"></canvas><figcaption><b>正确答案</b> 模型指向的图</figcaption></figure>
+    </div>
+    <p id="o2" aria-live="polite" class="rgb"></p>
+  </div>
+  <div class="sol"><p><b>解读。</b>前几步，“当前数字”仍然在沙沙作响，但“预测完成图”里已经能看到脸上大圆圈的轮廓。当前数字被一点点拉向那个预测，到第 10 步与正确图相同。</p>
+  <p><b>解释。</b>中间状态可以用两种方式看：带噪声的“当前数字”，以及那一刻模型认为的“预测完成图”。在第 3 节，我们会用这两种方式看服务器的真实图片。</p></div>
+  <div class="limit"><b>这一步的局限：</b>玩具模型知道正确答案，所以预测很容易。真实模型不知道正确答案，只能根据请求数字（7-1）来预测。做这个预测的计算，就是 GPU 在 1 秒里做的事，我们在 7-4 中看。</div>
+  <div class="quiz" data-ans="0"><b>确认 2.</b>模型在一步里做的事，哪个描述正确？
+    <div class="opts"><button>预测完成图，并把当前数字朝它挪一点</button><button>每次均匀地去掉 4% 的噪声</button><button>直接调出正确图覆盖</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">第 3 步</span> 服务器每步停下拍照<span class="tag">实测：同一种子，六个时刻</span></h2>
+  <p><b>情境。</b>X3 在研究室服务器（RTX 5060 Ti 16GB）上用同一种子重跑小哈设定图任务，并在 1·5·10·15·20·25 步停下。每次停下都把两种图像经 VAE 还原并保存。</p>
+  <div class="lab" id="lab3">
+    <div class="lt">实验 3 · 选择步骤，比较两张图</div>
+    <div class="steps6 ctrl" id="st3"></div>
+    <div class="duo">
+      <figure><img id="i3n" src="assets/img/steps/noise_01.webp" alt=""><figcaption><b>① 保留剩余噪声</b> 当前数字经 VAE 还原</figcaption></figure>
+      <figure><img id="i3g" src="assets/img/steps/guess_01.webp" alt=""><figcaption><b>② 预测完成图</b> 去除剩余噪声后那一刻的预测</figcaption></figure>
+    </div>
+    <p id="o3" aria-live="polite" class="rgb"></p>
+    <p class="note">832×1216 的图缩小为 416×608 展示。服务器保存的图里除了 3 个颜色数字还有一个透明度数字，这里只显示颜色数字。①的紫色底是因此而显示的原始颜色。</p>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div><i>算盘宝</i>看①！到 20 步还只有斑点，25 步小哈突然出来了。图是最后一步全部画出来的！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>①是把 VAE 没学过的“混有噪声的数字”硬转成图片的结果。正如 7-2 所见，VAE 只学过还原干净的工作用数字。再看②：第 5 步小哈已经站在那儿了。</div></div>
+  </div>
+  <div class="ai"><b class="h">AI 判断角</b>算盘宝（AI 角色）只看了①，就得出“最后一步才全部画出来”的结论。<b>需要确认：</b>① 这张图展示的是什么（把带噪声的数字原样还原的结果）；② 还原它的部件（VAE）是否学过处理这种数字；③ 与另一种方法的结果（②）是否一致。同一时刻，看的方法不同，看起来完全不同。结论必须把两者放在一起才能下。</div>
+  <div class="sol"><p><b>解读。</b>看②，第 1 步只有粉紫色的柱子，第 5 步上方的大脸、下方的五个全身像、右侧的颜色样本，<b>布局已经全部确定</b>。从第 10 步起，肉眼看上去已与完成图几乎相同，第 15·20·25 步中发丝和脸部逐渐清晰。</p>
+  <p><b>解释。</b>去除噪声的过程中，模型的“预测”很早就定型了。剩下的步数用来打磨这个预测。它多早定型，我们在第 4 步用数字测量。</p></div>
+  <div class="daily"><div><b>用日常来比喻：</b>雾天远处的建筑先看到轮廓，走近了才看到窗户。①相当于拍下雾本身的照片，②相当于“那是医院大楼”的猜测画面。</div><div><b>在本地作图中：</b>ComfyUI 的预览窗口从模糊图变清晰，也是在简单地展示与②相同的“那一刻的预测”。</div></div>
+  <details><summary>用教学用的 Python 代码看（看不懂也没关系）</summary>
+<pre class="code">node["class_type"] = "KSamplerAdvanced"           # 可以选择停止步数的采样器
+inputs["steps"], inputs["end_at_step"] = 25, k     # 保持 25 步日程，在第 k 步停止
+inputs["return_with_leftover_noise"] = "enable"    # ① 保留剩余噪声
+inputs["return_with_leftover_noise"] = "disable"   # ② 去除剩余噪声后的预测完成图</pre>
+  <p class="note">完整脚本：<a href="https://github.com/adminmrobo/ai_series_03/blob/main/tools/step_snapshots.py">tools/step_snapshots.py</a>（<code>--mode noise</code> / <code>--mode guess</code>）</p>
+  </details>
+  <div class="quiz" data-ans="1"><b>确认 3.</b>为什么①（保留剩余噪声）在第 20 步前只能看到斑点？
+    <div class="opts"><button>因为模型到第 20 步前什么都没做</button><button>因为 VAE 没有学过把混有噪声的数字还原成图片</button><button>因为显卡内存不够</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">第 4 步</span> 先大形，细节后出<span class="tag">实测：与完成图的差异</span></h2>
+  <p><b>情境。</b>博士问：“第 5 步的图和完成图‘几乎一样’，到底有多一样？”每一步都把②图与第 25 步图逐点比较，测量颜色数字（0~255）的平均差异。</p>
+  <div class="pair">
+    <div class="why"><h4>为什么分两种来测</h4>
+      <p><b>问题情境：</b>只看一个差异，无法知道‘哪里’不同。构图错了和发丝不够细，修正方法完全不同。</p>
+      <p><b>解法：</b>① <b>大形差异</b> — 把两张图同样模糊后比较。模糊后细线消失，只剩色块和布局。② <b>细节差异</b> — 比较被模糊抹掉的部分（细线、纹理）。</p>
+      <p><b>用数字说：</b>第 5 步时大形差异减少了 82%，细节差异只减少了 29%。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>小哈：</b>82% 和 29% 是怎么算出来的？</div></div>
+      <p><b>用中学数学看：</b>降低率 = (原来 − 现在) ÷ 原来。</p>
+      <div class="calc"><b>用数字算一遍</b>（服务器实测值）<br>
+        大形：第 1 步 28.01 → 第 5 步 5.18<br>
+        (28.01 − 5.18) ÷ 28.01 = 22.83 ÷ 28.01 ≈ <b>0.815 → 约 82%</b><br>
+        细节：第 1 步 14.05 → 第 5 步 9.95<br>
+        (14.05 − 9.95) ÷ 14.05 = 4.10 ÷ 14.05 ≈ <b>0.29 → 29%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>小哈：</b>25 步中才走了第 5 步，也就是 20%，大形却已经完成了 82%！</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">实验 4 · 分步差异图</div>
+    <div class="legend"><span><i style="background:#6b4fd8"></i>大形差异</span><span><i style="background:#e07b39"></i>细节差异</span><span><i style="background:#c9cfdc"></i>算盘宝预测（均匀 4%）</span></div>
+    <svg id="g4" viewBox="0 0 640 300" role="img" aria-label="分步与完成图的差异图" style="width:100%;height:auto;background:#fff;border:2px solid var(--hair)"></svg>
+    <table class="tbl" id="tb4"><tr><th>停止步数</th><th>大形差异</th><th>降低比例</th><th>细节差异</th><th>降低比例</th><th>耗时</th></tr></table>
+    <p class="note">差异 = 与第 25 步图逐点（红·绿·蓝数字）差异的平均（整张 832×1216）。模糊半径为 8 像素，与 7-2 中 8×8 块的大小相匹配。灰线假设从第 1 步的值起，到第 25 步每步都均匀下降。</p>
+  </div>
+  <div class="sol"><p><b>解读。</b>紫线（大形）在第 5 步已接近底部，橙线（细节）下降得较慢。两者都比灰线（均匀 4%）早得多地大幅下降。前后图之间的变化量也显示：第 1→5 步每步 6.95，第 10 步起每步约 0.7 左右。</p>
+  <p><b>解释。</b>前面的步骤决定<b>构图和色块</b>，后面的步骤决定<b>细线和纹理</b>。算盘宝的“均匀每步 4%”与实际不符。</p></div>
+  <h3>作画老师放大看的部分</h3>
+  <div class="crops" id="cf"></div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>作画老师</i>上方的大脸。第 5 步眼睛和嘴的位置已定，但线条还在沙沙作响。从第 10 步起线条开始整理，第 20 步起右脸出现灰色斑点，一直保留到第 25 步。后面的步骤并不总是让画面变好。</div></div></div>
+  <div class="crops" id="ct"></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画老师"><div><i>作画老师</i>下方第三个全身像很有意思。第 5·10 步是看不到脸的<b>背影</b>，第 15 步转成了能看到脸的<b>侧面</b>。所以完成的设定图里没有背影。</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>用数字也能看。这一部分在第 1·5·10·15·20 步的差异分别是 46.9·27.4·17.4·12.3·6.8，比上方的脸（76.6·18.2·13.3·10.4·6.8）在第 5 步后下降得更慢。这里是大形变化持续到很晚的地方。</div></div>
+  </div>
+  <p class="calm">这里可以先停一下。只记住三点就够了：“前面的步 = 构图，后面的步 = 细节，但偶尔会中途改主意”。</p>
+  <div class="limit"><b>这一步的局限：</b>这是一张图、一个种子测得的结果。改变模糊半径，比例也会变。在其他图或其他种子上是否也是同样的形状，还需要更多测量。</div>
+  <div class="quiz" data-ans="2"><b>确认 4.</b>在第 5 步的图中，如果“构图不错但发丝不满意”，应该先做什么？
+    <div class="opts"><button>换种子，从头重新画</button><button>把请求文字全部重写</button><button>用同一种子把步骤跑完，看细节是否被补全</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">第 5 步</span> 步数与时间<span class="tag">实测：一步约 1 秒</span></h2>
+  <p><b>情境。</b>算盘宝看着时钟。“停止的步数增加时，时间增加了多少？”这是第 3 节的运行记录。</p>
+  <table class="tbl"><tr><th>停止步数</th><th>1</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th></tr>
+    <tr><td>① 保留剩余噪声（秒）</td><td>4.5</td><td>9.1</td><td>13.6</td><td>18.1</td><td>24.1</td><td>28.6</td></tr>
+    <tr><td>② 预测完成图（秒）</td><td>4.5</td><td>9.3</td><td>13.6</td><td>18.1</td><td>24.2</td><td>28.7</td></tr></table>
+  <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>小哈：</b>怎么知道一步大约多少秒？</div></div>
+    <p><b>用中学数学看：</b>一次函数 y = ax + b，经过两点的直线的斜率。</p>
+    <div class="calc"><b>用数字算一遍</b>（②的记录）<br>
+      斜率 a = (28.7 − 4.5) ÷ (25 − 1) = 24.2 ÷ 24 ≈ <b>1.01 秒</b>（一步）<br>
+      截距 b = 4.5 − 1.01 × 1 ≈ <b>3.5 秒</b>（与步数无关的时间）<br>
+      与六个点都最吻合的直线：<b>3.7 秒 + 1.00 秒 × 步数</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>小哈：</b>每步 1 秒，和前面记录的 1.03 秒几乎一样。</div></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>咦？前面一张图要 43 秒，可 25 步只要 28.7 秒，对不上啊！</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>因为请求文字相同，ComfyUI 没有重新做“文字转数字”（7-1）和重新加载模型，只重新计算了变化的部分。缺的那部分时间约 15 秒（43.4 − 28.7）。</div></div></div>
+  <div class="sol"><p><b>解释。</b>在这台服务器上，步数几乎直接等于时间。把 25 步减到 15 步，重复时间约减少 10 秒。剩下的 3.7 秒左右是 VAE 还原和保存等工作（估计值）。那 1 秒内 GPU 里发生了什么，我们在 7-4 中看。</p></div>
+  <div class="daily"><div><b>用日常来比喻：</b>出租车的起步价（截距）和每公里费用（斜率）是同样的形状。</div><div><b>在本地作图中：</b>71 张 × 2 种在一晚上跑完时，步数的差异会大大影响总时间。142 张的话，相差 10 步就约 24 分钟（142 × 10 秒 = 1,420 秒）。</div></div>
+  <div class="limit"><b>这一步的局限：</b>时间记录是在图片尺寸 832×1216、一张参考图的设置下测得的。尺寸或参考图数量变化，单步时间也会变（7-5）。</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">对决</span> 10 步够不够？</h2>
+  <div class="duel">
+    <div class="side"><h4>算盘宝 · “我们用 10 步吧”</h4><p>10 步时大形差异已经减少了 91%。剩下的 15 步几乎是浪费。把 25 步减到 10 步，重复时间减少 60%！</p></div>
+    <div class="side"><h4>果蝇研究员 · “细节还只完成一半”</h4><p>细节差异在 10 步时只减少了 49%。上方的脸还剩 13.3 的差异呢。而且“按 25 步日程在第 10 步停止的图”和“从一开始就用 10 步跑的图”不一样，去噪的日程不同。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士的判定</b>一开始暂缓判断，之后又做了更多实测（同一种子，咖啡店的图，只把步数改为 10·15·20·25 从头到尾重跑）。
+    <ul>
+      <li><b>从一开始就用 10 步跑出的图也是完成图</b>。耗时 10.6 秒，不到 25 步的 22.7 秒的一半。这一点算盘宝说对了。</li>
+      <li>但是<b>即使种子相同，改变步数也会得到不同的图</b>。与 25 步图比较大形差异，10 步的运行为 21.8，反而比“25 步日程在第 10 步停止的预测图”（4.3）还大。这一点果蝇研究员说对了。</li>
+    </ul>
+    <b>判定：</b>用来挑选构图的试做图和大批量作图，从一开始就用 10~15 步。找到喜欢的图后，不要再改步数，用同样设置打磨。（这次运行的单步约 0.81 秒，请求和参考图条件与第 5 节的记录不同。）</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画老师"><div><i>作画老师</i>从画的角度我这样总结：构图不满意时，增加步数没有用，要换种子。构图不错但手指或眼睛不满意，再用增加步数或放大重画（7-2）。</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">总结</span> 从噪声到图片的五步</h2>
+  <table class="sum">
+    <tr><th>步</th><th>做什么</th><th>数字</th></tr>
+    <tr><td>1 起点是噪声</td><td>用种子生成的噪声填满工作用数字</td><td>104×152×16 = 252,928 个 · 种子 931928598</td></tr>
+    <tr><td>2 조금씩 걷어내기</td><td>预测完成图，朝它挪一点，再预测</td><td>新值 = 当前 + (预测 − 当前) × 比例 · 25 次</td></tr>
+    <tr><td>3 停下拍照</td><td>保留剩余噪声与预测完成图，两种方式都看</td><td>1·5·10·15·20·25 步（服务器实测）</td></tr>
+    <tr><td>4 先大形</td><td>前面的步定构图，后面的步定细节。偶尔会中途改主意</td><td>第 5 步：大形减少 82%，细节减少 29%</td></tr>
+    <tr><td>5 步数与时间</td><td>步数几乎直接等于时间</td><td>3.7 秒 + 1.00 秒 × 步数</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">亲眼看到自己的图从噪声里出来的三个人</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>小哈</b><br>第 5 步我的两个发髻就已经出来了！第 1 步还只是模糊的柱子，那是我呢，好激动。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>西娅</b><br>下次也让我的设定图每步都拍一下吧。我的围裙会在第几步出现？</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>茉雅</b><br>背影居然转成了侧影，图也会中途改主意呢。我的蝴蝶结一定要守住哦！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>一步大约 1 秒。那 1 秒内 GPU 读取 6,920MB 的模型并进行计算。读取时间和计算时间，哪一个占据这 1 秒，我们将在 7-4 中和算盘宝一起走进 GPU 内部看看。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>后台，X1 把六张图按相同尺寸切好拼贴，X2 把 82% 与 29% 抄进记录纸，X3 把 10·15·20 步分别运行的结果贴在判定文字旁。</span></div>
+  <div class="next"><a class="pbtn" href="7-2_small_then_large.html">◀ 7-2</a><a class="pbtn" href="index.html#missions">任务列表</a><span class="pbtn off" aria-disabled="true">7-4 GPU 一步（准备中）</span><a class="pbtn" href="dashboard.html">仪表板 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇集本页出现的概念、方法、指标与局限于一处。可以搜索，点击条目查看邻接关系，并通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">文：安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>）· (株)M-Robo · CC BY-NC 4.0（非商业使用，需注明出处）· 分步图：实验室服务器 RTX 5060 Ti 16GB、ComfyUI 2.1、Qwen-Image-2.1、种子 931928598，2026-12-17 实测（<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">原始记录</a>）· 角色图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情库</a> · 画廊：<a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 成员画廊</a><br>实验 1·2 的噪声与玩具模型是本页直接计算的说明用示例。Qwen-Image-2.1 按研究与评估用途的许可条件使用。</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+var W=52,H=76;
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function noise(seed){var r=rng(seed),a=new Float32Array(W*H);for(var i=0;i<a.length;i++)a[i]=gauss(r);return a}
+function draw(cv,a){var x=cv.getContext("2d"),im=x.createImageData(W,H);
+  for(var i=0;i<a.length;i++){var v=Math.max(0,Math.min(255,128+a[i]*70));
+    /* 0 이하 = 진한 남색, 1 = 밝은 분홍 쪽 */
+    im.data[i*4]=Math.min(255,40+v*0.85);im.data[i*4+1]=Math.min(255,30+v*0.62);im.data[i*4+2]=Math.min(255,90+v*0.6);im.data[i*4+3]=255}
+  var t=document.createElement("canvas");t.width=W;t.height=H;t.getContext("2d").putImageData(im,0,0);
+  x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(t,0,0,cv.width,cv.height)}
+/* 실험 1 */
+var first=noise(931928598);draw($("n0"),first);
+function go1(){var s=Math.max(0,Math.min(4294967295,Math.floor(+$("seed").value||0)));$("seed").value=s;var a=noise(s);draw($("n1"),a);
+  var same=true;for(var i=0;i<a.length;i++)if(a[i]!==first[i]){same=false;break}
+  $("o1").innerHTML="种子 <b>"+s+"</b> · 前三个数字："+a[0].toFixed(3)+", "+a[1].toFixed(3)+", "+a[2].toFixed(3)+" — 与最初噪声"+(same?"<b>完全相同</b>":"<b>不同</b>");
+  base=a;run2(+$("r2").value)}
+$("seedGo").addEventListener("click",go1);
+$("seedNew").addEventListener("click",function(){$("seed").value=Math.floor(Math.random()*4294967295);go1()});
+/* 실험 2: 장난감 모형 */
+var T=10,target=new Float32Array(W*H),blurT;
+for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=x-26,dy=y-36,r=Math.sqrt(dx*dx+dy*dy),v=-1.2;
+  if(r<22)v=1.1;if(r<22&&r>19.5)v=-1.4;
+  if(Math.pow(x-19,2)+Math.pow(y-30,2)<9||Math.pow(x-33,2)+Math.pow(y-30,2)<9)v=-1.4;
+  if(r>11&&r<14&&y>38)v=-1.4;target[y*W+x]=v}
+blurT=(function(){var o=new Float32Array(W*H),R=6;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var s=0,n=0;for(var j=-R;j<=R;j++)for(var i=-R;i<=R;i++){var yy=y+j,xx=x+i;if(yy<0||yy>=H||xx<0||xx>=W)continue;s+=target[yy*W+xx];n++}o[y*W+x]=s/n}return o})();
+var base=first,gnoise=noise(7);
+function state(k){var xk=Float32Array.from(base),g=null;
+  for(var t=0;t<=k;t++){var f=Math.min(1,(t+1)/T),g=new Float32Array(W*H);
+    for(var i=0;i<g.length;i++)g[i]=blurT[i]*(1-f)+target[i]*f+gnoise[i]*0.6*(1-f)*(1-f);
+    if(t===k)break;var rate=1/(T-t);for(i=0;i<g.length;i++)xk[i]+= (g[i]-xk[i])*rate}
+  return [xk,g]}
+function diff(a,b){var s=0;for(var i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i]);return s/a.length}
+function run2(k){var s=state(k);draw($("t2x"),s[0]);draw($("t2g"),k===T?target:s[1]);
+  $("r2l").textContent="  "+k+" / "+T+"步";
+  $("o2").innerHTML="与正确答案的差异 — 当前数字：<b>"+diff(s[0],target).toFixed(2)+"</b> · 预计完成图：<b>"+diff(k===T?target:s[1],target).toFixed(2)+"</b>"+(k===0?"（起点：当前数字仍是种子噪声）":k===T?"（终点：两张图与正确答案相同）":"")}
+draw($("t2t"),target);
+$("r2").addEventListener("input",function(){run2(+$("r2").value)});
+var timer=null;$("play2").addEventListener("click",function(){clearInterval(timer);var k=0;$("r2").value=0;run2(0);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){$("r2").value=T;run2(T);return}
+  timer=setInterval(function(){k++;$("r2").value=k;run2(k);if(k>=T)clearInterval(timer)},450)});
+run2(0);go1();
+/* 실험 3: 서버 실측 */
+var S=[1,5,10,15,20,25],TN=[4.5,9.1,13.6,18.1,24.1,28.6],TG=[4.5,9.3,13.6,18.1,24.2,28.7];
+var TOT=[29.57,10.86,7.29,5.42,3.48,0],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0];
+var AN=["紫色底上散布着小绿斑","紫色底上出现小绿斑","紫色底上绿斑略有增多","绿斑明显增多","绿底上布满紫色和白点","小晴的设定稿完成"];
+var AG=["白底中央一根粉紫色立柱，人物轮廓模糊","上方大脸、下方五个全身、右侧色样的布局已定。第三个全身和右侧的脸仍模糊","接近完成，看起来相似。第三个全身仍是背影","第三个全身转为可见脸的侧面","发丝纹理清晰，上方脸的右侧脸颊出现灰色斑点","小晴的设定稿完成"];
+function p2(n){return(n<10?"0":"")+n}
+S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s+"步";b.addEventListener("click",function(){show3(i)});$("st3").appendChild(b)});
+function show3(i){var s=S[i];$("st3").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)});
+  $("i3n").src="assets/img/steps/noise_"+p2(s)+".webp";$("i3n").alt=s+"步，噪声保持原样："+AN[i];
+  $("i3g").src="assets/img/steps/guess_"+p2(s)+".webp";$("i3g").alt=s+"步，预计完成图："+AG[i];
+  $("o3").innerHTML="<b>"+s+"/25 步</b> · 所用时间 ①"+TN[i]+"秒 ②"+TG[i]+"秒 · ②与完成图的差异 <b>"+TOT[i].toFixed(2)+"</b>"+(s===25?"（①与②逐点相同）":"")}
+show3(1);
+/* 실험 4: 그래프와 표 */
+var svg=$("g4"),L=60,R=620,TOP=20,B=260,ymax=30;
+function X(s){return L+(s-1)/24*(R-L)}function Y(v){return B-v/ymax*(B-TOP)}
+var h="";[0,10,20,30].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e4e8f0"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#667">'+v+'</text>'});
+S.forEach(function(s){h+='<text x="'+X(s)+'" y="'+(B+18)+'" font-size="12" text-anchor="middle" fill="#667">'+s+'</text>'});
+h+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" font-size="12" text-anchor="middle" fill="#667">停止的步数</text>';
+function line(arr,col,w,dash){return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+arr.map(function(v,i){return X(S[i])+","+Y(v)}).join(" ")+'"/>'+arr.map(function(v,i){return dash?"":'<circle cx="'+X(S[i])+'" cy="'+Y(v)+'" r="4" fill="'+col+'"/>'}).join("")}
+h+='<line x1="'+X(1)+'" y1="'+Y(28.01)+'" x2="'+X(25)+'" y2="'+Y(0)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
+h+=line(BIG,"#6b4fd8",3)+line(DET,"#e07b39",3);
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(5.18)-8)+'" font-size="12" fill="#6b4fd8">5 步 5.18</text>';
+h+='<text x="'+(X(5)+8)+'" y="'+(Y(9.95)-8)+'" font-size="12" fill="#e07b39">9.95</text>';
+svg.innerHTML=h;
+var tb=$("tb4");S.forEach(function(s,i){var tr=document.createElement("tr");if(s===5)tr.className="on";
+  tr.innerHTML="<td>"+s+"</td><td>"+BIG[i].toFixed(2)+"</td><td>"+Math.round((1-BIG[i]/BIG[0])*100)+"%</td><td>"+DET[i].toFixed(2)+"</td><td>"+Math.round((1-DET[i]/DET[0])*100)+"%</td><td>"+TG[i]+"秒</td>";tb.appendChild(tr)});
+/* 확대 그림 */
+function crops(id,pre,lab){var el=$(id);S.forEach(function(s){var f=document.createElement("figure");f.innerHTML='<img src="assets/img/steps/'+pre+'_'+p2(s)+'.webp" alt="'+s+'步 '+lab+'"><figcaption>'+s+'步</figcaption>';el.appendChild(f)})}
+crops("cf","face","放大上方大脸");crops("ct","turn","放大第三个全身");
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"对了。":"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-3_noise_to_image", "nodes": [{"id": "lab:concept/noise-start", "type": "Concept", "label": {"ko": "잡음에서 시작", "en": "Starting from noise", "zh": "从噪声开始"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자 104×152×16 = 252,928개를 처음엔 전부 잡음으로 채운다.", "zh": "把作业用数字 104×152×16 = 252,928 个全部先填满噪声。"}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Random seed", "zh": "种子"}, "page": "7-3_noise_to_image", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "잡음을 만드는 출발 번호. 같은 서버·같은 설정에서 같은 시드면 같은 그림(실측 931928598).", "zh": "生成噪声的起始编号。同一台服务器、同样设置、同一种子则得到同一张图（实测 931928598）。"}}, {"id": "lab:method/denoising-step", "type": "Method", "label": {"ko": "한 단계 걷어내기(디노이징)", "en": "Denoising step", "zh": "去噪一步"}, "page": "7-3_noise_to_image", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "완성 그림을 예상하고 지금 숫자를 그쪽으로 조금 옮긴다. 25번 되풀이.", "zh": "预计完成图，把当前数字向其略微移动。重复 25 次。"}}, {"id": "lab:concept/predicted-clean", "type": "Concept", "label": {"ko": "예상 완성 그림", "en": "Predicted clean image", "zh": "预计完成图"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그 단계에서 남은 잡음을 걷어 낸 모델의 예상. 5단계에 배치가 이미 정해짐.", "zh": "在该步去除剩余噪声后模型的预测。第 5 步时布局已定。"}}, {"id": "lab:method/step-snapshot", "type": "Method", "label": {"ko": "단계마다 멈춰 찍기", "en": "Step snapshots", "zh": "每步暂停输出"}, "page": "7-3_noise_to_image", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "KSamplerAdvanced의 end_at_step으로 1·5·10·15·20·25단계에서 멈춰 VAE로 되돌림.", "zh": "用 KSamplerAdvanced 的 end_at_step，在 1·5·10·15·20·25 步暂停，经 VAE 还原。"}}, {"id": "lab:finding/coarse-to-fine", "type": "Claim", "label": {"ko": "큰 모양 먼저, 세부 나중", "en": "Coarse to fine", "zh": "先大形状，后细节"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "5단계에서 큰 모양 차이 82%, 세부 차이 29% 줄어듦(서버 실측, 그림 한 장).", "zh": "第 5 步时大形状差异减少 82%，细节差异减少 29%（服务器实测，单张图）。"}}, {"id": "lab:metric/diff-to-final", "type": "Metric", "label": {"ko": "완성 그림과의 차이", "en": "Difference to final", "zh": "与完成图的差异"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 그림과 점마다 색 숫자(0~255) 차이의 평균. 1단계 29.57 → 5단계 10.86.", "zh": "与 25 步图逐点比较色值（0~255）差异的平均。1 步 29.57 → 5 步 10.86。"}}, {"id": "lab:observation/view-flip", "type": "Concept", "label": {"ko": "중간에 바뀐 방향", "en": "Mid-run view flip", "zh": "中途变化的方向"}, "page": "7-3_noise_to_image", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "세 번째 전신이 10단계까지 뒷모습, 15단계에 옆모습으로 바뀜.", "zh": "第三个全身在第 10 步前为背影，第 15 步转为侧面。"}}, {"id": "lab:metric/seconds-per-step", "type": "Metric", "label": {"ko": "단계당 시간", "en": "Seconds per step", "zh": "每步耗时"}, "page": "7-3_noise_to_image", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "3.7초 + 1.00초 × 단계 수(RTX 5060 Ti 16GB, 832×1216).", "zh": "3.7 秒 + 1.00 秒 × 步数（RTX 5060 Ti 16GB，832×1216）。"}}, {"id": "lab:limitation/stop-vs-short-run", "type": "Limitation", "label": {"ko": "멈춘 그림 ≠ 짧게 돌린 그림", "en": "Stopped run vs short run", "zh": "暂停的图 ≠ 短跑的图"}, "page": "7-3_noise_to_image", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "25단계 일정의 10단계 그림과 처음부터 10단계로 돌린 그림은 다르다(실측: 큰 모양 차이 4.3 대 21.8, 10단계 실행 10.6초).", "zh": "25 步计划中的第 10 步图与从一开始就跑 10 步的图并不相同（实测：大形状差异 4.3 对 21.8，10 步运行 10.6 秒）。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-3_noise_to_image", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/noise-start", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:limitation/stop-vs-short-run", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/seconds-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/noise-start", "p": "lab:derivedFrom", "o": "lab:concept/seed", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/predicted-clean", "p": "lab:derivedFrom", "o": "lab:method/denoising-step", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/denoising-step", "p": "lab:measuredBy", "o": "lab:metric/diff-to-final", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/step-snapshot", "p": "lab:demonstratedBy", "o": "lab:concept/predicted-clean", "anchor": "#s3", "confidence": "high"}, {"s": "lab:metric/diff-to-final", "p": "lab:supports", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "high"}, {"s": "lab:observation/view-flip", "p": "lab:contrastsWith", "o": "lab:finding/coarse-to-fine", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:finding/coarse-to-fine", "p": "lab:hasLimitation", "o": "lab:limitation/stop-vs-short-run", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddim","type":"paper-conference","title":"Denoising Diffusion Implicit Models","author":[{"family":"Song","given":"J."},{"family":"Meng","given":"C."},{"family":"Ermon","given":"S."}],"issued":{"date-parts":[[2021]]},"container-title":"ICLR 2021","URL":"https://arxiv.org/abs/2010.02502","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-fm","type":"paper-conference","title":"Flow Matching for Generative Modeling","author":[{"family":"Lipman","given":"Y."},{"family":"Chen","given":"R. T. Q."},{"family":"Ben-Hamu","given":"H."},{"family":"Nickel","given":"M."},{"family":"Le","given":"M."}],"issued":{"date-parts":[[2023]]},"container-title":"ICLR 2023","URL":"https://arxiv.org/abs/2210.02747","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-3 从噪点到图像——噪点如何变成 Haru？| 生成式 AI 系列 03", "number": "7-3", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/seed", "lab:method/denoising-step", "lab:finding/coarse-to-fine", "lab:metric/seconds-per-step"], "basedOn": ["ref-ddpm", "ref-fm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安相善（2026）。7-3 从噪声到图像——噪声如何变成小晴？| 生成式 AI 系列 03，v1.0。", "title_ko": "7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-3 잡음에서 그림으로 — 잡음이 어떻게 하루가 될까 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-3_noise_to_image.html"}</script>
+<script src="kg/kgx.zh.js"></script>
+</body>
+</html>

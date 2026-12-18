@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_small_then_large.html", "en": "7-2_small_then_large.en.html", "zh": "7-2_small_then_large.zh.html", "ja": "7-2_small_then_large.ja.html", "uz": "7-2_small_then_large.uz.html", "ru": "7-2_small_then_large.ru.html", "vi": "7-2_small_then_large.vi.html"}, "cur": "zh", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 先小画后放大——为什么不直接画 1024×1024 的图？| 生成式 AI 系列 03</title>
+<meta name="description" content="图像模型不会直接画 1024×1024 的图。它不用 3,145,728 个数字，而是用 262,144 个工作用数字计算，最后由 VAE 还原成图像。我们用本地服务器生成的 Haru 全身图来跟踪这个过程。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 先小画后放大——为什么不直接画 1024×1024 的图？| 生成式 AI 系列 03">
+<meta property="og:description" content="缩小 12 倍去画，最后再还原。工作用数字与 VAE 用本地图片来说明。">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-2_small_then_large.html"><link rel="alternate" hreflang="en" href="7-2_small_then_large.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_small_then_large.zh.html"><link rel="alternate" hreflang="ja" href="7-2_small_then_large.ja.html"><link rel="alternate" hreflang="uz" href="7-2_small_then_large.uz.html"><link rel="alternate" hreflang="ru" href="7-2_small_then_large.ru.html"><link rel="alternate" hreflang="vi" href="7-2_small_then_large.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_small_then_large.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 系列首页 · 任务 7-1~7-6</a><span>MISSION 7-2 压缩 · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 文字如何变成数字</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="博士指着一幅充满噪点的小画框，虚线箭头另一端的大画框里，一座城堡风景清晰可见。算盘宝托着大画框。"></figure>
+  <div class="mtag"><b>MISSION 7-2</b><span>生成式 AI 系列 03 · 一张图经过 GPU 的一分钟</span></div>
+  <h1>先小画后放大<small>为什么不直接画 1024×1024 的图？</small></h1>
+  <p class="lede">图像模型在重复 25 次的过程中并不处理 3,145,728 个图像数字。它用<b>少 12 倍的工作用数字</b>来画，最后只还原一次成图像。我们用本地服务器生成的 Haru 全身图来看这个过程。</p>
+  <p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">初次阅读的朋友——三句话看本页</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>要看什么：</b>① 图像有多少个数字 ② 为什么要缩成工作用数字 ③ 把数字还原成图像的神经网络（VAE） ④ 小部分变弱的原因 ⑤ 画完后怎么放大。</li>
+      <li><b>为什么重要：</b>分辨率翻倍，要处理的数字就变成 4 倍。知道时间和内存在哪里增加，就能选择设置。</li>
+      <li><b>在工作中：</b>看到「脸糊了」「小字坏了」之类的结果时，判断是重画还是放大后再画。</li>
+    </ol>
+    <p class="ok">不需要会代码和公式。只用乘法和除法。</p>
+    <details><summary>英文缩写注释（点击展开）</summary>
+      <dl>
+        <dt>像素</dt><dd>构成图像的一个小点。用红、绿、蓝三个数字记录颜色。</dd>
+        <dt>RGB</dt><dd>红(R)·绿(G)·蓝(B)，各为 0~255 之间的数字。</dd>
+        <dt>VAE</dt><dd>把图像缩成工作用数字（编码器），再还原成图像（解码器）的神经网络。这台服务器上为 644MB。</dd>
+        <dt>放大</dt><dd>把画好的图放大。这里使用 4x-AnimeSharp 模型。</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">事件</span> 算盘宝的提议：「一开始就画大的吧！」</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>画画老师</i>讲座的图要在屏幕上放大显示。Haru 全身图里脸比较小，眼睛看起来有点糊。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div><i>算盘宝</i>很简单！不画 1024 而是画 2048，大了 2 倍，就清楚 2 倍，时间也是 2 倍而已！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>先数一下「2 倍」对不对。而且模型实际处理的不是图像数字，而是工作用数字。</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="博士"><div><i>博士</i>好。我们就从数图像有多少个数字开始。计算只用乘法。</div></div>
+  </div>
+  <div class="flow"><span>7-1 文字→数字</span><em>→</em><span class="on">7-2 缩小再画</span><em>→</em><span>7-3 去除噪点</span><em>→</em><span>7-4 GPU 一步</span><em>→</em><span>7-5 适配 16GB</span><em>→</em><span>7-6 只换人物</span></div>
+  <p class="sub">在 7-1 中，请求文本变成了数字。这次是图像那边的数字。这些工作用数字在下一篇从噪点开始，经过 25 次修整。</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">步骤 1</span> 图像就是数字<span class="tag">生活中：像素与 RGB</span></h2>
+  <p><b>情况。</b>博士问：「一张 1024×1024 的图有多少个数字？」一个点（像素）是红、绿、蓝三个数字。所以 1024 × 1024 × 3 = <b>3,145,728 个</b>。</p>
+  <div class="lab" id="lab1">
+    <div class="lt">实验 1 · 看看 Haru 图中的一个点</div>
+    <p class="note">下图是在研究室服务器上用本地 Qwen 模型生成的 Haru 全身图（以 832×1216 生成后缩小显示）。点击图片，就会显示该位置的 8×8 点块和数字。</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="本地生成的 Haru 全身图"></canvas><figcaption>点击位置会显示红色方框</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">请点击图片。</p><p class="note">8×8 = 64 个点 × 3 个数字 = <b>192 个</b>数字都装在这一个小方框里。</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 그림은 결국 숫자의 큰 표입니다. 1024×1024 그림이면 3,145,728개, 그림을 만드는 동안 이 숫자를 25번 고친다면 7천만 번이 넘는 숫자를 다뤄야 합니다(3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>生活中来说：</b>手机照片以 MB 显示大小，就是因为这些数字。压缩前的 1024×1024 照片约为 3MB（每个数字 1 字节）。</div><div><b>本地画图时：</b>图像数字越多，内存和时间越增加。所以模型不直接修改图像数字（步骤 2）。</div></div>
+  <div class="quiz" data-ans="1"><b>确认 1.</b> 512×512 的图有多少个数字？
+    <div class="opts"><button>262,144 个</button><button>786,432 个</button><button>3,145,728 个</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">步骤 2</span> 缩成工作用数字再画<span class="tag">方法：潜空间</span></h2>
+  <p><b>情况。</b>图像模型处理的是「工作用数字」：把 8×8 点块（192 个数字）压缩成<b>16 个数字</b>。1024×1024 的图就是每个 128×128 格子 16 个数字。</p>
+  <div class="pair">
+    <div class="why"><h4>为什么用这个方法</h4>
+      <p><b>问题：</b>去除噪点的计算要重复 25 次，如果每次都处理 3,145,728 个图像数字，时间和内存都太多。</p>
+      <p><b>之前方法的局限：</b>早期的图像生成模型直接处理图像数字，图越大越难承受。</p>
+      <p><b>解法：</b>把图像压缩成只包含「什么形状、颜色、质感在哪里」的小数字，然后在其上作画。这些工作用数字所在的空间，专业术语叫<b>潜空间</b>。</p>
+      <p><b>用数字说：</b>192 个 → 16 个，<b>少 12 倍</b>。</p>
+    </div>
+    <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>128 和 12 倍是从哪来的？</div></div>
+      <p><b>用学校数学来看：</b>是除法和比例。</p>
+      <div class="calc"><b>试着算一下</b><br>
+        宽·高：1024 ÷ 8 = <b>128</b> → 工作用格子 128 × 128<br>
+        工作用数字：128 × 128 × 16 = <b>262,144 个</b><br>
+        比例：3,145,728 ÷ 262,144 = <b>12</b>（按一个块看，192 ÷ 16 = 12）</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>同一张图，用少 12 倍的数字来画！</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="算盘宝"><div><i>算盘宝</i>可是画成 2048 的话，数字也只是 2 倍而已吧？</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>拖动滑杆自己数一数。</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">实验 2 · 改变分辨率，数字是几倍？</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="分辨率"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">条的长度以 2048×2048 图像数字（12,582,912 个）为终点。工作用数字按每个 8×8 块 16 个计算。</p>
+  </div>
+  <div class="ai"><b class="h">AI 判断角</b>算盘宝（AI 角色）回答「1024 → 2048 是 2 倍」。<b>需要确认：</b>① 是只有宽变大，还是宽高都变大 ② 数字个数是几倍。宽高都是 2 倍，所以数字是 2 × 2 = <b>4 倍</b>。相互比较的计算增长得比这更快。实际耗时将在 7-4、7-5 中用服务器测量。</div>
+  <div class="limit"><b>这一步的局限：</b>把 8×8 块压缩成 16 个数字后，非常小的部分（一根睫毛、小字）很难保留。这种损失是步骤 4 的主题。</div>
+  <div class="quiz" data-ans="2"><b>确认 2.</b> 2048×2048 图的工作用数字是 1024×1024 的几倍？
+    <div class="opts"><button>2 倍</button><button>3 倍</button><button>4 倍</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">步骤 3</span> 最后还原成图像<span class="tag">方法：VAE</span></h2>
+  <p><b>情况。</b>修整了 25 次的工作用数字还不是图像。最后由 VAE 的后半部分神经网络（解码器）把 128×128×16 还原成 1024×1024×3 的图。在仪表盘上这是「把数字还原成图像」的步骤。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>单纯缩小再放大会变模糊。VAE 是预先学好的神经网络，会把「这里有这样的线」记在 16 个数字里，再把它还原。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="算盘宝"><div><i>算盘宝</i>从硬件看，VAE 只有 644MB 很轻。每张图只工作一次，很快就结束。</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">实验 3 · 单纯缩小再放大 vs 用 VAE 还原</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="原尺寸"></canvas><figcaption><b>原图</b>本地生成的 Haru（1/8 区域放大）</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="简单平均"></canvas><figcaption><b>用 8×8 平均缩小再放大</b>每块只保留 3 个数字</figcaption></figure>
+      <figure><canvas id="c3c" width="350" height="512" aria-label="VAE 缩小再还原的图"></canvas><figcaption><b>用 VAE 缩小再还原</b>每块 16 个数字（服务器实测，3.0 秒）</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">脸部放大</button><button data-z="hand">手和口袋放大</button><button data-z="shoe">鞋子放大</button></div>
+    <p class="note">中间的图是本页面计算的（用 8×8 点的平均颜色填充）。右边是同一张 Haru 图在研究室服务器上用 VAE（WanVAE）缩成工作用数字后再还原的实际结果。服务器为了凑成 16 的倍数，把宽 701 像素调成 688 像素，所以左右稍有裁切；本页面按裁切的量调整了位置。</p>
+    <div class="bars" id="b3"></div>
+  </div>
+  <div class="sol"><p><b>用数字测量。</b>测量原图与每个点的颜色数字（0~255）平均相差多少：8×8 平均为 <b>9.81</b>，VAE 往返为 <b>1.91</b>。为了公平比较，再测量保留相近数字的 4×4 平均（缩小 16 倍），为 <b>7.06</b>。VAE 缩小了 12 倍，误差却约为 4×4 平均的四分之一（7.06 ÷ 1.91 ≈ 3.7）。</p>
+  <p><b>计算。</b>只保留平均值时，每个块变成一种颜色，看起来像台阶。VAE 在同样大小的块里用 16 个数字记录「线朝哪个方向经过、哪边更亮」等信息。所以即使缩小 12 倍，也能还原回图像。</p>
+  <p><b>解释。</b>图像模型真正「画」的地方是工作用数字之上，VAE 是最后把结果翻译成我们看到的图像的环节。</p></div>
+  <div class="limit"><b>这一步的局限：</b>VAE 也不完美。服务器实测中变化最大的地方是头顶的细发和鞋带附近。16 个数字无法完全装下的极细线和小字，还原时会有些不同。</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">步骤 4</span> 小部分的格子少<span class="tag">设置：脸的大小与工作格子</span></h2>
+  <p><b>情况。</b>回到画画老师最初说的话：「全身图中眼睛看起来有点糊。」从数字看原因就出来了。</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>画画老师</i>832×1216 的全身图里，Haru 的脸大约高 120 像素（看图估算的值）。眼睛大约 25 像素。</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="荷鲁"><div><i>Haru</i>那用工作用数字的话，我的眼睛是几格呢？</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">实验 4 · 局部大小 → 工作格子数</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="局部大小（像素）"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">眼睛 25px</button><button data-p="120" class="on">脸 120px</button><button data-p="300">半身图的脸 300px</button><button data-p="24">小字一个字 24px</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>计算。</b>脸 120 像素是 120 ÷ 8 = 15，即工作格子大约宽高各 15 个。眼睛 25 像素约只有 3 个格子，几乎没有空间画出瞳孔形状和高光。</p>
+    <p><b>所以我们实际这样做了。</b>制作本地专用参考图时，半身图和脸部图不是从全身图裁出来用，而是把全身图整张附上，只说「改变构图，放大重画」来重新画。脸画大了，工作格子就会分配得更多（<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · 本地专用参考图</a>）。</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="作画老师"><div><i>画画老师</i>本地画图里画中的文字也比较弱，原因也一样。24 像素的一个字只有 3×3 个格子。所以本地请求文本里加了「黑板、屏幕上不写字，只用大的图形」的规则。</div></div></div>
+  <p class="calm">这里先停一下也可以。只要记住「图像的小部分 = 工作格子少的部分」这个联系就行。</p>
+  <div class="quiz" data-ans="0"><b>确认 3.</b> 全身图里眼睛糊掉时，效果最大的方法是？
+    <div class="opts"><button>把脸大幅重画，增加工作格子</button><button>画完后把整张图放大 2 倍</button><button>在请求文本中写十次「sharp eyes」</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">步骤 5</span> 画完后再放大<span class="tag">设置：4x-AnimeSharp · 2 倍</span></h2>
+  <p><b>情况。</b>要展示大图时怎么办？本地作业中，<b>画完后</b>用放大模型（4x-AnimeSharp）放大 4 倍，再缩成一半，即放大 2 倍。832×1216 → 1664×2432。</p>
+  <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>和直接画成 1664×2432 有什么不同？</div></div>
+    <div class="calc">从一开始就画大：工作用数字 208 × 304 × 16 = <b>1,011,712 个</b>，要修整 25 次<br>
+      先小画后放大：104 × 152 × 16 = <b>252,928 个</b>，修整 25 次，放大只做<b>一次</b><br>
+      工作用数字的比例：1,011,712 ÷ 252,928 = <b>4 倍</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>也就是说，不让重复的部分数字多 4 倍，而是最后只放大一次。</div></div>
+  </div>
+  <div class="sol"><p><b>解释。</b>放大模型不是创造新内容，而是把已有的线和颜色变清楚。所以像步骤 4 那样一开始就小画的眼睛，放大后也可能变成「大而糊的眼睛」。细节重要的部分要重新画大，整体大小用放大来调整，这是我们实际采用的组合。</p></div>
+  <div class="limit"><b>这一步的局限：</b>drawing_lab_16 讲座的图为了节省时间，画图时关闭了放大（--upscale 0）。放大所需的时间目前还没有实测。</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">对决</span> 从一开始就画 2048，还是画 1024 再放大</h2>
+  <div class="duel">
+    <div class="side"><h4>算盘宝 · 「一开始就画大」</h4><p>画大了工作格子也多，眼睛也会变清楚吧。放大那种小把戏根本不需要！</p></div>
+    <div class="side"><h4>果蝇研究员 · 「小画，只在需要的地方放大」</h4><p>2048 的工作用数字是 4 倍。25 次重复全都变重，16GB 也会吃紧。只把脸重新大画，其余放大就行。</p></div>
+  </div>
+  <div class="verdictbox"><b>博士的判定</b>在本次讲座的条件（一台 16GB 服务器，一个晚上，71 张图）下，是果蝇研究员的一方。算盘宝说的没错，画大了眼睛会有更多空间。但同样的效果，用重画大脸的方法，只用少得多的数字就能实现。2048 实际需要几秒，我们在 7-5 中用实测确认。</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>画画老师</i>再补充一点。模型学过的大小远大于此时，人物常会变成两个或构图混乱。大到「画出来」与大到「展示出来」是两个不同的问题。</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">总结</span> 先小画、后放大的五个步骤</h2>
+  <table class="sum">
+    <tr><th>步</th><th>做什么</th><th>数字</th></tr>
+    <tr><td>1 图像就是数字</td><td>一个点 = 红、绿、蓝三个数字</td><td>1024×1024 图 = 3,145,728 个</td></tr>
+    <tr><td>2 工作用数字</td><td>把 8×8 块压缩成 16 个数字，在其上作画（潜空间）</td><td>128×128×16 = 262,144 个，少 12 倍 · 分辨率翻倍则为 4 倍</td></tr>
+    <tr><td>3 用 VAE 还原</td><td>最后只还原成图像一次</td><td>VAE 644MB · 往返误差平均 1.91（8×8 平均为 9.81）· 3.0 秒（实测）</td></tr>
+    <tr><td>4 小部分</td><td>小部分因工作格子少而较弱</td><td>脸 120px ≈ 15 格，眼睛 25px ≈ 3 格</td></tr>
+    <tr><td>5 放大</td><td>画完后用放大模型调整大小</td><td>832×1216 → 1664×2432，从一开始就画大则工作用数字为 4 倍</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">把图画小了 12 倍，三位发现者</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>Haru</b><br>我的眼睛只有 3 格！所以脸是单独重新画大的啊。</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="西娅"><p><b>西娅</b><br>围裙的褶皱够大，应该有足够的空间吧。太好了。</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="莫雅"><p><b>茉雅</b><br>接下来那些小数字是从噪点开始的，对吧？好期待！</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>262,144 个工作用数字一开始全是噪点。这些噪点经过 25 次变成 Haru 的过程，我们在 7-3 中用服务器上每一步停下来拍的真实图片来看。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>后台，X1 把 7-3 用的六台显示器并排放好，X2 把倍数 12 倍和 4 倍记在记录纸上，X3 把分步保存脚本搬到服务器上。</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">任务列表</a><a class="pbtn" href="7-3_noise_to_image.html">7-3 从噪点到图像 ▶</a><a class="pbtn" href="dashboard.html">仪表盘 ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇集本页出现的概念、方法、指标与局限于一处。可以搜索，点击条目查看邻接关系，并通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">文 · 安尚善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>) · (株)M-Robo · CC BY-NC 4.0（非商业用途，注明出处） · 示例图：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">本地专用参考图</a>（RTX 5060 Ti 16GB，本地 Qwen） · 角色图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情库</a> · 画廊：<a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 成员画廊</a><br>工作用数字 16 个、缩小 8 倍等数值，按本服务器 VAE（WanVAE）等模型常用的值计算。脸和眼睛的像素大小是看图估算的值（以 832×1216 为基准）。</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+var rt=new Image();rt.src="assets/img/ex/haru_roundtrip.webp";var curZ="face";rt.onload=function(){zoom(curZ)};
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="左上角的点：红 <b>"+d[0]+"</b> · 绿 <b>"+d[1]+"</b> · 蓝 <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>图像数字</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'百万</span></div>'+
+   '<div class="brow"><span>工作用数字</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'百万</span></div>';
+  $("o2").innerHTML="图像数字 <b>"+fmt(pix)+"</b>个 · 工作用数字 <b>"+fmt(lat)+"</b>个（"+(s/8)+"×"+(s/8)+"×16）· 相对 1024 为 <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"倍</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 막대: 서버 실측 오차 */
+$("b3").innerHTML=[["8×8 平均",9.81,"#b8860b"],["4×4 平均",7.06,"#2f6fd6"],["VAE 往返",1.91,"#6b4fd8"]].map(function(r){return '<div class="brow"><span>'+r[0]+'</span><span class="btrack"><i style="width:'+(r[1]/10*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1]+'</span></div>'}).join("");
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){curZ=k;var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512);
+  if(rt.complete&&rt.naturalWidth){var c=$("c3c").getContext("2d");c.imageSmoothingEnabled=true;c.drawImage(rt,sx-6,sy,175,256,0,0,350,512)}}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"像素";var s=v/8;
+  $("o4").innerHTML=v+"像素 ÷ 8 = <b>"+s.toFixed(1)+"</b> → 工作格子宽高约 <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b>个，数字约 <b>"+fmt(Math.round(s*s*16))+"</b>个"+(s<3?" — 很难装下形状。":s<16?" — 大形态可以，但细节很紧。":" — 有空间表现细节。")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"对了。":"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-2_small_then_large", "nodes": [{"id": "lab:concept/pixel-rgb", "type": "Concept", "label": {"ko": "픽셀과 RGB", "en": "Pixel and RGB", "zh": "像素与 RGB"}, "page": "7-2_small_then_large", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개.", "zh": "一个点是红、绿、蓝三个数字。1024×1024 图为 3,145,728 个。"}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간(작업용 숫자)", "en": "Latent space", "zh": "潜空间（工作用数字）"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개.", "zh": "把 8×8 点块压缩成 16 个数字的工作用数字。1024×1024 时为 128×128×16 = 262,144 个。"}}, {"id": "lab:metric/compression-ratio", "type": "Metric", "label": {"ko": "줄인 비율", "en": "Compression ratio", "zh": "压缩比例"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배.", "zh": "192 ÷ 16 = 12 倍。分辨率翻倍时，工作用数字为 4 倍。"}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder", "zh": "VAE（编码器·解码器）"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.", "zh": "把图像压缩成工作用数字、再还原成图像的神经网络。本服务器的 WanVAE 为 644MB。"}}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균으로 줄이기", "en": "Average pooling", "zh": "平均压缩"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용.", "zh": "每个块只保留一个平均颜色的简单压缩。用于与 VAE 比较。"}}, {"id": "lab:limitation/small-detail", "type": "Limitation", "label": {"ko": "작은 부분의 손실", "en": "Small-detail loss", "zh": "小部分的损失"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다.", "zh": "脸 120px ≈ 15 格，眼睛 25px ≈ 3 格。小部分和图中的文字较弱。"}}, {"id": "lab:method/redraw-closeup", "type": "Method", "label": {"ko": "확대해 다시 그리기", "en": "Close-up redraw", "zh": "放大重画"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다.", "zh": "把全身图整张附上作参考，只改变构图，把脸大幅重画。"}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling", "zh": "放大（升采样）"}, "page": "7-2_small_then_large", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.", "zh": "用 4x-AnimeSharp 放大 4 倍后缩成一半，即放大 2 倍。832×1216 → 1664×2432。"}}, {"id": "lab:claim/small-then-large", "type": "Claim", "label": {"ko": "작게 그리고 필요한 곳만 크게", "en": "Draw small, enlarge where needed", "zh": "小画，只放大需要的部分"}, "page": "7-2_small_then_large", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다.", "zh": "从一开始就画大，工作用数字为 4 倍。只把脸重新画大，更适合 16GB 服务器。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/pixel-rgb", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/redraw-closeup", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/small-then-large", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-2 先小画后放大——为什么不直接画 1024×1024 的图？| 生成式 AI 系列 03", "number": "7-2", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/latent-space", "lab:method/vae", "lab:limitation/small-detail", "lab:method/upscale"], "basedOn": ["ref-ldm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安尚善 (2026). 7-2 先小画后放大——为什么不直接画 1024×1024 的图？| 生成式 AI 系列 03，v1.0。", "title_ko": "7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-2_small_then_large.html"}</script>
+<script src="kg/kgx.zh.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как создаётся картинка на GPU? — шесть срочных миссий</title>
+<meta name="description" content="Час ночи, срочный заказ от художника-иллюстратора — шесть миссий. Следуем за тем, как картинка создаётся внутри GPU, по реальным замерам на сервере RTX 5060 Ti 16GB.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Как создаётся картинка на GPU? — шесть срочных миссий">
+<meta property="og:description" content="Час ночи, заказ от художника-иллюстратора. Бюджет 0 ₽, картинок 71. Работаем на нашем GPU.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_series.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+:root{--bg:#fff;--soft:#f5f7fb;--panel:#fff;--line:#2a2f45;--hair:#d9dde6;--text:#1d2433;--muted:#5b6478;--red:#c0392b;--amber:#b7791f;--green:#2e8b57;--blue:#2f6fd6;--violet:#6b4fd8;
+ --px:"Galmuri11","Galmuri9","Noto Sans KR",monospace;--sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)}
+.px{font-family:var(--px)}
+/* 경보 띠 */
+.alarm{position:sticky;top:0;z-index:20;background:repeating-linear-gradient(-45deg,#fff1ef 0 14px,#ffe3df 14px 28px);border-bottom:4px solid var(--red)}
+.alarm .wrap{display:flex;align-items:center;gap:12px;height:46px;font-family:var(--px);font-size:14px;white-space:nowrap;overflow:hidden}
+.alarm .lamp{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 2px #fff,0 0 10px var(--red);flex:none;animation:blink 1s steps(2) infinite}
+.alarm .tick{overflow:hidden;flex:1;color:#7a1f15}
+.alarm .tick span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.alarm a{color:var(--text);text-decoration:none;border:2px solid var(--line);background:#fff;padding:2px 10px;flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* 픽셀 상자 */
+.pbox{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 #c9cfdc;position:relative}
+.pbtn{display:inline-block;font-family:var(--px);font-size:15px;color:#fff;background:var(--green);border:3px solid var(--line);box-shadow:4px 4px 0 #c9cfdc;padding:8px 16px;text-decoration:none;cursor:pointer}
+.pbtn.off{background:#aab1c2;cursor:default}
+.pbtn:hover:not(.off),.pbtn:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #c9cfdc;outline:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 히어로 */
+header.hero{padding:30px 0 6px}
+.series{font-family:var(--px);font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.series .tag{background:var(--red);color:#fff;padding:1px 8px;animation:blink 1.2s steps(2) infinite}
+.scene{margin:16px auto 0;padding:0;overflow:hidden;aspect-ratio:5/4;max-height:640px;background:var(--soft)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-family:var(--px);color:var(--muted);font-size:15px;
+ background:repeating-linear-gradient(45deg,#f5f7fb 0 12px,#eef1f7 12px 24px)}
+.ph small{font-family:var(--sans);font-size:12.5px}
+.scene img+.ph,.art img+.ph{display:none}
+.scene .stamp{position:absolute;top:14px;right:14px;font-family:var(--px);font-size:clamp(14px,2.2vw,20px);color:var(--red);border:3px solid var(--red);background:rgba(255,255,255,.9);padding:4px 12px;transform:rotate(-3deg);z-index:2}
+.scene .clock{position:absolute;left:14px;bottom:14px;font-family:var(--px);font-size:clamp(13px,2vw,18px);background:rgba(255,255,255,.92);border:3px solid var(--line);padding:4px 12px;color:var(--amber);z-index:2}
+h1{font-family:var(--px);font-size:clamp(28px,5vw,50px);line-height:1.25;margin:26px 0 8px;letter-spacing:-.01em;word-break:keep-all}
+h1 .q{color:var(--violet)}
+.lede{font-size:clamp(16.5px,2vw,18.5px);color:#33394a;max-width:72ch;margin:0;word-break:keep-all}
+.byline{color:var(--muted);font-size:14.5px;margin-top:10px}
+section{padding:44px 0 6px}
+h2{font-family:var(--px);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px}
+h2 .no{color:var(--amber)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch;word-break:keep-all}
+/* LOG */
+.log{display:grid;gap:12px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.line img{width:64px;height:64px;border:3px solid var(--line);object-fit:cover;background:var(--soft)}
+.line .say{border:2px solid var(--hair);padding:10px 14px;background:#fff}
+.line .nm{font-family:var(--px);font-size:13.5px;color:var(--muted)}
+.line.sys .say{background:#fff8e6;border-color:#e8c46a;font-family:var(--px);font-size:14px}
+.line.sys{grid-template-columns:1fr}
+.line.back .say{background:var(--soft);color:var(--muted);font-size:14px}
+/* ORDER */
+.order{padding:20px 22px}
+.order .lv{font-family:var(--px);color:var(--red);margin:0 0 10px}
+.order dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0}
+.order dt{font-family:var(--px);color:var(--muted)}
+.order dd{margin:0;word-break:keep-all}
+.chain{margin-top:14px;font-family:var(--px);font-size:14px;color:var(--violet);word-break:keep-all}
+/* MISSIONS */
+.mis{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mcard{display:flex;flex-direction:column}
+.mcard .art{position:relative;aspect-ratio:2/1;border-bottom:3px solid var(--line);overflow:hidden;background:var(--soft)}
+.mcard .art img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mcard .hd{font-family:var(--px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mcard .stars{color:var(--amber);letter-spacing:1px}
+.mcard h3{font-family:var(--px);font-size:21px;margin:2px 0 0}
+.mcard .one{color:var(--violet);font-size:15px;margin:0}
+.mcard p{margin:0;font-size:15px;word-break:keep-all}
+.mcard .eq{font-size:13.5px;color:var(--muted)}
+.mcard .act{margin-top:auto;padding-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.done-t{font-family:var(--px);font-size:13px;border:2px solid var(--hair);background:#fff;padding:4px 10px;cursor:pointer}
+.mcard.cleared .done-t{background:var(--green);color:#fff;border-color:var(--green)}
+.mcard.cleared .art::after{content:"CLEAR";position:absolute;top:10px;right:10px;font-family:var(--px);background:var(--green);color:#fff;padding:2px 8px;z-index:2}
+.prog{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:var(--px)}
+.prog .bar{flex:1;height:14px;border:3px solid var(--line);background:#fff}
+.prog .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+/* SIDE / KIT */
+.side{display:grid;gap:16px}
+@media(min-width:860px){.side{grid-template-columns:1.2fr .8fr}}
+.dash{padding:18px 20px;display:grid;gap:10px}
+.dash .kicker{font-family:var(--px);color:var(--red);font-size:14px}
+.dash h3{font-family:var(--px);font-size:22px;margin:0}
+.dash .nums{display:flex;flex-wrap:wrap;gap:10px}
+.dash .nums span{border:2px solid var(--hair);padding:4px 10px;font-size:14px}
+.dash .nums b{font-family:var(--px)}
+.cast{display:flex;gap:6px;flex-wrap:wrap}
+.cast img{width:44px;height:44px;border:2px solid var(--line);object-fit:cover;background:var(--soft)}
+.links{padding:16px 18px}
+.links p{margin:0 0 10px;word-break:keep-all}
+.kit{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.kit .pbox{padding:14px 16px}
+.kit b{font-family:var(--px);display:block;margin-bottom:4px}
+.kit p{margin:0;font-size:14.5px;color:#33394a}
+footer{margin:50px 0 30px;color:var(--muted);font-size:14px;border-top:2px solid var(--hair);padding-top:16px}
+.kgx-sec{padding:44px 0 6px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)} .kgx-sub{color:var(--muted)}
+.kgx-sec h2{font-family:var(--px)}
+@media(max-width:560px){.order dl{grid-template-columns:1fr}.line{grid-template-columns:48px 1fr}.line img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="alarm" role="note"><div class="wrap">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="tick"><span>!!! СРОЧНЫЙ ЗАКАЗ ПОЛУЧЕН !!! 01:00 · От: художник-иллюстратор · Содержание: «71 картинка для спецкурса по реалистичной аниме, сегодня ночью, бюджет 0 ₽» · 6 миссий · сложность ★ ~ ★★★★★ · Оборудование: RTX 5060 Ti 16GB · ВСЕ СОТРУДНИКИ ЛАБОРАТОРИИ НА ВЫЕЗД !!!</span></span>
+  <a href="#missions">Смотреть миссии</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="series"><span class="tag">Срочно</span><span>Генеративный ИИ, серия 03 · миссии 7-1 ~ 7-6 · спецвыпуски 7-7 · 7-8</span><span>· <a href="https://adminmrobo.github.io/motion_ai_series_lab/">Лаборатория серии «Генеративный ИИ»</a></span></div>
+  <figure class="scene pbox">
+    <img src="assets/img/cover_series.webp" alt="Ночная лаборатория. Художник-иллюстратор стоит с альбомом для набросков, Харu сидит у клавиатуры. На мониторе из шума наполовину проступает лицо Харu, Доктор указывает на экран. Рядом с сервером — Бот-счёты и Исследователь-дрозофила с лупой, сзади X1·X2·X3 таскают кабели и бумаги." onerror="this.remove()">
+    <div class="ph" aria-hidden="true">Обложка в работе<small>пиксель-арт 16 бит · запрос через рабочий пакет GPT</small></div>
+    <span class="stamp">MISSION RECEIVED</span>
+    <span class="clock">01:00 · Художник-иллюстратор</span>
+  </figure>
+  <h1>В час ночи пришёл заказ от художника-иллюстратора<br><span class="q">«Как создаётся картинка внутри GPU?»</span></h1>
+  <p class="lede">После второго задания Харu, Сиа и Моа танцевали одинаково (<a href="https://adminmrobo.github.io/motion_ai_series_lab/">миссии 6-1~6-6</a>). В ту ночь художник-иллюстратор из класса рисунка принёс заказ: <b>71 картинка для спецкурса по реалистичной аниме, сегодня ночью, бюджет 0 ₽.</b> Лаборатория решила не использовать API, а рисовать на нашем RTX 5060 Ti 16GB. Проследим по реальным замерам, что происходит внутри GPU, пока текст становится числами, шум — картинкой, а модель 16 ГБ не вмещается и грузится по частям.</p>
+  <p class="byline">Текст · Ан Сансун (генеральный директор M-Robo)</p>
+</div></header>
+
+<section id="log" aria-labelledby="log-h"><div class="wrap">
+  <h2 id="log-h"><span class="no">LOG</span> 01:03 Ситуация в лаборатории</h2>
+  <p class="sub">Запись через 3 минуты после поступления заказа.</p>
+  <div class="log">
+    <div class="line sys"><div class="say">[SYSTEM] От художника-иллюстратора поступил заказ. Вложения: 53 полученные картинки, лист с настройками Харu, Сиа и Моа, два условия — «бюджет 0 ₽», «к утреннему занятию».</div></div>
+    <div class="line"><img src="assets/cast/teacher_E07.webp" alt="Художник-наставник"><div class="say"><div class="nm">Художник-наставник</div>Для спецкурса по реалистичной аниме нужно 71 картинка. Бюджета нет. Особенности картинки я разберу по порядку, а критериев приёмки три, запомните: тот ли это человек, соответствует ли одежда запросу, верна ли композиция.</div></div>
+    <div class="line"><img src="assets/cast/jupanbot_E07.webp" alt="АбаБот"><div class="say"><div class="nm">АбаБот</div>Через API быстро, да? …А за каждую картинку плата? Тогда идём на наш RTX 5060 Ti 16GB. Температуру, мощность и VRAM беру на себя.</div></div>
+    <div class="line"><img src="assets/cast/fruitfly_E07.webp" alt="Исследователь-дрозофила"><div class="say"><div class="nm">Исследователь-дрозофила</div>Тогда объясню, что делают три нейросети внутри GPU: текст в числа, шум в числа картинки, рабочие числа в картинку. Посчитаем, действительно ли это съедает время.</div></div>
+    <div class="line"><img src="assets/cast/doctor_E07.webp" alt="Доктор"><div class="say"><div class="nm">Доктор</div>Около 43 секунд на картинку. Проследим, куда уходит время, в шесть приёмов! В конце сделаем практику: на 53 полученных картинках заменим только персонажа.</div></div>
+    <div class="line"><img src="assets/cast/haru_E19.webp" alt="Хару"><div class="say"><div class="nm">Хару</div>Моя картинка рождается из шума…? Волнуюсь. Первую картинку я буду позировать!</div></div>
+    <div class="line"><img src="assets/cast/sia_E25.webp" alt="Сия"><div class="say"><div class="nm">Сия</div>Значит, мой фартук тоже станет числами? Немного волнительно.</div></div>
+    <div class="line"><img src="assets/cast/moa_E19.webp" alt="Моа"><div class="say"><div class="nm">Моа</div>А я во второй раз! Или в третий тоже хорошо!</div></div>
+    <div class="line back"><img src="assets/cast/x1_E13.webp" alt="X1"><div class="say"><div class="nm">За кулисами</div>X1 прокладывает кабели, X2 раскладывает журнал, X3 сверяет порядок слайдов. Сегодня подготовка к лекции снова на этих троих.</div></div>
+  </div>
+</div></section>
+
+<section id="order" aria-labelledby="order-h"><div class="wrap">
+  <h2 id="order-h"><span class="no">ORDER</span> Задание от художника-иллюстратора</h2>
+  <div class="pbox order">
+    <p class="lv">■ Срочность 1 · весь состав лаборатории</p>
+    <dl>
+      <dt>вопрос</dt><dd>Как создаётся картинка внутри GPU? Чем отличаются работа через API и локальная?</dd>
+      <dt>Задача</dt><dd>Объясните, как текст запроса становится числами, почему картинка сначала рисуется маленькой и увеличивается, и как шум превращается в картинку за 25 шагов. Покажите по замерам, почему один шаг занимает 1 с, и как модель 24.9 ГБ работает на карте 16 ГБ. В конце замените на 53 полученных картинках только персонажа на Харu, Сиа или Моа и пройдите проверку художника-иллюстратора.</dd>
+      <dt>Формат отчёта</dt><dd>По каждой миссии: практика, которую можно пощупать руками, разбор для начинающих, проверочные вопросы, записи замеров с сервера (ComfyUI, nvidia-smi) и комментарии сотрудников лаборатории</dd>
+      <dt>Рекомендуемый порядок</dt><dd>7-1 → 7-2 → 7-3 → 7-4 → 7-5 → 7-6 → тренировочный полигон. Если времени мало — начните с <a href="dashboard.html">приборной панели одной картинки</a>.</dd>
+    </dl>
+    <p class="chain">Запрос → числа → шум → 25 шагов очистки → картинка → проверка</p>
+  </div>
+</div></section>
+
+<section id="missions" aria-labelledby="mis-h"><div class="wrap">
+  <h2 id="mis-h"><span class="no">MISSIONS</span> Шесть миссий и спецвыпуск</h2>
+  <p class="sub">Отмечайте пройденные миссии как «пройдено» — это запомнится в этом браузере. Тексты открываются по порядку. Сейчас доступны 7-1, 7-2 и приборная панель (SIDE).</p>
+  <div class="mis" id="misList"></div>
+  <div class="prog"><span>Прогресс</span><span class="bar"><i id="progBar"></i></span><span id="progTxt">0 / 6 пройдено</span></div>
+</div></section>
+
+<section id="side" aria-labelledby="side-h"><div class="wrap">
+  <h2 id="side-h"><span class="no">SIDE</span> Спецоборудование и вспомогательные миссии</h2>
+  <p class="sub">Оборудование, которое можно открыть раньше основного текста миссий.</p>
+  <div class="side">
+    <div class="pbox dash">
+      <span class="kicker">◆ Спецоборудование · доступно сейчас</span>
+      <h3>Приборная панель одной картинки</h3>
+      <p style="margin:0">Сравниваем через API и локально движущимися точками, на основе замеров сервера воспроизводим 43 секунды создания одной картинки. На каждом этапе Бот-счёты (железо), Исследователь-дрозофила (нейросети), Доктор (общее) и Художник-иллюстратор (особенности картинки) дают комментарии, а Харu, Сиа и Моа смотрят, как рождается их картинка.</p>
+      <div class="nums"><span>Один шаг <b>1.03 с</b></span><span>25 шагов</span><span>Одна картинка <b>около 43 с</b></span><span>Четыре блока <b>около 24.9 ГБ</b> / VRAM 16 ГБ</span><span>Предел мощности <b>180 Вт</b></span></div>
+      <div class="cast" aria-hidden="true"><img src="assets/cast/jupanbot_E07.webp" alt=""><img src="assets/cast/fruitfly_E07.webp" alt=""><img src="assets/cast/doctor_E07.webp" alt=""><img src="assets/cast/teacher_E07.webp" alt=""><img src="assets/cast/haru_E19.webp" alt=""><img src="assets/cast/sia_E25.webp" alt=""><img src="assets/cast/moa_E19.webp" alt=""></div>
+      <div><a class="pbtn" href="dashboard.html">▶ Открыть панель</a></div>
+    </div>
+    <div class="pbox links">
+      <p>◆ <b>Запись замеров</b> — <a href="data/measurements_2026-12-17.md">сводка записей ComfyUI и nvidia-smi</a> · <a href="data/measurements_2026-12-17.json">JSON</a> · <a href="data/gpu_log_2026-12-17_0134.csv">CSV записи GPU</a></p>
+      <p>◆ <b>Предыдущие серии</b> — первое знакомство с текстовым энкодером в <a href="https://adminmrobo.github.io/motion_ai_series_01/">AI движения 5-4</a>, ключевые позы и промежуточные кадры — в <a href="https://adminmrobo.github.io/motion_ai_series_lab/">создании анимации 6-1~6-3</a>.</p>
+      <p>◆ <b>Практический пример</b> — оригинал неудачного примера из 7-6: <a href="https://github.com/adminmrobo/drawing_lab_16">Лаборатория «Сначала структура» 16 · неудачная 8-я картинка и исправление</a>.</p>
+      <p>◆ <b>Теория GPU</b> — <a href="https://adminmrobo.github.io/inference_engineering_study/">учебник по инференсу</a>, <a href="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/gpu_dance_simulator.html">симулятор танца GPU</a>, а про «маленькое сначала, потом увеличить» — <a href="https://adminmrobo.github.io/ai_rendering/">часть 3 про AI-рендеринг</a>.</p>
+      <p>◆ <b>Скачать</b> — <a href="PLAN.md">план серии</a> · <a href="IMG_PROMPTS.md">инструкции для обложки и карточек</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="kit" aria-labelledby="kit-h"><div class="wrap">
+  <h2 id="kit-h"><span class="no">KIT</span> Оборудование в каждой миссии</h2>
+  <div class="kit">
+    <div class="pbox"><b>▣ Практика руками</b><p>Сравнение размеров чисел, пошаговый просмотр, приборная панель GPU, заполнение 16 ГБ, судейская панель проверки. Вы сами увидите момент, когда числа становятся картинкой.</p></div>
+    <div class="pbox"><b>▣ Записи замеров</b><p>Используем записи ComfyUI с вашего сервера (время шагов, размер модели) и записи nvidia-smi (температура, мощность, VRAM, частота) как есть.</p></div>
+    <div class="pbox"><b>▣ Калькулятор и код чтения записей</b><p>Калькулятор, прикидывающий время и VRAM по разрешению, числу шагов и опорных картинок, и код, извлекающий s/it из записи ComfyUI. Работает без GPU.</p></div>
+    <div class="pbox"><b>▣ Разбор и проверочные вопросы</b><p>В каждом разделе — разбор для новичков, пояснения терминов, окно ассистента, который объясняет формулы, и проверочные вопросы с ответами.</p></div>
+    <div class="pbox"><b>▣ Порядок работы локально</b><p>Запуск ComfyUI, запуск qwen_local.py, проверка движка и порта через --dry-run, выбор опорных картинок (pick_refs.py).</p></div>
+    <div class="pbox"><b>▣ Советы для преподавателей</b><p>Варианты проведения: лекция, стажировка, индивидуальное наставничество; вопросы по разделам; частые заблуждения.</p></div>
+  </div>
+</div></section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Индекс знаний — поиск по этой серии</h2>
+<p class="kgx-sub">Понятия, методы, метрики и ограничения этой серии собраны в одном месте. Ищите и открывайте пункт, чтобы увидеть связанные записи. Когда части будут опубликованы, здесь появятся ссылки на их индексы.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — возьмите знания этой серии с собой</h2>
+<p class="kgx-sub">Индекс знаний можно скачать вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j и Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">сайт о себе</a>) · M-Robo · CC BY-NC 4.0 (некоммерческое использование, указание источника) · Изображения персонажей: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">библиотека выражений лаборатории дрозофилы</a> · <a href="https://adminmrobo.github.io/motion_ai_series_lab/">Лаборатория серии «Генеративный ИИ»</a><br>Имена, настройки и изображения персонажей нельзя использовать без разрешения правообладателя Ан Сансуна.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var M=[
+ {id:"7-1",url:"7-1_text_to_numbers.html",k:"Текст",stars:1,t:"Как текст становится числами",one:"В каком виде запрос попадает на GPU",order:"Покажите, во что превращается строка запроса художника-иллюстратора до того, как попадёт на GPU. Эту работу выполняет нейросеть 8,916 МБ.",eq:"Кусочки слов · числа · текстовый энкодер · слова запроса и стиль",img:"card_7-1",alt:"Записка художника-иллюстратора разбивается на кусочки цветных блоков, которые улетают в экран, а Харu их считает."},
+ {id:"7-2",url:"7-2_small_then_large.html",k:"Сжатие",stars:2,t:"Маленькое сначала, потом увеличиваем",one:"Почему не рисовать сразу 1024×1024",order:"Покажите цифрами, почему вычисляют на 262,144 рабочих числах вместо 3,145,728 чисел картинки. Разница в 12 раз.",eq:"Латентное пространство · VAE 644 МБ · вдвое больше разрешение — в 4 раза больше рабочих чисел",img:"card_7-2",alt:"Доктор показывает на маленькую рамку, заполненную шумом; за пунктирной стрелкой большая рамка с ясным пейзажем замка. Бот-счёты держит большую рамку."},
+ {id:"7-3",url:"7-3_noise_to_image.html",k:"Создание",stars:3,t:"От шума к картинке",one:"Как шум становится Харu",order:"Поставьте рядом шесть промежуточных картинок из 25 шагов с одним сидом и определите, на каких шагах задаются композиция и детали.",eq:"Шумоподавление · сид · число шагов · ранние шаги — композиция, поздние — детали",img:"card_7-3",alt:"Шесть мониторов стоят рядом: слева шум, справа лицо Хару становится всё чётче. Хару смотрит, блестя глазами, а художник-постановщик держит карандаш."},
+ {id:"7-4",url:"7-4_one_step_gpu.html",k:"GPU",stars:4,t:"Что происходит внутри GPU за один шаг",one:"Почему один шаг занимает около секунды",order:"Чтение модели около 0.015 с, вычисления одного шага 1.03 с. По замерам определите, виновник — вычисления или память. Выясните также, почему к концу шаги доходят до 1.28 с.",eq:"36 SM · вычисления · пропускная способность памяти 448 ГБ/с · предел мощности 180 Вт · тактовая частота",img:"card_7-4",alt:"На открытой видеокарте 36 блоков 6×6 светятся зелёным, исследователь-дрозофила разглядывает их через лупу. АбаБот с термометром смотрит на стрелки приборов."},
+ {id:"7-5",url:"7-5_fit_16gb.html",k:"Память",stars:4,t:"Когда всё не помещается в 16 ГБ",one:"Как 24,9 ГБ работают на карте с 16 ГБ",order:"Объясните порядок, в котором четыре блока (6 920 + 8 916 + 8 411 + 644 МБ) загружаются по очереди, и устраните ситуацию, когда на 6–7 референсах случился таймаут 600 с.",eq:"VRAM · загрузка по очереди · переполнение памяти · порог 3 мин на кадр",img:"card_7-5",alt:"В коробке с делениями Ха-ру толкает фиолетово-синие блоки, красный блок свисает с края коробки. Голубые и оранжевые блоки ждут на нижней полке, а АбаБот держит песочные часы."},
+ {id:"7-6",url:"7-6_swap_person.html",k:"Финальная миссия",stars:5,t:"Замена персонажа на готовой картинке",one:"222 кадра: только персонажи — Харю, Сия, Моа",order:"Оставьте одежду, позы и фон исходной картинки и замените только персонажей. Сообщите, сколько из 222 кадров прошли проверку Художника-наставника и что было исправлено у тех, кто сначала не прошёл.",eq:"Редактирование изображения · референсы · сохранение композиции · три критерия приёмки",img:"card_7-6",alt:"В рамке на мольберте стоят Сия и Моа с поднятыми руками, Чжохуа держит круглый знак «принято»."},
+ {id:"7-7",url:"7-7_lab_court.html",k:"Спецвыпуск",stars:4,t:"Суд в лаборатории — свобода локальных моделей и правила",one:"Локальная модель без фильтра цензуры: кто проводит черту?",order:"Разоблачите «трафиковую операцию» банды АбаБота по логам генерации, спроектируйте предел допустимого через проверку запроса, проверку скелета и допрос визуальной моделью. Нарисуйте один и тот же запрос на обложку локально и через API, найдите, что локальная модель не может.",eq:"Логи генерации · проверка по правилам · скелет-человечек · пропорции семиглавого · локально против API",img:"card_7-7",alt:"Суд, устроенный в лаборатории. Доктор на судейском месте держит молоток, на скамье подсудимых Коннер ИИ, дрозофила, X1–X3 в поту. Чжохуа скрестил руки, Ару, Сия и Моа наблюдают из зала."},
+ {id:"7-8",url:"7-8_pose_exam.html",k:"Спецвыпуск",stars:4,t:"Тестовые 192 картинки для проверки скелета",one:"192 картинки в норме — почему детектор отметил 33?",order:"Не используйте конфискованные фото: сделайте 192 тестовые картинки из членов лаборатории и подайте их в детектор скелета. Для каждой отмеченной картинки наложите красной линией то, что измерил детектор, и определите причину ложных срабатываний: камера, поза, два прогона в одинаковых условиях или обрезка кодом.",eq:"Тестовые картинки · доля ложных срабатываний · семиглавый и высота камеры · пороговое значение",img:"card_7-8",alt:"Восемь тестовых картинок, созданных локально. Харю, Сия, Моа и Художник-наставник нарисованы в разных позах и с разной высотой камеры."}
+];
+var KEY="ai_series_03_done";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var done=load(),list=document.getElementById("misList");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+M.forEach(function(m){
+ var a=document.createElement("article");a.className="pbox mcard";a.id="m"+m.id;
+ a.innerHTML='<div class="art"><img src="assets/img/'+m.img+'.webp" alt="'+esc(m.alt)+'" onerror="this.remove()"><div class="ph" aria-hidden="true">Картинка готовится<small>'+m.img+'</small></div></div>'+
+ '<div class="body"><div class="hd"><span>MISSION '+m.id+' '+esc(m.k)+'</span><span class="stars" aria-label="Сложность '+m.stars+'">'+"★★★★★".slice(0,m.stars)+"☆☆☆☆☆".slice(0,5-m.stars)+'</span></div>'+
+ '<h3>'+esc(m.t)+'</h3><p class="one">'+esc(m.one)+'</p><p><b>Задание</b> '+esc(m.order)+'</p><p class="eq"><b>Оборудование</b> '+esc(m.eq)+'</p>'+
+ '<div class="act">'+(m.url?'<a class="pbtn" href="'+m.url+'">▶ Начать миссию</a>':'<span class="pbtn off" aria-disabled="true">Скоро</span>')+'<button class="done-t" type="button">Готово</button></div></div>';
+ list.appendChild(a);
+ var btn=a.querySelector(".done-t");
+ function paint(){a.classList.toggle("cleared",!!done[m.id]);btn.setAttribute("aria-pressed",done[m.id]?"true":"false")}
+ btn.addEventListener("click",function(){done[m.id]=!done[m.id];save(done);paint();prog()});paint();
+});
+var p=document.createElement("article");p.className="pbox mcard";p.id="practice";
+p.innerHTML='<div class="art"><img src="assets/img/77/sc77_5_service.webp" alt="На съёмочной площадке АбаБот держит камеру, X1–X3 отвечают за свет и отражатели, Харю позирует."><div class="ph">Тренировочная площадка</div></div><div class="body"><div class="hd"><span>PRACTICE Тренировочная площадка</span><span class="stars">◆</span></div><h3>У регулятора</h3><p class="one">Выполните следующий заказ Художника-наставника в срок</p><p><b>Задание</b> Меняйте разрешение, число шагов и число референсов, заранее подсчитайте, как меняются время и VRAM, и выберите настройку, которая не переполнит память.</p><p class="eq"><b>Оборудование</b> Числа из всех предыдущих частей · калькулятор времени и VRAM</p><div class="act"><a class="pbtn" href="practice/index.html">▶ Начать тренировку</a></div></div>';
+list.appendChild(p);
+function prog(){var n=M.filter(function(m){return done[m.id]}).length;document.getElementById("progBar").style.width=(n/M.length*100)+"%";document.getElementById("progTxt").textContent=n+" / "+M.length+" CLEAR"}
+prog();
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰", "en": "Token", "ru": "Токен"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 잘게 나눈 낱말 조각. 조각마다 숫자 묶음이 붙는다.", "ru": "Кусочки запроса, разбитые по словам. Каждому кусочку соответствует группа чисел."}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "ru": "Текстовый энкодер"}, "page": "index", "anchor": "#m7-1", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "글 조각을 그림 모델이 읽는 숫자 묶음으로 바꾸는 신경망. 실측 8,916MB.", "ru": "Нейросеть, которая превращает текст в группы чисел, понятные модели. Измеренный объём 8 916 МБ."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간", "en": "Latent space", "ru": "Латентное пространство"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작게 줄인 작업용 숫자. 1024×1024×3 대신 128×128×16으로 계산한다.", "ru": "Уменьшенная рабочая запись картинки. Вместо 1024×1024×3 считают 128×128×16."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE", "en": "Variational autoencoder"}, "page": "index", "anchor": "#m7-2", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 숫자와 그림 사이를 오가는 신경망. 마지막에 디코더가 그림으로 되돌린다. 실측 644MB.", "ru": "Нейросеть, переводящая между рабочими числами и картинкой. В конце декодер возвращает картинку. Измерено 644 МБ."}}, {"id": "lab:method/denoising", "type": "Method", "label": {"ko": "디노이징(잡음 걷어내기)", "en": "Denoising", "ru": "Удаление шума (денойзинг)"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "잡음에서 시작해 걷어낼 부분을 계산해 빼는 일을 여러 번 반복한다. 실측 25단계.", "ru": "Начиная с шума, модель несколько раз вычисляет и вычитает лишнее. Измерено 25 шагов."}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "Seed", "ru": "Сид"}, "page": "index", "anchor": "#m7-3", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "처음 잡음을 정하는 번호. 시드가 같으면 같은 잡음에서 시작한다.", "ru": "Номер, задающий начальный шум. При одинаковом seed старт одинаковый."}}, {"id": "lab:metric/sec-per-step", "type": "Metric", "label": {"ko": "단계당 시간(s/it)", "en": "Seconds per iteration", "ru": "Время на шаг (с/it)"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai", "hardware"], "match": [], "definition": {"ko": "반복 한 단계에 걸린 시간. 실측 1.03~1.28초.", "ru": "Время одного шага. Измерено 1,03–1,28 с."}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 막는 일", "en": "Compute-bound", "ru": "Что тормозит: вычисления"}, "page": "index", "anchor": "#m7-4", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "읽기보다 계산에 시간이 드는 일. 모델 읽기 약 0.015초 대 한 단계 계산 1.03초.", "ru": "Время уходит на вычисления, а не на чтение. Чтение модели около 0,015 с, один шаг вычислений 1,03 с."}}, {"id": "lab:concept/vram", "type": "Concept", "label": {"ko": "VRAM", "en": "Video memory"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "GPU의 메모리. RTX 5060 Ti는 16GB이고 네 묶음 합계 약 24.9GB를 번갈아 올린다.", "ru": "Память GPU. У RTX 5060 Ti 16 ГБ, а четыре блока суммарно около 24,9 ГБ загружаются по очереди."}}, {"id": "lab:method/offloading", "type": "Method", "label": {"ko": "번갈아 올리기(오프로딩)", "en": "Offloading", "ru": "Загрузка по очереди (offloading)"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM에 다 안 들어가는 묶음을 시스템 메모리에 두었다가 필요할 때 올린다.", "ru": "Блоки, не помещающиеся в VRAM, держат в системной памяти и загружают, когда нужно."}}, {"id": "lab:concept/oom", "type": "Concept", "label": {"ko": "메모리 넘침(OOM)", "en": "Out of memory", "ru": "Переполнение памяти (OOM)"}, "page": "index", "anchor": "#m7-5", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "VRAM이 모자라 느려지거나 멈추는 일. 참고 그림 6~7장에서 600초 시간 초과가 났다.", "ru": "VRAM не хватает, и всё замедляется или останавливается. На 6–7 референсах случился таймаут 600 с."}}, {"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집(인물 바꾸기)", "en": "Image editing", "ru": "Редактирование изображения (замена персонажа)"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "받은 그림을 바탕으로 두고 인물만 바꾼다. 구도는 바탕을 따른다.", "ru": "Исходная картинка остаётся основой, меняются только персонажи. Композиция следует за основой."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "ru": "Референсная картинка"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "모델에 함께 넣는 그림. 옷까지 따라 그리기도 해서 머리 그림만 붙이기도 한다.", "ru": "Картинка, подаваемая в модель вместе с запросом. Иногда копирует и одежду, поэтому иногда ставят только головы."}}, {"id": "lab:limitation/composition-kept", "type": "Limitation", "label": {"ko": "구도가 안 바뀜", "en": "Composition persists", "ru": "Композиция не меняется"}, "page": "index", "anchor": "#m7-6", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "로컬 편집 모델은 바탕 그림의 카메라 각도를 바꾸지 못했다(2회차 3장 제외).", "ru": "Локальная модель редактирования не смогла изменить угол камеры исходной картинки (кроме 3 кадров второй попытки)."}}, {"id": "lab:concept/api-vs-local", "type": "Concept", "label": {"ko": "API와 로컬", "en": "API vs local", "ru": "API и локально"}, "page": "index", "anchor": "#side", "level": 1, "status": "known", "confidence": "high", "coverage": "previewed", "domain": ["ai"], "match": [], "definition": {"ko": "계산을 회사 GPU가 하면 API, 내 GPU가 하면 로컬. 요금·시간·메모리 조건이 다르다.", "ru": "Если вычисления делает GPU компании — это API, если ваш GPU — локально. Цена, время и условия памяти разные."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "ru": "Генерация изображений"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "ru": "Блок тем: генерация изображений"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "ru": "Аппаратное обеспечение GPU"}, "page": "index", "anchor": "#order", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "ru": "Блок тем: аппаратное обеспечение GPU"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/vram", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/offloading", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:limitation/composition-kept", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#m7-6", "confidence": "high"}, {"s": "lab:concept/api-vs-local", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#side", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:method/text-encoder", "anchor": "#m7-1", "confidence": "high"}, {"s": "lab:method/denoising", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:relatedTo", "o": "lab:concept/latent-space", "anchor": "#m7-2", "confidence": "high"}, {"s": "lab:concept/seed", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-3", "confidence": "high"}, {"s": "lab:metric/sec-per-step", "p": "lab:relatedTo", "o": "lab:method/denoising", "anchor": "#m7-4", "confidence": "high"}, {"s": "lab:concept/oom", "p": "lab:addressedBy", "o": "lab:method/offloading", "anchor": "#m7-5", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:relatedTo", "o": "lab:method/image-edit", "anchor": "#m7-6", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-kiely","type":"book","title":"Inference Engineering","author":[{"family":"Kiely","given":"P."}],"issued":{"date-parts":[[2026]]},"publisher":"Baseten Books","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ddpm","type":"paper-conference","title":"Denoising Diffusion Probabilistic Models","author":[{"family":"Ho","given":"J."},{"family":"Jain","given":"A."},{"family":"Abbeel","given":"P."}],"issued":{"date-parts":[[2020]]},"container-title":"NeurIPS 2020","URL":"https://arxiv.org/abs/2006.11239","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dit","type":"paper-conference","title":"Scalable Diffusion Models with Transformers","author":[{"family":"Peebles","given":"W."},{"family":"Xie","given":"S."}],"issued":{"date-parts":[[2023]]},"container-title":"ICCV 2023","URL":"https://arxiv.org/abs/2212.09748","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "Как создаётся картинка на GPU? — шесть срочных миссий", "number": "00", "series": "Серия о генеративном ИИ 03 — минута, за которую картинка проходит через GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/denoising", "lab:concept/vram", "lab:method/vae", "lab:concept/api-vs-local"], "basedOn": ["ref-kiely"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/motion_ai_series_lab/", "suggestedCitation": "Анщан Сун (2026). Как рождается картинка внутри GPU? — шесть срочных миссий. Серия «Генеративный ИИ» 03, v1.0.", "title_ko": "그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개. 생성형 AI 시리즈 03, v1.0.", "language": ["ru"], "translationOf": "index.html"}</script>
+<script src="kg/kgx.ru.js"></script>
+</body>
+</html>

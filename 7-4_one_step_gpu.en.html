@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-4_one_step_gpu.html", "en": "7-4_one_step_gpu.en.html", "zh": "7-4_one_step_gpu.zh.html", "ja": "7-4_one_step_gpu.ja.html", "uz": "7-4_one_step_gpu.uz.html", "ru": "7-4_one_step_gpu.ru.html", "vi": "7-4_one_step_gpu.vi.html"}, "cur": "en", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-4 One step inside the GPU — why does one step take about a second? | Generative AI Series 03</title>
+<meta name="description" content="Why does one step take about 1 second? Reading the picture model once takes 0.015 s, but one step takes 1.03 s. Using measured power, temperature, and clock speed on an RTX 5060 Ti 16GB, we determine whether the culprit is computation or memory.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-4 One step inside the GPU — why does one step take about a second? | Generative AI Series 03">
+<meta property="og:description" content="Read 0.015 s, compute 1.03 s. The culprit is computation; the ceiling is the 180 W power limit.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-4.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.bigbar{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bigbar span.t{height:22px;background:#eef1f7;position:relative;display:block}.bigbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+input[type=range]{width:100%;max-width:440px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-4_one_step_gpu.html"><link rel="alternate" hreflang="en" href="7-4_one_step_gpu.en.html"><link rel="alternate" hreflang="zh-CN" href="7-4_one_step_gpu.zh.html"><link rel="alternate" hreflang="ja" href="7-4_one_step_gpu.ja.html"><link rel="alternate" hreflang="uz" href="7-4_one_step_gpu.uz.html"><link rel="alternate" hreflang="ru" href="7-4_one_step_gpu.ru.html"><link rel="alternate" hreflang="vi" href="7-4_one_step_gpu.vi.html"><link rel="alternate" hreflang="x-default" href="7-4_one_step_gpu.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Series home · Missions 7-1 to 7-7</a><span>MISSION 7-4 GPU · ★★★★☆</span><a href="7-3_noise_to_image.html">◀ 7-3 From noise to picture</a></div></nav>
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-4.webp" alt="On an open graphics card, a 6×6 grid of 36 blocks glows green while a Fruit Fly Researcher examines them through a magnifying glass. AbaBot holds a thermometer and watches the gauge needle."></figure>
+  <div class="mtag"><b>MISSION 7-4</b><span>Generative AI Series 03 · One minute for a picture to pass through the GPU</span></div>
+  <h1>One step inside the GPU<small>Why does one step take about a second?</small></h1>
+  <p class="lede">In 7-3, removing noise once took about 1 second. What does the RTX 5060 Ti 16GB do during that second? We time the model <b>reading</b> and the <b>computing</b> separately, then use power, temperature, and clock records to identify the culprit.</p>
+  <p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">If this is your first visit — this page in three lines</h2>
+  <div class="pbox three"><ol>
+    <li><b>What:</b> ① time per step spent reading the model ② time spent computing ③ power limit and clock speed ④ why it slowed down over the morning.</li>
+    <li><b>Why it matters:</b> If computation is the culprit, a faster card or a smaller picture is the answer; if it's memory, settings that save memory are. The remedies differ.</li>
+    <li><b>At work:</b> When buying a local server, this gives you a basis for deciding whether to look at "memory bandwidth" or "compute performance."</li></ol>
+    <p class="ok">Only division and percentages are used.</p>
+    <details><summary>Glossary</summary><dl>
+      <dt>SM</dt><dd>A computation block inside the GPU. This card has 36 of them.</dd>
+      <dt>Memory bandwidth</dt><dd>How much data can be read from graphics memory per second. This card: 448 GB/s.</dd>
+      <dt>Clock</dt><dd>How many beats per second the computation blocks tick (MHz). Higher is faster.</dd>
+      <dt>Power limit</dt><dd>The maximum power the card can draw. This card: 180 W.</dd>
+    </dl></details></div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Incident</span> AbaBot's conviction: "Memory is the culprit!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="AbaBot"><div><i>AbaBot</i>The AI lives on memory! 448 GB/s sounds slow. The whole 1 second per step must be spent reading the model!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Fruit Fly Researcher"><div><i>Fruit Fly Researcher</i>Did you calculate it? The model size is in the log. One division is enough.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Doctor"><div><i>Doctor</i>Then let's measure reading first. Today we identify the culprit using numbers alone.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Text → numbers</span><em>→</em><span>7-2 Drawing small</span><em>→</em><span>7-3 Removing noise</span><em>→</em><span class="on">7-4 GPU one step</span><em>→</em><span>7-5 Fitting in 16 GB</span><em>→</em><span>7-6 Changing only the character</span></div>
+</section>
+
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Step 1</span> Reading takes 0.015 s<span class="tag">Measured: model 6,920 MB</span></h2>
+  <p><b>Situation.</b> The Doctor asks: "If each step reads the entire picture model once, how many seconds does that read take?"</p>
+  <div class="pair">
+    <div class="why"><h4>Why measure reading first</h4>
+      <p><b>Problem:</b> One step passes through the whole picture model. All the model's numbers must be fetched from memory.</p>
+      <p><b>Method:</b> Fetch time = model size ÷ memory bandwidth. If this value is close to 1 second, memory is the culprit.</p>
+    </div>
+    <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>AbaBot:</b> How do I divide MB by GB/s?</div></div>
+      <p><b>Seen through school math:</b> distance ÷ speed = time. Just match the units.</p>
+      <div class="calc"><b>Try the numbers</b> (log and card specs)<br>
+        6,920 MB = 6.92 GB<br>
+        6.92 ÷ 448 ≈ <b>0.0154 s</b><br>
+        Share of one measured 1.03 s step: 0.0154 ÷ 1.03 ≈ <b>1.5%</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>AbaBot:</b> So reading is only 0.015 s out of a second. The other 98%+ is something else.</div></div>
+    </div>
+  </div>
+  <div class="lab"><div class="lt">Experiment 1 · splitting one 1.03 s step</div>
+    <div class="bigbar"><span>Reading the model</span><span class="t"><i style="width:1.5%;background:#2f6fd6"></i></span><span>0.015 s</span></div>
+    <div class="bigbar"><span>The rest</span><span class="t"><i style="width:98.5%;background:#e07b39"></i></span><span>1.015 s</span></div>
+    <p class="note">This is an estimate for when the whole model is loaded in graphics memory. If memory overflows and data comes from system memory, the story changes (step 4, 7-5).</p></div>
+  <div class="sol"><p><b>Interpretation.</b> If memory bandwidth were the culprit, one step would be near 0.015 s. The actual value is about 70 times that, so most of the 1 second is <b>computation</b>.</p></div>
+</section>
+
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">Step 2</span> Read once, used thousands of times<span class="tag">Method: the same calculation for each picture tile</span></h2>
+  <p><b>Situation.</b> The Picture Sensei asks: "If reading is that fast, why does the calculation take so long?"</p>
+  <div class="pair">
+    <div class="why"><h4>Why there is so much computation</h4>
+      <p><b>Problem:</b> The picture model handles its working numbers (7-2) in small chunks. For an 832×1216 picture, the 104×152 working grid is grouped in 2×2 blocks, giving about 3,952 picture tiles (approx.).</p>
+      <p><b>Method and cause:</b> Reading one model number uses it for <b>every picture tile</b>. You read once and multiply-add about 4,000 times. That is why computation vastly outweighs reading.</p>
+      <p><b>Simply put:</b> Reading a recipe takes a moment, but making 4,000 servings from it takes a long time.</p>
+    </div>
+    <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>AbaBot:</b> If I make the picture bigger, how much more computation is there?</div></div>
+      <div class="calc"><b>Try the numbers</b><br>
+        832×1216 → tiles (104 ÷ 2) × (152 ÷ 2) = 52 × 76 = <b>3,952</b><br>
+        Double width and height (1664×2432) → 104 × 152 = <b>15,808</b> (4×)<br>
+        Model size to read stays the same; computation grows at least 4×</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>AbaBot:</b> So that's why 7-2 drew small and enlarged later.</div></div>
+    </div>
+  </div>
+  <div class="lab" id="lab2"><div class="lt">Experiment 2 · changing picture size (rough model)</div>
+    <input type="range" id="r2" min="512" max="2048" step="64" value="1024" aria-label="Long side in pixels"><span id="r2l" class="rgb"></span>
+    <div id="b2"></div><p id="o2" class="rgb" aria-live="polite"></p>
+    <p class="note">Assumes a 2:3 portrait picture. Computation time is a simple estimate: the measured 1.0 s at 832×1216 multiplied by the tile-count ratio. In reality, tiles attend to each other (attention), so the growth is even larger as size increases.</p></div>
+  <div class="limit"><b>Limit of this step:</b> The 2×2 tiling and model structure assume the general approach of the Qwen-Image family. Exact computation depends on the model's configuration.</div>
+  <div class="quiz" data-ans="1"><b>Check 1.</b> If you double width and height, what happens to the "read the model" time per step?
+    <div class="opts"><button>It becomes 4×</button><button>Almost the same (model size is unchanged)</button><button>It becomes half</button></div><div class="fb"></div></div>
+</section>
+
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Step 3</span> Running pinned at the 180 W power limit<span class="tag">Measured: nvidia-smi</span></h2>
+  <p><b>Situation.</b> AbaBot picks up a thermometer: "If computation is the culprit, the GPU never rests, right?" These are values recorded every second while the picture was being made.</p>
+  <div class="lab" id="lab3"><div class="lt">Experiment 3 · 22 scenes over 22 minutes (measured 1,148 s, utilization above 95%)</div>
+    <table class="tbl"><tr><th>Item</th><th>Median</th><th>Range · share</th></tr>
+      <tr><td>Power</td><td>178W</td><td>79% of the time above 170 W</td></tr>
+      <tr><td>SM clock</td><td>2,737MHz</td><td>10% of the time below 2,700 MHz</td></tr>
+      <tr><td>Temperature</td><td>79°C</td><td>Max 81 °C</td></tr>
+      <tr><td>First 1.5 min → last 2 min</td><td colspan="2">Temperature 77.4 → 78.7 °C, clock 2,741 → 2,737 MHz</td></tr></table>
+    <svg class="chart" id="g3" viewBox="0 0 640 220" role="img" aria-label="Power and clock during the 43 s it takes to draw one picture"></svg>
+    <p class="note">The graph below shows 22 readings (one picture's worth) taken every 2 seconds from 01:34. Orange = power (W), blue = clock (MHz).</p></div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>The max is 180 W and it's drawing 178 W… it's almost fully using its power budget.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Fruit Fly Researcher"><div><i>Fruit Fly Researcher</i>That's why the clock never reaches 2,850 MHz and stays around 2,700. It's used up its electricity, so it can't go any faster.</div></div>
+  </div>
+  <div class="sol"><p><b>Interpretation.</b> While busy, the GPU never rests (utilization above 95%), pins its power limit (178 W), and runs with a slightly lower clock. Computation is the culprit, and the ceiling on computation speed is the <b>180 W power limit</b>. Throughout the 22 minutes, the time per picture stayed steady around 30.4 s, so the gradual slowdown from heat was not visible that afternoon.</p></div>
+</section>
+
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Step 4</span> Why it slowed down in the morning<span class="tag">Measured: 1.07 → 1.28 s</span></h2>
+  <p><b>Situation.</b> In the first three pictures after setup, one step grew from 1.07 → 1.13 → 1.28 s. The Doctor asks: "Is it because the clock dropped?"</p>
+  <div class="mathbox"><h4>The assistant who struggles with formulas asks on our behalf</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>AbaBot:</b> Show me in percentages whether the clock drop explains it.</div></div>
+    <div class="calc"><b>Try the numbers</b> (measured)<br>
+      Slowdown: 1.28 ÷ 1.07 ≈ <b>1.20</b> (20% slower)<br>
+      Clock drop: 2,850 → 2,685 MHz, 2,685 ÷ 2,850 ≈ 0.94 (6% drop) → maximum slowdown from that is 1 ÷ 0.94 ≈ 1.06<br>
+      Unexplained share: 1.20 ÷ 1.06 ≈ <b>1.13</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>AbaBot:</b> The clock only explains 6%. The remaining 13% has a different culprit.</div></div>
+  </div>
+  <div class="ai"><b class="h">AI judgment corner</b> AbaBot shouts again: "So in the end, memory was the culprit!" What to check: ① At that time VRAM was around 15.4 GB, right against the 16 GB limit (fact) ② If swapping model chunks in and out increases, it can slow things down (possibility) ③ Later records with the same settings returned to 1.03 s (fact). From the current data, we can only say "moving data in and out of memory is the leading candidate for the remaining 13%." A clear case where overflow really was the culprit is the 9-picture reference experiment in 7-7 (157.6 s per picture), examined in detail in 7-5.</div>
+  <div class="sol"><p><b>Interpretation.</b> If the whole model is loaded in memory, the culprit is computation (and the power limit). When memory overflows and data starts coming from system memory, the transfer path (PCIe 5.0 x8, about 32 GB/s) becomes the new culprit. If 6.92 GB were moved through that path every step, it would add about 6.92 ÷ 32 ≈ 0.22 s (approx.).</p></div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Showdown</span> Is the culprit memory or computation?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Memory"</h4><p>448 GB/s is slow. And it slowed down in the morning when VRAM was full!</p></div>
+    <div class="side"><h4>Fruit Fly Researcher · "Computation"</h4><p>Reading is 0.015 s, one step is 1.03 s. Power was pinned at the 180 W limit. Computation is eating all of it.</p></div>
+  </div>
+  <div class="verdictbox"><b>The Doctor's verdict.</b> Normally the Fruit Fly Researcher is right: when the model is fully in memory, over 98% of a step is computation, with the ceiling at 180 W. But when memory overflows, AbaBot's claim comes true. So there are two remedies: to speed things up, draw smaller (7-2) and use fewer steps (7-3); to avoid slowdowns, keep memory from overflowing (7-5).</div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Summary</span></h2>
+  <table class="sum">
+    <tr><th>Step</th><th>What we found</th><th>Numbers</th></tr>
+    <tr><td>1 Reading</td><td>One model read is 1.5% of a step</td><td>6.92 GB ÷ 448 GB/s ≈ 0.015 s</td></tr>
+    <tr><td>2 Computation</td><td>The number read once is used across thousands of picture tiles</td><td>832×1216 → 3,952 tiles</td></tr>
+    <tr><td>3 Power</td><td>Pinned at the power limit, so it runs with a lower clock</td><td>178W · 2,737MHz · 79°C</td></tr>
+    <tr><td>4 Slowdown</td><td>The clock explains only 6%; the remaining 13% points to memory</td><td>1.07 → 1.28 s</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">The three people at the dashboard</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>The graphics card is drawing 178 W to paint one face of mine. Thank you.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>So if you draw my picture smaller, it will use less electricity too?</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="Moa"><p><b>Moa</b><br>I'm curious what happens when the 16 GB fills up!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doctor"><div><i>Doctor</i>Moa has asked the next question. How the 24.9 GB total of model chunks runs on a 16 GB card is covered in 7-5.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Behind the stage, X1 organizes 2,030 one-second log lines, X2 recalculates 0.0154, and X3 wipes the thermometer next to the card.</span></div>
+  <div class="next"><a class="pbtn" href="7-3_noise_to_image.html">◀ 7-3</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-5_fit_16gb.html">7-5 When it doesn't fit in 16 GB ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap"><h2>Knowledge index — look things up on this page</h2><p class="kgx-sub">All the concepts, methods, metrics, and limits from this page, gathered in one place.</p><div id="kg-mount"></div></div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap"><h2>Ontology & bibliography package — take this page's knowledge with you</h2><p class="kgx-sub">Download the knowledge index as a file, with sources.</p><div id="export-mount"></div></div></section>
+<footer><div class="wrap">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">About page</a>) · M-Robo Inc. · CC BY-NC 4.0 · Measured on RTX 5060 Ti 16GB, ComfyUI 2.1, Qwen-Image-2.1, 2026-12-17 (<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">raw records</a>) · Character art: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab expression library</a></div></footer>
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var L=[[80.0,175.77,15392.0,100.0,2745.0],[80.0,175.94,10960.0,100.0,2745.0],[59.0,49.25,10224.0,4.0,2850.0],[74.0,127.82,12304.0,100.0,2730.0],[75.0,179.85,15088.0,100.0,2692.0],[78.0,179.07,15540.0,100.0,2692.0],[76.0,141.04,14676.0,100.0,2722.0],[79.0,178.5,15159.0,100.0,2700.0],[78.0,179.92,14231.0,100.0,2685.0],[63.0,135.11,15573.0,97.0,2820.0],[70.0,113.28,15381.0,94.0,2775.0],[77.0,116.88,15781.0,100.0,2760.0],[67.0,145.88,15493.0,100.0,2797.0],[77.0,147.77,15487.0,100.0,2812.0],[76.0,159.92,15479.0,99.0,2752.0],[79.0,164.48,15502.0,100.0,2752.0],[78.0,174.15,15501.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[79.0,173.87,15470.0,100.0,2752.0],[80.0,174.83,15470.0,100.0,2752.0],[80.0,174.74,15467.0,100.0,2745.0],[79.0,173.95,15467.0,100.0,2745.0]];
+function run2(){var lp=+$("r2").value,w=Math.round(lp*2/3/32)*32,h=Math.round(lp/32)*32,t=(w/16)*(h/16),base=3952,c=1.0*t/base,read=0.0154;
+  $("r2l").textContent="  "+w+"×"+h;
+  $("b2").innerHTML=[["Model reading",read,"#2f6fd6"],["Computation (approx.)",c,"#e07b39"]].map(function(r){var mx=Math.max(4.2,c);return '<div class="bigbar"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1].toFixed(r[1]<0.1?3:2)+'s</span></div>'}).join("");
+  $("o2").innerHTML="approx. <b>"+t.toLocaleString()+"</b> tiles (832×1216 "+(t/base).toFixed(2)+"×) · reading share "+(read/(read+c)*100).toFixed(1)+"%"}
+$("r2").addEventListener("input",run2);run2();
+(function(){var s=$("g3"),Lx=50,R=590,T=14,B=190,n=L.length;function X(i){return Lx+i/(n-1)*(R-Lx)}function YP(p){return B-p/200*(B-T)}function YC(c){return B-(c-2600)/300*(B-T)}
+  var h="";[0,100,180].forEach(function(v){h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(v)+'" y2="'+YP(v)+'" stroke="#eef0f5"/><text x="'+(Lx-6)+'" y="'+(YP(v)+4)+'" font-size="11" text-anchor="end" fill="#e07b39">'+v+'W</text>'});
+  [2650,2850].forEach(function(v){h+='<text x="'+(R+4)+'" y="'+(YC(v)+4)+'" font-size="11" fill="#2f6fd6">'+v+'</text>'});
+  h+='<line x1="'+Lx+'" x2="'+R+'" y1="'+YP(180)+'" y2="'+YP(180)+'" stroke="#e07b39" stroke-dasharray="5 4"/><text x="'+(Lx+4)+'" y="'+(YP(180)-4)+'" font-size="11" fill="#e07b39">Power limit 180 W</text>';
+  h+='<polyline fill="none" stroke="#e07b39" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YP(r[1])}).join(" ")+'"/>';
+  h+='<polyline fill="none" stroke="#2f6fd6" stroke-width="2" points="'+L.map(function(r,i){return X(i)+","+YC(r[4])}).join(" ")+'"/>';
+  h+='<text x="'+((Lx+R)/2)+'" y="'+(B+20)+'" font-size="11" text-anchor="middle" fill="#667">22 readings every 2 s from 01:34:06</text>';s.innerHTML=h})();
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"Correct.":"Let's look again. The answer is '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-4_one_step_gpu", "nodes": [{"id": "lab:metric/read-time", "type": "Metric", "label": {"ko": "모델 읽기 시간", "en": "Weight read time"}, "page": "7-4_one_step_gpu", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6.92GB ÷ 448GB/s ≈ 0.015초, 한 단계 1.03초의 1.5%.", "en": "6.92 GB ÷ 448 GB/s ≈ 0.015 s, 1.5% of a 1.03 s step."}}, {"id": "lab:concept/compute-bound", "type": "Concept", "label": {"ko": "계산이 범인(계산 한계)", "en": "Compute-bound"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "한 번 읽은 숫자를 그림 조각 약 3,952개에 모두 쓰므로 계산이 압도적.", "en": "The number read once is used for all ~3,952 picture tiles, so computation dominates."}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches"}, "page": "7-4_one_step_gpu", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.", "en": "Units from grouping the working grid in 2×2 (approx.). 832×1216 → 3,952; double the width and height → 4×."}}, {"id": "lab:concept/power-limit", "type": "Concept", "label": {"ko": "전력 상한", "en": "Power limit"}, "page": "7-4_one_step_gpu", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "180W. 바쁠 때 178W, 클럭 2,737MHz로 상한에 붙어 달림.", "en": "180 W. When busy it draws 178 W at a 2,737 MHz clock, pinned at the limit."}}, {"id": "lab:finding/slowdown", "type": "Claim", "label": {"ko": "아침의 느려짐", "en": "Morning slowdown"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "1.07→1.28초(20%) 중 클럭 감소로 6%만 설명, 남은 13%는 메모리 옮겨 싣기가 후보.", "en": "Of the 1.07→1.28 s (20%), the clock drop explains 6%; the remaining 13% points to moving data in and out of memory."}}, {"id": "lab:concept/pcie", "type": "Concept", "label": {"ko": "PCIe 통로", "en": "PCIe link"}, "page": "7-4_one_step_gpu", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "메모리가 넘치면 PCIe 5.0 x8(약 32GB/s)이 새 병목. 6.92GB면 단계당 약 0.22초 추가(어림).", "en": "When memory overflows, PCIe 5.0 x8 (about 32 GB/s) becomes the new bottleneck. With 6.92 GB, about 0.22 s is added per step (approx.)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "en": "Image generation topic bundle"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware"}, "page": "7-4_one_step_gpu", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "en": "GPU hardware topic bundle"}}], "edges": [{"s": "lab:metric/read-time", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/power-limit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/pcie", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/read-time", "p": "lab:supports", "o": "lab:concept/compute-bound", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/compute-bound", "p": "lab:hasLimitation", "o": "lab:concept/power-limit", "anchor": "#s3", "confidence": "high"}, {"s": "lab:finding/slowdown", "p": "lab:relatedTo", "o": "lab:concept/pcie", "anchor": "#s4", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-roofline","type":"article-journal","title":"Roofline: An Insightful Visual Performance Model for Multicore Architectures","author":[{"family":"Williams","given":"S."},{"family":"Waterman","given":"A."},{"family":"Patterson","given":"D."}],"issued":{"date-parts":[[2009]]},"container-title":"Communications of the ACM 52(4)","URL":"https://doi.org/10.1145/1498765.1498785","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-4 One step inside the GPU — why does one step take about a second? | Generative AI Series 03", "number": "7-4", "series": "Generative AI series 03 — the one minute a picture passes through the GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/compute-bound", "lab:concept/power-limit"], "basedOn": ["ref-roofline"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn, S. (2026). 7-4 One step inside the GPU — why does one step take about a second? | Generative AI Series 03, v1.0.", "title_ko": "7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-4 한 단계 동안 GPU 안에서 — 한 단계에 왜 1초나 걸릴까 | 생성형 AI 시리즈 03, v1.0.", "language": ["en"], "translationOf": "7-4_one_step_gpu.html"}</script>
+<script src="kg/kgx.en.js"></script>
+</body>
+</html>

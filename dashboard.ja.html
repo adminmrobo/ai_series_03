@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dashboard.html", "en": "dashboard.en.html", "zh": "dashboard.zh.html", "ja": "dashboard.ja.html", "uz": "dashboard.uz.html", "ru": "dashboard.ru.html", "vi": "dashboard.vi.html"}, "cur": "ja", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一枚の絵の計器盤 — APIとローカル、そしてGPUの中 | 生成AIシリーズ03</title>
+<link rel="icon" href="data:,">
+<meta property="og:title" content="一枚の絵の計器盤 — APIとローカル、そしてGPUの中">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_series.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="RTX 5060 Ti 16GBで一枚の絵が作られる43秒を実測値で再生し、APIとローカルの構造を比べる計器盤">
+<style>
+:root{--ink:#1d2433;--quiet:#5b6478;--line:#d9dde6;--soft:#f5f7fb;--accent:#2f6fd6;--warn:#d9822b;--bad:#c0392b;--good:#2e8b57;
+--te:#7b61ff;--model:#2f6fd6;--kv:#18a0a8;--vae:#d9822b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+a{color:var(--accent)}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--quiet);margin:0 0 20px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--bad);padding:2px 10px;border-radius:4px;letter-spacing:.04em}
+section{border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0;background:#fff}
+.sub{color:var(--quiet);font-size:14px;margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:14px}
+@media(min-width:900px){.g2{grid-template-columns:1.15fr .85fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.k{font-size:12px;color:var(--quiet)}
+.v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+/* lanes */
+.lane{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lane svg{width:100%;min-width:760px;height:auto;display:block}
+.swipe{display:none;font-size:12px;color:var(--quiet)}
+@media(max-width:780px){.swipe{display:block}}
+.lane text{font-family:inherit}
+/* stages */
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.stg{flex:1 1 130px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;background:#fff;position:relative;transition:background .3s,border-color .3s}
+.stg .t{font-size:11.5px;color:var(--quiet)}
+.stg.now{border-color:var(--accent);background:#eef4ff}
+.stg.done{background:var(--soft)}
+.stg .culprit{display:none;position:absolute;top:-9px;right:6px;font-size:11px;background:var(--bad);color:#fff;border-radius:4px;padding:0 6px}
+.stg.big .culprit{display:block}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+/* preview */
+.pv{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e9edf3}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%}
+.pvcap{text-align:center;font-size:12.5px;color:var(--quiet);margin-top:6px}
+/* vram */
+.vram{position:relative;height:34px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
+.vram .blk{position:absolute;top:0;bottom:0;transition:left .6s,width .6s,opacity .6s;color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.vram .cap{position:absolute;top:0;bottom:0;border-left:2px dashed var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--quiet);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sm{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:6px}
+.sm b{aspect-ratio:1;border-radius:2px;background:#e3e7ef;transition:background .25s}
+.sm b.lit{background:var(--good)}
+canvas.spark{width:100%;height:70px;display:block}
+.rw{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.rw .track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rw .track i{display:block;height:100%}
+/* cast */
+.cast{display:grid;gap:12px}
+@media(min-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.who{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px}
+.who img{width:76px;height:76px;border-radius:10px;object-fit:cover;background:var(--soft)}
+.who .nm{font-weight:700;font-size:14px}
+.who .role{font-size:12px;color:var(--quiet);margin-left:6px;font-weight:400}
+.bub{font-size:14px;margin-top:2px;min-height:44px;transition:opacity .25s}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kid{text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+.kid img{width:92px;height:92px;border-radius:12px;object-fit:cover;background:var(--soft);transition:transform .3s}
+.kid.pop img{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+.kid .nm{font-weight:700;font-size:14px}
+.kid .bub{font-size:13px;min-height:58px}
+/* backstage */
+.back{position:relative;height:118px;border-top:1px dashed var(--line);margin-top:16px;overflow:hidden;background:linear-gradient(#fff,#f7f8fb)}
+.back .lbl{position:absolute;left:8px;top:6px;font-size:12px;color:var(--quiet)}
+.xh{position:absolute;bottom:6px;width:120px;text-align:center;opacity:.85}
+.xh img{width:62px;height:62px;border-radius:10px;object-fit:cover;animation:bob 2.4s ease-in-out infinite}
+.xh .job{font-size:11.5px;color:var(--quiet);line-height:1.3}
+.xh .box{position:absolute;left:72px;bottom:44px;width:20px;height:14px;background:#c9a46a;border-radius:2px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* nets */
+.nets svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.note{font-size:12.5px;color:var(--quiet)}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 16px;background:repeating-linear-gradient(-45deg,#fff1ef 0 14px,#ffe3df 14px 28px);border-bottom:3px solid var(--bad);font-size:13.5px}
+.topbar a{color:var(--ink);font-weight:700;text-decoration:none}.topbar span{color:var(--quiet)}
+footer{margin-top:30px;font-size:13px;color:var(--quiet)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="一枚の絵の計器盤 — APIとローカル、そしてGPUの中 | 生成AIシリーズ03">
+<meta name="dc.title" content="一枚の絵の計器盤 — APIとローカル、そしてGPUの中 | 生成AIシリーズ03">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="絵一枚はGPUの中でどうやってできるのか？ — 緊急ミッション6つ">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dashboard.html"><link rel="alternate" hreflang="en" href="dashboard.en.html"><link rel="alternate" hreflang="zh-CN" href="dashboard.zh.html"><link rel="alternate" hreflang="ja" href="dashboard.ja.html"><link rel="alternate" hreflang="uz" href="dashboard.uz.html"><link rel="alternate" hreflang="ru" href="dashboard.ru.html"><link rel="alternate" hreflang="vi" href="dashboard.vi.html"><link rel="alternate" hreflang="x-default" href="dashboard.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><a href="./">◀ シリーズトップ（緊急ミッション 7-1〜7-6）</a><span>生成AIシリーズ 03 · 特別装備</span></nav>
+<main>
+<span class="tag">7-4 · 7-5 計器盤</span>
+<h1>一枚の絵の計器盤 — APIとローカル、そしてGPUの中</h1>
+<p class="lead">RTX 5060 Ti 16GBサーバーで実測した数字（2026-12-17 ComfyUI・nvidia-smi記録）をもとに、絵一枚が完成するまでの約43秒を再生します。<a href="./">シリーズトップ</a> · <a href="data/measurements_2026-12-17.md">実測記録</a></p>
+
+<!-- ============ 1. API vs LOCAL ============ -->
+<section id="sec-lanes">
+  <h2>1. APIで作るときとローカルで作るとき</h2>
+  <p class="sub">同じ依頼文でも、数値計算を<b>誰のGPUが</b>行うかが違います。点が動く道筋をたどってみてください。</p>
+  <div class="btns" role="group" aria-label="構造を選ぶ">
+    <button data-lane="api">APIで作るとき</button>
+    <button data-lane="local" class="on">ローカルで作るとき</button>
+    <button data-lane="both">両方見る</button>
+  </div>
+  <div class="swipe">← 図を横にずらしてみてください →</div>
+  <div class="lane">
+  <svg id="laneSvg" viewBox="0 0 960 400" role="img" aria-label="APIとローカルのデータの流れ">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b93a7"/></marker>
+    </defs>
+    <!-- API lane -->
+    <g id="gApi">
+      <text x="16" y="26" font-size="15" font-weight="700" fill="#1d2433">APIで作るとき</text>
+      <text x="16" y="44" font-size="12" fill="#5b6478">依頼文と参考絵を送り、完成した絵のファイルだけを受け取ります</text>
+      <rect x="16" y="62" width="160" height="96" rx="10" fill="#fff" stroke="#8b93a7"/>
+      <text x="96" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">自分のパソコン</text>
+      <text x="96" y="112" text-anchor="middle" font-size="11.5" fill="#5b6478">依頼文・参考絵</text>
+      <text x="96" y="130" text-anchor="middle" font-size="11.5" fill="#5b6478">GPUは休憩中</text>
+      <rect x="300" y="84" width="150" height="52" rx="26" fill="#f5f7fb" stroke="#8b93a7"/>
+      <text x="375" y="115" text-anchor="middle" font-size="13" fill="#1d2433">インターネット</text>
+      <rect x="560" y="62" width="384" height="96" rx="10" fill="#fff" stroke="#8b93a7"/>
+      <text x="752" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">サービス会社のデータセンター</text>
+      <rect x="576" y="96" width="96" height="48" rx="8" fill="#f5f7fb" stroke="#c4cad6"/>
+      <text x="624" y="117" text-anchor="middle" font-size="11.5" fill="#1d2433">待ち行列</text>
+      <text x="624" y="133" text-anchor="middle" font-size="11" fill="#5b6478">他の人の依頼</text>
+      <g id="apiGpus"></g>
+      <path id="pApiGo" d="M176 100 H300 M450 100 H576" fill="none" stroke="#8b93a7" stroke-width="1.25" marker-end="url(#ar)"/>
+      <path id="pApiBack" d="M576 128 H450 M300 128 H176" fill="none" stroke="#8b93a7" stroke-width="1.25" marker-end="url(#ar)"/>
+      <text x="238" y="92" text-anchor="middle" font-size="11" fill="#5b6478">文・参考絵</text>
+      <text x="512" y="148" text-anchor="middle" font-size="11" fill="#5b6478">絵のファイル</text>
+      <g font-size="11.5" fill="#5b6478">
+        <text x="16" y="180">· モデルファイルは会社にある · 1枚ごとに料金がかかる · 列が長いと待つ · 受け取った絵だけが自分のものとして残る</text>
+      </g>
+    </g>
+    <!-- LOCAL lane -->
+    <g id="gLocal" transform="translate(0,200)">
+      <text x="16" y="26" font-size="15" font-weight="700" fill="#1d2433">ローカルで作るとき（会員のサーバー）</text>
+      <text x="16" y="44" font-size="12" fill="#5b6478">モデルファイル4まとまりが、自分のパソコンの中で保存装置 → メモリ → GPUへと移動します</text>
+      <rect x="16" y="62" width="150" height="96" rx="10" fill="#fff" stroke="#8b93a7"/>
+      <text x="91" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">保存装置</text>
+      <text x="91" y="108" text-anchor="middle" font-size="11.5" fill="#5b6478">モデルファイル</text>
+      <text x="91" y="126" text-anchor="middle" font-size="11.5" fill="#5b6478">4まとまり 約24.9GB</text>
+      <rect x="226" y="62" width="150" height="96" rx="10" fill="#fff" stroke="#8b93a7"/>
+      <text x="301" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">システムメモリ</text>
+      <text x="301" y="108" text-anchor="middle" font-size="11.5" fill="#5b6478">CPU側</text>
+      <text x="301" y="126" text-anchor="middle" font-size="11.5" fill="#5b6478">載りきらないまとまりは待機</text>
+      <rect x="436" y="92" width="110" height="36" rx="18" fill="#f5f7fb" stroke="#8b93a7"/>
+      <text x="491" y="115" text-anchor="middle" font-size="12" fill="#1d2433">PCIe 5.0 x8</text>
+      <rect x="606" y="62" width="338" height="96" rx="10" fill="#eef4ff" stroke="#2f6fd6" stroke-width="2"/>
+      <text x="775" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">RTX 5060 Ti · VRAM 16GB</text>
+      <g id="locGpu"></g>
+      <path id="pLoc1" d="M166 110 H226" fill="none" stroke="#8b93a7" stroke-width="1.25" marker-end="url(#ar)"/>
+      <path id="pLoc2" d="M376 110 H436" fill="none" stroke="#8b93a7" stroke-width="1.25" marker-end="url(#ar)"/>
+      <path id="pLoc3" d="M546 110 H606" fill="none" stroke="#8b93a7" stroke-width="1.25" marker-end="url(#ar)"/>
+      <g font-size="11.5" fill="#5b6478">
+        <text x="16" y="180">· 料金は0円。その代わり電気（忙しいとき約164W）と時間が自分の負担 · 16GBに収めなければならない · 絵と記録はすべて自分のパソコンに残る</text>
+      </g>
+    </g>
+    <g id="dots"></g>
+  </svg>
+  </div>
+  <div class="who" style="margin-top:10px">
+    <img id="laneBotImg" src="assets/cast/jupanbot_E07.webp" alt="アバボット">
+    <div><div class="nm">アバボット<span class="role">ハードウェア担当</span></div><div class="bub" id="laneBot"></div></div>
+  </div>
+</section>
+
+<!-- ============ 2. LIVE DASHBOARD ============ -->
+<section id="sec-dash">
+  <h2>2. 実測で再生する43秒</h2>
+  <p class="sub">25ステップの反復1.03秒、1枚約43秒、モデルサイズ・温度・電力・クロックは実測値です。反復の外の約17.7秒をステップごとに分けた値だけは概算です（記録には合計しかありません）。</p>
+  <div class="btns" role="group" aria-label="再生">
+    <button id="play" class="on">▶ 再生</button>
+    <button id="reset">最初に戻る</button>
+    <span class="k" style="align-self:center;margin-left:6px">速度</span>
+    <button data-speed="1">1倍</button><button data-speed="4" class="on">4×</button><button data-speed="10">10倍</button>
+    <span class="k" style="align-self:center;margin-left:6px">誰を描くか</span>
+    <button data-who="haru" class="on">ハル</button><button data-who="sia">シア</button><button data-who="moa">モア</button>
+    <button id="seed">シードを変える</button>
+  </div>
+
+  <div class="stages" id="stages"></div>
+  <div class="bar"><i id="totBar"></i></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="grid" style="gap:12px">
+      <div class="stat">
+        <div class="card"><div class="k">経過時間</div><div class="v" id="vT">0.0秒</div></div>
+        <div class="card"><div class="k">反復ステップ</div><div class="v" id="vStep">0 / 25</div></div>
+        <div class="card"><div class="k">温度</div><div class="v" id="vTemp">–</div></div>
+        <div class="card"><div class="k">電力（上限180W）</div><div class="v" id="vPow">–</div></div>
+        <div class="card"><div class="k">SMクロック</div><div class="v" id="vClk">–</div></div>
+        <div class="card"><div class="k">VRAM使用量（nvidia-smi）</div><div class="v" id="vMem">–</div></div>
+      </div>
+      <div class="card">
+        <div class="k">VRAM 16GB — 今載っているまとまり（赤い点線が16GBの端）</div>
+        <div class="vram" id="vram" aria-label="VRAMバー"></div>
+        <div class="legend">
+          <span><i style="background:var(--te)"></i>テキストエンコーダ 8,916MB</span>
+          <span><i style="background:var(--model)"></i>絵のモデル 6,920MB</span>
+          <span><i style="background:var(--kv)"></i>KVCacheModel 約8,411MB</span>
+          <span><i style="background:var(--vae)"></i>VAE 644MB</span>
+        </div>
+        <div class="note" id="vramNote"></div>
+      </div>
+      <div class="card">
+        <div class="k">SM 36個 — 同時に働く計算単位</div>
+        <div class="sm" id="sm"></div>
+      </div>
+      <div class="card">
+        <div class="k">電力（W、青）と温度（°C、橙）— 同じ時間帯の記録を2秒間隔で再生</div>
+        <canvas class="spark" id="spark" width="600" height="140"></canvas>
+      </div>
+      <div class="card">
+        <div class="k">反復1ステップの間：モデルを読む時間 対 計算する時間</div>
+        <div class="rw"><span>読み込み</span><span class="track"><i style="width:1.5%;background:var(--kv)"></i></span><span>約0.015秒</span></div>
+        <div class="rw"><span>計算</span><span class="track"><i style="width:100%;background:var(--accent)"></i></span><span>1.03秒</span></div>
+        <div class="note">絵のモデル6,920MB ÷ メモリ帯域448GB/s ≈ 0.015秒。絵づくりで時間を使っているのは計算の方です。</div>
+      </div>
+    </div>
+    <div>
+      <div class="pv"><canvas id="pv" width="320" height="320" aria-label="できあがる絵"></canvas></div>
+      <div class="pvcap" id="pvcap">再生を押すと、ノイズから絵が浮かび上がります</div>
+      <div class="nets card" style="margin-top:12px">
+        <div class="k">ショウジョウバエの神経回路マップ — いま働いているニューラルネットワーク</div>
+        <svg id="nets" viewBox="0 0 360 250" role="img" aria-label="3つのニューラルネットワーク"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CAST ============ -->
+<section id="sec-cast">
+  <h2>3. 研究室の仲間たちの解説</h2>
+  <p class="sub">再生の段階に合わせて話が変わります。ハードウェアはアバボット、アルゴリズム（ニューラルネットワーク）はショウジョウバエ、全体の整理は博士、絵の特徴は作画先生が担当します。</p>
+  <div class="cast">
+    <div class="who"><img id="imgBot" src="assets/cast/jupanbot_E07.webp" alt="アバボット"><div><div class="nm">アバボット<span class="role">ハードウェア</span></div><div class="bub" id="bBot"></div></div></div>
+    <div class="who"><img id="imgFly" src="assets/cast/fruitfly_E07.webp" alt="ショウジョウバエ研究員"><div><div class="nm">ショウジョウバエ研究員<span class="role">アルゴリズム・ニューラルネットワーク</span></div><div class="bub" id="bFly"></div></div></div>
+    <div class="who"><img id="imgDoc" src="assets/cast/doctor_E07.webp" alt="博士"><div><div class="nm">博士<span class="role">全体の説明</span></div><div class="bub" id="bDoc"></div></div></div>
+    <div class="who"><img id="imgTea" src="assets/cast/teacher_E07.webp" alt="作画先生"><div><div class="nm">作画先生<span class="role">絵の特徴</span></div><div class="bub" id="bTea"></div></div></div>
+  </div>
+  <h2 style="margin-top:18px;font-size:16px">自分の絵ができあがるのを見守る3人</h2>
+  <div class="trio">
+    <div class="kid" id="kHaru"><img src="assets/cast/haru_E09.webp" alt="ハル"><div class="nm">ハル</div><div class="bub"></div></div>
+    <div class="kid" id="kSia"><img src="assets/cast/sia_E09.webp" alt="シア"><div class="nm">シア</div><div class="bub"></div></div>
+    <div class="kid" id="kMoa"><img src="assets/cast/moa_E09.webp" alt="モア"><div class="nm">モア</div><div class="bub"></div></div>
+  </div>
+  <div class="back" aria-label="舞台裏">
+    <span class="lbl">舞台裏・講義の準備</span>
+    <div class="xh" style="left:6%"><img id="x1i" src="assets/cast/x1_E13.webp" alt="X1"><span class="box"></span><div class="job" id="x1j">X1 · ケーブル整理</div></div>
+    <div class="xh" style="left:40%"><img id="x2i" src="assets/cast/x2_E13.webp" alt="X2" style="animation-delay:.4s"><div class="job" id="x2j">X2 · 記録の書き取り</div></div>
+    <div class="xh" style="left:72%"><img id="x3i" src="assets/cast/x3_E13.webp" alt="X3" style="animation-delay:.8s"><div class="job" id="x3j">X3 · 次のスライドの準備</div></div>
+  </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物の対応、主張、未解決の問いを一か所にまとめました。検索し、項目を押して隣り合う関係を見たり、「解説を見る」で本文に戻ったりできます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dashboard", "nodes": [{"id": "lab:concept/api-vs-local", "type": "Concept", "label": {"ko": "API 생성과 로컬 생성", "en": "api-vs-local", "ja": "APIでの生成とローカルでの生成"}, "page": "dashboard", "anchor": "#sec-lanes", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "같은 요청문이라도 API로 만들 때와 로컬로 만들 때는 숫자 계산을 누구의 GPU가 하는지가 다르다.", "ja": "同じ依頼文でも、APIで作るときとローカルで作るときでは、数値計算をどのGPUが担うかが違います。"}}, {"id": "lab:concept/vram", "type": "Concept", "label": {"ko": "VRAM", "en": "vram"}, "page": "dashboard", "anchor": "#vram", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "GPU의 메모리로, 텍스트 인코더·그림 모델·VAE 같은 묶음이 올라가며 이 페이지의 GPU는 16GB가 한계다.", "ja": "GPUのメモリで、テキストエンコーダー、画像モデル、VAEといった部品がまとめて載ります。このページのGPUは16GBが上限です。"}}, {"id": "lab:concept/sm", "type": "Concept", "label": {"ko": "SM(계산 단위)", "en": "sm", "ja": "SM（計算ユニット）"}, "page": "dashboard", "anchor": "#sm", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "SM은 GPU 안에서 동시에 일하는 계산 단위이며, 이 GPU에는 36개가 있다.", "ja": "SMはGPUの中で同時に働く計算ユニットで、このGPUには36個あります。"}}, {"id": "lab:concept/seed", "type": "Concept", "label": {"ko": "시드", "en": "seed", "ja": "シード"}, "page": "dashboard", "anchor": "#seed", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "시드를 바꾸면 같은 인물을 그려도 다른 그림이 만들어진다.", "ja": "シードを変えると、同じ人物を描いても違う絵ができます。"}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "text-encoder", "ja": "Text encoder"}, "page": "dashboard", "anchor": "#vram", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "텍스트 인코더는 요청문을 모델이 쓸 수 있는 형태로 바꾸는 부분으로, 약 8,916MB가 VRAM에 올라와 있다.", "ja": "テキストエンコーダーは依頼文をモデルが使える形に変える部分で、約8,916MBがVRAMに載っています。"}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE", "en": "vae"}, "page": "dashboard", "anchor": "#vram", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "VAE는 VRAM에 올라와 있는 묶음 중 약 644MB를 차지하는 구성 요소다.", "ja": "VAEはVRAMに載っている部品のうち約644MBを占める構成要素です。"}}, {"id": "lab:concept/neural-network", "type": "Concept", "label": {"ko": "신경망", "en": "neural-network", "ja": "ニューラルネットワーク"}, "page": "dashboard", "anchor": "#sec-cast", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "초파리가 알고리즘 쪽에서 설명하는 대상으로, 그림이 만들어지는 동안 지금 일하는 신경망을 지도로 보여 준다.", "ja": "ショウジョウバエが アルゴリズムの側から説明する対象で、絵ができる間に今働いているニューラルネットワークを地図として示します。"}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음에서 그림이 떠오름", "en": "mc-noise", "ja": "ノイズから絵が浮かび上がる"}, "page": "dashboard", "anchor": "#pv", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "재생을 누르면 잡음에서 그림이 점점 떠오르는 모습을 볼 수 있다.", "ja": "再生を押すと、ノイズから絵が少しずつ浮かび上がる様子を見られます。"}}, {"id": "lab:method/hold", "type": "Method", "label": {"ko": "반복 단계", "en": "hold", "ja": "反復ステップ"}, "page": "dashboard", "anchor": "#stages", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림 한 장은 25단계 반복으로 만들어지며, 한 단계에 약 1.03초가 걸린다.", "ja": "絵1枚は25ステップの反復で作られ、1ステップに約1.03秒かかります。"}}, {"id": "lab:term/temperature", "type": "Term", "label": {"ko": "온도", "en": "temperature", "ja": "温度"}, "page": "dashboard", "anchor": "#vTemp", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림을 만드는 동안 GPU의 온도를 실측해 전력과 같은 시간대로 함께 재생해서 보여 준다.", "ja": "絵を作る間のGPUの温度を実測し、電力と同じ時間帯に合わせて一緒に再生して見せます。"}}, {"id": "lab:concept/memory-bandwidth", "type": "Concept", "label": {"ko": "메모리 대역폭", "en": "memory-bandwidth", "ja": "メモリ帯域"}, "page": "dashboard", "anchor": "#sec-dash", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림 모델 6,920MB를 대역폭 448GB/s로 읽으면 약 0.015초라서, 시간을 쓰는 쪽은 읽기가 아니라 계산이다.", "ja": "画像モデル6,920MBを帯域幅448GB/sで読むと約0.015秒なので、時間を使っているのは読み込みではなく計算の方です。"}}, {"id": "lab:concept/gpu-power-clock", "type": "Concept", "label": {"ko": "전력과 SM 클럭", "en": "gpu-power-clock", "ja": "電力とSMクロック"}, "page": "dashboard", "anchor": "#vPow", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림을 만드는 동안 전력(상한 180W)과 SM 클럭이 단계에 따라 변하는 것을 실측으로 볼 수 있다.", "ja": "絵を作る間の電力（上限180W）とSMクロックが、ステップごとに変わる様子を実測で見られます。"}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion", "ja": "潜在拡散"}, "page": "dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}, {"id": "lab:topic/sampling-generation", "type": "Topic", "label": {"ko": "샘플링과 온도", "en": "Sampling and temperature", "ja": "サンプリングと温度"}, "page": "dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}, {"id": "lab:topic/text-to-image", "type": "Topic", "label": {"ko": "텍스트→이미지", "en": "Text-to-image", "ja": "テキストから画像"}, "page": "dashboard", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}], "edges": [{"s": "lab:concept/api-vs-local", "p": "lab:broader", "o": "lab:topic/text-to-image", "anchor": "#sec-lanes", "confidence": "low"}, {"s": "lab:concept/vram", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#vram", "confidence": "low"}, {"s": "lab:concept/sm", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#sm", "confidence": "low"}, {"s": "lab:concept/seed", "p": "lab:broader", "o": "lab:topic/sampling-generation", "anchor": "#seed", "confidence": "low"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/text-to-image", "anchor": "#vram", "confidence": "low"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#vram", "confidence": "low"}, {"s": "lab:concept/neural-network", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#sec-cast", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#pv", "confidence": "low"}, {"s": "lab:method/hold", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#stages", "confidence": "low"}, {"s": "lab:term/temperature", "p": "lab:broader", "o": "lab:topic/sampling-generation", "anchor": "#vTemp", "confidence": "low"}, {"s": "lab:concept/memory-bandwidth", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#sec-dash", "confidence": "low"}, {"s": "lab:concept/gpu-power-clock", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#vPow", "confidence": "low"}, {"s": "lab:method/text-encoder", "p": "lab:prerequisiteOf", "o": "lab:method/hold", "anchor": "#vram", "confidence": "low"}, {"s": "lab:concept/mc-noise", "p": "lab:prerequisiteOf", "o": "lab:method/hold", "anchor": "#pv", "confidence": "low"}, {"s": "lab:method/vae", "p": "lab:partOf", "o": "lab:concept/vram", "anchor": "#vram", "confidence": "low"}, {"s": "lab:method/text-encoder", "p": "lab:partOf", "o": "lab:concept/vram", "anchor": "#vram", "confidence": "low"}, {"s": "lab:concept/sm", "p": "lab:appliesIn", "o": "lab:method/hold", "anchor": "#sm", "confidence": "low"}, {"s": "lab:concept/seed", "p": "lab:relatedTo", "o": "lab:concept/mc-noise", "anchor": "#seed", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"그림 한 장 계기판 — API와 로컬, 그리고 GPU 안 | 생성형 AI 시리즈 03","schema:dateCreated":"2026-12-18","schema:version":"1.1","dct:isPartOf":"그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개","schema:about":[{"@id":"lab:concept/api-vs-local"},{"@id":"lab:concept/vram"},{"@id":"lab:concept/sm"},{"@id":"lab:concept/seed"},{"@id":"lab:method/text-encoder"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/api-vs-local","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"API 생성과 로컬 생성","@language":"ko"},{"@value":"api-vs-local","@language":"en"}],"skos:definition":[{"@value":"같은 요청문이라도 API로 만들 때와 로컬로 만들 때는 숫자 계산을 누구의 GPU가 하는지가 다르다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#sec-lanes","lab:broader":[{"@id":"lab:topic/text-to-image"}],"skos:broader":[{"@id":"lab:topic/text-to-image"}]},{"@id":"lab:concept/vram","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"VRAM","@language":"ko"},{"@value":"vram","@language":"en"}],"skos:definition":[{"@value":"GPU의 메모리로, 텍스트 인코더·그림 모델·VAE 같은 묶음이 올라가며 이 페이지의 GPU는 16GB가 한계다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#vram","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/sm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"SM(계산 단위)","@language":"ko"},{"@value":"sm","@language":"en"}],"skos:definition":[{"@value":"SM은 GPU 안에서 동시에 일하는 계산 단위이며, 이 GPU에는 36개가 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#sm","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}],"lab:appliesIn":[{"@id":"lab:method/hold"}]},{"@id":"lab:concept/seed","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시드","@language":"ko"},{"@value":"seed","@language":"en"}],"skos:definition":[{"@value":"시드를 바꾸면 같은 인물을 그려도 다른 그림이 만들어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#seed","lab:broader":[{"@id":"lab:topic/sampling-generation"}],"skos:broader":[{"@id":"lab:topic/sampling-generation"}],"lab:relatedTo":[{"@id":"lab:concept/mc-noise"}],"skos:related":[{"@id":"lab:concept/mc-noise"}]},{"@id":"lab:method/text-encoder","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"텍스트 인코더","@language":"ko"},{"@value":"text-encoder","@language":"en"}],"skos:definition":[{"@value":"텍스트 인코더는 요청문을 모델이 쓸 수 있는 형태로 바꾸는 부분으로, 약 8,916MB가 VRAM에 올라와 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#vram","lab:broader":[{"@id":"lab:topic/text-to-image"}],"skos:broader":[{"@id":"lab:topic/text-to-image"}],"lab:prerequisiteOf":[{"@id":"lab:method/hold"}],"lab:partOf":[{"@id":"lab:concept/vram"}]},{"@id":"lab:method/vae","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"VAE","@language":"ko"},{"@value":"vae","@language":"en"}],"skos:definition":[{"@value":"VAE는 VRAM에 올라와 있는 묶음 중 약 644MB를 차지하는 구성 요소다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#vram","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}],"lab:partOf":[{"@id":"lab:concept/vram"}]},{"@id":"lab:concept/neural-network","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"신경망","@language":"ko"},{"@value":"neural-network","@language":"en"}],"skos:definition":[{"@value":"초파리가 알고리즘 쪽에서 설명하는 대상으로, 그림이 만들어지는 동안 지금 일하는 신경망을 지도로 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#sec-cast","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음에서 그림이 떠오름","@language":"ko"},{"@value":"mc-noise","@language":"en"}],"skos:definition":[{"@value":"재생을 누르면 잡음에서 그림이 점점 떠오르는 모습을 볼 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#pv","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}],"lab:prerequisiteOf":[{"@id":"lab:method/hold"}]},{"@id":"lab:method/hold","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"반복 단계","@language":"ko"},{"@value":"hold","@language":"en"}],"skos:definition":[{"@value":"그림 한 장은 25단계 반복으로 만들어지며, 한 단계에 약 1.03초가 걸린다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#stages","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/temperature","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"온도","@language":"ko"},{"@value":"temperature","@language":"en"}],"skos:definition":[{"@value":"그림을 만드는 동안 GPU의 온도를 실측해 전력과 같은 시간대로 함께 재생해서 보여 준다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#vTemp","lab:broader":[{"@id":"lab:topic/sampling-generation"}],"skos:broader":[{"@id":"lab:topic/sampling-generation"}]},{"@id":"lab:concept/memory-bandwidth","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"메모리 대역폭","@language":"ko"},{"@value":"memory-bandwidth","@language":"en"}],"skos:definition":[{"@value":"그림 모델 6,920MB를 대역폭 448GB/s로 읽으면 약 0.015초라서, 시간을 쓰는 쪽은 읽기가 아니라 계산이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#sec-dash","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/gpu-power-clock","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"전력과 SM 클럭","@language":"ko"},{"@value":"gpu-power-clock","@language":"en"}],"skos:definition":[{"@value":"그림을 만드는 동안 전력(상한 180W)과 SM 클럭이 단계에 따라 변하는 것을 실측으로 볼 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"dashboard","lab:anchor":"#vPow","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/sampling-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"샘플링과 온도","@language":"ko"},{"@value":"Sampling and temperature","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"dashboard","lab:anchor":"#kg"},{"@id":"lab:topic/text-to-image","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"텍스트→이미지","@language":"ko"},{"@value":"Text-to-image","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"dashboard","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "一枚の絵の計器盤 — APIとローカル、そしてGPUの中 | 生成AIシリーズ03", "number": "01", "series": "絵一枚はGPUの中でどうやってできるのか？ — 緊急ミッション6つ", "date": "2026-12-18", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/api-vs-local", "lab:concept/vram", "lab:concept/sm", "lab:concept/seed", "lab:method/text-encoder"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ai_series_03/dashboard.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "アン・サンソン（2026）. 一枚の絵はGPUの中でどう作られるのか？ — 緊急ミッション6つ。", "title_ko": "그림 한 장 계기판 — API와 로컬, 그리고 GPU 안 | 생성형 AI 시리즈 03", "series_ko": "그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개", "suggestedCitation_ko": "안상선 (2026). 그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개.", "language": ["ja"], "translationOf": "dashboard.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  実測の出典：<a href="data/measurements_2026-12-17.md">measurements_2026-12-17</a>（ComfyUI記録、nvidia-smi 2秒間隔）· GPUの仕様：<a href="https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/gpu_dance_simulator.html">GPUダンスシミュレーター</a>の仕様表 ·
+  キャラクター画像：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">ショウジョウバエ研究室の表情ライブラリ</a><br>文 · 安相善（(株)M-Robo 代表）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · CC BY-NC 4.0 · キャラクターの名前・設定・絵は著作権者 安相善の許可なく使用できません。
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ---------- measured data ---------- */
+var GPU_LOG=[[80,175.77,15392,100,2745],[80,175.94,10960,100,2745],[59,49.25,10224,4,2850],[74,127.82,12304,100,2730],[75,179.85,15088,100,2692],[78,179.07,15540,100,2692],[76,141.04,14676,100,2722],[79,178.5,15159,100,2700],[78,179.92,14231,100,2685],[63,135.11,15573,97,2820],[70,113.28,15381,94,2775],[77,116.88,15781,100,2760],[67,145.88,15493,100,2797],[77,147.77,15487,100,2812],[76,159.92,15479,99,2752],[79,164.48,15502,100,2752],[78,174.15,15501,100,2752],[79,173.87,15470,100,2752],[79,173.87,15470,100,2752],[80,174.83,15470,100,2752],[80,174.74,15467,100,2745],[79,173.95,15467,100,2745]];
+var LOG_START=2; /* 01:34:10: 장과 장 사이(사용률 4%) */
+var VRAM_MB=16384;
+var MB={te:8916,model:6920,kv:8411,vae:644};
+var STEPS=25, SEC_STEP=1.03;
+/* stages: loop duration measured; others = 17.7s split (estimate) */
+var STAGES=[
+ {id:"prompt",name:"依頼文を受け取る",where:"CPU",dur:0.5,est:true,vram:[]},
+ {id:"te",name:"文を数字に変える",where:"GPU · テキストエンコーダ",dur:9.0,est:true,vram:["te"]},
+ {id:"load",name:"絵のモデルを載せ替える",where:"PCIe → VRAM",dur:6.0,est:true,vram:["model","kv"]},
+ {id:"loop",name:"ノイズを取り除く25ステップ",where:"GPU · 絵のモデル",dur:STEPS*SEC_STEP,est:false,vram:["model","kv"]},
+ {id:"vae",name:"数字を絵に戻す",where:"GPU · VAE",dur:2.0,est:true,vram:["vae"]},
+ {id:"save",name:"保存・検収",where:"CPU",dur:0.19,est:true,vram:[]}
+];
+var TOTAL=STAGES.reduce(function(a,s){return a+s.dur},0); /* 43.44 */
+
+/* ---------- lines ---------- */
+var L={
+ bot:{idle:"ハードウェア担当のアバボットです！再生を押すと、GPUの数字を読み上げますね。",
+  prompt:"依頼文はまだCPU側にあります。GPUはひと休み中（使用率4%、49W）。",
+  te:"VRAMにテキストエンコーダ8,916MBが載りました。16GBの半分を超えています！",
+  load:"絵のモデル6,920MBとKVCacheModel約8,411MBをPCIeで載せ替え中。合わせて15.3GBなので、16GBにほぼ満杯です。",
+  loop:"SM 36個すべてが働いています。電力は上限180Wに張りつき、温度は80°C近くまで上がります。そのためクロックは2,850から2,690MHz前後に少し下がります。",
+  vae:"VAEは644MBと軽いので、すぐ終わります。",
+  save:"絵のファイルはCPUが保存します。次の一枚までGPUは少し休みます。",
+  done:"1枚約43秒、料金0円。その代わり電気と待ち時間は私たちの負担です！"},
+ fly:{idle:"アルゴリズムは私が担当します。ニューラルネットワーク3つが順に働くところを見てください。",
+  prompt:"依頼文は言葉のかけらに切られます。まだニューラルネットワークは仕事をしていません。",
+  te:"テキストエンコーダというニューラルネットワークが、言葉のかけらごとに数字のかたまりを付けます。絵のモデルは文ではなく、この数字だけを読みます。",
+  load:"絵は、シードが決めたノイズの数字262,144個（128 × 128 × 16）から始まります。シードが違えば、ノイズも結果の絵も変わります。",
+  loop:"1ステップごとに、ニューラルネットワークが「このノイズのうち取り除く部分」を計算して少しずつ引きます。これを25回くり返します。",
+  vae:"VAEの後ろのニューラルネットワーク（デコーダ）が、作業用の数字262,144個を絵の数字3,145,728個（1024 × 1024 × 3）に戻します。12倍に増えます。",
+  save:"まとめ：文 → 数字（テキストエンコーダ）、ノイズ → 少しノイズが減ったもの（絵のモデル）、作業用の数字 → 絵（VAE）。",
+  done:"まとめ：文 → 数字（テキストエンコーダ）、ノイズ → 少しノイズが減ったもの（絵のモデル）、作業用の数字 → 絵（VAE）。ニューラルネットワーク3つがリレーのように走ります。"},
+ doc:{idle:"今回の記録は、重みを増やさずに6つの段階を通ります。どの段階がいちばん時間がかかるか当ててみてください。",
+  prompt:"スタートは文一行と参考絵です。",
+  te:"最初のニューラルネットワークが文を数字に変えます。この一仕事に8.9GBのモデルが使われます。",
+  load:"16GBのカードに24.9GBを一度には置けないので、いま必要なまとまりだけを載せ、残りはシステムメモリで待たせます。",
+  loop:"全体の時間の約60%がこの反復で使われています（25.75秒 ÷ 43.44秒）。だから「犯人」はこの段階です。",
+  vae:"最後のニューラルネットワークが、作業用の数字を私たちが見る絵に戻します。",
+  save:"待ち時間のほとんどは計算のせいでした。ローカルでは自分のGPUがこの計算を行い、APIでは会社のGPUが行います。",
+  done:"まとめると：文を数字に → ノイズからスタート → 25回ノイズを取り除く → 絵に戻す。時間の犯人は反復の計算です。"},
+ tea:{idle:"絵の特徴は私が説明しますね。どの瞬間に何が決まるのかを見てください。",
+  prompt:"依頼文の言葉が画風をおおよそ決めます。別のツールで最初の行を「Photograph」にしたら、本物の写真が出てきたこともあります。",
+  te:"参考絵も数字になって一緒に入ります。だから参考絵の服（白衣）まで写し取られたことがあるんです。",
+  load:"ノイズが決まる瞬間に、絵の運命も半分決まります。気に入った絵のシードは必ずメモしておいてください。",
+  loop:"前の方のステップで構図と大きな塊が、後の方のステップで目のハイライトや髪の束といった細部が生まれます。下絵の構図があまり変わらないのもこのためです。",
+  vae:"線と色は最後の戻す処理で仕上がります。絵の中の文字、物の数、年齢の表現は、ローカルで弱かった部分です。",
+  save:"検収では3つだけ見ます。顔がその人物か、服が依頼どおりか、構図が合っているか。",
+  done:"検収では3つだけ見ます。顔がその人物か、服が依頼どおりか、構図が合っているか。合格！"}
+};
+var KID={
+ haru:{idle:["E09","私の絵はどうやって作られるのかな…？"],early:["E01","文が数字になったんですって！私も数字として入るんですか？"],loop:["E19","ノイズの中で、私のお団子が2つ先に見えます！"],late:["E19","目がキラキラしてきました…！"],done:["E16","えへへ、私ってこうやってできるんですね。うれしいです。"]},
+ sia:{idle:["E09","私の番もくるんですか？"],early:["E25","私のエプロンも数字に変わるんですか…？"],loop:["E25","少しずつはっきりしてくると、なんだかワクワクします。"],late:["E19","リボンが見えます！髪も一本ずつ。"],done:["E16","きれいにできましたね。気に入りました。"]},
+ moa:{idle:["E09","あのノイズが本当に絵になるんですか？"],early:["E25","ドキドキ…スタート！"],loop:["E19","わあ、だんだん人の形になってきました！"],late:["E19","カーディガンの色が出てきました！"],done:["E16","ふふっ、次は私も描いてくださいね！"]}
+};
+var XJOB={
+ idle:["X1 · ケーブル整理","X2 · 記録用紙を広げる","X3 · スライドの順番合わせ"],
+ te:["X1 · サーバーの電源確認","X2 · 開始時刻を書く","X3 · 次のスライドの準備"],
+ load:["X1 · ファンの音を聞く","X2 · VRAMの数字を書く","X3 · 次のスライドの準備"],
+ loop:["X1 · 温度計を見守る","X2 · 1.03秒を書き取る","X3 · 黒板を消す"],
+ vae:["X1 · モニターの明るさ合わせ","X2 · 終了時刻を書く","X3 · 結果スライドを出す"],
+ done:["X1 · 次の一枚の準備","X2 · 記録の整理","X3 · 拍手の準備"]
+};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function set(el,t){if(el.textContent!==t){el.style.opacity=0;setTimeout(function(){el.textContent=t;el.style.opacity=1},120)}}
+function fmt(n){return n.toLocaleString("ko-KR")}
+
+/* ---------- section 1: lanes ---------- */
+var svgNS="http://www.w3.org/2000/svg";
+function mk(tag,attrs,parent){var e=document.createElementNS(svgNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+(function(){
+ var g=$("apiGpus");
+ for(var i=0;i<6;i++){mk("rect",{x:690+i*40,y:100,width:32,height:40,rx:4,fill:"#eef4ff",stroke:"#2f6fd6"},g)}
+ mk("text",{x:808,y:152,"text-anchor":"middle","font-size":"11","fill":"#5b6478"},g).textContent="大型GPU複数枚（依頼ごとに分けて使用）";
+ var lg=$("locGpu");
+ var cols={te:"#7b61ff",model:"#2f6fd6",kv:"#18a0a8",vae:"#d9822b"};
+ var x=622,names={te:"文",model:"図",kv:"KV",vae:"VAE"};
+ ["te","model","kv","vae"].forEach(function(k){var w=Math.max(26,MB[k]/24891*280);var r=mk("rect",{x:x,y:100,width:w,height:30,rx:4,fill:cols[k],opacity:.25,id:"lb_"+k},lg);mk("text",{x:x+w/2,y:120,"text-anchor":"middle","font-size":"11","fill":"#1d2433"},lg).textContent=names[k];x+=w+4});
+ mk("text",{x:775,y:148,"text-anchor":"middle","font-size":"11","fill":"#5b6478"},lg).textContent="16GBに全部は入らず、交互に載せる";
+})();
+var laneMode="local";
+var laneLines={
+ api:"APIでは計算を会社のGPUが行います。私たちのパソコンは文と参考絵を送って絵のファイルを受け取るだけです。その代わり1枚ごとに料金がかかり、列が長いと待たされます。",
+ local:"ローカルでは約24.9GBのモデルファイルが、私たちのサーバーの中で動きます。保存装置 → システムメモリ → PCIe → VRAM 16GB。全部は入らないので、必要なまとまりだけを交互に載せます。",
+ both:"違いは一つです。数値計算を誰のGPUが行うか！APIは会社のGPU、ローカルは私たちのRTX 5060 Tiです。"
+};
+function laneSet(m){laneMode=m;document.querySelectorAll("[data-lane]").forEach(function(b){b.classList.toggle("on",b.dataset.lane===m)});
+ $("gApi").style.opacity=(m==="local")?.25:1;$("gLocal").style.opacity=(m==="api")?.25:1;set($("laneBot"),laneLines[m]);}
+document.querySelectorAll("[data-lane]").forEach(function(b){b.addEventListener("click",function(){laneSet(b.dataset.lane)})});
+laneSet("local");
+/* moving dots */
+var routes={
+ api:[{pts:[[176,100],[300,100],[450,100],[576,100],[624,120],[700,120],[800,120]],col:"#2f6fd6",y0:0},{pts:[[800,128],[576,128],[450,128],[300,128],[176,128]],col:"#d9822b",y0:0}],
+ local:[{pts:[[166,110],[226,110],[376,110],[436,110],[546,110],[606,110],[700,115]],col:"#7b61ff",y0:200},{pts:[[166,110],[226,110],[376,110],[436,110],[546,110],[606,110],[760,115]],col:"#2f6fd6",y0:200},{pts:[[166,110],[226,110],[376,110],[436,110],[546,110],[606,110],[860,115]],col:"#18a0a8",y0:200}]
+};
+var dotG=$("dots"),dots=[];
+Object.keys(routes).forEach(function(lane){routes[lane].forEach(function(r,i){var c=mk("circle",{r:6,fill:r.col,stroke:"#fff","stroke-width":1.5},dotG);dots.push({lane:lane,r:r,c:c,off:i*0.33})})});
+function along(pts,f){var seg=[],tot=0;for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}var t=f*tot;for(i=0;i<seg.length;i++){if(t<=seg[i]){var a=t/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*a,pts[i][1]+(pts[i+1][1]-pts[i][1])*a]}t-=seg[i]}return pts[pts.length-1]}
+function laneTick(ms){dots.forEach(function(d){var f=((ms/4200)+d.off)%1;var p=along(d.r.pts,f);d.c.setAttribute("cx",p[0]);d.c.setAttribute("cy",p[1]+d.r.y0);var vis=laneMode==="both"||laneMode===d.lane;d.c.setAttribute("opacity",vis?1:.12)});
+ var k=Math.floor(ms/1400)%4,keys=["te","model","kv","vae"];keys.forEach(function(n,i){var r=$("lb_"+n);if(r)r.setAttribute("opacity",(i===k||(k===1&&i===2))?0.95:0.25)});}
+
+/* ---------- section 2: dashboard ---------- */
+var stEl=$("stages");
+var longest=STAGES.reduce(function(a,s){return s.dur>a.dur?s:a});
+STAGES.forEach(function(s){var d=document.createElement("div");d.className="stg"+(s===longest?" big":"");d.id="st_"+s.id;
+ d.innerHTML='<span class="culprit">犯人</span><div>'+s.name+'</div><div class="t">'+s.where+' · '+s.dur.toFixed(s.dur<1?2:1)+'蝿'+(s.est?'（概算）':'（実測）')+'</div>';stEl.appendChild(d)});
+var sm=$("sm");for(var i=0;i<36;i++)sm.appendChild(document.createElement("b"));
+var vr=$("vram");
+var blk={};["te","model","kv","vae"].forEach(function(k){var d=document.createElement("div");d.className="blk";d.style.background="var(--"+k+")";d.style.opacity=0;d.style.left="0";d.style.width="0";vr.appendChild(d);blk[k]=d});
+var cap=document.createElement("div");cap.className="cap";cap.style.left="calc(100% - 2px)";vr.appendChild(cap);
+var BLKNAME={te:"文 8.9GB",model:"絵 6.9GB",kv:"KV 8.4GB",vae:"VAE"};
+
+/* preview */
+var pv=$("pv"),px=pv.getContext("2d");
+var imgs={};["haru","sia","moa"].forEach(function(w){var im=new Image();im.src="assets/cast/"+w+(w==="haru"?"_E01":"_E16")+".webp";imgs[w]=im});
+var small=document.createElement("canvas");small.width=32;small.height=32;var sx=small.getContext("2d");
+var noise=document.createElement("canvas");noise.width=80;noise.height=80;var nx=noise.getContext("2d");
+var seed=7;
+function rng(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function makeNoise(){var d=nx.createImageData(80,80);for(var i=0;i<d.data.length;i+=4){d.data[i]=rng()*255;d.data[i+1]=rng()*255;d.data[i+2]=rng()*255;d.data[i+3]=255}nx.putImageData(d,0,0)}
+makeNoise();
+var who="haru";
+
+/* nets */
+var nets=$("nets");
+(function(){
+ var rows=[{y:44,t:"Text encoder",a:"文の切れ端",b:"数字のかたまり",id:"n_te"},{y:124,t:"絵のモデル（25回反復）",a:"ノイズ",b:"少しノイズが減ったもの",id:"n_loop"},{y:204,t:"VAEデコーダ",a:"128×128×16",b:"1024×1024×3",id:"n_vae"}];
+ rows.forEach(function(r){var g=mk("g",{id:r.id,opacity:.35},nets);
+  mk("text",{x:8,y:r.y-22,"font-size":"12","font-weight":"700",fill:"#1d2433"},g).textContent=r.t;
+  mk("rect",{x:8,y:r.y-12,width:84,height:28,rx:6,fill:"#f5f7fb",stroke:"#c4cad6"},g);
+  mk("text",{x:50,y:r.y+6,"text-anchor":"middle","font-size":"11",fill:"#1d2433"},g).textContent=r.a;
+  mk("rect",{x:268,y:r.y-12,width:84,height:28,rx:6,fill:"#f5f7fb",stroke:"#c4cad6"},g);
+  mk("text",{x:310,y:r.y+6,"text-anchor":"middle","font-size":"11",fill:"#1d2433"},g).textContent=r.b;
+  var L1=[r.y-12,r.y,r.y+12],L2=[r.y-16,r.y-5,r.y+5,r.y+16],L3=[r.y-12,r.y,r.y+12];
+  L1.forEach(function(a){L2.forEach(function(b){mk("line",{x1:130,y1:a,x2:180,y2:b,stroke:"#8b93a7","stroke-width":1,class:"flow"},g)})});
+  L2.forEach(function(a){L3.forEach(function(b){mk("line",{x1:180,y1:a,x2:230,y2:b,stroke:"#8b93a7","stroke-width":1,class:"flow"},g)})});
+  mk("line",{x1:92,y1:r.y+2,x2:130,y2:r.y,stroke:"#8b93a7","stroke-width":1.25},g);mk("line",{x1:230,y1:r.y,x2:268,y2:r.y+2,stroke:"#8b93a7","stroke-width":1.25},g);
+  [L1,L2,L3].forEach(function(L,ci){L.forEach(function(y){mk("circle",{cx:130+ci*50,cy:y,r:4,fill:"#2f6fd6"},g)})});
+ });
+})();
+
+/* spark */
+var sp=$("spark"),sc=sp.getContext("2d");
+function drawSpark(idx){var W=sp.width,H=sp.height;sc.clearRect(0,0,W,H);
+ sc.strokeStyle="#e3e7ef";sc.lineWidth=1;[0.25,0.5,0.75].forEach(function(f){sc.beginPath();sc.moveTo(0,H*f);sc.lineTo(W,H*f);sc.stroke()});
+ var n=GPU_LOG.length;function line(col,fn,lo,hi){sc.strokeStyle=col;sc.lineWidth=2.5;sc.beginPath();for(var i=0;i<=idx&&i<n;i++){var x=i/(n-1)*W,y=H-((fn(GPU_LOG[i])-lo)/(hi-lo))*(H-10)-5;i?sc.lineTo(x,y):sc.moveTo(x,y)}sc.stroke()}
+ line("#2f6fd6",function(r){return r[1]},0,200);line("#d9822b",function(r){return r[0]},40,90);
+ sc.fillStyle="#5b6478";sc.font="20px sans-serif";sc.fillText("180W",W-62,H-((180)/200)*(H-10)-8);}
+
+/* state */
+var t=0,playing=false,speed=4,last=null;
+function stageAt(tt){var acc=0;for(var i=0;i<STAGES.length;i++){if(tt<acc+STAGES[i].dur)return{s:STAGES[i],i:i,start:acc};acc+=STAGES[i].dur}return{s:null,i:STAGES.length,start:TOTAL}}
+function loopProgress(tt){var a=0;for(var i=0;i<3;i++)a+=STAGES[i].dur;return Math.max(0,Math.min(1,(tt-a)/STAGES[3].dur))}
+function phaseKey(st,lp){if(!st)return"done";return st.id}
+var lastKey="";
+function render(){
+ var r=stageAt(t),st=r.s,key=t<=0&&!playing?"idle":phaseKey(st);
+ var lp=loopProgress(t),stepN=Math.min(STEPS,Math.floor(lp*STEPS+(lp>=1?0:0)));
+ $("vT").textContent=t.toFixed(1)+"蝿";
+ $("vStep").textContent=(st&&st.id==="loop"?Math.min(STEPS,Math.floor(lp*STEPS)+1):(lp>=1?STEPS:0))+" / 25";
+ $("totBar").style.width=(t/TOTAL*100)+"%";
+ STAGES.forEach(function(s,i){var e=$("st_"+s.id);e.classList.toggle("now",st===s);e.classList.toggle("done",i<r.i)});
+ /* telemetry */
+ var li=Math.min(GPU_LOG.length-1,LOG_START+Math.floor(t/2));if(key==="idle")li=LOG_START;
+ var g=GPU_LOG[li];$("vTemp").textContent=g[0]+"°C";$("vPow").textContent=Math.round(g[1])+"W";$("vClk").textContent=fmt(g[4])+"MHz";$("vMem").textContent=fmt(g[2])+"MiB";
+ drawSpark(li);
+ /* vram blocks */
+ var on=st?st.vram:[];var x=0;["te","model","kv","vae"].forEach(function(k){var b=blk[k];if(on.indexOf(k)>=0){var w=MB[k]/VRAM_MB*100;var fill=1;if(st.id==="load"){var f=(t-r.start)/st.dur;fill=k==="model"?Math.min(1,f*2):Math.max(0,Math.min(1,f*2-1))}b.style.left=x+"%";b.style.width=(w*fill)+"%";b.style.opacity=1;b.textContent=fill>.5?BLKNAME[k]:"";x+=w*fill}else{b.style.opacity=0;b.style.width="0"}});
+ var used=on.reduce(function(a,k){return a+MB[k]},0);
+ $("vramNote").textContent=!st?"一枚が終わると、次の一枚のために必要なまとまりだけを載せ直します。":(st.id==="loop"||st.id==="load")?"絵のモデル6,920 + KV 約8,411 = 約15,331MB。nvidia-smiの実測約15,470MiBとほぼ一致します。テキストエンコーダは今システムメモリで待機中です。":st.id==="te"?"テキストエンコーダ8,916MB。絵のモデルはまだシステムメモリで待機しています。":st.id==="vae"?"VAE 644MBだけあれば足ります。":"GPU側にやることがほとんどない瞬間です。";
+ /* SM */
+ var lit=!st?0:st.id==="loop"?36:st.id==="te"?28:st.id==="vae"?20:st.id==="load"?6:2;
+ var cells=sm.children;for(var i=0;i<36;i++){var on2=i<lit&&(st&&st.id!=="loop"?((i*7+Math.floor(t*6))%36)<lit:true);cells[i].classList.toggle("lit",!!on2&&lit>0)}
+ /* nets */
+ ["n_te","n_loop","n_vae"].forEach(function(id){$(id).setAttribute("opacity",.3)});
+ if(st){if(st.id==="te")$("n_te").setAttribute("opacity",1);if(st.id==="loop"||st.id==="load")$("n_loop").setAttribute("opacity",1);if(st.id==="vae")$("n_vae").setAttribute("opacity",1)}
+ /* preview */
+ drawPreview(st,lp);
+ /* lines */
+ if(key!==lastKey){lastKey=key;
+  set($("bBot"),L.bot[key]);set($("bFly"),L.fly[key]);set($("bDoc"),L.doc[key]);set($("bTea"),L.tea[key]);
+  $("imgBot").src="assets/cast/jupanbot_"+(key==="loop"?"E20":key==="done"?"E16":key==="idle"?"E07":"E09")+".webp";
+  $("imgFly").src="assets/cast/fruitfly_"+(key==="vae"||key==="done"?"E19":key==="loop"?"E09":"E07")+".webp";
+  $("imgDoc").src="assets/cast/doctor_"+(key==="done"?"E16":key==="loop"?"E08":"E07")+".webp";
+  $("imgTea").src="assets/cast/teacher_"+(key==="done"||key==="save"?"E10":key==="loop"?"E09":"E07")+".webp";
+  var xj=XJOB[key]||XJOB.idle;$("x1j").textContent=xj[0];$("x2j").textContent=xj[1];$("x3j").textContent=xj[2];
+  ["x1","x2","x3"].forEach(function(x){$(x+"i").src="assets/cast/"+x+"_"+(key==="done"?"E16":key==="loop"?"E09":"E13")+".webp"});
+ }
+ var kp=key==="idle"?"idle":(key==="prompt"||key==="te"||key==="load")?"early":key==="loop"?(lp<0.6?"loop":"late"):key==="vae"?"late":"done";
+ kids(kp);
+}
+var lastKid="";
+function kids(kp){var k2=kp+who;if(k2===lastKid)return;lastKid=k2;
+ [["haru","kHaru"],["sia","kSia"],["moa","kMoa"]].forEach(function(p){var d=KID[p[0]][kp];var el=$(p[1]);var me=p[0]===who;
+  var line=d[1];if(!me&&kp!=="idle"&&kp!=="done")line=(kp==="early"?"（今回は "+nameOf(who)+" の番です）":"")+line;
+  el.querySelector("img").src="assets/cast/"+p[0]+"_"+d[0]+".webp";el.querySelector(".bub").textContent=line;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+  el.style.borderColor=me?"var(--accent)":"var(--line)"})}
+function nameOf(w){return w==="haru"?"ハル":w==="sia"?"シア":"モア"}
+function drawPreview(st,lp){
+ var W=pv.width,H=pv.height,im=imgs[who];px.imageSmoothingEnabled=true;px.clearRect(0,0,W,H);
+ var ready=im.complete&&im.naturalWidth>0;
+ var idx=st?STAGES.indexOf(st):STAGES.length;
+ if(idx<=2||t<=0){px.drawImage(noise,0,0,W,H);$("pvcap").textContent=t<=0?"再生を押すと、ノイズから絵が浮かび上がります":"シードが決めたノイズ（作業用の数字 128 × 128 × 16）";return}
+ if(idx===3){ /* loop: low-res latent view + noise fading, coarse first then detail */
+  var res=Math.round(8+lp*24); small.width=res;small.height=res;sx.imageSmoothingEnabled=true;
+  if(ready)sx.drawImage(im,0,0,res,res);
+  px.imageSmoothingEnabled=false;px.drawImage(small,0,0,W,H);
+  px.globalAlpha=Math.pow(1-lp,1.3);px.drawImage(noise,0,0,W,H);px.globalAlpha=1;
+  $("pvcap").textContent="反復 "+Math.min(25,Math.floor(lp*25)+1)+"ステップ — "+(lp<0.4?"構図と大きな塊が先に":lp<0.8?"形がはっきりしていく途中":"細部が生まれている途中")+"（作業用の数字 128×128 サイズ）";return}
+ if(ready){px.imageSmoothingEnabled=true;px.drawImage(im,0,0,W,H)}
+ $("pvcap").textContent=idx===4?"VAEが1024 × 1024の絵に戻している途中":"完成 — 作画先生の検収";
+}
+/* controls */
+$("play").addEventListener("click",function(){if(t>=TOTAL)t=0;playing=!playing;this.textContent=playing?"❚❚ 一時停止":"▶ 再生";this.classList.toggle("on",!playing);last=null});
+$("reset").addEventListener("click",function(){t=0;playing=false;$("play").textContent="▶ 再生";$("play").classList.add("on");lastKey="";render()});
+document.querySelectorAll("[data-speed]").forEach(function(b){b.addEventListener("click",function(){speed=+b.dataset.speed;document.querySelectorAll("[data-speed]").forEach(function(x){x.classList.toggle("on",x===b)})})});
+document.querySelectorAll("[data-who]").forEach(function(b){b.addEventListener("click",function(){who=b.dataset.who;document.querySelectorAll("[data-who]").forEach(function(x){x.classList.toggle("on",x===b)});lastKid="";render()})});
+$("seed").addEventListener("click",function(){seed=Math.floor(Math.random()*2e9)+1;makeNoise();render()});
+function frame(ms){laneTick(ms);if(playing){if(last!==null){t+=Math.min(0.1,(ms-last)/1000)*speed;if(t>=TOTAL){t=TOTAL;playing=false;$("play").textContent="▶ もう一度再生";$("play").classList.add("on")}}last=ms}else last=null;render();requestAnimationFrame(frame)}
+Object.keys(imgs).forEach(function(k){imgs[k].onload=function(){render()}});
+render();requestAnimationFrame(frame);
+window.__dash={set:function(v){t=v;render()},total:TOTAL};
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

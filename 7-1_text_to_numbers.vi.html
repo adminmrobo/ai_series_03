@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-1_text_to_numbers.html", "en": "7-1_text_to_numbers.en.html", "zh": "7-1_text_to_numbers.zh.html", "ja": "7-1_text_to_numbers.ja.html", "uz": "7-1_text_to_numbers.uz.html", "ru": "7-1_text_to_numbers.ru.html", "vi": "7-1_text_to_numbers.vi.html"}, "cur": "vi", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-1 Chữ thành số — Câu lệnh của thầy Tác họa sẽ vào GPU dưới dạng nào? | Loạt AI tạo sinh 03</title>
+<meta name="description" content="Dòng yêu cầu của Họa sĩ không đi vào GPU dưới dạng chữ thô. Nó được cắt thành các mảnh từ, mỗi mảnh được gắn một cụm số, và cả ảnh tham chiếu cũng thành số. Chúng ta sẽ đi theo một ví dụ thực tế trên máy cục bộ, nơi chiếc áo blouse trắng đã bám theo.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-1 Chữ thành số — Câu lệnh của thầy Tác họa sẽ vào GPU dưới dạng nào? | Loạt AI tạo sinh 03">
+<meta property="og:description" content="Chỉ một từ đã kéo theo chiếc áo blouse trắng. Quá trình yêu cầu biến thành số, qua một ví dụ thực tế trên máy cục bộ.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="7-1_text_to_numbers.html"><link rel="alternate" hreflang="en" href="7-1_text_to_numbers.en.html"><link rel="alternate" hreflang="zh-CN" href="7-1_text_to_numbers.zh.html"><link rel="alternate" hreflang="ja" href="7-1_text_to_numbers.ja.html"><link rel="alternate" hreflang="uz" href="7-1_text_to_numbers.uz.html"><link rel="alternate" hreflang="ru" href="7-1_text_to_numbers.ru.html"><link rel="alternate" hreflang="vi" href="7-1_text_to_numbers.vi.html"><link rel="alternate" hreflang="x-default" href="7-1_text_to_numbers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Trang đầu loạt bài · Nhiệm vụ 7-1~7-6</a><span>NHIỆM VỤ 7-1 Chữ · ★☆☆☆☆</span><a href="dashboard.html">Bảng đồng hồ một bức tranh ▶</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-1.webp" alt="Mẩu giấy của Họa sĩ bị cắt thành nhiều khối màu nhỏ và bay vào màn hình, Haru đếm các khối bằng ngón tay."></figure>
+  <div class="mtag"><b>NHIỆM VỤ 7-1</b><span>Loạt bài Gen AI 03 · Một phút để một bức tranh đi qua GPU</span></div>
+  <h1>Chữ thành số<small>Yêu cầu của Họa sĩ có thể trông như thế nào khi vào GPU?</small></h1>
+  <p class="lede">Mô hình vẽ không đọc được chữ. Yêu cầu được cắt thành các mảnh từ, mỗi mảnh gắn một cụm số, rồi mới đi vào GPU. Trong bài này, chúng ta theo dõi điều thật sự đã xảy ra trên máy cục bộ, <b>sự việc "chỉ đổi người, nhưng áo blouse trắng vẫn bám theo"</b>, và xem quá trình đó diễn ra như thế nào.</p>
+  <p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Dành cho người mới — bài này trong 3 dòng</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nội dung:</b> trước khi vào GPU, yêu cầu ① được cắt thành mảnh từ, ② mỗi mảnh gắn một cụm số, ③ cả câu và ảnh tham chiếu cũng thành số. Chúng ta xem quá trình đó.</li>
+      <li><b>Vì sao quan trọng:</b> mô hình vẽ không làm theo "ý bạn định nói", mà làm theo "những con số nào đã đi vào". Vì thế, một từ có thể kéo theo trang phục hay địa điểm không mong muốn.</li>
+      <li><b>Trong công việc:</b> khi tạo ảnh bằng AI sinh, nếu kết quả lạ, hãy nghi ngờ trước tiên các từ trong yêu cầu và ảnh tham chiếu.</li>
+    </ol>
+    <p class="ok">Không cần biết code hay công thức. Những con số cần thiết sẽ được tính cùng nhau qua ví dụ nhỏ.</p>
+    <details><summary>Giải thích viết tắt tiếng Anh (nhấn để mở)</summary>
+      <dl>
+        <dt>GPU</dt><dd>Bộ phận tính toán của card đồ họa. Đảm nhiệm phần tính toán của mô hình vẽ.</dd>
+        <dt>VRAM</dt><dd>Bộ nhớ bên trong GPU. Card RTX 5060 Ti của máy chủ này có 16GB.</dd>
+        <dt>MB · GB</dt><dd>Đơn vị dung lượng. 1GB xấp xỉ 1.000MB.</dd>
+        <dt>PCIe</dt><dd>Đường truyền nối thân máy tính với card đồ họa.</dd>
+        <dt>Qwen-Image-2.1</dt><dd>Mô hình vẽ cục bộ đã tạo ảnh trên máy chủ này.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h">Nhân vật</h2>
+  <div class="castg">
+    <div class="cm"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><b>Họa sĩ</b><span>Người đặt hàng và kiểm duyệt. Chỉ ra đặc điểm của tranh</span></div></div>
+    <div class="cm"><img src="assets/cast/doctor_E07.webp" alt="Tiến sĩ"><div><b>Tiến sĩ</b><span>Giải thích tổng hợp. Người thầy tận tình</span></div></div>
+    <div class="cm"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><b>Nhà nghiên cứu Ruồi giấm</b><span>Phụ trách thuật toán và mạng nơ-ron. Rất hay nghi ngờ</span></div></div>
+    <div class="cm"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><b>AbaBot</b><span>Phụ trách phần cứng. Vội kết luận</span></div></div>
+    <div class="cm"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru (trợ lý)</b><span>Dẫn dắt thực hành. Khi có công thức thì hỏi thay</span></div></div>
+    <div class="cm"><img src="assets/cast/sia_E09.webp" alt="Sia và Moa"><div><b>Sia·Moa</b><span>Mô hình. Theo dõi tranh của chính mình được tạo ra</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Sự việc</span> Chỉ bảo đổi người, sao lại có áo blouse trắng?</h2>
+  <p class="sub">Đây là sự việc thật khi tạo tranh cục bộ cho bài đặc biệt drawing_lab_16. Tranh nhận được là một người mặc áo khoác đông trên bãi biển, yêu cầu là "giữ nguyên trang phục và địa điểm, chỉ đổi người thành Haru".</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E09.webp" alt="Tác giả tranh"><div><i>Họa sĩ</i>Nhìn kết quả lần 1 đi. Haru thì đúng, nhưng áo khoác đông biến mất, và cô ấy mặc áo blouse trắng. Tôi đã viết là giữ nguyên trang phục mà.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E20.webp" alt="AbaBot"><div><i>AbaBot</i>Mô hình không nghe lời thôi! Đổi sang mô hình mạnh hơn là xong!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Khoan đã. Mô hình không nghe "lời". Nó nhận <b>số</b>. Bạn có viết 'adult lab assistant (trợ lý phòng thí nghiệm người lớn)' trong yêu cầu. Hãy xem trước từ đó khi biến thành số thì nó chỉ vào đâu.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Được rồi. Hôm nay chúng ta đi theo bốn bước để xem yêu cầu có hình dạng gì trước khi vào GPU. Ở bước năm, chúng ta cũng xem GPU được dùng bao nhiêu cho việc này.</div></div>
+  </div>
+  <div class="shots" id="shots0">
+    <figure><img src="assets/img/ex/g34_r1.webp" alt="Lần 1: Haru đứng trước phông nền bãi biển, mặc áo blouse trắng. Áo khoác đông đã biến mất."><figcaption><span class="verdict no">Lần 1 · Không đạt</span><br>Có áo blouse trắng, áo khoác biến mất</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r2.webp" alt="Lần 2: Haru vẫn mặc áo blouse trắng, phông nền đổi từ bãi biển sang phòng học."><figcaption><span class="verdict no">Lần 2 · Không đạt</span><br>Vẫn áo blouse, bãi biển thành phòng học</figcaption></figure>
+    <figure><img src="assets/img/ex/g34_r3.webp" alt="Lần 3: Haru đứng trên bãi biển, mặc áo khoác đông xám và khăn quàng."><figcaption><span class="verdict yes">Lần 3 · Đạt</span><br>Giữ nguyên áo khoác, khăn, bãi biển; chỉ đổi người thành Haru</figcaption></figure>
+  </div>
+  <p class="note">Cả ba bức đều là kết quả thật do Qwen-Image-2.1 trên máy chủ phòng thí nghiệm (RTX 5060 Ti 16GB) tạo ra. Tranh nhận được là tác phẩm của người khác nên không đưa lên. Ca gốc: <a href="https://github.com/adminmrobo/drawing_lab_16">Vẽ cấu trúc trước: phòng thí nghiệm 16 · Phần 8 không đạt và hiệu chỉnh</a>.</p>
+</section>
+
+<section class="wrap" id="map" aria-labelledby="map-h">
+  <h2 id="map-h">Bức tranh lớn — hiện đang ở đâu</h2>
+  <div class="flow"><span class="on">7-1 Chữ → số</span><em>→</em><span>7-2 Vẽ nhỏ trước</span><em>→</em><span>7-3 Loại bỏ nhiễu</span><em>→</em><span>7-4 Một bước GPU</span><em>→</em><span>7-5 Vừa 16GB</span><em>→</em><span>7-6 Chỉ đổi người</span></div>
+  <p class="sub">Phóng to bước thứ hai trong bảy bước tạo một bức tranh, "đổi chữ thành số". Các con số này sẽ quyết định hướng loại bỏ nhiễu từ bài sau.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">Bước 1</span> Yêu cầu bị cắt thành mảnh<span class="tag">Cách: cắt thành mảnh từ</span></h2>
+  <p><b>Tình huống.</b> Tiến sĩ hỏi: "Nếu yêu cầu dài, mô hình vẽ có đọc nó như một khối không?" Không. Trước hết nó được cắt thành <b>mảnh ngắn</b> theo quy tắc cố định. Từ thường gặp được giữ nguyên thành một mảnh, từ hiếm bị tách thành vài mảnh.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Cắt theo khoảng trắng là xong. Số từ = số mảnh!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Thật vậy sao? Tôi đã để một dòng yêu cầu lần 3 bên dưới. Hãy so sánh số từ với số mảnh.</div></div>
+  </div>
+  <div class="lab" id="lab1">
+    <div class="lt">Thí nghiệm 1 · Cắt yêu cầu</div>
+    <div class="ctrl"><input type="text" id="t1in" value="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" aria-label="Yêu cầu"></div>
+    <div class="ctrl"><button data-t1="MOST IMPORTANT: she wears exactly the clothes of Picture 1, no lab coat" class="on">Một dòng yêu cầu lần 3</button><button data-t1="Character: Haru, adult lab assistant in her twenties">Dòng nhân vật lần 1</button><button data-t1="하루는 겨울 코트를 입고 바닷가에 서 있다">Câu tiếng Hàn</button></div>
+    <div class="pieces" id="t1out" aria-live="polite"></div>
+    <p id="t1cnt"></p>
+    <p class="note">Thí nghiệm này cắt bằng quy tắc ví dụ đơn giản (từ tiếng Anh dài cắt mỗi 4 ký tự, tiếng Hàn mỗi 2 ký tự). Mô hình thật dùng "từ điển mảnh" gồm các tổ hợp ký tự xuất hiện nhiều trong kho văn bản lớn, nên kết quả khác.</p>
+  </div>
+  <div class="sol">
+    <p><b>Giải thích.</b> Một dòng yêu cầu lần 3 có 13 từ nhưng số mảnh còn nhiều hơn. Vì các từ dài như 'IMPORTANT', 'exactly', 'clothes', 'Picture' bị tách thành nhiều mảnh. Dấu câu như dấu phẩy hay hai chấm cũng thành một mảnh riêng.</p>
+    <p><b>Diễn giải.</b> Mô hình vẽ nhận không phải câu văn mà <b>dãy các mảnh</b>. Mỗi mảnh này gọi bằng thuật ngữ là <b>token</b>.</p>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b>Giống như tiền nhắn tin tính theo số ký tự, dịch vụ AI sinh cũng tính phí và giới hạn độ dài theo số mảnh (token).</div><div><b>Trong công việc vẽ cục bộ</b>Nếu yêu cầu quá dài, các mảnh cuối có thể bị cắt mất. Thói quen đặt điều quan trọng lên đầu bắt đầu từ đây.</div></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Chỉ cắt thành mảnh thì chưa có 'nghĩa'. Vẫn chưa biết 'coat' và 'jacket' giống nhau. Việc đó làm ở bước 2.</div>
+  <details><summary>Nếu xem code Python trong giáo án (không cần hiểu)</summary>
+<pre class="code">pieces = tokenizer("she wears exactly the clothes")   # Đổi yêu cầu thành dãy số mảnh
+print(len(pieces))                                     # Đếm số mảnh</pre>
+  </details>
+  <div class="quiz" data-ans="1"><b>Kiểm tra 1.</b> Khi mô hình vẽ nhận yêu cầu "Haru wears a winter coat" lần đầu, nó có hình dạng nào?
+    <div class="opts"><button>Nguyên câu</button><button>Dãy mảnh được cắt theo quy tắc cố định</button><button>Một bức tranh</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <p><b>Tình huống.</b> Họa sĩ hỏi: "Bạn chỉ viết 'lab assistant' mà sao lại thành áo blouse?" Mỗi mảnh mang một <b>cụm số</b>, và các mảnh có nghĩa gần nhau thì cụm số cũng gần nhau.</p>
+  <div class="pair">
+    <div class="why"><h4>Vì sao dùng cách này</h4>
+      <p><b>Vấn đề:</b> GPU chỉ cộng và nhân được, nên không thể tính trực tiếp trên chữ.</p>
+      <p><b>Giới hạn của cách trước:</b> nếu chỉ đánh số mảnh (1, 2, …) thì 'coat' có thể là 37 và 'jacket' là 38.912, không liên quan đến nghĩa.</p>
+      <p><b>Lời giải:</b> gắn cho mỗi mảnh nhiều con số, và những mảnh hay đi cùng nhau được chỉnh trước để có số gần nhau. Khi đó có thể đo "gần" bằng khoảng cách.</p>
+      <p><b>Bằng con số:</b> trong ví dụ dưới, 'lab assistant' cách 'lab coat' là 0,447, còn 'adult woman' là 0,640. Bên nào gần hơn thì bị hình vẽ kéo vào nhiều hơn.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Làm sao biết hai cụm số "gần nhau"?</div></div>
+      <p><b>Nếu xem như toán học ở trường</b> đó là khoảng cách giữa hai điểm trên mặt phẳng tọa độ, định lý Pythagoras.</p>
+      <table><tr><th>Công thức</th><th>Cách đọc và ý nghĩa</th></tr>
+        <tr><td>(x, y)</td><td>Số thứ nhất và thứ hai của cụm số. Ở đây x = cảm giác phòng thí nghiệm, y = cảm giác trang phục</td></tr>
+        <tr><td>Trung bình</td><td>Cộng hai số của hai mảnh rồi chia 2. Coi hai từ như một điểm</td></tr>
+        <tr><td>√(Δx² + Δy²)</td><td>"Căn của (delta x bình phương cộng delta y bình phương)". Dùng hiệu theo chiều ngang và dọc để tính độ dài đường chéo</td></tr></table>
+      <div class="calc"><b>Thử tính bằng số</b> (giá trị ví dụ để giải thích)<br>
+        lab = (0,9, 0,1), assistant = (0,6, 0,1) → trung bình (0,75, 0,10)<br>
+        lab = (0,9, 0,1), coat = (0,2, 0,9) → trung bình (0,55, 0,50)<br>
+        khoảng cách = √(0,20² + 0,40²) = √0,20 ≈ <b>0,447</b><br>
+        trung bình adult woman (0,05, 0,10) → đến lab coat √(0,50² + 0,40²) = √0,41 ≈ <b>0,640</b></div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> 'lab assistant' gần 'lab coat' hơn, nên chiếc áo đã bị kéo đến!</div></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Bấm nút để xem cụm hai từ nằm ở đâu trên bản đồ và gần 'lab coat' đến mức nào.</div></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lt">Thí nghiệm 2 · Bản đồ cụm số (ví dụ chỉ vẽ hai con số)</div>
+    <div class="ctrl" id="t2btn"></div>
+    <svg class="map" id="t2map" viewBox="0 0 520 380" role="img" aria-label="Bản đồ cụm số của từ"></svg>
+    <p id="t2out" aria-live="polite"></p>
+    <p class="note">Cụm số thật có hàng nghìn con số và không có nhãn. Ở đây, để dễ hiểu, chỉ chọn hai con số và đặt tên "cảm giác phòng thí nghiệm", "cảm giác trang phục"; các giá trị cũng là ví dụ đặt ra để giải thích.</p>
+  </div>
+  <div class="sol"><p><b>Diễn giải.</b> Mô hình không biết riêng ý "lab assistant = nghề nghiệp". Trong những bức tranh hay đi cùng nhau, nếu từ đó thường nằm cạnh áo blouse trắng, thì cụm số của nó cũng nằm về phía áo blouse. Cụm số này trong thuật ngữ gọi là <b>embedding</b>.</p></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Nếu chỉ gắn số cho từng mảnh, mô hình không biết 'no' trong 'no lab coat (không áo blouse)' đảo ngược từ phía sau. Việc đọc cả câu làm ở bước 3.</div>
+  <div class="quiz" data-ans="2"><b>Kiểm tra 2.</b> Trên bản đồ ví dụ, từ nào gần 'lab coat' nhất?
+    <div class="opts"><button>adult woman (0.640)</button><button>winter coat (0.492)</button><button>white coat (0.335)</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">Bước 3</span> Đọc cả câu cùng nhau<span class="tag">Cách: bộ mã hóa văn bản</span></h2>
+  <p><b>Tình huống.</b> Ở lần 2, phông bãi biển đã đổi thành phòng học. Khi đó, mọi yêu cầu đều có dòng như này: <i>"If Picture 1 is in a classroom, the place becomes a bright cafe."</i> (Nếu bức tranh gốc là phòng học thì đổi thành quán cà phê sáng). Với bức bãi biển, dòng này không áp dụng.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Đã đặt điều kiện "nếu là phòng học" thì bức bãi biển không bị ảnh hưởng gì chứ.</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E19.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Nhưng mảnh 'classroom' vẫn đi vào dưới dạng cụm số. Bộ mã hóa văn bản có đọc cả câu để chỉnh số, nhưng không ngăn được con số đó nghiêng về phòng học. Kết quả cho thấy điều đó.</div></div>
+  </div>
+  <div class="pair">
+    <div class="why"><h4>Vì sao dùng cách này</h4>
+      <p><b>Vấn đề:</b> cùng một từ có thể đổi nghĩa theo câu. 'white coat' và 'no white coat' hoàn toàn trái ngược.</p>
+      <p><b>Giới hạn của cách trước:</b> như ở bước 2, gắn số riêng cho từng mảnh thì không giữ được sự khác biệt này.</p>
+      <p><b>Lời giải:</b> đưa các cụm số của mảnh vào một mạng nơ-ron cùng lúc, để mỗi mảnh nhìn các mảnh trước và sau mà tự chỉnh số của mình. Mạng nơ-ron này là <b>bộ mã hóa văn bản</b>, và trên máy chủ này chỉ riêng file mô hình đã là 8.916MB.</p>
+    </div>
+    <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> "Nhìn các mảnh trước sau rồi chỉnh" nghĩa là sao khi tính bằng số?</div></div>
+      <p><b>Nếu xem như toán học ở trường</b> đó là trung bình có trọng số. Giống như điểm tổng kết 40% giữa kỳ và 60% cuối kỳ, các số của mảnh khác được trộn theo tỷ lệ.</p>
+      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
+        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
+        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="q"><img src="assets/cast/haru_E19.webp" alt="Haru"><div><b>Haru:</b> 0,9 giảm xuống 0,66 nhưng không biến mất. Nên phòng học mới lén xuất hiện.</div></div>
+    </div>
+  </div>
+  <div class="ai"><b class="h">Góc phán đoán AI</b> AbaBot (vai AI) đã khẳng định "câu điều kiện chỉ ảnh hưởng đến bức tranh tương ứng". Nhìn kết quả thật ở lần 2 thì sao? <b>Cần kiểm tra:</b> ① có từ đó xuất hiện trong bức không áp dụng không ② kết quả có dấu vết của từ đó (bàn học phòng học, cửa sổ) không. Với tranh lần 2, cả hai đều là "có". Ở lần 3, đã giải quyết bằng cách chỉ đưa quy tắc phòng học vào yêu cầu của tranh phòng học.</div>
+  <p class="calm">Dừng ở đây một chút cũng được. "Điều đã nói" và "con số đã đi vào" khác nhau, đó là phần lạ nhất trong bài này.</p>
+  <div class="quiz" data-ans="0"><b>Kiểm tra 3.</b> Nếu thêm dòng "nếu là phòng học thì thành quán cà phê" vào yêu cầu bức bãi biển, điều gì có thể xảy ra?
+    <div class="opts"><button>Số của 'phòng học' đi vào, có thể để lại dấu vết phòng học</button><button>Điều kiện không khớp nên dòng đó bị bỏ qua hoàn toàn</button><button>Bãi biển nhất định thành quán cà phê</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">Bước 4</span> Ảnh tham chiếu cũng thành số<span class="tag">Thiết lập: ảnh tham chiếu · từ · quy tắc</span></h2>
+  <p><b>Tình huống.</b> Ở lần 1 đã gắn một <b>ảnh tham chiếu toàn thân</b> của Haru (áo blouse trắng trên áo hoodie). Ảnh tham chiếu cũng thành cụm số giống như chữ và đi vào cùng lúc. Nên nguyên nhân gọi áo blouse không chỉ là một từ.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Tác giả tranh"><div><i>Họa sĩ</i>Xét đặc điểm của tranh thì mô hình cục bộ bắt chước rất giỏi <b>trang phục</b> của ảnh tham chiếu. Nếu chỉ muốn mượn khuôn mặt, hãy đưa ảnh chỉ có mặt. Ở ảnh mặt lần 2, cổ áo blouse vẫn thấp thoáng ở phía dưới.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E07.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Hãy thay đổi ba thứ và xem số nghiêng về đâu. Ba tổ hợp đã thực sự chạy được hiển thị tranh thật.</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Thí nghiệm 4 · Cái gì đã gọi áo blouse (tổng hợp)</div>
+    <div class="ctrl" role="group" aria-label="Từ chỉ người"><span class="note" style="align-self:center">Từ chỉ người</span><button data-k="word" data-v="lab" class="on">adult lab assistant</button><button data-k="word" data-v="woman">adult woman</button></div>
+    <div class="ctrl" role="group" aria-label="Hình tham khảo"><span class="note" style="align-self:center">Ảnh tham chiếu</span><button data-k="ref" data-v="full" class="on">Toàn thân (áo blouse trắng)</button><button data-k="ref" data-v="face">Mặt (có cổ áo)</button><button data-k="ref" data-v="head">Chỉ đầu (cắt dưới cổ)</button></div>
+    <div class="ctrl" role="group" aria-label="Quy tắc phòng học"><span class="note" style="align-self:center">Quy tắc phòng học</span><button data-k="rule" data-v="none" class="on">Không đưa vào</button><button data-k="rule" data-v="all">Cho mọi bức</button></div>
+    <div class="bars" id="t4bars"></div>
+    <p id="t4out" aria-live="polite"></p>
+    <div class="shots" id="shots4">
+      <figure data-r="1"><img src="assets/img/ex/g34_r1.webp" alt="Kết quả lần 1: Haru mặc áo blouse trắng trên bãi biển"><figcaption><span class="verdict no">Lần 1</span> lab assistant · toàn thân · không quy tắc</figcaption></figure>
+      <figure data-r="2"><img src="assets/img/ex/g34_r2.webp" alt="Kết quả lần 2: Haru mặc áo blouse trắng trong phòng học"><figcaption><span class="verdict no">Lần 2</span> lab assistant · mặt · quy tắc cho mọi bức</figcaption></figure>
+      <figure data-r="3"><img src="assets/img/ex/g34_r3.webp" alt="Kết quả lần 3: Haru mặc áo khoác đông trên bãi biển"><figcaption><span class="verdict yes">Lần 3</span> adult woman · chỉ đầu · không quy tắc</figcaption></figure>
+    </div>
+    <p class="note">Các giá trị trên thanh là số minh họa. Phần của bức tranh nhận được (áo khoác, bãi biển) luôn cố định, chỉ cộng thêm phần của thứ được thay đổi. Nếu "phía áo blouse" lớn hơn "phía áo khoác" thì là áo blouse; nếu "phía phòng học" lớn hơn "phía bãi biển" thì thành phòng học. Ba tổ hợp trên là những gì thật sự đã chạy; dự đoán cho các tổ hợp khác là suy đoán chưa kiểm chứng.</p>
+  </div>
+  <div class="sol">
+    <p><b>Giải thích.</b> Lần 1 cả từ lẫn ảnh tham chiếu đều nghiêng về áo blouse (áo blouse 1,8 so với áo khoác 0,8). Lần 2 đổi ảnh tham chiếu thành mặt, nhưng cổ áo và từ vẫn còn, nên vẫn nghiêng về áo blouse (1,3 so với 0,8), và quy tắc phòng học đẩy phía phòng học lên 1,0, vượt bãi biển (0,9). Lần 3 sửa cả ba thứ nên phía áo blouse thành 0.</p>
+    <p><b>Diễn giải.</b> Khi kết quả lạ, thay vì "mô hình không nghe lời", hãy xem <b>"những con số nào đã đi vào"</b>. Từ, ảnh tham chiếu và quy tắc đặt cho mọi bức là ba nghi phạm.</p>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Yêu cầu lần 3 cũng có cụm 'no lab coat'. Ngay cả từ phủ định, khi cắt thành mảnh vẫn giữ 'lab', 'coat', nên đôi khi còn kéo áo blouse vào. Lần này có hiệu quả nhờ các chỉnh sửa khác, nhưng không tin hoàn toàn vào từ phủ định.</div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">Bước 5</span> Việc này GPU dùng bao nhiêu<span class="tag">Thiết lập: đo thực tế RTX 5060 Ti 16GB</span></h2>
+  <p><b>Tình huống.</b> AbaBot giơ tay. "Phần phần cứng là của tôi chứ!" Bộ mã hóa văn bản cũng là mạng nơ-ron nên chạy trên GPU. Nhật ký chạy của máy chủ này ghi mô hình này là <b>8.916MB</b>.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>8.916MB thì hơn một nửa 16GB VRAM rồi. Nhưng yêu cầu chỉ phải đổi thành số <b>một lần</b> cho mỗi bức. Còn loại bỏ nhiễu lặp 25 lần cơ mà.</div></div>
+    <div class="say r"><img src="assets/cast/fruitfly_E09.webp" alt="Ruồi giấm"><div><i>Nhà nghiên cứu Ruồi giấm</i>Dù chỉ một lần, cũng phải tính thời gian chuyển 8,9GB vào card. Nếu đường truyền chậm thì đó có thể là thủ phạm.</div></div>
+  </div>
+  <div class="mathbox"><h4>Trợ lý ngại công thức hỏi thay</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Thời gian chuyển thì ước lượng thế nào?</div></div>
+    <p><b>Nếu xem như toán học ở trường</b> quãng đường ÷ tốc độ = thời gian. Ở đây: kích thước ÷ tốc độ đường truyền = thời gian.</p>
+    <div class="calc">
+      Đọc một lần từ bộ nhớ trong card: 8.916MB ÷ 448.000MB/giây ≈ <b>0,020 giây</b> (băng thông bộ nhớ 448GB/s)<br>
+      Chuyển từ thân máy sang card: 8.916MB ÷ khoảng 31.500MB/giây ≈ <b>0,28 giây</b> (tốc độ tối đa lý thuyết của PCIe 5.0 x8, thực tế chậm hơn)<br>
+      So sánh: 25 bước loại bỏ nhiễu = 25 × 1,03 giây ≈ <b>25,8 giây</b> (đo thực tế)</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Chuyển thì chưa tới 1 giây, còn tính toán lặp thì hơn 25 giây. Thủ phạm chắc nằm ở các bài sau.</div></div>
+  </div>
+  <div class="sol"><p><b>Diễn giải.</b> Việc đổi chữ thành số do mô hình lớn (8.916MB) làm, nhưng chỉ một lần cho mỗi bức nên không chiếm phần lớn thời gian. Tuy nhiên, 16GB không chứa đủ cả mô hình văn bản và mô hình vẽ cùng lúc, nên mô hình này xong việc sẽ xuống bộ nhớ hệ thống và mô hình vẽ được nạp lên. "Thay phiên nạp" này được trình bày chi tiết ở 7-5. Thời gian từng bước của toàn bộ một bức (khoảng 43 giây) có thể xem lại trên <a href="dashboard.html">bảng đồng hồ một bức tranh</a>.</p></div>
+  <div class="limit"><b>Giới hạn của bước này</b> Nhật ký chạy chỉ có tổng thời gian một bức (43~51 giây) và thời gian lặp, không ghi riêng thời gian đổi chữ thành số. Con số 0,28 giây ở trên là giá trị tối thiểu lý thuyết, không phải thời gian thật.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Tranh luận</span> Yêu cầu, viết dài hay ngắn?</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Càng dài, chi tiết càng tốt"</h4><p>Càng nhiều mô tả, mô hình càng vẽ chính xác. Cứ ghi đủ thiết lập nhân vật như 'adult lab assistant', và các quy tắc cho mọi trường hợp!</p></div>
+    <div class="side"><h4>Nhà nghiên cứu Ruồi giấm · "Chỉ từ cần thiết, điều quan trọng để trước"</h4><p>Mỗi từ đều có số đi vào, nên từ không cần thiết cho bức đó sẽ gọi thứ sai. Bỏ quy tắc không liên quan, và đặt điều phải giữ lên đầu.</p></div>
+  </div>
+  <div class="verdictbox"><b>Phán quyết của Tiến sĩ</b> Trong sự việc này thì phía Ruồi giấm đúng. Ở lần 3, khi đổi 'lab assistant' thành 'adult woman', chỉ đưa quy tắc phòng học vào bức phòng học, và đặt "MOST IMPORTANT" lên đầu cho điều phải giữ, thì đạt. Tuy nhiên, phía AbaBot cũng có phần đúng. Với những thứ <b>phải giữ</b> như trang phục và địa điểm, viết chi tiết đã có ích. Tóm lại là "chi tiết cho điều cần thiết, bỏ hẳn điều không cần".</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="Tác giả tranh"><div><i>Họa sĩ</i>Thêm một điều từ phía tranh. Ảnh tham chiếu có sức mạnh hơn từ. Nếu chỉ muốn mượn khuôn mặt, hãy cắt phần dưới cổ. Lần 3 đạt được một nửa là nhờ điều đó.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Tóm tắt</span> Bốn bước biến chữ thành số</h2>
+  <table class="sum">
+    <tr><th>bước</th><th>Việc làm</th><th>Điều thấy trong sự việc này</th></tr>
+    <tr><td>1 조각 나누기</td><td>Cắt yêu cầu thành các mảnh ngắn (token) theo quy tắc cố định</td><td>Từ dài thành nhiều mảnh, dấu câu cũng thành một mảnh</td></tr>
+    <tr><td>2 Cụm số</td><td>Mỗi mảnh gắn một cụm số (embedding). Nghĩa gần thì số cũng gần</td><td>'lab assistant' gần 'lab coat' (khoảng cách ví dụ 0,447)</td></tr>
+    <tr><td>3 Đọc cả câu</td><td>Bộ mã hóa văn bản nhìn trước sau để chỉnh số</td><td>Dù đặt điều kiện, số của 'classroom' vẫn còn và phòng học xuất hiện</td></tr>
+    <tr><td>4 Ảnh tham chiếu cũng là số</td><td>Ảnh tham chiếu cũng thành cụm số và đi vào cùng</td><td>Ảnh toàn thân và ảnh mặt có cổ áo đã gọi áo blouse</td></tr>
+    <tr><td>5 Phía GPU</td><td>Mô hình 8.916MB chạy một lần cho mỗi bức</td><td>Chuyển tốn lý thuyết 0,28 giây, nhỏ so với 25,8 giây tính toán lặp</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Ba người đã thấy tranh của mình thành số</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E16.webp" alt="Haru"><p><b>Haru</b><br>Tên của tôi cũng bị cắt thành mảnh rồi thành số nhỉ? Thấy hơi tự hào.</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="Sia"><p><b>Sia</b><br>Hóa ra tạp dề của tôi là do mảnh 'apron' gọi ra. Hơi hồi hộp nhỉ.</p></div>
+    <div><img src="assets/cast/moa_E19.webp" alt="Moa"><p><b>Moa</b><br>Tiếp theo là dùng những con số đó để vẽ tranh đúng không? Muốn xem ngay quá!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Tiến sĩ"><div><i>Tiến sĩ</i>Yêu cầu đã thành số hôm nay sẽ định hướng việc loại bỏ nhiễu từ bài sau. Nhưng mô hình vẽ không vẽ ảnh 1024×1024 ngay từ đầu. Tại sao lại vẽ nhỏ trước? Xem ở 7-2.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E16.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>Sau sân khấu, X1 chuyển khung ảnh lớn và nhỏ dùng cho thí nghiệm 7-2, X2 ghi khoảng cách 0,447 và 0,640 của hôm nay vào phiếu, X3 chuẩn bị slide tiếp theo.</span></div>
+  <div class="next"><a class="pbtn" href="index.html#missions">◀ Danh sách nhiệm vụ</a><a class="pbtn" href="7-2_small_then_large.html">7-2 Vẽ nhỏ rồi phóng to sau ▶</a><a class="pbtn" href="dashboard.html">Bảng đồng hồ ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Tập hợp các khái niệm, phương pháp, chỉ số và giới hạn xuất hiện trên trang này. Tìm kiếm, bấm vào mục để xem quan hệ với các mục lân cận, và "Xem giải thích" để quay lại nội dung chính.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng file. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기) · 사례 그림: <a href="https://github.com/adminmrobo/drawing_lab_16">drawing_lab_16</a>(로컬 Qwen-Image-2.1) · 캐릭터 그림: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a> · 갤러리: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab 식구 갤러리</a><br>실험의 숫자 묶음 값은 설명용 예시값입니다. 모델 크기·단계 시간은 2026-12-17 같은 서버의 실측 기록입니다.</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+/* ---- 실험 1: 조각 나누기 (예시 규칙) ---- */
+function pieces(text){
+  var out=[],m=text.match(/[A-Za-z]+|[0-9]+|[가-힣]+|[^\sA-Za-z0-9가-힣]/g)||[];
+  m.forEach(function(w){
+    if(/^[A-Za-z]+$/.test(w)&&w.length>6){for(var i=0;i<w.length;i+=4)out.push(w.slice(i,i+4))}
+    else if(/^[가-힣]+$/.test(w)&&w.length>2){for(var j=0;j<w.length;j+=2)out.push(w.slice(j,j+2))}
+    else out.push(w)});
+  return out}
+function words(text){return (text.match(/[A-Za-z0-9가-힣]+/g)||[]).length}
+function run1(){var t=$("t1in").value,p=pieces(t);$("t1out").innerHTML="";p.forEach(function(x){var s=document.createElement("span");s.textContent=x;$("t1out").appendChild(s)});
+  $("t1cnt").textContent="từ "+words(t)+"→ mảnh "+p.length+"mảnh";}
+$("t1in").addEventListener("input",run1);
+document.querySelectorAll("[data-t1]").forEach(function(b){b.addEventListener("click",function(){$("t1in").value=b.dataset.t1;document.querySelectorAll("[data-t1]").forEach(function(x){x.classList.toggle("on",x===b)});run1()})});
+run1();
+/* ---- 실험 2: 숫자 묶음 지도 ---- */
+var V={lab:[0.9,0.1],assistant:[0.6,0.1],coat:[0.2,0.9],white:[0.3,0.4],winter:[0,0.5],adult:[0,0.1],woman:[0.1,0.1]};
+var P={"lab assistant":["lab","assistant"],"adult woman":["adult","woman"],"white coat":["white","coat"],"winter coat":["winter","coat"]};
+function avg(a){return[(V[a[0]][0]+V[a[1]][0])/2,(V[a[0]][1]+V[a[1]][1])/2]}
+var LC=avg(["lab","coat"]);
+function dist(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2))}
+var map=$("t2map"),NS="http://www.w3.org/2000/svg";
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||map).appendChild(e);return e}
+function X(v){return 60+v*420}function Y(v){return 330-v*290}
+function drawMap(sel){map.innerHTML="";
+  mk("line",{x1:60,y1:330,x2:500,y2:330,stroke:"#8b93a7"});mk("line",{x1:60,y1:330,x2:60,y2:20,stroke:"#8b93a7"});
+  var t=mk("text",{x:500,y:358,"text-anchor":"end","font-size":13,fill:"#5b6478"});t.textContent="Cảm giác phòng thí nghiệm →";
+  t=mk("text",{x:66,y:32,"font-size":13,fill:"#5b6478"});t.textContent="↑ Cảm giác trang phục";
+  var OFF={adult:[-46,4],woman:[6,-10],assistant:[-30,-12],lab:[8,4]};Object.keys(V).forEach(function(k){var o=OFF[k]||[8,4];mk("circle",{cx:X(V[k][0]),cy:Y(V[k][1]),r:5,fill:"#8b93a7"});var tt=mk("text",{x:X(V[k][0])+o[0],y:Y(V[k][1])+o[1],"font-size":13,fill:"#5b6478"});tt.textContent=k});
+  mk("rect",{x:X(LC[0])-8,y:Y(LC[1])-8,width:16,height:16,fill:"#c0392b"});var lt=mk("text",{x:X(LC[0])+12,y:Y(LC[1])-10,"font-size":14,"font-weight":700,fill:"#c0392b"});lt.textContent="lab coat";
+  var p=avg(P[sel]);mk("line",{x1:X(p[0]),y1:Y(p[1]),x2:X(LC[0]),y2:Y(LC[1]),stroke:"#6b4fd8","stroke-width":2.5,"stroke-dasharray":"6 5"});
+  mk("circle",{cx:X(p[0]),cy:Y(p[1]),r:9,fill:"#6b4fd8"});var st=mk("text",{x:X(p[0])+12,y:Y(p[1])+20,"font-size":14,"font-weight":700,fill:"#6b4fd8"});st.textContent=sel;
+  $("t2out").innerHTML="<b>"+sel+"</b> với điểm trung bình ("+p[0].toFixed(2)+", "+p[1].toFixed(2)+") → lab coat ("+LC[0].toFixed(2)+", "+LC[1].toFixed(2)+") cách <b>"+dist(p,LC).toFixed(3)+"</b>";}
+Object.keys(P).forEach(function(k,i){var b=document.createElement("button");b.textContent=k;if(!i)b.className="on";b.addEventListener("click",function(){document.querySelectorAll("#t2btn button").forEach(function(x){x.classList.toggle("on",x===b)});drawMap(k)});$("t2btn").appendChild(b)});
+drawMap("lab assistant");
+/* ---- 실험 4: 무엇이 가운을 불렀나 ---- */
+var BASE=[0,0.8,0.9,0]; /* 가운, 코트, 바닷가, 교실: 받은 그림의 몫 */
+var ADD={word:{lab:[0.9,0,0,0.1],woman:[0,0,0,0]},ref:{full:[0.9,0,0,0],face:[0.4,0,0,0],head:[0,0,0,0]},rule:{none:[0,0,0,0],all:[0,0,0,0.9]}};
+var S={word:"lab",ref:"full",rule:"none"};
+var NAMES=["Phía áo blouse","Phía áo khoác","Phía bờ biển","Phía lớp học"],COL=["#c0392b","#2f6fd6","#18a0a8","#b7791f"];
+function score(){var v=BASE.slice();["word","ref","rule"].forEach(function(k){ADD[k][S[k]].forEach(function(x,i){v[i]+=x})});return v.map(function(x){return Math.round(x*10)/10})}
+function run4(){var v=score(),b=$("t4bars");b.innerHTML="";
+  v.forEach(function(x,i){var r=document.createElement("div");r.className="brow";r.innerHTML='<span>'+NAMES[i]+'</span><span class="btrack"><i style="width:'+Math.min(100,x/2*100)+'%;background:'+COL[i]+'"></i></span><span>'+x.toFixed(1)+'</span>';b.appendChild(r)});
+  var coat=v[0]>v[1]?"áo blouse trắng":"áo khoác mùa đông",place=v[3]>v[2]?"lớp học":"bờ biển";
+  var real={"lab|full|none":1,"lab|face|all":2,"woman|head|none":3}[S.word+"|"+S.ref+"|"+S.rule];
+  $("t4out").innerHTML="Dự đoán: <b>"+coat+"</b> mặc Haru, địa điểm <b>"+place+"</b>"+(real?" — Kết quả đã chạy thực tế "+real+"lần, cùng tổ hợp.":" — Tổ hợp này chưa chạy thực tế (chỉ dự đoán).");
+  document.querySelectorAll("#shots4 figure").forEach(function(f){var on=+f.dataset.r===real;f.classList.toggle("on",on);f.classList.toggle("dim",!!real&&!on)})}
+document.querySelectorAll("#lab4 [data-k]").forEach(function(b){b.addEventListener("click",function(){S[b.dataset.k]=b.dataset.v;document.querySelectorAll('#lab4 [data-k="'+b.dataset.k+'"]').forEach(function(x){x.classList.toggle("on",x===b)});run4()})});
+run4();
+/* ---- 퀴즈 ---- */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"Đúng rồi. "+(q.dataset.why||""):"Cùng xem lại nhé? Đáp án là '"+bs[ans].textContent+"'."})})});
+window.__lab={pieces:pieces,dist:dist,avg:avg,score:score,S:S,run4:run4};
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-1_text_to_numbers", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "토큰(낱말 조각)", "en": "Token", "vi": "Token (mảnh từ)"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "요청문을 정해진 규칙으로 자른 짧은 조각. 긴 낱말은 여러 조각, 문장 부호도 한 조각.", "vi": "Mảnh nhỏ của câu lệnh được cắt theo quy tắc cố định. Từ dài thành nhiều mảnh, dấu câu cũng là một mảnh."}}, {"id": "lab:method/tokenization", "type": "Method", "label": {"ko": "조각 나누기", "en": "Tokenization", "vi": "Cắt thành mảnh"}, "page": "7-1_text_to_numbers", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자주 나온 글자 조합을 모은 조각 사전으로 글을 자른다.", "vi": "Cắt văn bản bằng từ điển mảnh gồm các tổ hợp chữ cái hay xuất hiện."}}, {"id": "lab:concept/embedding", "type": "Concept", "label": {"ko": "숫자 묶음(임베딩)", "en": "Embedding", "vi": "Bộ số (embedding)"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각마다 붙는 숫자 여러 개. 함께 자주 나오는 조각끼리 숫자가 가깝다.", "vi": "Mỗi mảnh gắn với nhiều con số. Các mảnh hay đi cùng nhau có con số gần nhau."}}, {"id": "lab:method/euclidean-distance", "type": "Method", "label": {"ko": "두 점 사이 거리", "en": "Euclidean distance", "vi": "Khoảng cách giữa hai điểm"}, "page": "7-1_text_to_numbers", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "가로 차이와 세로 차이로 대각선 길이를 구한다(피타고라스 정리).", "vi": "Tính độ dài đường chéo từ chênh lệch ngang và dọc (định lý Pythagoras)."}}, {"id": "lab:method/text-encoder", "type": "Method", "label": {"ko": "텍스트 인코더", "en": "Text encoder", "vi": "Bộ mã hóa văn bản"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "조각들의 숫자 묶음을 한꺼번에 받아 앞뒤를 보고 고치는 신경망. 실측 모델 파일 8,916MB.", "vi": "Mạng nơ-ron nhận cả bộ số của các mảnh cùng lúc, nhìn trước sau để chỉnh sửa. File mô hình thực tế 8.916MB."}}, {"id": "lab:method/weighted-average", "type": "Method", "label": {"ko": "가중평균으로 섞기", "en": "Weighted mixing", "vi": "Trộn theo trung bình có trọng số"}, "page": "7-1_text_to_numbers", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "다른 조각의 숫자를 비율대로 섞는다. 조건문을 걸어도 그 낱말의 숫자는 남는다.", "vi": "Trộn số của mảnh khác theo tỉ lệ. Dù thêm điều kiện, số của từ đó vẫn còn."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "vi": "Hình tham khảo"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다.", "vi": "Hình kèm theo cũng thành bộ số. Mô hình chạy cục bộ bám khá sát trang phục của hình tham khảo."}}, {"id": "lab:concept/prompt-leak", "type": "Limitation", "label": {"ko": "낱말이 엉뚱한 것을 부름", "en": "Unintended concept leakage", "vi": "Từ gọi nhầm thứ khác"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'lab assistant'가 흰 가운을, 모든 그림에 넣은 교실 규칙이 교실을 불렀다(drawing_lab_16 g34).", "vi": "'lab assistant' kéo theo áo blouse trắng, còn quy tắc 'lớp học' đặt trong mọi hình đã gọi ra lớp học (drawing_lab_16 g34)."}}, {"id": "lab:limitation/negation", "type": "Limitation", "label": {"ko": "부정어의 한계", "en": "Negation weakness", "vi": "Giới hạn của phủ định"}, "page": "7-1_text_to_numbers", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'no lab coat'도 조각으로는 lab·coat를 담아 오히려 부를 수 있다.", "vi": "'no lab coat' vẫn chứa lab và coat dưới dạng mảnh, nên có thể lại gọi ra đúng thứ đó."}}, {"id": "lab:metric/transfer-time", "type": "Metric", "label": {"ko": "옮기는 시간", "en": "Transfer time", "vi": "Thời gian chuyển dữ liệu"}, "page": "7-1_text_to_numbers", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "크기 ÷ 통로 속도. 8,916MB ÷ 약 31,500MB/초 ≈ 0.28초(이론상 최소).", "vi": "Dung lượng ÷ tốc độ đường truyền. 8.916MB ÷ khoảng 31.500MB/giây ≈ 0,28 giây (tối thiểu về lý thuyết)."}}, {"id": "lab:claim/prompt-minimal", "type": "Claim", "label": {"ko": "필요한 것은 자세히, 필요 없는 것은 빼기", "en": "Keep prompts relevant", "vi": "Mô tả kỹ điều cần, bỏ điều không cần"}, "page": "7-1_text_to_numbers", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "해당 없는 규칙과 낱말을 빼고 지킬 말을 앞에 두자 g34가 3회에 합격했다.", "vi": "Bỏ quy tắc và từ không liên quan, đưa điều cần giữ lên trước, g34 đạt yêu cầu ở lần thứ 3."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "vi": "Tạo ảnh"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "vi": "Nhóm chủ đề tạo ảnh"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "vi": "Phần cứng GPU"}, "page": "7-1_text_to_numbers", "anchor": "#map", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "vi": "Nhóm chủ đề phần cứng GPU"}}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/tokenization", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/embedding", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/weighted-average", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/negation", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/transfer-time", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/prompt-minimal", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:derivedFrom", "o": "lab:method/tokenization", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/token", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/euclidean-distance", "p": "lab:relatedTo", "o": "lab:concept/embedding", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/text-encoder", "p": "lab:relatedTo", "o": "lab:method/weighted-average", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/reference-image", "p": "lab:hasLimitation", "o": "lab:concept/prompt-leak", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/prompt-leak", "p": "lab:addressedBy", "o": "lab:claim/prompt-minimal", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-attention","type":"paper-conference","title":"Attention Is All You Need","author":[{"family":"Vaswani","given":"A."},{"family":"Shazeer","given":"N."},{"family":"Parmar","given":"N."},{"family":"Uszkoreit","given":"J."},{"family":"Jones","given":"L."},{"family":"Gomez","given":"A. N."},{"family":"Kaiser","given":"Ł."},{"family":"Polosukhin","given":"I."}],"issued":{"date-parts":[[2017]]},"container-title":"NeurIPS 2017","URL":"https://arxiv.org/abs/1706.03762","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-bpe","type":"paper-conference","title":"Neural Machine Translation of Rare Words with Subword Units","author":[{"family":"Sennrich","given":"R."},{"family":"Haddow","given":"B."},{"family":"Birch","given":"A."}],"issued":{"date-parts":[[2016]]},"container-title":"ACL 2016","URL":"https://arxiv.org/abs/1508.07909","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-word2vec","type":"article","title":"Efficient Estimation of Word Representations in Vector Space","author":[{"family":"Mikolov","given":"T."},{"family":"Chen","given":"K."},{"family":"Corrado","given":"G."},{"family":"Dean","given":"J."}],"issued":{"date-parts":[[2013]]},"URL":"https://arxiv.org/abs/1301.3781","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-dl16","type":"webpage","title":"구조 먼저 그리기 연구실 16 · 8부 불합격과 교정","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026,12,15]]},"URL":"https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-1 Chữ thành số — Câu lệnh của thầy Tác họa sẽ vào GPU dưới dạng nào? | Loạt AI tạo sinh 03", "number": "7-1", "series": "Loạt AI tạo sinh 03 — Một phút để một bức tranh đi qua GPU", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/embedding", "lab:method/text-encoder", "lab:concept/reference-image"], "basedOn": ["ref-dl16"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-1 Chữ thành số — Câu lệnh của thầy Tác họa sẽ vào GPU dưới dạng nào? | Loạt AI tạo sinh 03, v1.0.", "title_ko": "7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-1 글이 숫자가 되기 — 작화선생의 요청문은 GPU에 어떤 모양으로 들어갈까 | 생성형 AI 시리즈 03, v1.0.", "language": ["vi"], "translationOf": "7-1_text_to_numbers.html"}</script>
+<script src="kg/kgx.vi.js"></script>
+</body>
+</html>

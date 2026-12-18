@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_small_then_large.html", "en": "7-2_small_then_large.en.html", "zh": "7-2_small_then_large.zh.html", "ja": "7-2_small_then_large.ja.html", "uz": "7-2_small_then_large.uz.html", "ru": "7-2_small_then_large.ru.html", "vi": "7-2_small_then_large.vi.html"}, "cur": "uz", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-2 Kichik chizib, keyin kattalashtirish — 1024×1024 rasmni nega boshidan chizmaymiz | Generativ AI seriyasi 03</title>
+<meta name="description" content="Rasm modeli 1024×1024 rasmni boshidan chizmaydi. 3 145 728 raqam o‘rniga 262 144 ta ishchi raqam bilan hisoblaydi, oxirida VAE uni rasmga qaytaradi. Mahalliy serverda yaratilgan Haru to‘liq bo‘y rasmi bilan kuzatamiz.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-2 Kichik chizib, keyin kattalashtirish — 1024×1024 rasmni nega boshidan chizmaymiz | Generativ AI seriyasi 03">
+<meta property="og:description" content="12 marta kichik chizib, oxirida qaytaramiz. Ishchi raqamlar va VAE mahalliy rasm bilan.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-2.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.canv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}
+.canv figure{margin:0;border:2px solid var(--hair);padding:6px;background:#fff}
+.canv canvas{width:100%;height:auto;display:block;background:var(--soft)}
+.canv figcaption{font-size:13px;margin-top:6px;line-height:1.5}
+.pix{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;max-width:240px;margin:8px 0}
+.pix b{aspect-ratio:1;display:block}
+.rgb{font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;max-width:420px}
+</style>
+<link rel="alternate" hreflang="ko" href="7-2_small_then_large.html"><link rel="alternate" hreflang="en" href="7-2_small_then_large.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_small_then_large.zh.html"><link rel="alternate" hreflang="ja" href="7-2_small_then_large.ja.html"><link rel="alternate" hreflang="uz" href="7-2_small_then_large.uz.html"><link rel="alternate" hreflang="ru" href="7-2_small_then_large.ru.html"><link rel="alternate" hreflang="vi" href="7-2_small_then_large.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_small_then_large.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ Seriya bosh sahifasi · 7-1~7-6 topshiriqlar</a><span>7-TOPSHIRIQ 7-2 SIQISH · ★★☆☆☆</span><a href="7-1_text_to_numbers.html">◀ 7-1 Matn raqamga aylanadi</a></div></nav>
+
+<header class="wrap">
+  <figure class="cover pbox"><img src="assets/img/card_7-2.webp" alt="Doktor shovqin bilan to‘ldirilgan kichik ramkani ko‘rsatadi, nuqtali o‘q ortidagi katta ramkada esa qal’ali manzara aniq chizilgan. AbaBot katta ramkani ko‘tarib turadi."></figure>
+  <div class="mtag"><b>7-TOPSHIRIQ 7-2</b><span>Generativ AI seriyasi 03 · Bitta rasm GPU orqali o‘tadigan bir daqiqa</span></div>
+  <h1>Kichik chizib, keyin kattalashtirish<small>1024×1024 rasmni nega boshidan chizmaymiz?</small></h1>
+  <p class="lede">Rasm modeli 25 marta takrorlanish davomida 3 145 728 ta rasm raqamini ko‘rib chiqmaydi. Buning o‘rniga <b>12 marta kam ishchi raqam</b> bilan chizadi va oxirida bir marta rasmga qaytaradi. Mahalliy serverda yaratilgan Haru to‘liq bo‘y rasmi orqali jarayonni ko‘ramiz.</p>
+  <p class="byline">Matn · Ahn Sangsun (M-Robo kompaniyasi rahbari) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap" id="three" aria-labelledby="three-h">
+  <h2 id="three-h">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+  <div class="pbox three">
+    <ol>
+      <li><b>Nimani:</b> ① rasm necha raqamdan iboratligini sanaymiz, ② nega ishchi raqamga kichraytirishni ko‘ramiz, ③ o‘sha raqamlarni rasmga qaytaruvchi neyron tarmoq (VAE) va ④ kichik qismlar nega xiralashishini, ⑤ tugagach qanday kattalashtirilishini ko‘ramiz.</li>
+      <li><b>Nega muhim:</b> Ruxsat 2 marta oshsa, qayta ishlanadigan raqamlar 4 marta ko‘payadi. Vaqt va xotira qayerda oshishini bilsangiz, sozlamani to‘g‘ri tanlaysiz.</li>
+      <li><b>Ishda:</b> "Yuz xiralashdi", "kichik yozuv buzildi" kabi natijani ko‘rib, qayta chizishni yoki kattalashtirib qayta chizishni tanlaysiz.</li>
+    </ol>
+    <p class="ok">Kod va formulalarni bilish shart emas. Faqat ko‘paytirish va bo‘lish kerak.</p>
+    <details><summary>Ingliz qisqartmalari izohi (ochish uchun bosing)</summary>
+      <dl>
+        <dt>piksel</dt><dd>Rasmni tashkil qiluvchi bitta kichik nuqta. Rang uchun qizil, yashil, ko‘k raqamlardan uchtasi yoziladi.</dd>
+        <dt>RGB</dt><dd>Qizil (R), yashil (G), ko‘k (B). Har biri 0–255 oralig‘ida raqam.</dd>
+        <dt>VAE</dt><dd>Rasmni ishchi raqamlarga kichraytiradigan (kodlovchi) va uni rasmga qaytaradigan (dekodlovchi) neyron tarmoq. Bu serverda 644 MB.</dd>
+        <dt>Kattalashtirish (upscale)</dt><dd>Tayyor rasmni kattalashtirish. Bu yerda 4x-AnimeSharp modeli ishlatiladi.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="wrap" id="why" aria-labelledby="why-h">
+  <h2 id="why-h"><span class="no">Voqea</span> AbaBot taklifi: "Boshidan katta chizaylik!"</h2>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><i>Rassom o‘qituvchi</i>Maxsus dars rasmi ekranda katta ko‘rsatiladi. Haru to‘liq bo‘y rasmida yuz kichik, shuning uchun ko‘zlar biroz xiralashgan ko‘rinadi.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>Oson! 1024 o‘rniga 2048 bilan chizsak, 2 marta katta bo‘ladi, 2 marta aniqroq bo‘ladi va vaqt ham 2 marta ketadi, shunday emasmi!</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Avval "2 marta" to‘g‘rimi, sanab ko‘raylik. Model aslida rasm raqamlarini emas, ishchi raqamlarni qayta ishlaydi.</div></div>
+    <div class="say"><img src="assets/cast/doctor_E08.webp" alt="Doktor"><div><i>Doktor</i>Yaxshi. Avval rasm necha raqamdan iboratligini sanaymiz. Hisob faqat ko‘paytirish.</div></div>
+  </div>
+  <div class="flow"><span>7-1 Matn → raqam</span><em>→</em><span class="on">7-2 Kichik chizish</span><em>→</em><span>7-3 Shovqindan tozalash</span><em>→</em><span>7-4 GPU bir qadam</span><em>→</em><span>7-5 16GB ga sig‘dirish</span><em>→</em><span>7-6 Shaxsni almashtirish</span></div>
+  <p class="sub">7-1 da so‘rov raqamga aylandi. Endi rasm tomonidagi raqamlar. Bu ishchi raqamlar keyingi qismda shovqindan boshlanib, 25 marta silliqlanadi.</p>
+</section>
+
+<!-- 단계 1 -->
+<section class="wrap step" id="s1" aria-labelledby="s1-h">
+  <h2 id="s1-h"><span class="no">1-bosqich</span> Rasm — bu raqamlar<span class="tag">Kundalik: piksel va RGB</span></h2>
+  <p><b>Vaziyat.</b> Doktor so‘raydi: "1024×1024 rasm necha raqam?" Bitta nuqta (piksel) qizil, yashil, ko‘k raqamlardan uchtasi. Demak 1024 × 1024 × 3 = <b>3 145 728 ta</b>.</p>
+  <div class="lab" id="lab1">
+    <div class="lt">Tajriba 1 · Haru rasmidagi bitta nuqtaga yaqindan qarash</div>
+    <p class="note">Quyidagi rasm laboratoriya serverida mahalliy Qwen modeli bilan yaratilgan Haru to‘liq bo‘y rasmi (832×1216 da yaratilgan, kichraytirib ko‘rsatilgan). Rasmni bossangiz, o‘sha joydagi 8×8 nuqtalar bloki va raqamlari chiqadi.</p>
+    <div class="canv">
+      <figure><canvas id="c1" width="701" height="1024" aria-label="Mahalliy yaratilgan Haru to‘liq bo‘y rasmi"></canvas><figcaption>Bosgan joyda qizil kvadrat ko‘rsatiladi</figcaption></figure>
+      <figure><div class="pix" id="pix"></div><p class="rgb" id="rgb">Rasmni bosing.</p><p class="note">8×8 = 64 nuqta × 3 raqam = <b>192 ta</b> raqam shu kichik kvadratga sig‘adi.</p></figure>
+    </div>
+  </div>
+  <div class="sol"><p><b>풀이.</b> 그림은 결국 숫자의 큰 표입니다. 1024×1024 그림이면 3,145,728개, 그림을 만드는 동안 이 숫자를 25번 고친다면 7천만 번이 넘는 숫자를 다뤄야 합니다(3,145,728 × 25 = 78,643,200).</p></div>
+  <div class="daily"><div><b>Kundalik misolda:</b> telefon suratining hajmi MB bilan chiqishi shu raqamlardan. Siqishdan oldingi 1024×1024 surat taxminan 3 MB (har raqam 1 bayt).</div><div><b>Mahalliy rasm ishida:</b> rasm raqamlari ko‘paysa, xotira va vaqt oshadi. Shuning uchun model rasm raqamlarini to‘g‘ridan-to‘g‘ri o‘zgartirmaydi (2-bosqich).</div></div>
+  <div class="quiz" data-ans="1"><b>Tekshiruv 1.</b> 512×512 rasmda necha raqam bor?
+    <div class="opts"><button>262 144 ta</button><button>786 432 ta</button><button>3 145 728 ta</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 2 -->
+<section class="wrap step" id="s2" aria-labelledby="s2-h">
+  <h2 id="s2-h"><span class="no">2-bosqich</span> Ishchi raqamga kichraytirib chizish<span class="tag">Usul: yashirin fazo</span></h2>
+  <p><b>Vaziyat.</b> Rasm modeli 8×8 nuqta bloki (192 raqam) ni <b>16 raqam</b>ga siqilgan "ishchi raqam" bilan ishlaydi. 1024×1024 rasmda har 128×128 katakcha 16 raqam.</p>
+  <div class="pair">
+    <div class="why"><h4>Nega bu usul tanlandi</h4>
+      <p><b>Muammo:</b> shovqinni 25 marta tozalash kerak, har safar 3 145 728 rasm raqamini ishlatsak vaqt va xotira juda ko‘p ketadi.</p>
+      <p><b>Oldingi usulning chegarasi:</b> dastlabki rasm modellari rasm raqamlari ustida to‘g‘ridan-to‘g‘ri ishlardi, shuning uchun katta rasmlar qiyin edi.</p>
+      <p><b>Yechim:</b> rasmni faqat "qayerda qanday shakl, rang va tekstura borligini" saqlovchi kichik raqamlarga kichraytiramiz va o‘sha ustida chizamiz. Bu ishchi raqamlar joylashgan joy ilmiy atamada <b>yashirin fazo</b> deyiladi.</p>
+      <p><b>Raqam bilan:</b> 192 → 16, <b>12 marta</b> kam ishlanadi.</p>
+    </div>
+    <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> 128 va 12 marta qayerdan chiqdi?</div></div>
+      <p><b>Maktab matematikasi bilan:</b> bo‘lish va nisbat.</p>
+      <div class="calc"><b>Raqamlarda bir marta hisoblaymiz</b><br>
+        Eni va bo‘yi: 1024 ÷ 8 = <b>128</b> → ishchi katakcha 128 × 128<br>
+        Ishchi raqamlar: 128 × 128 × 16 = <b>262 144 ta</b><br>
+        Nisbat: 3 145 728 ÷ 262 144 = <b>12</b> (bitta blok bo‘yicha 192 ÷ 16 = 12)</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Xuddi shu rasm, lekin 12 marta kam raqam bilan chizilyapti!</div></div>
+    </div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/jupanbot_E09.webp" alt="AbaBot"><div><i>AbaBot</i>Baribir 2048 bilan chizsak raqamlar faqat 2 marta ko‘payadi-ku?</div></div><div class="say r"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Tayoqchani siljitib o‘zing sanab ko‘r.</div></div></div>
+  <div class="lab" id="lab2">
+    <div class="lt">Tajriba 2 · Ruxsat o‘zgarsa raqamlar necha marta ko‘payadi?</div>
+    <input type="range" id="r2" min="0" max="4" step="1" value="2" aria-label="Ruxsat"><span id="r2l" class="rgb"></span>
+    <div class="bars" id="b2"></div>
+    <p id="o2" aria-live="polite"></p>
+    <p class="note">Tayoqcha uzunligi 2048×2048 rasm raqamlari (12 582 912 ta) ga qarab chizilgan. Ishchi raqamlar har 8×8 blokda 16 ta deb hisoblangan.</p>
+  </div>
+  <div class="ai"><b class="h">AI hukm burchagi</b> AbaBot (AI roli) "1024 → 2048 — 2 marta" deb javob berdi. <b>Tekshirish kerak:</b> ① faqat eni ko‘paydimi yoki eni va bo‘yi ham? ② raqamlar necha marta ko‘paydi? Eni va bo‘yi ikkalasi 2 marta bo‘lgani uchun raqamlar 2 × 2 = <b>4 marta</b>. Bo‘laklarning o‘zaro hisobi esa bundan ham tez o‘sadi. Haqiqiy vaqtni 7-4 va 7-5 da serverda o‘lchaymiz.</div>
+  <div class="limit"><b>Bu bosqichning chegarasi:</b> 8×8 blokni 16 raqamga siqsak, juda kichik qismlar (kiprik tolasi, kichik yozuv) sig‘maydi. Bu yo‘qotish 4-bosqichning mavzusi.</div>
+  <div class="quiz" data-ans="2"><b>Tekshiruv 2.</b> 2048×2048 rasmning ishchi raqamlari 1024×1024 dagidan necha marta katta?
+    <div class="opts"><button>2 marta</button><button>3 marta</button><button>4 marta</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 3 -->
+<section class="wrap step" id="s3" aria-labelledby="s3-h">
+  <h2 id="s3-h"><span class="no">3-bosqich</span> Oxirida rasmga qaytarish<span class="tag">Usul: VAE</span></h2>
+  <p><b>Vaziyat.</b> 25 marta silliqlangan ishchi raqamlar hali rasm emas. Oxirida VAE ning orqa neyron tarmog‘i (dekoder) 128×128×16 ni 1024×1024×3 rasmga qaytaradi. Asbob panelida bu "raqamlarni rasmga qaytarish" bosqichi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/fruitfly_E07.webp" alt="Meva pashshasi tadqiqotchisi"><div><i>Meva pashshasi tadqiqotchisi</i>Oddiygina kichraytirib keyin kattalashtirsang, faqat xiralashadi. VAE esa oldindan o‘rganilgan: "Bu yerda mana bunday chiziq bo‘lgan" degan ma’lumotni 16 raqamga yozib, keyin tiklaydi.</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E07.webp" alt="AbaBot"><div><i>AbaBot</i>Apparat tomondan VAE 644 MB, shuning uchun yengil. Har rasmga bir marta ishlaydi, tez tugaydi.</div></div>
+  </div>
+  <div class="lab" id="lab3">
+    <div class="lt">Tajriba 3 · Oddiy kichraytirib kattalashtirish va VAE qaytarish</div>
+    <div class="canv">
+      <figure><canvas id="c3a" width="350" height="512" aria-label="Asl"></canvas><figcaption><b>Asl</b> mahalliy yaratilgan Haru (1/8 hudud kattalashtirilgan)</figcaption></figure>
+      <figure><canvas id="c3b" width="350" height="512" aria-label="Oddiy o‘rtacha"></canvas><figcaption><b>8×8 o‘rtacha bilan kichraytirib kattalashtirildi</b> har blokda faqat 3 raqam qoldi</figcaption></figure>
+      <figure><canvas id="c3c" width="350" height="512" aria-label="VAE bilan kichraytirib qaytarilgan rasm"></canvas><figcaption><b>VAE bilan kichraytirib qaytarildi</b> har blokda 16 raqam (serverda o‘lchangan, 3,0 s)</figcaption></figure>
+    </div>
+    <div class="ctrl"><button data-z="face" class="on">Yuz tomondan</button><button data-z="hand">Qo‘l va cho‘ntak tomondan</button><button data-z="shoe">Poyabzal tomondan</button></div>
+    <p class="note">O‘rtadagi rasmni ushbu sahifa o‘zi hisobladi (8×8 nuqtaning o‘rtacha rangi bilan to‘ldirilgan). O‘ngdagisi esa xuddi shu Haru rasmini laboratoriya serveridagi VAE (WanVAE) bilan ishchi raqamga kichraytirib, qaytarilgan haqiqiy natija. Server 701 pikselli enini 16 ga karrali 688 pikselga moslashtirgani uchun ikki chetdan biroz kesilgan, sahifa esa kesilgan qismga mos joy ajratib ko‘rsatadi.</p>
+    <div class="bars" id="b3"></div>
+  </div>
+  <div class="sol"><p><b>Raqam bilan o‘lchash.</b> Asl rasm va har nuqtadagi rang raqamlari (0–255) o‘rtacha qancha farq qilishini o‘lchasak, 8×8 o‘rtacha <b>9,81</b>, VAE bilan qaytarish <b>1,91</b>. Adolatli taqqoslash uchun raqamlarni taxminan saqlaydigan 4×4 o‘rtachani (16 marta kichraytirish) ham o‘lchasak <b>7,06</b>. VAE 12 marta kichraytirsa ham xatosi 4×4 o‘rtachaning taxminan to‘rtdan biri (7,06 ÷ 1,91 ≈ 3,7).</p>
+  <p><b>Yechim.</b> Faqat o‘rtacha qoldirilsa, har blok bitta rang bo‘lib, pog‘onali ko‘rinadi. VAE esa xuddi shunday o‘lchamdagi blokka 16 raqam yozadi: "chiziq qaysi yo‘nalishda o‘tadi, qaysi tomoni yorqin" kabi ma’lumot saqlanadi. Shuning uchun 12 marta kichiksa ham rasmga qaytishi mumkin.</p>
+  <p><b>Izoh.</b> Rasm modeli haqiqatda "chizadigan" joy — ishchi raqamlar, VAE esa natijani ko‘radigan rasmga o‘tkazuvchi oxirgi tarjimon.</p></div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> VAE ham mukammal emas. Serverda o‘lchaganda eng ko‘p o‘zgargan joylar bosh ustidagi ingichka sochlar va poyabzal bog‘ichi atrofi bo‘ldi. 16 raqamga sig‘magan juda ingichka chiziqlar va kichik yozuvlar qaytarishda biroz o‘zgaradi.</div>
+</section>
+
+<!-- 단계 4 -->
+<section class="wrap step" id="s4" aria-labelledby="s4-h">
+  <h2 id="s4-h"><span class="no">4-bosqich</span> Kichik qismlarga joy kam<span class="tag">Sozlama: yuz o‘lchami va ishchi katakchalar</span></h2>
+  <p><b>Vaziyat.</b> Rassom o‘qituvchi boshida aytgan gapga qaytamiz: "To‘liq bo‘y rasmda ko‘zlar biroz xiralashgan." Rasm xususiyatini raqamda ko‘rsak, sabab chiqadi.</p>
+  <div class="talk">
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><i>Rassom o‘qituvchi</i>832×1216 to‘liq bo‘y rasmda Haru yuzi balandligi taxminan 120 piksel (rasmga qarab taxmin). Ko‘zi esa taxminan 25 piksel.</div></div>
+    <div class="say"><img src="assets/cast/haru_E19.webp" alt="Haru"><div><i>Haru</i>Demak ishchi raqamlarda mening ko‘zim necha katakcha bo‘ladi?</div></div>
+  </div>
+  <div class="lab" id="lab4">
+    <div class="lt">Tajriba 4 · Qism o‘lchami → ishchi katakchalar soni</div>
+    <input type="range" id="r4" min="8" max="400" step="1" value="120" aria-label="Qism o‘lchami (piksel)"><span class="rgb" id="r4l"></span>
+    <div class="ctrl"><button data-p="25">Ko‘z 25 px</button><button data-p="120" class="on">Yuz 120 px</button><button data-p="300">Bust rasmidagi yuz 300 px</button><button data-p="24">Kichik harf (bitta belgi) 24 px</button></div>
+    <p id="o4" aria-live="polite"></p>
+  </div>
+  <div class="sol">
+    <p><b>Yechim.</b> 120 piksel yuz 120 ÷ 8 = 15, ya’ni ishchi katakchada taxminan 15×15. 25 piksel ko‘z esa taxminan 3 katakcha, ko‘zning shakli va yorug‘ini sig‘dirishga deyarli joy yo‘q.</p>
+    <p><b>Shuning uchun amalda shunday qildik.</b> Mahalliy faqat ishlatiladigan namuna rasmlarni yaratganda, bust va yuz rasmlari to‘liq bo‘ydan kesilmadi. Bitta to‘liq bo‘y rasm qo‘shib, "faqat kompozitsiyani o‘zgartirib katta qilib qayta chiz" deb yangidan chizildi. Yuz katta chizilsa, yuzga ko‘p ishchi katakcha ajratiladi (<a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">fruitfly-lab-expressions · mahalliy namuna rasmlari</a>).</p>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E10.webp" alt="Ustoz rassom"><div><i>Rassom o‘qituvchi</i>Mahalliy rasmda rasm ichidagi yozuv ham zaif edi — sababi shu. 24 piksellik bitta harf faqat 3×3 katakcha. Shuning uchun mahalliy so‘rovga "doska va ekranda yozuv yo‘q, faqat katta shakllar" degan qoida qo‘shildi.</div></div></div>
+  <p class="calm">Shu yerda bir to‘xtasangiz ham bo‘ladi. "Rasmning kichik qismi = ishchi katakchasi kam qism" degan bog‘liqlikni olib ketsangiz kifoya.</p>
+  <div class="quiz" data-ans="0"><b>Tekshiruv 3.</b> To‘liq bo‘y rasmda ko‘z xiralashganda eng samarali usul qaysi?
+    <div class="opts"><button>Yuzni katta qilib qayta chizib, ishchi katakchalarni ko‘paytirish</button><button>Hammasini chizib bo‘lgach, rasmni 2 marta kattalashtirish</button><button>So‘rovga 'sharp eyes' ni o‘nta marta yozish</button></div><div class="fb"></div></div>
+</section>
+
+<!-- 단계 5 -->
+<section class="wrap step" id="s5" aria-labelledby="s5-h">
+  <h2 id="s5-h"><span class="no">5-bosqich</span> Chizib bo‘lgach kattalashtirish<span class="tag">Sozlama: 4x-AnimeSharp · 2 marta</span></h2>
+  <p><b>Vaziyat.</b> Katta ko‘rsatiladigan rasmni qanday tayyorlaymiz? Mahalliy ishda <b>chizib bo‘lgach</b> kattalashtiruvchi model (4x-AnimeSharp) bilan 4 marta kattalashtirib, so‘ng yarmiga kichraytirib 2 marta qildik. 832×1216 → 1664×2432.</p>
+  <div class="mathbox"><h4>Formulalardan qo'rqadigan yordamchi savol beradi</h4>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="Haru"><div><b>Haru:</b> Boshidan 1664×2432 da chizish bilan farqi nimada?</div></div>
+    <div class="calc">Boshidan katta: ishchi raqamlar 208 × 304 × 16 = <b>1 011 712 ta</b> ni 25 marta qayta ishlaymiz<br>
+      Kichik chizib kattalashtirish: 104 × 152 × 16 = <b>252 928 ta</b> ni 25 marta, kattalashtirish esa <b>bir marta</b><br>
+      Ishchi raqamlar nisbati: 1 011 712 ÷ 252 928 = <b>4 marta</b></div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="Haru"><div><b>Haru:</b> Demak takrorlanadigan qismdagi raqamlarni 4 marta oshirish o‘rniga, oxirida bir marta kattalashtirar ekanmiz.</div></div>
+  </div>
+  <div class="sol"><p><b>Izoh.</b> Kattalashtirish modeli yangi narsa o‘ylab topmaydi, balki mavjud chiziq va ranglarni aniqroq qilib kattalashtiradi. Shuning uchun 4-bosqichdagi kabi boshidan kichik chizilgan ko‘z kattalashtirilganda "katta xiralashgan ko‘z" bo‘lib qolishi mumkin. Batafsil qism katta qayta chiziladi, butun rasm o‘lchami esa kattalashtirish bilan moslashtiriladi — amalda ishlatilgan kombinatsiya shu.</p></div>
+  <div class="limit"><b>Bu bosqichning chegarasi:</b> drawing_lab_16 maxsus dars rasmi vaqtni tejash uchun kattalashtirishsiz (--upscale 0) yaratilgan. Kattalashtirish qancha vaqt olishi hali o‘lchanmagan.</div>
+</section>
+
+<section class="wrap" id="duel" aria-labelledby="duel-h">
+  <h2 id="duel-h"><span class="no">Bellashuv</span> Boshidan 2048 yoki 1024 va keyin kattalashtirish</h2>
+  <div class="duel">
+    <div class="side"><h4>AbaBot · "Boshidan katta"</h4><p>Katta chizsak ishchi katakchalar ham ko‘p bo‘ladi, ko‘zlar ham aniq bo‘ladi-ku. Kattalashtirish kabi hiylalar kerak emas!</p></div>
+    <div class="side"><h4>Meva pashshasi tadqiqotchisi · "Kichik chizib, kerakli joyni katta qilish"</h4><p>2048 da ishchi raqamlar 4 marta. 25 marta takrorlash hammasi og‘irlashadi, 16 GB ham zo‘riqadi. Yuzni katta qayta chizib, qolganini kattalashtirsak bo‘ladi.</p></div>
+  </div>
+  <div class="verdictbox"><b>Doktorning hukmi</b> Bu maxsus dars sharoitida (bitta 16 GB server, bir tun, 71 rasm) gap Meva pashshasi tomonida. AbaBot aytganidek, katta chizsak ko‘zga ko‘proq joy ajraladi — bu to‘g‘ri. Ammo xuddi shu natijani yuzni katta qayta chizish bilan ancha kam raqamda olish mumkin bo‘ldi. 2048 da aslida necha soniya ketishini 7-5 o‘lchovida tekshiramiz.</div>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="Ustoz rassom"><div><i>Rassom o‘qituvchi</i>Rasm tomonidan yana bir narsa. Model o‘rgangan o‘lchamdan ancha katta chizilsa, odam ikkiga bo‘linib ketishi yoki kompozitsiya buzilishi tez-tez kuzatilgan. Katta "chizish" va katta "ko‘rsatish" bu ikki xil masala.</div></div></div>
+</section>
+
+<section class="wrap" id="summary" aria-labelledby="sum-h">
+  <h2 id="sum-h"><span class="no">Xulosa</span> Kichik chizib, keyin kattalashtirishning besh qadami</h2>
+  <table class="sum">
+    <tr><th>Bosqich</th><th>Nima qiladi</th><th>Raqam</th></tr>
+    <tr><td>1 Rasm — bu raqamlar</td><td>Bitta nuqta = qizil, yashil, ko‘k raqamlardan uchtasi</td><td>1024×1024 rasm = 3 145 728 ta</td></tr>
+    <tr><td>2 Ishchi raqamlar</td><td>8×8 blokni 16 raqamga siqib, o‘sha ustida chizamiz (yashirin fazo)</td><td>128×128×16 = 262 144 ta, 12 marta kam · ruxsat 2 marta bo‘lsa 4 marta</td></tr>
+    <tr><td>3 VAE bilan qaytarish</td><td>Oxirida bir marta rasmga qaytariladi</td><td>VAE 644 MB · qaytarish xatosi o‘rtacha 1,91 (8×8 o‘rtacha 9,81) · 3,0 s (o‘lchangan)</td></tr>
+    <tr><td>4 Kichik qismlar</td><td>Kichik qismlarga ishchi katakcha kam, shuning uchun zaif</td><td>Yuz 120 px ≈ 15 katakcha, ko‘z 25 px ≈ 3 katakcha</td></tr>
+    <tr><td>5 Kattalashtirish</td><td>Chizib bo‘lgach kattalashtiruvchi model bilan o‘lchamni moslashtiramiz</td><td>832×1216 → 1664×2432, boshidan katta chizish ishchi raqamlarni 4 marta oshiradi</td></tr>
+  </table>
+</section>
+
+<section class="wrap" id="outro" aria-labelledby="out-h">
+  <h2 id="out-h">Rasm 12 marta kichik chizilishini bilgan uch kishi</h2>
+  <div class="trio">
+    <div><img src="assets/cast/haru_E19.webp" alt="Haru"><p><b>Haru</b><br>Mening ko‘zim 3 katakchagina ekan! Demak yuzni alohida katta chizgan ekanmiz-da.</p></div>
+    <div><img src="assets/cast/sia_E16.webp" alt="Siya"><p><b>Sia</b><br>Fartuk burmalari katta, shuning uchun joyi bemalol bordir. Yaxshi.</p></div>
+    <div><img src="assets/cast/moa_E25.webp" alt="Moa"><p><b>Moa</b><br>Keyingi qismda o‘sha kichik raqamlar shovqindan boshlanadi-ku? Qiziq!</p></div>
+  </div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="Doktor"><div><i>Doktor</i>262 144 ta ishchi raqamning hammasi boshida shovqin. O‘sha shovqin 25 marta ichida Haruga aylanishini 7-3 da, serverda har bosqichda to‘xtab suratga olingan haqiqiy rasmlar bilan ko‘ramiz.</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E09.webp" alt=""><img src="assets/cast/x2_E16.webp" alt=""><img src="assets/cast/x3_E13.webp" alt=""><span>Sahna ortida X1 7-3 uchun oltita monitorni qatorga qo‘yadi, X2 12 marta va 4 martani daftarga yozadi, X3 esa serverga bosqichma-bosqich saqlash skriptini ko‘chiradi.</span></div>
+  <div class="next"><a class="pbtn" href="7-1_text_to_numbers.html">◀ 7-1</a><a class="pbtn" href="index.html#missions">Topshiriqlar ro‘yxati</a><a class="pbtn" href="7-3_noise_to_image.html">7-3 Shovqindan rasmga ▶</a><a class="pbtn" href="dashboard.html">Asbob paneli ▶</a></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada chiqqan tushuncha, usul, ko'rsatkich va chegaralar bir joyga to'plangan. Qidiring, bandni bosib qo'shnilarini ko'ring va "Tavsifga o'tish" orqali matnga qaytib keling.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">tanishtiruv sayti</a>) · (M-Robo MChJ) · CC BY-NC 4.0 (tijoriy bo‘lmagan foydalanish, manba ko‘rsatilishi shart) · Misol rasmlari: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions/tree/main/refs/qwen_local">mahalliy namuna rasmlari</a> (RTX 5060 Ti 16GB, mahalliy Qwen) · Qahramon rasmi: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Meva pashshasi laboratoriyasi ifodalari kutubxonasi</a> · Galereya: <a href="https://adminmrobo.github.io/ahnboat_lab_gallery/">Ahn-boat Lab oila galereyasi</a><br>Ishchi raqamlar 16 ta va 8 marta kichraytirish bu serverdagi VAE (WanVAE) kabi modellarda keng ishlatiladigan qiymatlar bilan hisoblangan. Yuz va ko‘z piksel o‘lchamlari rasmga qarab taxmin qilingan (832×1216 asosida).</div></footer>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString("ko-KR")}
+var img=new Image();img.src="assets/img/ex/haru_full_local.webp";
+var rt=new Image();rt.src="assets/img/ex/haru_roundtrip.webp";var curZ="face";rt.onload=function(){zoom(curZ)};
+/* 실험 1 */
+var c1=$("c1"),x1=c1.getContext("2d");
+img.onload=function(){x1.drawImage(img,0,0);zoom("face")};
+c1.addEventListener("click",function(e){var r=c1.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*701),y=Math.floor((e.clientY-r.top)/r.height*1024);pick(x,y)});
+function pick(x,y){x=Math.max(0,Math.min(693,x-4));y=Math.max(0,Math.min(1016,y-4));x1.drawImage(img,0,0);
+  var d=x1.getImageData(x,y,8,8).data,p=$("pix");p.innerHTML="";
+  for(var i=0;i<64;i++){var b=document.createElement("b");b.style.background="rgb("+d[i*4]+","+d[i*4+1]+","+d[i*4+2]+")";p.appendChild(b)}
+  x1.strokeStyle="#c0392b";x1.lineWidth=3;x1.strokeRect(x-2,y-2,12,12);
+  $("rgb").innerHTML="Chap yuqori nuqta: qizil <b>"+d[0]+"</b> · yashil <b>"+d[1]+"</b> · ko‘k <b>"+d[2]+"</b> (0~255)"}
+img.addEventListener("load",function(){pick(350,150)});
+/* 실험 2 */
+var RES=[512,768,1024,1536,2048];
+function run2(){var s=RES[+$("r2").value],pix=s*s*3,lat=(s/8)*(s/8)*16,base=1024*1024*3,bl=128*128*16,max=2048*2048*3;
+  $("r2l").textContent="  "+s+" × "+s;
+  $("b2").innerHTML='<div class="brow"><span>Rasm raqamlari</span><span class="btrack"><i style="width:'+(pix/max*100)+'%;background:#2f6fd6"></i></span><span>'+(pix/1e6).toFixed(2)+'mln</span></div>'+
+   '<div class="brow"><span>Ishchi raqamlar</span><span class="btrack"><i style="width:'+(lat/max*100)+'%;background:#6b4fd8"></i></span><span>'+(lat/1e6).toFixed(2)+'mln</span></div>';
+  $("o2").innerHTML="Rasm raqamlari <b>"+fmt(pix)+"</b> ta · ishchi raqamlar <b>"+fmt(lat)+"</b> ta ("+(s/8)+"×"+(s/8)+"×16) · 1024 ga nisbatan <b>"+(lat/bl).toFixed(2).replace(/\.00$/,"")+"marta</b>"}
+$("r2").addEventListener("input",run2);run2();
+/* 실험 3 막대: 서버 실측 오차 */
+$("b3").innerHTML=[["8×8 o‘rtacha",9.81,"#b8860b"],["4×4 o‘rtacha",7.06,"#2f6fd6"],["VAE qaytarish",1.91,"#6b4fd8"]].map(function(r){return '<div class="brow"><span>'+r[0]+'</span><span class="btrack"><i style="width:'+(r[1]/10*100)+'%;background:'+r[2]+'"></i></span><span>'+r[1]+'</span></div>'}).join("");
+/* 실험 3 */
+var Z={face:[350,70],hand:[300,400],shoe:[300,780]};
+function zoom(k){curZ=k;var z=Z[k],a=$("c3a").getContext("2d"),b=$("c3b").getContext("2d");
+  /* 701x1024 그림에서 175x256 영역을 잘라 2배로 보여 준다 */
+  var sx=Math.min(701-175,Math.max(0,z[0]-87)),sy=Math.min(1024-256,Math.max(0,z[1]));
+  a.imageSmoothingEnabled=true;a.drawImage(img,sx,sy,175,256,0,0,350,512);
+  var t=document.createElement("canvas");t.width=175;t.height=256;var tx=t.getContext("2d");tx.drawImage(img,sx,sy,175,256,0,0,175,256);
+  var d=tx.getImageData(0,0,175,256),o=tx.createImageData(175,256);
+  for(var by=0;by<256;by+=8)for(var bx=0;bx<175;bx+=8){var r=0,g=0,bb=0,n=0;
+    for(var y=by;y<Math.min(256,by+8);y++)for(var x=bx;x<Math.min(175,bx+8);x++){var i=(y*175+x)*4;r+=d.data[i];g+=d.data[i+1];bb+=d.data[i+2];n++}
+    for(y=by;y<Math.min(256,by+8);y++)for(x=bx;x<Math.min(175,bx+8);x++){i=(y*175+x)*4;o.data[i]=r/n;o.data[i+1]=g/n;o.data[i+2]=bb/n;o.data[i+3]=255}}
+  tx.putImageData(o,0,0);b.imageSmoothingEnabled=false;b.drawImage(t,0,0,350,512);
+  if(rt.complete&&rt.naturalWidth){var c=$("c3c").getContext("2d");c.imageSmoothingEnabled=true;c.drawImage(rt,sx-6,sy,175,256,0,0,350,512)}}
+document.querySelectorAll("[data-z]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-z]").forEach(function(x){x.classList.toggle("on",x===btn)});zoom(btn.dataset.z)})});
+/* 실험 4 */
+function run4(v){$("r4").value=v;$("r4l").textContent="  "+v+"piksel";var s=v/8;
+  $("o4").innerHTML=v+"piksel ÷ 8 = <b>"+s.toFixed(1)+"</b> → ishchi katakcha eni-bo‘yi taxminan <b>"+(Math.floor(s)===Math.ceil(s)?s:Math.max(1,Math.floor(s))+"~"+Math.ceil(s))+"</b> ta, raqamlar taxminan <b>"+fmt(Math.round(s*s*16))+"</b> ta"+(s<3?" — shaklni sig‘dirish juda qiyin.":s<16?" — katta shakl chiqadi, lekin tafsilot zo‘rg‘a.":" — tafsilotga joy yetarli.")}
+$("r4").addEventListener("input",function(){run4(+$("r4").value);document.querySelectorAll("[data-p]").forEach(function(x){x.classList.remove("on")})});
+document.querySelectorAll("[data-p]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-p]").forEach(function(x){x.classList.toggle("on",x===btn)});run4(+btn.dataset.p)})});
+run4(120);
+/* 퀴즈 */
+document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");
+  bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");
+    fb.textContent=i===ans?"To‘g‘ri.":"Yana ko‘rib chiqamizmi? To‘g‘ri javob — '"+bs[ans].textContent+"'."})})});
+})();
+</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-2_small_then_large", "nodes": [{"id": "lab:concept/pixel-rgb", "type": "Concept", "label": {"ko": "픽셀과 RGB", "en": "Pixel and RGB", "uz": "Piksel va RGB"}, "page": "7-2_small_then_large", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "점 하나는 빨강·초록·파랑 숫자 3개. 1024×1024 그림은 3,145,728개.", "uz": "Bitta nuqta — qizil, yashil, ko‘k raqamlardan uchtasi. 1024×1024 rasm — 3 145 728 ta."}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재 공간(작업용 숫자)", "en": "Latent space", "uz": "Yashirin fazo (ishchi raqamlar)"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "8×8 점 덩어리를 숫자 16개로 줄인 작업용 숫자. 1024×1024면 128×128×16 = 262,144개.", "uz": "8×8 nuqta blokini 16 raqamga siqqan ishchi raqamlar. 1024×1024 da 128×128×16 = 262 144 ta."}}, {"id": "lab:metric/compression-ratio", "type": "Metric", "label": {"ko": "줄인 비율", "en": "Compression ratio", "uz": "Kichraytirish nisbati"}, "page": "7-2_small_then_large", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "192 ÷ 16 = 12배. 해상도를 2배로 하면 작업용 숫자는 4배.", "uz": "192 ÷ 16 = 12 marta. Ruxsatni 2 marta qilsak, ishchi raqamlar 4 marta."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder", "uz": "VAE (kodlovchi·dekodlovchi)"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.", "uz": "Rasmni ishchi raqamlarga kichraytirib, qayta rasmga qaytaradigan neyron tarmoq. Bu serverdagi WanVAE 644 MB."}}, {"id": "lab:method/average-pooling", "type": "Method", "label": {"ko": "평균으로 줄이기", "en": "Average pooling", "uz": "O‘rtacha bilan kichraytirish"}, "page": "7-2_small_then_large", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "덩어리마다 평균색 하나만 남기는 단순한 줄이기. VAE와 비교용.", "uz": "Har blokda faqat o‘rtacha rang qoldiradigan oddiy kichraytirish. VAE bilan solishtirish uchun."}}, {"id": "lab:limitation/small-detail", "type": "Limitation", "label": {"ko": "작은 부분의 손실", "en": "Small-detail loss", "uz": "Kichik qismlardagi yo‘qotish"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "얼굴 120px ≈ 15자리, 눈 25px ≈ 3자리. 작은 부분과 그림 속 글자가 약하다.", "uz": "Yuz 120 px ≈ 15 katakcha, ko‘z 25 px ≈ 3 katakcha. Kichik qismlar va rasm ichidagi yozuv zaif."}}, {"id": "lab:method/redraw-closeup", "type": "Method", "label": {"ko": "확대해 다시 그리기", "en": "Close-up redraw", "uz": "Katta qilib qayta chizish"}, "page": "7-2_small_then_large", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "전신 한 장을 참고로 붙여 구도만 바꿔 얼굴을 크게 다시 그린다.", "uz": "To‘liq bo‘y rasmni namuna sifatida qo‘shib, faqat kompozitsiyani o‘zgartirib yuzni katta qayta chizish."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기(업스케일)", "en": "Upscaling", "uz": "Kattalashtirish (upscale)"}, "page": "7-2_small_then_large", "anchor": "#s5", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "4x-AnimeSharp로 4배 키운 뒤 절반으로 줄여 2배. 832×1216 → 1664×2432.", "uz": "4x-AnimeSharp bilan 4 marta kattalashtirib, yarmiga kichraytirish — 2 marta. 832×1216 → 1664×2432."}}, {"id": "lab:claim/small-then-large", "type": "Claim", "label": {"ko": "작게 그리고 필요한 곳만 크게", "en": "Draw small, enlarge where needed", "uz": "Kichik chizib, kerakli joyni katta qilish"}, "page": "7-2_small_then_large", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "처음부터 크게 그리면 작업용 숫자 4배. 얼굴만 크게 다시 그리는 편이 16GB 서버에 맞았다.", "uz": "Boshidan katta chizilsa ishchi raqamlar 4 marta. Faqat yuzni katta qayta chizish 16 GB serverga mos keldi."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "uz": "Tasvir yaratish"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "uz": "Tasvir yaratish mavzulari to‘plami"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "uz": "GPU apparati"}, "page": "7-2_small_then_large", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "uz": "GPU apparati mavzulari to‘plami"}}], "edges": [{"s": "lab:concept/pixel-rgb", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/redraw-closeup", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:claim/small-then-large", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:metric/compression-ratio", "p": "lab:broader", "o": "lab:topic/gpu-hardware", "anchor": "#s2", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:derivedFrom", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}, {"s": "lab:concept/latent-space", "p": "lab:hasLimitation", "o": "lab:limitation/small-detail", "anchor": "#s4", "confidence": "high"}, {"s": "lab:limitation/small-detail", "p": "lab:addressedBy", "o": "lab:method/redraw-closeup", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/average-pooling", "p": "lab:contrastsWith", "o": "lab:method/vae", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-vae","type":"paper-conference","title":"Auto-Encoding Variational Bayes","author":[{"family":"Kingma","given":"D. P."},{"family":"Welling","given":"M."}],"issued":{"date-parts":[[2014]]},"container-title":"ICLR 2014","URL":"https://arxiv.org/abs/1312.6114","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-wan","type":"article","title":"Wan: Open and Advanced Large-Scale Video Generative Models","author":[{"literal":"Team Wan"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2503.20314","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="page-meta">{"title": "7-2 Kichik chizib, keyin kattalashtirish — 1024×1024 rasmni nega boshidan chizmaymiz | Generativ AI seriyasi 03", "number": "7-2", "series": "Generativ AI seriyasi 03 — Bitta rasm GPU orqali o‘tadigan bir daqiqa", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/latent-space", "lab:method/vae", "lab:limitation/small-detail", "lab:method/upscale"], "basedOn": ["ref-ldm"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn Sangsun (2026). 7-2 Kichik chizib, keyin kattalashtirish — 1024×1024 rasmni nega boshidan chizmaymiz | Generativ AI seriyasi 03, v1.0.", "title_ko": "7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-2 작게 그리고 나중에 키우기 — 1024×1024 그림을 왜 처음부터 그리지 않을까 | 생성형 AI 시리즈 03, v1.0.", "language": ["uz"], "translationOf": "7-2_small_then_large.html"}</script>
+<script src="kg/kgx.uz.js"></script>
+</body>
+</html>

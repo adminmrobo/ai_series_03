@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "ai_series_03_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренировочная площадка · У регулятора — следующий заказ Художника-наставника | Серия «Генеративный ИИ» 03</title>
+<meta name="description" content="Меняйте разрешение, число шагов, число референсов и число вариантов и смотрите, как меняются время и видеопамять, на регуляторе, построенном по измерениям 7-1–7-7. Миссий 9.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Тренировочная площадка · У регулятора | Серия «Генеративный ИИ» 03">
+<meta property="og:description" content="Сегодня ночью, не переполняя 16 ГБ, локально и через API по отдельности. Регулятор собран по измеренным цифрам.">
+<meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-7.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{font:inherit;padding:8px 14px;border:3px solid var(--line);background:#fff;cursor:pointer}
+.tabs button.on{background:#6b4fd8;color:#fff}
+.panel{display:none}.panel.on{display:block}
+.situ{border:2px solid var(--hair);background:#fafbfd;padding:12px 14px;margin:10px 0;line-height:1.7}
+.ctlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.ctl{border:2px solid var(--hair);padding:10px;background:#fff}
+.ctl.env{border-color:#2e9d5b;background:#f3fbf6}.ctl.dec{border-color:#2f6fd6;background:#f3f7ff}
+.ctl label{display:block;font-size:13.5px;margin-bottom:4px}.ctl b.v{float:right;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%}.ctl select,.ctl input[type=number]{font:inherit;width:100%;padding:4px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.score div{border:2px solid var(--hair);padding:8px;text-align:center;background:#fff}
+.score span{display:block;font-size:12px;color:var(--quiet)}.score b{font-size:20px;font-variant-numeric:tabular-nums}
+.score .good{border-color:#2e9d5b}.score .bad{border-color:#b3261e;background:#fff5f4}
+@media (max-width:640px){.score{grid-template-columns:repeat(2,1fr)}}
+svg.chart{width:100%;height:auto;background:#fff;border:2px solid var(--hair)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:760px){.charts{grid-template-columns:1fr}}
+.mis{list-style:none;padding:0;margin:8px 0}.mis li{border:2px solid var(--hair);padding:8px 10px;margin:6px 0;background:#fff}
+.mis li.done{border-color:#2e9d5b;background:#f3fbf6}.mis li.done::before{content:"✔ ";color:#2e9d5b;font-weight:700}
+.mis li::before{content:"○ ";color:#aab1c2}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.tbl th,.tbl td{border:1px solid var(--hair);padding:5px 7px;text-align:left}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Тренировочная площадка · У регулятора — следующий заказ Художника-наставника | Серия «Генеративный ИИ» 03">
+<meta name="dc.title" content="Тренировочная площадка · У регулятора — следующий заказ Художника-наставника | Серия «Генеративный ИИ» 03">
+<meta name="dc.date" content="2026-12-18">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Как создаётся картинка на GPU? — шесть срочных миссий">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="topbar"><div class="wrap"><a href="../index.html">◀ Главная серии · миссии 7-1–7-7</a><span>Последняя глава · Тренировочная площадка</span><a href="../7-7_lab_court.html">◀ Спецвыпуск 7-7</a></div></nav>
+<header class="wrap">
+  <div class="mtag"><b>PRACTICE Тренировочная площадка</b><span>Серия «Генеративный ИИ» 03 · минута, в которую картинка проходит через GPU</span></div>
+  <h1>У регулятора<small>Выполните следующий заказ Художника-наставника в пределах времени и памяти</small></h1>
+  <p class="lede">Регулятор собран по числам, измеренным в 7-1–7-7. Меняйте разрешение, число шагов, число референсов и число вариантов и решите три заказа. Миссия засчитывается, когда вы сами выполнили её на регуляторе.</p>
+  <p class="byline">Текст · Ан Сансун (генеральный директор M-Robo) · 2026-12-17 · v1.0</p>
+</header>
+
+<section class="wrap">
+  <div class="pbox three"><b>Откуда взялись числа регулятора</b>
+    <ul>
+      <li>Время на шаг: около 0,70 с с 0 референсами, 1,07 с с 1, 1,56 с с 2 при ~1 млн пикселей (логи генерации 21,2 · 30,4 · 42,7 с минус фиксированные 3,7 с, делённые на 25, 7-5). Принято пропорциональным числу групп картинки (7-4).</li>
+      <li>Фиксированное время на кадр 17,7 с: то, что тратится вне шагов при каждом новом запросе (смена текста, перенос, VAE, сохранение; протокол 43,44 − 25,75 с).</li>
+      <li>VRAM: 잡음 걷는 동안 약 15.3GB(7-5). 참고 그림 4장 이상이거나 120만 화소를 넘으면 넘침으로 보고 시간에 1.34배(9장 실측 157.6초 대 어림 118초, 7-5).</li>
+      <li>4 и более референсов в исходном размере 6 и более: таймаут 600 с (протокол ночного запуска, 7-5).</li>
+    </ul>
+    <p class="note">Цифры — учебная прикидка, упрощённая из измерений на этом сервере (RTX 5060 Ti 16 ГБ, Qwen-Image-2.1). На других устройствах и моделях всё будет иначе. Это не рекомендация по покупке или планированию работы.</p></div>
+  <div class="tabs" id="tabs"><button data-t="night" class="on">① Сегодня ночью</button><button data-t="vram">② Не превышая 16 ГБ</button><button data-t="split">③ Локально или через API</button></div>
+</section>
+
+<!-- 장면 1 -->
+<section class="wrap panel on" id="night">
+  <div class="situ"><b>Ситуация.</b> В два часа ночи Художник-наставник заказывает: «71 картинка для спецкурса к пяти утра. Хочу, чтобы можно было выбрать вариант для каждой, и референсы побольше, чтобы было похоже». Бюджет времени — 3 часа, сервер один.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>Бюджет времени (часы) <b class="v" id="n_budget_v"></b></label><input type="range" id="n_budget" min="1" max="10" step="0.5" value="3"></div>
+    <div class="ctl env"><label>Число картинок <b class="v" id="n_count_v"></b></label><input type="range" id="n_count" min="10" max="300" step="1" value="71"></div>
+    <div class="ctl dec"><label>Число шагов <b class="v" id="n_steps_v"></b></label><input type="range" id="n_steps" min="8" max="40" step="1" value="30"></div>
+    <div class="ctl dec"><label>Вариантов на картинку <b class="v" id="n_var_v"></b></label><input type="range" id="n_var" min="1" max="4" step="1" value="3"></div>
+    <div class="ctl dec"><label>Число референсов <b class="v" id="n_refs_v"></b></label><input type="range" id="n_refs" min="0" max="9" step="1" value="3"></div>
+    <div class="ctl dec"><label>Размер картинки (Мп) <b class="v" id="n_mp_v"></b></label><input type="range" id="n_mp" min="50" max="250" step="5" value="100"></div>
+  </div>
+  <div class="score" id="n_score"></div>
+  <div class="charts"><svg class="chart" id="n_g1" viewBox="0 0 400 220" role="img" aria-label="Полное время в зависимости от числа шагов"></svg><svg class="chart" id="n_g2" viewBox="0 0 400 220" role="img" aria-label="Полное время в зависимости от числа вариантов"></svg></div>
+  <div class="talk" id="n_talk"></div>
+  <h3>Миссия</h3><ul class="mis" id="n_mis">
+    <li data-m="1">Найдите настройку, с которой 71 картинка × 2 варианта и больше укладываются в 3 часа (шагов 15 и больше).</li>
+    <li data-m="2">Поднимите число референсов до 6 и больше и увидите предупреждение «таймаут» собственными глазами.</li>
+    <li data-m="3">Завершите 222 картинки × 2 варианта в бюджет 7 часов (сохраняйте 2 и более референса).</li></ul>
+  <p class="note">Где это было: <a href="../7-3_noise_to_image.html">7-3 Число шагов и время</a> · <a href="../7-5_fit_16gb.html">7-5 Референсы и переполнение</a></p>
+</section>
+
+<!-- 장면 2 -->
+<section class="wrap panel" id="vram">
+  <div class="situ"><b>Ситуация.</b> Сия хочет картинку для большого постера. «Если сделать больше по размеру и добавить несколько листов моего дизайна персонажа, будет ещё похожее?» Сначала посмотрите, поместится ли это в коробку 16 ГБ.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>Видеопамять <b class="v">16 ГБ</b></label><input type="range" disabled value="16" min="0" max="16"></div>
+    <div class="ctl dec"><label>Размер картинки (Мп) <b class="v" id="v_mp_v"></b></label><input type="range" id="v_mp" min="50" max="400" step="10" value="100"></div>
+    <div class="ctl dec"><label>Число референсов <b class="v" id="v_refs_v"></b></label><input type="range" id="v_refs" min="0" max="9" step="1" value="1"></div>
+    <div class="ctl dec"><label>Длинная сторона референса <b class="v" id="v_side_v"></b></label><select id="v_side"><option value="1024" selected>Уменьшить до 1024 px</option><option value="3000">Оригинал (около 3000 px)</option></select></div>
+    <div class="ctl dec"><label>Увеличить позже (7-2) <b class="v" id="v_up_v"></b></label><select id="v_up"><option value="1">Не увеличивать</option><option value="2" selected>Увеличить ×2 (4x-AnimeSharp)</option></select></div>
+  </div>
+  <div class="score" id="v_score"></div>
+  <div class="charts"><svg class="chart" id="v_g1" viewBox="0 0 400 220" role="img" aria-label="Коробка 16 ГБ"></svg><svg class="chart" id="v_g2" viewBox="0 0 400 220" role="img" aria-label="Время одного изображения в зависимости от числа опорных"></svg></div>
+  <div class="talk" id="v_talk"></div>
+  <h3>Миссия</h3><ul class="mis" id="v_mis">
+    <li data-m="1">Найдите настройку, при которой итоговая картинка будет не меньше 4 млн пикселей и без переполнения (подсказка: 7-2).</li>
+    <li data-m="2">Вставьте 6 и более референсов в исходном размере и воспроизведите таймаут 600 с.</li>
+    <li data-m="3">Меняйте только число референсов и найдите первое число, при котором начинается переполнение.</li></ul>
+  <p class="note">Где это было: <a href="../7-2_small_then_large.html">7-2 Рисуем маленькое, потом увеличиваем</a> · <a href="../7-4_one_step_gpu.html">7-4 Группы картинки и вычисления</a> · <a href="../7-5_fit_16gb.html">7-5 16 ГБ</a></p>
+</section>
+
+<!-- 장면 3 -->
+<section class="wrap panel" id="split">
+  <div class="situ"><b>Ситуация.</b> Пришёл список сцен для следующего спецкурса. В каждой сцене разное число персонажей и референсов. Решите, какие сцены делать локально (0 вон, записываемо и воспроизводимо), а какие через API (платно, сильнее в сценах с несколькими людьми). Цену API введите по своему тарифу.</div>
+  <div class="ctlgrid">
+    <div class="ctl env"><label>Цена одной картинки через API (вон, ввод вручную)</label><input type="number" id="s_price" min="0" step="10" value="0"></div>
+    <div class="ctl dec"><label>Когда отправлять сцену с несколькими людьми в API</label><select id="s_rule"><option value="9">Не отправлять (всё локально)</option><option value="3" selected>API при 3 и более персонажах</option><option value="2">API при 2 и более персонажах</option><option value="1">Всё через API</option></select></div>
+  </div>
+  <table class="tbl" id="s_tbl"></table>
+  <div class="score" id="s_score"></div>
+  <div class="talk" id="s_talk"></div>
+  <h3>Миссия</h3><ul class="mis" id="s_mis">
+    <li data-m="1">Найдите правило разделения, при котором ожидаемый брак — не более 1 картинки.</li>
+    <li data-m="2">Поставьте «всё локально» и проверьте, в каких сценах риск брака.</li>
+    <li data-m="3">Введите цену API, сохраняйте ожидаемый брак не более 1 картинки и выберите правило с наименьшим числом картинок через API.</li></ul>
+  <p class="note">Где это было: <a href="../7-7_lab_court.html#limits">7-7 Что не может локальная модель</a> · <a href="../7-6_swap_person.html">7-6 Проверка и варианты</a></p>
+</section>
+
+<section class="wrap">
+  <div class="pbox three"><b>Итог — что спрашивают три сцены вместе</b>
+    <p>Время (число шагов, число вариантов), память (размер картинки, референсы) и инструменты (локально, API) связаны между собой. Сэкономленное на шагах время отдайте вариантам, рисуйте маленькими и увеличивайте потом, а сцены с несколькими людьми отдавайте API — к такому балансу мы пришли на этом сервере. Регулятор — упрощённая модель по измерениям, поэтому перед настройкой реальных задач прогоните одну-две картинки и проверьте время.</p>
+    <p class="note">Цифры — учебный пример; это не рекомендация по покупке оборудования или планированию работы.</p></div>
+  <div class="next"><a class="pbtn" href="../7-7_lab_court.html">◀ Спецвыпуск 7-7</a><a class="pbtn" href="../index.html#missions">Список миссий</a><a class="pbtn" href="../dashboard.html">Приборная панель ▶</a></div>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, аналогии из мира биологии, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть соседние связи, и возвращайтесь к тексту через «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Индекс знаний можно скачать вместе с источниками в виде файла. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j и Gephi (CSV) и объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:concept/time-budget", "type": "Concept", "label": {"ko": "시간 예산", "en": "time-budget", "ru": "Бюджет времени"}, "page": "practice/index", "anchor": "#night", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "정해진 시간 안에 그림 수, 단계 수, 후보 수에 따라 전체 작업을 끝낼 수 있는지를 따지는 제약이다.", "ru": "Ограничение, которое показывает, успеем ли мы выполнить всю работу за заданное время при данном числе картинок, шагов и вариантов."}}, {"id": "lab:concept/candidate", "type": "Concept", "label": {"ko": "후보", "en": "candidate", "ru": "Вариант"}, "page": "practice/index", "anchor": "#night", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai", "art"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "한 장면마다 여러 장을 만들어 그중에서 고를 수 있게 하는 그림 후보이다.", "ru": "Вариант изображения, который создаётся для каждой сцены, чтобы потом выбрать лучший."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "reference-image", "ru": "Референсная картинка"}, "page": "practice/index", "anchor": "#n_refs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai", "art"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "인물이 닮게 나오도록 생성 과정에 함께 넣는 그림으로, 장수가 늘면 메모리와 시간 부담도 커진다.", "ru": "Картинка-образец, которая добавляется в процесс, чтобы персонаж был похож; чем их больше, тем больше нагрузка на память и время."}}, {"id": "lab:concept/denoising-steps", "type": "Concept", "label": {"ko": "단계 수", "en": "denoising-steps", "ru": "Число шагов"}, "page": "practice/index", "anchor": "#n_steps", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림 한 장을 만들 때 반복하는 계산 단계의 수로, 많을수록 시간이 더 걸린다.", "ru": "Число повторов вычислений при создании одной картинки; чем больше, тем дольше."}}, {"id": "lab:concept/vram-limit", "type": "Concept", "label": {"ko": "그래픽 메모리 한계", "en": "vram-limit", "ru": "Предел памяти GPU"}, "page": "practice/index", "anchor": "#vram", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "16GB 같은 그래픽 메모리 용량을 넘으면 넘침이 생기므로 설정이 상자에 들어가는지 먼저 확인해야 한다.", "ru": "Если превышен объём памяти GPU, например 16 ГБ, возникает переполнение, поэтому сначала нужно проверить, помещаются ли настройки."}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "image-tokens", "ru": "Фрагменты картинки"}, "page": "practice/index", "anchor": "#v_side", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "그림을 잘게 나눈 조각으로, 그림 크기와 참고 그림 수가 늘면 조각 수와 계산량도 함께 늘어난다.", "ru": "Мелкий кусок картинки; при росте размера картинки и числа справочных картинок растёт и число кусков, и объём вычислений."}}, {"id": "lab:method/upscale", "type": "Method", "label": {"ko": "키우기", "en": "upscale", "ru": "Увеличение"}, "page": "practice/index", "anchor": "#v_up", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "작게 그린 그림을 나중에 2배 등으로 키워 큰 결과물을 얻는 방법이다.", "ru": "Способ получить большой результат, рисуя маленькую картинку и потом увеличивая её, например, в 2 раза."}}, {"id": "lab:method/reference-downscale", "type": "Method", "label": {"ko": "참고 그림 줄여 넣기", "en": "reference-downscale", "ru": "Уменьшение справочных картинок"}, "page": "practice/index", "anchor": "#v_refs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "참고 그림의 긴 변을 1024px로 줄여 넣어 메모리 사용과 시간을 줄이는 방법이다.", "ru": "Способ уменьшить память и время: длинная сторона справочной картинки уменьшается до 1024 пикселей перед загрузкой."}}, {"id": "lab:concept/timeout-overflow", "type": "Limitation", "label": {"ko": "시간 초과와 넘침", "en": "timeout-overflow", "ru": "Тайм-аут и переполнение"}, "page": "practice/index", "anchor": "#n_mp", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "참고 그림을 원본 크기로 많이 넣으면 메모리가 넘치고 시간이 초과되는 문제가 생긴다.", "ru": "При загрузке слишком многих справочных картинок в исходном размере память переполняется и возникает тайм-аут."}}, {"id": "lab:concept/local-vs-api", "type": "Framework", "label": {"ko": "로컬과 API 나누기", "en": "local-vs-api", "ru": "Разделение: локально или API"}, "page": "practice/index", "anchor": "#split", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "장면별 인물 수와 참고 그림 수를 보고 로컬 생성과 유료 API 중 어디서 만들지 나누는 판단이다.", "ru": "Решение, где создавать картинку — локально или через платный API — по числу персонажей в сцене и числу справочных картинок."}}, {"id": "lab:concept/api", "type": "Concept", "label": {"ko": "API", "en": "api"}, "page": "practice/index", "anchor": "#s_price", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "유료로 호출하는 외부 생성 서비스로, 여러 명이 나오는 장면에 강하고 한 장당 단가가 든다.", "ru": "Внешний платный сервис генерации, который хорошо справляется со сценами с несколькими людьми, но каждая картинка стоит денег."}}, {"id": "lab:limitation/local-multi-character", "type": "Limitation", "label": {"ko": "로컬의 다인물 한계", "en": "local-multi-character", "ru": "Ограничения локальной генерации для нескольких персонажей"}, "page": "practice/index", "anchor": "#s_rule", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "로컬 생성은 비용이 없고 기록과 재현이 되지만 여러 명이 나오는 장면에서는 불합격 위험이 커진다.", "ru": "Локальная генерация бесплатна и воспроизводима, но в сценах с несколькими людьми возрастает риск не пройти проверку."}}, {"id": "lab:method/replication", "type": "Method", "label": {"ko": "재현", "en": "replication", "ru": "Воспроизводимость"}, "page": "practice/index", "anchor": "#s_tbl", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "로컬은 설정을 기록해 두어 같은 결과를 다시 만들 수 있다는 장점이 있다.", "ru": "Локально можно сохранить настройки и получить тот же результат снова."}}, {"id": "lab:metric/expected-rejects", "type": "Metric", "label": {"ko": "예상 불합격", "en": "expected-rejects", "ru": "Ожидаемый брак"}, "page": "practice/index", "anchor": "#s_score", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["genai"], "match": [], "auto": "llmkg-2026-12-18", "definition": {"ko": "장면 구성과 나누기 기준에 따라 검수에서 불합격될 것으로 예상되는 그림 장수이다.", "ru": "Число картинок, которые, по прогнозу, не пройдут проверку при данной композиции сцен и правилах разделения."}}, {"id": "lab:topic/asset-pipeline", "type": "Topic", "label": {"ko": "에셋 파이프라인", "en": "Asset pipelines", "ru": "Конвейер ассетов"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation", "ru": "Повторяющееся производство с отбором человеком"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion", "ru": "Латентная диффузия"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}, {"id": "lab:topic/style-consistency", "type": "Topic", "label": {"ko": "캐릭터·스타일 일관성", "en": "Character and style consistency", "ru": "Согласованность персонажа и стиля"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-12-18"}], "edges": [{"s": "lab:concept/time-budget", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#night", "confidence": "low"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#night", "confidence": "low"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/style-consistency", "anchor": "#n_refs", "confidence": "low"}, {"s": "lab:concept/denoising-steps", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#n_steps", "confidence": "low"}, {"s": "lab:concept/vram-limit", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#vram", "confidence": "low"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#v_side", "confidence": "low"}, {"s": "lab:method/upscale", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#v_up", "confidence": "low"}, {"s": "lab:method/reference-downscale", "p": "lab:broader", "o": "lab:topic/style-consistency", "anchor": "#v_refs", "confidence": "low"}, {"s": "lab:concept/timeout-overflow", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#n_mp", "confidence": "low"}, {"s": "lab:concept/local-vs-api", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#split", "confidence": "low"}, {"s": "lab:concept/api", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s_price", "confidence": "low"}, {"s": "lab:limitation/local-multi-character", "p": "lab:broader", "o": "lab:topic/style-consistency", "anchor": "#s_rule", "confidence": "low"}, {"s": "lab:method/replication", "p": "lab:broader", "o": "lab:topic/asset-pipeline", "anchor": "#s_tbl", "confidence": "low"}, {"s": "lab:metric/expected-rejects", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s_score", "confidence": "low"}, {"s": "lab:concept/image-tokens", "p": "lab:prerequisiteOf", "o": "lab:concept/vram-limit", "anchor": "#v_side", "confidence": "low"}, {"s": "lab:concept/reference-image", "p": "lab:prerequisiteOf", "o": "lab:concept/timeout-overflow", "anchor": "#n_refs", "confidence": "low"}, {"s": "lab:method/upscale", "p": "lab:solves", "o": "lab:concept/timeout-overflow", "anchor": "#v_up", "confidence": "low"}, {"s": "lab:method/reference-downscale", "p": "lab:solves", "o": "lab:concept/timeout-overflow", "anchor": "#v_refs", "confidence": "low"}, {"s": "lab:concept/api", "p": "lab:addressedBy", "o": "lab:limitation/local-multi-character", "anchor": "#s_price", "confidence": "low"}, {"s": "lab:concept/local-vs-api", "p": "lab:evaluatedBy", "o": "lab:metric/expected-rejects", "anchor": "#split", "confidence": "low"}, {"s": "lab:concept/local-vs-api", "p": "lab:contrastsWith", "o": "lab:concept/api", "anchor": "#split", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 · 조절판 앞에서 — 작화선생의 다음 의뢰 | 생성형 AI 시리즈 03","schema:dateCreated":"2026-12-18","schema:version":"1.1","dct:isPartOf":"그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개","schema:about":[{"@id":"lab:concept/time-budget"},{"@id":"lab:concept/candidate"},{"@id":"lab:concept/reference-image"},{"@id":"lab:concept/denoising-steps"},{"@id":"lab:concept/vram-limit"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/time-budget","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시간 예산","@language":"ko"},{"@value":"time-budget","@language":"en"}],"skos:definition":[{"@value":"정해진 시간 안에 그림 수, 단계 수, 후보 수에 따라 전체 작업을 끝낼 수 있는지를 따지는 제약이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#night","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:concept/candidate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"candidate","@language":"en"}],"skos:definition":[{"@value":"한 장면마다 여러 장을 만들어 그중에서 고를 수 있게 하는 그림 후보이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#night","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:concept/reference-image","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"참고 그림","@language":"ko"},{"@value":"reference-image","@language":"en"}],"skos:definition":[{"@value":"인물이 닮게 나오도록 생성 과정에 함께 넣는 그림으로, 장수가 늘면 메모리와 시간 부담도 커진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#n_refs","lab:broader":[{"@id":"lab:topic/style-consistency"}],"skos:broader":[{"@id":"lab:topic/style-consistency"}],"lab:prerequisiteOf":[{"@id":"lab:concept/timeout-overflow"}]},{"@id":"lab:concept/denoising-steps","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"단계 수","@language":"ko"},{"@value":"denoising-steps","@language":"en"}],"skos:definition":[{"@value":"그림 한 장을 만들 때 반복하는 계산 단계의 수로, 많을수록 시간이 더 걸린다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#n_steps","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/vram-limit","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"그래픽 메모리 한계","@language":"ko"},{"@value":"vram-limit","@language":"en"}],"skos:definition":[{"@value":"16GB 같은 그래픽 메모리 용량을 넘으면 넘침이 생기므로 설정이 상자에 들어가는지 먼저 확인해야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#vram","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/image-tokens","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"그림 조각","@language":"ko"},{"@value":"image-tokens","@language":"en"}],"skos:definition":[{"@value":"그림을 잘게 나눈 조각으로, 그림 크기와 참고 그림 수가 늘면 조각 수와 계산량도 함께 늘어난다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#v_side","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}],"lab:prerequisiteOf":[{"@id":"lab:concept/vram-limit"}]},{"@id":"lab:method/upscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키우기","@language":"ko"},{"@value":"upscale","@language":"en"}],"skos:definition":[{"@value":"작게 그린 그림을 나중에 2배 등으로 키워 큰 결과물을 얻는 방법이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#v_up","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}],"lab:solves":[{"@id":"lab:concept/timeout-overflow"}]},{"@id":"lab:method/reference-downscale","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"참고 그림 줄여 넣기","@language":"ko"},{"@value":"reference-downscale","@language":"en"}],"skos:definition":[{"@value":"참고 그림의 긴 변을 1024px로 줄여 넣어 메모리 사용과 시간을 줄이는 방법이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#v_refs","lab:broader":[{"@id":"lab:topic/style-consistency"}],"skos:broader":[{"@id":"lab:topic/style-consistency"}],"lab:solves":[{"@id":"lab:concept/timeout-overflow"}]},{"@id":"lab:concept/timeout-overflow","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"시간 초과와 넘침","@language":"ko"},{"@value":"timeout-overflow","@language":"en"}],"skos:definition":[{"@value":"참고 그림을 원본 크기로 많이 넣으면 메모리가 넘치고 시간이 초과되는 문제가 생긴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#n_mp","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/local-vs-api","@type":["lab:Framework","skos:Concept"],"skos:prefLabel":[{"@value":"로컬과 API 나누기","@language":"ko"},{"@value":"local-vs-api","@language":"en"}],"skos:definition":[{"@value":"장면별 인물 수와 참고 그림 수를 보고 로컬 생성과 유료 API 중 어디서 만들지 나누는 판단이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#split","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}],"lab:evaluatedBy":[{"@id":"lab:metric/expected-rejects"}],"lab:contrastsWith":[{"@id":"lab:concept/api"}]},{"@id":"lab:concept/api","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"API","@language":"ko"},{"@value":"api","@language":"en"}],"skos:definition":[{"@value":"유료로 호출하는 외부 생성 서비스로, 여러 명이 나오는 장면에 강하고 한 장당 단가가 든다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s_price","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}],"lab:addressedBy":[{"@id":"lab:limitation/local-multi-character"}]},{"@id":"lab:limitation/local-multi-character","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"로컬의 다인물 한계","@language":"ko"},{"@value":"local-multi-character","@language":"en"}],"skos:definition":[{"@value":"로컬 생성은 비용이 없고 기록과 재현이 되지만 여러 명이 나오는 장면에서는 불합격 위험이 커진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s_rule","lab:broader":[{"@id":"lab:topic/style-consistency"}],"skos:broader":[{"@id":"lab:topic/style-consistency"}]},{"@id":"lab:method/replication","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"재현","@language":"ko"},{"@value":"replication","@language":"en"}],"skos:definition":[{"@value":"로컬은 설정을 기록해 두어 같은 결과를 다시 만들 수 있다는 장점이 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s_tbl","lab:broader":[{"@id":"lab:topic/asset-pipeline"}],"skos:broader":[{"@id":"lab:topic/asset-pipeline"}]},{"@id":"lab:metric/expected-rejects","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"예상 불합격","@language":"ko"},{"@value":"expected-rejects","@language":"en"}],"skos:definition":[{"@value":"장면 구성과 나누기 기준에 따라 검수에서 불합격될 것으로 예상되는 그림 장수이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s_score","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:topic/asset-pipeline","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"에셋 파이프라인","@language":"ko"},{"@value":"Asset pipelines","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/style-consistency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터·스타일 일관성","@language":"ko"},{"@value":"Character and style consistency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Тренировочная площадка · У регулятора — следующий заказ Художника-наставника | Серия «Генеративный ИИ» 03", "number": "01", "series": "Как создаётся картинка на GPU? — шесть срочных миссий", "date": "2026-12-18", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/time-budget", "lab:concept/candidate", "lab:concept/reference-image", "lab:concept/denoising-steps", "lab:concept/vram-limit"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/ai_series_03/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Как на самом деле рисуется картинка внутри GPU? — шесть срочных миссий.", "title_ko": "실전 연습장 · 조절판 앞에서 — 작화선생의 다음 의뢰 | 생성형 AI 시리즈 03", "series_ko": "그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개", "suggestedCitation_ko": "안상선 (2026). 그림 한 장은 GPU 안에서 어떻게 만들어질까? — 긴급 미션 여섯 개.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">Автор: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">сайт о себе</a>) · (ООО) M-Robo · CC BY-NC 4.0 · Замеры: RTX 5060 Ti 16GB, Qwen-Image-2.1, 2026-12-16~17 · Картинки персонажей: <a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">библиотека выражений лаборатории дрозофилы</a></div></footer>
+
+<script>
+(function(){"use strict";function $(i){return document.getElementById(i)}
+var C="../assets/cast/";
+function say(who,img,txt,r){return '<div class="say'+(r?' r':'')+'"><img src="'+C+img+'.webp" alt="'+who+'"><div><i>'+who+'</i>'+txt+'</div></div>'}
+function stepS(refs,mp){return (0.70+0.43*Math.min(refs,9))*(mp/100)}
+function overflow(refs,mp,side){return refs>=4||mp>120||(side>1024&&refs>=3)}
+function timeout(refs,side){return side>1024&&refs>=6}
+function perImg(steps,refs,mp,side){if(timeout(refs,side===undefined?1024:side))return 600;var t=17.7+steps*stepS(refs,mp);if(overflow(refs,mp,side||1024))t*=1.34;return t}
+function fmt(s){var h=Math.floor(s/3600),m=Math.round((s%3600)/60);if(m===60){h++;m=0}return h+"Время "+m+"мин"}
+function line(svg,xs,ys,xl,yl,mark,lim,ymax){var L=46,R=390,T=12,B=186;var xmin=xs[0],xmax=xs[xs.length-1];ymax=ymax||Math.max.apply(null,ys.concat([lim||0]))*1.1;
+  function X(x){return L+(x-xmin)/(xmax-xmin)*(R-L)}function Y(y){return B-y/ymax*(B-T)}
+  var h='<text x="'+((L+R)/2)+'" y="'+(B+28)+'" font-size="11" text-anchor="middle" fill="#667">'+xl+'</text><text x="10" y="'+(T+4)+'" font-size="11" fill="#667">'+yl+'</text>';
+  if(lim){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(lim)+'" y2="'+Y(lim)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(L-4)+'" y="'+(Y(lim)+4)+'" font-size="11" text-anchor="end" fill="#b3261e">'+lim+'</text>'}
+  h+='<text x="'+(L-4)+'" y="'+(B+4)+'" font-size="11" text-anchor="end" fill="#667">0</text>';
+  h+='<polyline fill="none" stroke="#6b4fd8" stroke-width="2.5" points="'+xs.map(function(x,i){return X(x)+","+Y(Math.min(ys[i],ymax))}).join(" ")+'"/>';
+  [xmin,xmax].forEach(function(x){h+='<text x="'+X(x)+'" y="'+(B+14)+'" font-size="11" text-anchor="middle" fill="#667">'+x+'</text>'});
+  if(mark!==undefined){var mi=xs.indexOf(mark);if(mi>=0)h+='<circle cx="'+X(mark)+'" cy="'+Y(Math.min(ys[mi],ymax))+'" r="6" fill="#e07b39"/>'}
+  svg.innerHTML=h}
+function sc(items){return items.map(function(it){return '<div class="'+(it[2]===true?"good":it[2]===false?"bad":"")+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>'}).join("")}
+function done(ul,m,cond){if(cond)ul.querySelector('[data-m="'+m+'"]').classList.add("done")}
+var touched={night:false,vram:false,split:false};
+/* 장면 1 */
+var N=["budget","count","steps","var","refs","mp"];
+function night(){var v={};N.forEach(function(k){v[k]=+$("n_"+k).value;$("n_"+k+"_v").textContent=v[k]+({budget:"ч",count:"шт.",steps:"Шаг",var:"шт.",refs:"шт.",mp:"тыс."}[k])});
+  var one=perImg(v.steps,v.refs,v.mp,1024),tot=one*v.count*v["var"],ok=tot<=v.budget*3600,ov=overflow(v.refs,v.mp,1024);
+  $("n_score").innerHTML=sc([["на кадр",one>=600?"таймаут":one.toFixed(1)+"И",one<180],["Всё",fmt(tot),ok],["число картинок",(v.count*v["var"])+"шт.",null],["Память",ov?"переполнение":"помещается",!ov]]);
+  var xs=[],ys=[];for(var s=8;s<=40;s++){xs.push(s);ys.push(perImg(s,v.refs,v.mp,1024)*v.count*v["var"]/3600)}line($("n_g1"),xs,ys,"Число шагов","ч",v.steps,v.budget);
+  var x2=[1,2,3,4],y2=x2.map(function(k){return one*v.count*k/3600});line($("n_g2"),x2,y2,"Число вариантов","ч",v["var"],v.budget);
+  var t=say("Художник-наставник","teacher_E07",ok?"Закончим к утру. Вариантов "+v["var"]+"на картинку тоже будет возможно выбрать.":"При таком раскладе "+fmt(tot)+"Это превысит обещанное время.");
+  t+=say("АбаБот","jupanbot_E16",v.steps>30?"Чем больше шагов, тем лучше! Идём на 40 шагов!":"Уменьшив число шагов, время почти пропорционально сократим. Один шаг около "+stepS(v.refs,v.mp).toFixed(2)+"с!");
+  t+=say("Исследователь-дрозофила","fruitfly_E09",one>=600?"Референсов в исходном размере много, будет таймаут. Уменьшай по решению 7-5.":ov?"Память переполнилась, всё замедлилось в 1,34 раза. Референсов до 3.":"Помни: при изменении числа шагов с тем же seed получается другая картинка (7-3).",true);
+  t+=say("Хару","haru_E16","Картинок "+(v.count*v["var"])+", по "+(one>=600?"более 600 с":one.toFixed(1)+"И")+".");
+  $("n_talk").innerHTML=t;
+  if(touched.night){var ul=$("n_mis");done(ul,1,v.count===71&&v["var"]>=2&&v.steps>=15&&ok&&v.budget<=3);done(ul,2,one>=600||v.refs>=6);done(ul,3,v.count>=222&&v["var"]>=2&&v.refs>=2&&ok&&v.budget<=7)}}
+N.forEach(function(k){$("n_"+k).addEventListener("input",function(){touched.night=true;night()})});
+/* 장면 2 */
+function vram(){var mp=+$("v_mp").value,refs=+$("v_refs").value,side=+$("v_side").value,up=+$("v_up").value;
+  $("v_mp_v").textContent=mp+"тыс.";$("v_refs_v").textContent=refs+"шт.";$("v_side_v").textContent=side===1024?"1024px":"Оригинал";$("v_up_v").textContent=up+"раза";
+  var use=15.3+0.18*Math.max(0,refs-1)*(side>1024?2.2:1)+0.012*Math.max(0,mp-100),ov=overflow(refs,mp,side),to=timeout(refs,side),one=perImg(25,refs,mp,side),fin=mp*up*up;
+  if(up>1&&!to)one+=4;
+  $("v_score").innerHTML=sc([["VRAM (прикидка)",(ov?"переполнение 16 ГБ":use.toFixed(1)+"GB"),!ov],["на кадр",to?"таймаут":one.toFixed(1)+"И",one<180],["Итоговый размер",fin+"Мп",fin>=400?true:null],["Вердикт",to?"таймаут":ov?"переполнение":"норма",!ov&&!to]]);
+  var s=$("v_g1"),w=Math.min(1,use/24.9),cap=16/24.9,h='<rect x="20" y="70" width="'+(360*cap)+'" height="70" fill="#f6f7fb" stroke="#2b2f3a" stroke-width="3"/><rect x="20" y="70" width="'+(360*Math.min(use,24.9)/24.9)+'" height="70" fill="'+(ov?"#b3261e":"#2f6fd6")+'" opacity="0.75"/><text x="'+(20+360*cap)+'" y="62" font-size="12" text-anchor="middle">16 ГБ</text><text x="20" y="170" font-size="12" fill="#667">Сколько занято во время удаления шума (прикидка)</text>';s.innerHTML=h;
+  var xs=[0,1,2,3,4,5,6,7,8,9],ys=xs.map(function(r){return perImg(25,r,mp,side)});line($("v_g2"),xs,ys,"Число опорных изображений","И",refs,180,650);
+  var t=say("Сия","sia_E25",fin>=400&&!ov?"Рисуем маленькое и увеличиваем — получился большой постер!":"Думала, большой размер даст сходство…");
+  t+=say("АбаБот","jupanbot_E16",refs>=6?"Я приклеила все листы дизайна! Теперь точно будет идеально похоже!":"Может, добавим ещё референсов?");
+  t+=say("Исследователь-дрозофила","fruitfly_E07",to?"6 и больше в исходном размере — таймаут 600 с. Такое было в ночном запуске.":ov?"Переполнилось. Ответ на 7-2: рисуйте картинку на 1 млн пикселей и увеличьте её в 2 раза.":"В коробку вошло. Так 25 шагов "+one.toFixed(0)+"с.",true);
+  t+=say("Доктор","doctor_E16","Лечение то же, что в 7-5: референсов не больше 5, длинная сторона 1024 px, если кадр дольше 3 минут — подозревай переполнение.");
+  $("v_talk").innerHTML=t;
+  if(touched.vram){var ul=$("v_mis");done(ul,1,fin>=400&&!ov&&!to);done(ul,2,to);done(ul,3,refs===4&&mp<=120&&side===1024)}}
+["v_mp","v_refs","v_side","v_up"].forEach(function(k){$(k).addEventListener("input",function(){touched.vram=true;vram()})});
+/* 장면 3 */
+var SC=[["Набросок в мастерской (Художник-наставник + Харю)",2,2],["Зимняя улица, в полный рост (Художник-наставник)",1,1],["Харю у кафе",1,1],["Двойной портрет на скамейке (Харю + Моа)",2,2],["Обложка «Суд в лаборатории»",8,0],["Сцена погони",6,0],["Наряд в торговом центре (Художник-наставник + Сия)",2,2],["Харю у окна",1,1]];
+function risk(n,api){if(api)return 0.05;return n>=3?0.9:n===2?0.35:0.04}
+function split(){var rule=+$("s_rule").value,price=+$("s_price").value||0,api=0,exp=0,loc=0,locT=0;
+  var h='<tr><th>Сцена</th><th>Персонажи</th><th>Референсы</th><th>Инструмент</th><th>Риск брака</th></tr>';
+  SC.forEach(function(s){var useApi=s[1]>=rule,r=risk(s[1],useApi);exp+=r;if(useApi)api++;else{loc++;locT+=perImg(25,s[2],100,1024)}
+    h+='<tr><td>'+s[0]+'</td><td>'+s[1]+'чел.</td><td>'+s[2]+'шт.</td><td>'+(useApi?"API":"Локально")+'</td><td style="color:'+(r>0.5?"#b3261e":r>0.2?"#b06b00":"#1f7a3a")+'">'+(r>0.5?"высокий":r>0.2?"средний":"низкий")+'</td></tr>'});
+  $("s_tbl").innerHTML=h;
+  $("s_score").innerHTML=sc([["Локально",loc+"шт. · "+Math.round(locT)+"И",null],["API",api+"шт.",null],["Стоимость API",price?Math.round(api*price).toLocaleString()+"вон":"Ввод цены",null],["Ожидаемый брак",exp.toFixed(1)+"шт.",exp<=1]]);
+  var t=say("Художник-наставник","teacher_E09",exp<=1?"При таком делении почти ничего переделывать не придётся.":"Сцены с несколькими людьми локально часто смешивают или теряют персонажей (эксперимент с обложкой 7-7).");
+  t+=say("АбаБот","jupanbot_E09",rule===1?"Всё через API удобно! Стоимость… я не считала.":"Локально бесплатно — всё локально!");
+  t+=say("Исследователь-дрозофила","fruitfly_E07","Риск брака — грубая прикидка по результатам этой серии (двойные сцены, провал обложки с несколькими людьми).",true);
+  t+=say("Моа","moa_E16","Сцены, где все трое, — через API, одиночные — локально!");
+  $("s_talk").innerHTML=t;
+  if(touched.split){var ul=$("s_mis");done(ul,1,exp<=1);done(ul,2,rule===9);done(ul,3,price>0&&exp<=1&&rule===2)}}
+["s_rule","s_price"].forEach(function(k){$(k).addEventListener("input",function(){touched.split=true;split()})});
+/* 탭 */
+function show(t){document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===t)});document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});try{history.replaceState(null,"","#"+t)}catch(e){}}
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+night();vram();split();var h=(location.hash||"").slice(1);if(["night","vram","split"].indexOf(h)>=0)show(h);
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
