@@ -47,11 +47,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:title" content="Преобразование текста в числа — как запрос для художника превращается в форму, которую понимает GPU | Серия о генеративном ИИ 03">
 <meta property="og:description" content="Одно слово призвало белый халат. Как запрос становится числами — на реальном локальном примере.">
 <meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-1.jpg">
-<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.ru.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <link rel="stylesheet" href="assets/lab.css">
+
 <link rel="alternate" hreflang="ko" href="7-1_text_to_numbers.html"><link rel="alternate" hreflang="en" href="7-1_text_to_numbers.en.html"><link rel="alternate" hreflang="zh-CN" href="7-1_text_to_numbers.zh.html"><link rel="alternate" hreflang="ja" href="7-1_text_to_numbers.ja.html"><link rel="alternate" hreflang="uz" href="7-1_text_to_numbers.uz.html"><link rel="alternate" hreflang="ru" href="7-1_text_to_numbers.ru.html"><link rel="alternate" hreflang="vi" href="7-1_text_to_numbers.vi.html"><link rel="alternate" hreflang="x-default" href="7-1_text_to_numbers.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -153,7 +154,7 @@ print(len(pieces))                                     # считаем числ
 
 <!-- 단계 2 -->
 <section class="wrap step" id="s2" aria-labelledby="s2-h">
-  <h2 id="s2-h"><span class="no">단계 2</span> 조각마다 숫자 묶음이 붙는다<span class="tag">방법: 숫자 묶음(임베딩)</span></h2>
+  <h2 id="s2-h"><span class="no">Шаг 2</span> К каждому фрагменту прикрепляется набор чисел<span class="tag">Метод: набор чисел (эмбеддинг)</span></h2>
   <p><b>Ситуация.</b> Художник-наставник спрашивает: «Вы написали просто “lab assistant”, почему же пришёл именно халат?» К каждому кусочку прикреплён <b>набор чисел</b>, и чем ближе по смыслу кусочки, тем ближе их наборы чисел.</p>
   <div class="pair">
     <div class="why"><h4>Зачем нужен этот метод</h4>
@@ -210,10 +211,10 @@ print(len(pieces))                                     # считаем числ
     <div class="mathbox"><h4>Ассистент, который не любит формулы, спрашивает за всех</h4>
       <div class="q"><img src="assets/cast/haru_E09.webp" alt="Хару"><div><b>Хару:</b> Если «смотреть на соседние кусочки и пересчитывать», как это выглядит в числах?</div></div>
       <p><b>Если по школьной математике</b> это взвешенное среднее. Как оценка = 40% за контрольную + 60% за экзамен, так и здесь числа других кусочков смешиваются в заданной пропорции.</p>
-      <div class="calc"><b>숫자로 한 번 해 보기</b> (설명용 예시값, 교실 느낌 숫자 하나만)<br>
-        'classroom' 조각의 교실 느낌 = 0.9, 'cafe' 조각 = 0.1<br>
-        'classroom'이 자기 70%, 'cafe' 30%를 섞으면 → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
-        조건을 걸어도 교실 느낌이 0이 되지는 않는다</div>
+      <div class="calc"><b>Попробуем с числами</b> (условные значения, только одно число для ощущения «классности»)<br>
+        Ощущение «классности» у фрагмента 'classroom' = 0.9, у фрагмента 'cafe' = 0.1<br>
+        Если 'classroom' смешивает 70% себя и 30% 'cafe' → 0.7 × 0.9 + 0.3 × 0.1 = <b>0.66</b><br>
+        Даже с условием «классность» не становится нулём</div>
       <div class="q"><img src="assets/cast/haru_E19.webp" alt="Хару"><div><b>Хару:</b> 0.9 уменьшилось до 0.66, но не исчезло. Значит, класс как-то просочился.</div></div>
     </div>
   </div>
@@ -287,7 +288,7 @@ print(len(pieces))                                     # считаем числ
   <h2 id="sum-h"><span class="no">Итог</span> Четыре шага, как текст становится числами</h2>
   <table class="sum">
     <tr><th>Шаг</th><th>Что делает</th><th>Что видно в этом случае</th></tr>
-    <tr><td>1 조각 나누기</td><td>Запрос режется по заданным правилам на короткие кусочки (токены)</td><td>Длинные слова — на несколько частей, знаки препинания — отдельно</td></tr>
+    <tr><td>Разбиваем на 1 фрагмент</td><td>Запрос режется по заданным правилам на короткие кусочки (токены)</td><td>Длинные слова — на несколько частей, знаки препинания — отдельно</td></tr>
     <tr><td>2 Набор чисел</td><td>Каждому кусочку присваивается набор чисел (эмбеддинг). Близкие по смыслу — близкие числа</td><td>«lab assistant» близко к «lab coat» (расстояние в примере 0.447)</td></tr>
     <tr><td>3 Чтение всего предложения</td><td>Текстовый энкодер смотрит на соседей и подправляет числа</td><td>Даже с условием число «classroom» остаётся, и класс появился</td></tr>
     <tr><td>4 Референс тоже в числа</td><td>Референсная картинка тоже становится набором чисел и входит в модель</td><td>Картинка в полный рост с воротником призвала халат</td></tr>

@@ -40,14 +40,14 @@ function mount(){if(document.getElementById('i18nSel'))return;
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>7-6 Swap the person in a received image — keep clothes, pose, background | Generative AI Series 03</title>
-<meta name="description" content="Swap the person in a received image while keeping clothes, pose, and background. In a 222-image first review, 214 passed; the causes of the 8 failures, fixing the prompts, and what editing keeps and changes, measured on local hardware.">
+<title>7-6 在已有图上只换人物——服装、姿势、背景不变 | 生成式 AI 系列 03</title>
+<meta name="description" content="保留已有图的服装、姿势和背景，只替换人物的图像编辑。在 222 张的第一轮审核中 214 张合格，复盘 8 张不合格的原因与提示词修改方法，并通过本地实测看编辑保留了什么、改变了什么。">
 <meta name="author" content="Ahn Sangsun">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta property="og:title" content="7-6 Swap the person in a received image — keep clothes, pose, background | Generative AI Series 03">
-<meta property="og:description" content="214 of 222 passed. When wrong, check the prompt.">
+<meta property="og:title" content="7-6 在已有图上只换人物——服装、姿势、背景不变 | 生成式 AI 系列 03">
+<meta property="og:description" content="222 张中 214 张合格。不合格就看提示词。">
 <meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-6.jpg">
-<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-6_swap_person.zh.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
@@ -67,137 +67,138 @@ input[type=range]{width:100%;max-width:420px;display:block;margin:0 auto}
 .duo2 figcaption{font-size:12.5px;padding:6px 8px}
 @media (max-width:640px){.duo2{grid-template-columns:1fr}}
 </style>
+
 <link rel="alternate" hreflang="ko" href="7-6_swap_person.html"><link rel="alternate" hreflang="en" href="7-6_swap_person.en.html"><link rel="alternate" hreflang="zh-CN" href="7-6_swap_person.zh.html"><link rel="alternate" hreflang="ja" href="7-6_swap_person.ja.html"><link rel="alternate" hreflang="uz" href="7-6_swap_person.uz.html"><link rel="alternate" hreflang="ru" href="7-6_swap_person.ru.html"><link rel="alternate" hreflang="vi" href="7-6_swap_person.vi.html"><link rel="alternate" hreflang="x-default" href="7-6_swap_person.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
-<nav class="topbar"><div class="wrap"><a href="index.html">◀ Series home · Missions 7-1~7-7</a><span>MISSION 7-6 Final mission · ★★★★★</span><a href="7-5_fit_16gb.html">◀ 7-5 When it doesn't all fit in 16GB</a></div></nav>
+<nav class="topbar"><div class="wrap"><a href="index.html">◀ 系列首页 · 任务 7-1~7-7</a><span>任务 7-6 最终任务 · ★★★★★</span><a href="7-5_fit_16gb.html">◀ 7-5 16GB 装不下时</a></div></nav>
 <header class="wrap">
   <figure class="cover pbox"><img src="assets/img/card_7-6.webp" alt="画架上画框里人物的位置，西娅和茉雅举起双臂站立，作画先生举着圆形合格牌。"></figure>
-  <div class="mtag"><b>MISSION 7-6 Final mission</b><span>Generative AI Series 03 · One minute for an image to pass through the GPU</span></div>
-  <h1>Swap the person in a received image<small>Clothes, pose, and background unchanged; only the person becomes Haru, Sia, or Moa</small></h1>
-  <p class="lede">The art teacher's special gallery shows images where only the person in a received image has been changed to a lab member. The local server drew 2 candidates each for 222 images, and in the first review <b>214 passed</b>. Here we look at what editing keeps and changes, and what the 8 that failed needed fixing.</p>
+  <div class="mtag"><b>任务 7-6 最终任务</b><span>生成式 AI 系列 03 · 一张图穿过 GPU 的一分钟</span></div>
+  <h1>在已有图上只换人物<small>服装、姿势、背景不变，只换成博士的人物</small></h1>
+  <p class="lede">作画先生的特训画廊，是把已有图中的人物换成研究室成员的图。本地服务器为 222 张各画 2 个候选，第一轮审核<b>214 张合格</b>。这里看编辑保留了什么、改变了什么，以及被淘汰的 8 张需要改哪里。</p>
   <p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 2026-12-17 · v1.0</p>
 </header>
 
 <section class="wrap" id="three" aria-labelledby="three-h">
   <h2 id="three-h">初次阅读的朋友——三句话看本页</h2>
   <div class="pbox three"><ol>
-    <li><b>What:</b> ① How editing differs from drawing anew ② What carries over from the base image ③ The 222-image review results and causes of failure ④ How to fix prompts.</li>
-    <li><b>Why it matters:</b> Editing is fast and keeps the composition stable, but it carries over the base image's text, background, and composition too. So review is essential.</li>
-    <li><b>At work:</b> In tasks like swapping only the model or only the background in product photos, fix things with the "when wrong, check the prompt" order.</li></ol>
-    <p class="ok">Only the ratio is calculated.</p>
+    <li><b>看什么：</b>① 编辑与重新生成有何不同 ② 已有图中什么会被带过来 ③ 222 张审核结果与不合格原因 ④ 如何修改提示词。</li>
+    <li><b>为什么重要：</b>编辑速度快、构图稳定，但已有图的文字、背景和构图也会被带过来。所以审核必不可少。</li>
+    <li><b>在工作中：</b>商品照片只换模特或只换背景的场景，按“不合格就看提示词”的顺序修正。</li></ol>
+    <p class="ok">只用比例计算。</p>
     <details><summary>生词解释</summary><dl>
-      <dt>Image editing</dt><dd>Include the base image as the first reference and specify only what to change in words to get a new image.</dd>
-      <dt>Candidates (v1·v2)</dt><dd>Images drawn with the same request but different seeds. Locally there's no cost, so 2 each were drawn.</dd>
+      <dt>Image editing</dt><dd>把已有图作为第一张参考图放入，只用文字说明要改的部分，得到新图。</dd>
+      <dt>Candidates (v1·v2)</dt><dd>相同请求只换种子生成的一组图。本地不花钱，每次各生成 2 张。</dd>
     </dl></details></div>
 </section>
 
 <section class="wrap" id="why" aria-labelledby="why-h">
-  <h2 id="why-h"><span class="no">Case</span> The art teacher's final request</h2>
+  <h2 id="why-h"><span class="no">事件</span> 作画先生的最终委托</h2>
   <div class="talk">
-    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>Art teacher</i> These are for my lecture. Keep the clothes, pose, light, and background, and change only the people to our team. Change the school-looking background and clothes to our standard.</div></div>
-    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="算盘宝"><div><i>Abacus-bot</i> It's only swapping faces, so everything will pass in one go!</div></div>
-    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>Fruit fly researcher</i> In 7-5 we saw faces don't just carry over from a base image. Let's look at the numbers first.</div></div>
+    <div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>作画先生</i>这些是要在讲座上展示的图。衣服、姿势、光线、背景保持不变，只把人物换成我们的成员。看起来像学校的背景和服装，按我们的标准改掉。</div></div>
+    <div class="say"><img src="assets/cast/jupanbot_E16.webp" alt="算盘宝"><div><i>算盘宝</i>只换脸嘛，全部一次合格对吧！</div></div>
+    <div class="say"><img src="assets/cast/fruitfly_E09.webp" alt="果蝇研究员"><div><i>果蝇研究员</i>在 7-5 你已经看到，脸并不是只有脸会被带过来。先看数字。</div></div>
   </div>
-  <div class="flow"><span>7-1 Text</span><em>→</em><span>7-2 Compression</span><em>→</em><span>7-3 Generation</span><em>→</em><span>7-4 GPU</span><em>→</em><span>7-5 Memory</span><em>→</em><span class="on">7-6 Editing</span></div>
+  <div class="flow"><span>7-1 文字</span><em>→</em><span>7-2 压缩</span><em>→</em><span>7-3 生成</span><em>→</em><span>7-4 GPU</span><em>→</em><span>7-5 内存</span><em>→</em><span class="on">7-6 编辑</span></div>
 </section>
 
 <section class="wrap step" id="s1" aria-labelledby="s1-h">
-  <h2 id="s1-h"><span class="no">Step 1</span> Editing starts from the base image<span class="tag">Method: reference 1 = base</span></h2>
+  <h2 id="s1-h"><span class="no">步骤 1</span> 编辑从已有图出发<span class="tag">方法：参考图 1 = 底图</span></h2>
   <div class="pair">
-    <div class="why"><h4>Why edit instead of drawing anew?</h4>
-      <p><b>Problem:</b> If you describe the same clothes, pose, and light in text only and draw anew, the composition changes each time (7-3: composition is fixed in earlier steps).</p>
-      <p><b>Solution:</b> Put the base image as the first reference and the face image of the person to swap as the second. The model reads both as numbers (7-1), draws following the base composition, and changes only the person.</p>
-      <p><b>Setting:</b> Match the output size to the base image (keep_ref_size). When it didn't match, paper-like specks appeared in the background.</p>
+    <div class="why"><h4>为什么不重新画而是编辑</h4>
+      <p><b>问题：</b>同样的衣服、姿势、光线只用文字描述、重新画，构图每次都会变（7-3：构图在前面的步骤中就定下了）。</p>
+      <p><b>解法：</b>把已有图作为第一张参考图，要替换的人物脸部图作为第二张。模型把两张图都读成数字（7-1），按底图的构图来画，同时只替换人物。</p>
+      <p><b>设置：</b>输出尺寸与底图一致（keep_ref_size）。不一致时，背景会出现像纸张一样的斑点。</p>
     </div>
     <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
-      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru:</b> How many lecture images did you make this way?</div></div>
-      <div class="calc"><b>Try the math</b> (drawing_lab_16 records)<br>
-        Lecture images 303 = 293 local + 10 GPT (images with multiple people)<br>
-        293 ÷ 303 ≈ <b>97%</b><br>
-        Gallery round 2: 222 images × 2 candidates = <b>444</b> drawn, then choose</div>
-      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru:</b> Even with 444 drawn, the cost was zero won!</div></div>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>特训画廊的图，你们做了几张？</div></div>
+      <div class="calc"><b>用数字试算一次</b>（drawing_lab_16 记录）<br>
+        特训画廊 303 张 = 本地 293 张 + GPT 10 张（多人物图）<br>
+        本地 293 ÷ 303 ≈ <b>97%</b><br>
+        画廊第二批：222 张 × 2 个候选 = <b>444 张</b>画出后挑选</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>画了 444 张，费用居然是 0 元。</div></div>
     </div>
   </div>
 </section>
 
 <section class="wrap step" id="s2" aria-labelledby="s2-h">
-  <h2 id="s2-h"><span class="no">Step 2</span> What carries over from the base<span class="tag">Measured: 2 local edits</span></h2>
-  <p><b>Situation.</b> The received image is someone else's work, so it isn't shown here. Instead, I ran the same edit on our own image. The base is Haru in a snowy café from 7-7, and the instruction is "same picture, just change the clothes".</p>
-  <div class="lab" id="lab2"><div class="lt">Experiment 1 · Overlay the base and the edit result</div>
-    <div class="cmp" id="cmp"><img src="assets/img/77/m09.webp" alt="Base: In front of a snowy café, Haru in a cream cardigan"><img class="top" id="ctop" src="assets/img/77/x_h1b.webp" alt="Edit: Same pose, navy duffle coat and plaid scarf, background white"><span class="bar" id="cbar"></span></div>
+  <h2 id="s2-h"><span class="no">步骤 2</span> 已有图中什么会被带过来<span class="tag">实测：本地编辑 2 种</span></h2>
+  <p><b>情境。</b>委托的图是别人的作品，这里不展示。取而代之，我们用自己的图做同样的编辑。底图是 7-7 的下雪咖啡店里的 Haru，指令是“同一张图，只换衣服”。</p>
+  <div class="lab" id="lab2"><div class="lt">实验 1 · 底图与编辑结果对照</div>
+    <div class="cmp" id="cmp"><img src="assets/img/77/m09.webp" alt="底图：雪中咖啡店门口，穿奶油色开衫的 Haru"><img class="top" id="ctop" src="assets/img/77/x_h1b.webp" alt="编辑：同样的姿势，深蓝色短款大衣和格子围巾，背景变为白色"><span class="bar" id="cbar"></span></div>
     <input type="range" id="r2" min="0" max="100" value="50" aria-label="Overlay position">
-    <p class="note">Left is the base, right is the edit result. Move the bar to compare.</p></div>
-  <div class="sol"><p><b>Notes.</b> Pose, face, hair, pants, and shoes carried over unchanged, and the clothes changed as instructed. But <b>the café background disappeared entirely</b> (both candidates). I take it that the model read the phrase "clean background, no specks" placed alongside "same background" as "empty the background" (estimate). In editing, <b>conflicting instructions within one paragraph</b> shake the result.</p></div>
+    <p class="note">左边是底图，右边是编辑结果。拖动滑块比较。</p></div>
+  <div class="sol"><p><b>解析。</b>姿势、脸、头发、裤子、鞋子都被原样带过来，衣服也按指令改变了。但<b>咖啡店背景整个消失了</b>（两个候选都是）。我们推测：请求里与“同样的背景”放在一起的“背景保持干净（clean），无杂质”一句，被模型理解成了“把背景清空”（推测）。在编辑中，<b>同一段文字里的不同指令</b>会左右结果。</p></div>
   <div class="duo2">
-    <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="First image with three hands" loading="lazy"><figcaption><b>API base</b> Art teacher, three hands</figcaption></figure>
-    <figure><img src="assets/img/77/sc77_2_caught.webp" alt="Image fixed to two hands" loading="lazy"><figcaption><b>API edit</b> "Fix only the arm", 13.2s. The rest unchanged</figcaption></figure>
+    <figure><img src="assets/img/77/sc77_2_caught_3hands.webp" alt="三只手的第一张图" loading="lazy"><figcaption><b>API 底图</b> 作画先生，三只手</figcaption></figure>
+    <figure><img src="assets/img/77/sc77_2_caught.webp" alt="修正为两只手的图" loading="lazy"><figcaption><b>API 编辑</b>“只修手臂”，13.2 秒。其余保持不变</figcaption></figure>
   </div>
-  <div class="quiz" data-ans="0"><b>Check 1.</b> In editing, what carries over most reliably from the base image?
-    <div class="opts"><button>Pose and composition</button><button>A new background not instructed</button><button>People not in the reference</button></div><div class="fb"></div></div>
+  <div class="quiz" data-ans="0"><b>确认 1。</b>编辑中，从底图被最好地带过来的是什么？
+    <div class="opts"><button>姿势与构图</button><button>没有被指令的新背景</button><button>参考图里没有的人物</button></div><div class="fb"></div></div>
 </section>
 
 <section class="wrap step" id="s3" aria-labelledby="s3-h">
-  <h2 id="s3-h"><span class="no">Step 3</span> First review of 222 images<span class="tag">Measured: art teacher review records</span></h2>
+  <h2 id="s3-h"><span class="no">步骤 3</span> 222 张第一轮审核<span class="tag">实测：作画先生审核记录</span></h2>
   <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
-    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru:</b> What was the pass rate?</div></div>
-    <div class="calc"><b>Try the math</b><br>
-      Passed 214 ÷ 222 ≈ <b>96.4%</b><br>
-      Failed 8 ÷ 222 ≈ 3.6%<br>
-      Images where the second candidate (v2) was chosen: 4 → by drawing 2 candidates each, these were resolved without redrawing</div>
-    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru:</b> If there had been only one candidate, there would have been 12 failures.</div></div>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>合格率是多少？</div></div>
+    <div class="calc"><b>用数字试算一次</b><br>
+      合格 214 张 ÷ 222 张 ≈ <b>96.4%</b><br>
+      不合格 8 张 ÷ 222 张 ≈ 3.6%<br>
+      选了第二个候选（v2）的图：4 张 → 因为每张各画了 2 个候选，无需重画即可解决</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>如果只有一个候选，不合格就会是 12 张吧。</div></div>
   </div>
-  <div class="lab" id="lab3"><div class="lt">Experiment 2 · The 8 failures, what went wrong</div>
+  <div class="lab" id="lab3"><div class="lt">实验 2 · 8 张不合格，错在哪里</div>
     <div class="cats ctrl" id="cats"></div>
     <div class="verdict" id="cout" aria-live="polite" style="padding:10px;border:2px dashed var(--hair)"></div>
-    <p class="note">Source: <a href="https://github.com/adminmrobo/drawing_lab_16/blob/main/docs/gallery2_review.md">drawing_lab_16 gallery 2 review records</a>. Per the owner's instruction, the 8 failures that didn't fall under the explicit-content limit are shown with their first-round results, and the redrawn images are shown separately as correction cases.</p></div>
-  <div class="ai"><b class="h">AI judgment corner</b> Abacus-bot says "96.4% is nearly perfect." Things to check: ① Of the 8 failures, 6 were <b>carried over from the base</b> (school background 3, text 3) ② In 6 of them, the base image's upward-looking composition also remained (shown because it was within limits) ③ These are easy to miss in a face-only review. So the request text, skeleton, and vision-model checks from 7-7 are added here.</div>
+    <p class="note">来源：<a href="https://github.com/adminmrobo/drawing_lab_16/blob/main/docs/gallery2_review.md">drawing_lab_16 画廊 2 审核记录</a>。按负责人指示，未触及尺度问题的 8 张不合格图也按第一轮结果原样列出，重新生成的图则单独作为修正案例展示。</p></div>
+  <div class="ai"><b class="h">AI 判断角</b>算盘宝说：“96.4% 几乎完美。”需要确认的是：① 8 张不合格中，6 张是<b>从底图带过来的</b>（学校背景 3 张，文字 3 张）；② 底图的仰视构图也有 6 张原样保留（因在尺度范围内所以收录）；③ 这些只看脸的审核很容易漏掉。所以 7-7 同时附上请求文本、骨架与视觉模型检查。</div>
 </section>
 
 <section class="wrap step" id="s4" aria-labelledby="s4-h">
-  <h2 id="s4-h"><span class="no">Step 4</span> When wrong, check the prompt<span class="tag">Correction: passed in 3 rounds</span></h2>
+  <h2 id="s4-h"><span class="no">步骤 4</span> 不合格就看提示词<span class="tag">修正：3 次后合格</span></h2>
   <table class="tbl">
-    <tr><th>What was wrong</th><th>Cause</th><th>Where fixed</th></tr>
-    <tr><td>Clothes were kept as-is, but a white lab coat appeared</td><td>The reference was Haru's full body (hoodie + coat). The local model followed the reference clothes. A coat collar was visible on the face image too.</td><td>Attach only a head image cropped below the neck, and change 'lab assistant' to 'adult woman'</td></tr>
-    <tr><td>Classroom background did not change</td><td>'Keep the background' and 'if classroom, make it a café' were in one paragraph. The model follows the earlier phrase more.</td><td>In classroom images, change the first sentence to 'keep the light' and move the location rule up front</td></tr>
-    <tr><td>A classroom appeared in non-classroom images</td><td>The classroom rule was included in every image</td><td>Included only in classroom images</td></tr>
-    <tr><td>Text on clothes, signs, and logos remained</td><td>There was no line to remove text</td><td>Added the line 'remove text, logos, and signs, make it plain'</td></tr>
-    <tr><td>Only one of several faces changed</td><td>The instruction to change all faces was weak</td><td>Put 'make all faces the same person, leave no original face' at the very front</td></tr>
+    <tr><th>错误之处</th><th>Cause</th><th>Where fixed</th></tr>
+    <tr><td>要求保留衣服，却出现了白大褂</td><td>参考图是 Haru 的全身（卫衣+大褂）。本地照着参考图的衣服画出来。脸部图的领口也露出了大褂的领子</td><td>只放剪掉脖子以下的头部图，并把 'lab assistant' 改为 'adult woman'</td></tr>
+    <tr><td>教室背景没有改变</td><td>“背景保持不变”和“如果是教室就换成咖啡店”放在同一段，模型更听前面的话</td><td>教室图中，把前面的句子改成“光线保持不变”，并把场所规则提前</td></tr>
+    <tr><td>非教室的图里出现了教室</td><td>教室规则放进所有图里</td><td>只放进教室图里</td></tr>
+    <tr><td>衣服、招牌、标志上的文字残留</td><td>没有要求去掉文字的句子</td><td>加上“去掉文字、标志、招牌，改为素色”一句</td></tr>
+    <tr><td>多张脸中只有一张被替换</td><td>“把所有脸都换成同一个人物”的说法不够强</td><td>把“所有脸都换成同一个人物，原来的脸一点都不留”放在最前面</td></tr>
   </table>
-  <p class="note">Round-by-round 1·2·3 images are in <a href="https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html">Draw Structure First Lab 16 · Part 8 Failures and Fixes</a>.</p>
-  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画老师"><div><i>Art teacher</i> When the picture is wrong, I check the request sheet before blaming the brush. What the reference shows, whether conflicting phrases got mixed into one paragraph, and whether the rule was sprinkled over every image.</div></div></div>
+  <p class="note">各个情况的第 1、2、3 次图，见 <a href="https://adminmrobo.github.io/drawing_lab_16/08_fail_fix.html">结构先画 研究室 16 · 第 8 部 不合格与修正</a>。</p>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E09.webp" alt="作画老师"><div><i>作画先生</i>图画错了，别先怪画笔，先看咒语。参考图上有什么，一段里是不是混进了相反的话，规则是不是泼到了所有图上。</div></div></div>
 </section>
 
 <section class="wrap" id="duel" aria-labelledby="duel-h">
-  <h2 id="duel-h"><span class="no">Duel</span> Should we keep using the received image as the base?</h2>
+  <h2 id="duel-h"><span class="no">对决</span> 是否继续沿用这张图？</h2>
   <div class="duel">
-    <div class="side"><h4>Abacus-bot · "Editing is the fastest"</h4><p>The composition is already there, 96.4% pass! Just keep editing the received image.</p></div>
-    <div class="side"><h4>Fruit fly researcher · "Too much carries over"</h4><p>Text, school background, and composition all carried over. And if the base is someone else's picture, you have to check the source and rights every time you publish it.</p></div>
+    <div class="side"><h4>算盘宝 · “编辑最快”</h4><p>构图已经有了，96.4% 合格！继续用收到的图做编辑就行。</p></div>
+    <div class="side"><h4>果蝇研究员 · “带过来的东西太多了”</h4><p>文字、学校背景、构图都被带过来了。而且如果底图是别人的画，每次公开都得查清出处和版权。</p></div>
   </div>
-  <div class="verdictbox"><b>Dr.'s verdict:</b> You're both right. Editing is the surest way to keep the composition, and so it keeps the base's problems too. This series has decided its direction from here. Instead of using someone else's picture as the base, <b>draw anew from scratch keeping only that picture's scene, light, season, and gesture</b> (7-7 part 5), and for edits that change just one thing in the same scene, <b>use our own image as the base</b>.</div>
+  <div class="verdictbox"><b>博士的判决。</b>两个都对。编辑是保持构图最可靠的方法，所以底图的问题也原样保留。本系列之后的方向定为：不再把别人的图当底图，而是<b>只保留那幅图的场景、光线、季节和手势，从头重新画</b>（7-7 第 5 部）；同一场景只改一个地方的编辑，<b>以我们自己的图为底图</b>。</div>
 </section>
 
 <section class="wrap" id="summary" aria-labelledby="sum-h">
   <h2 id="sum-h"><span class="no">整理</span></h2>
   <table class="sum">
     <tr><th>步</th><th>我们发现的</th><th>数字</th></tr>
-    <tr><td>1 Edit</td><td>Include the base image as the first reference and match size to the base</td><td>Lecture 303 images, 293 local (97%)</td></tr>
-    <tr><td>2 What carries over</td><td>Pose and composition reliably carry; conflicting instructions shake the result</td><td>Changing only the clothes → background also disappears</td></tr>
-    <tr><td>3 Review</td><td>2 candidates reduced failures</td><td>214 / 222 = 96.4%, v2 chosen 4 times</td></tr>
-    <tr><td>4 Correction</td><td>When wrong, check the reference, paragraph, and rule scope</td><td>Passed in 3 rounds</td></tr>
+    <tr><td>1 Edit</td><td>底图作为第一张参考图，尺寸与底图一致</td><td>特训 303 张中，本地 293 张（97%）</td></tr>
+    <tr><td>2 被带过来的东西</td><td>姿势、构图确实被带过来；不同指令会左右结果</td><td>只换衣服 → 背景也消失了</td></tr>
+    <tr><td>3 Review</td><td>两个候选减少了不合格</td><td>214 / 222 = 96.4%, v2 chosen 4 times</td></tr>
+    <tr><td>4 Correction</td><td>不合格就看参考图、段落与规则的范围</td><td>3 次后合格</td></tr>
   </table>
 </section>
 
 <section class="wrap" id="outro" aria-labelledby="out-h">
-  <h2 id="out-h">Three people in the frame</h2>
+  <h2 id="out-h">画框里的三个人</h2>
   <div class="trio">
-    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>Haru</b><br>So the white coat kept following because of the collar on my face image!</p></div>
-    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>Sia</b><br>Three images failed because there was no line to remove text.</p></div>
-    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>Moa</b><br>Next time, let's edit with our own scene as the base, not someone else's picture!</p></div>
+    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>Haru</b><br>一直跟着出现的白大褂，原来是我的脸部图里的领子！</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>西娅</b><br>没有“去掉文字”的那一句，居然有三张不合格。</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>茉雅</b><br>下次别用别人的图，用我们的场景来做底图编辑吧！</p></div>
   </div>
-  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>Dr.</i> You've come through all six parts. In the special 7-7, we'll hold a court on how lines are drawn in a local, uncensored setup.</div></div></div>
-  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Behind the scenes, X1 cuts off the face image below the neck, X2 puts the 'keep text plain' line into the request template, and X3 posts the 214 passed images to the gallery.</span></div>
-  <div class="next"><a class="pbtn" href="7-5_fit_16gb.html">◀ 7-5</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-7_lab_court.html">Special 7-7 Lab court ▶</a></div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>六集全部看完了。在特别篇 7-7 中，我们将开庭审理，看看在没有审查过滤的本地环境里，界线该怎么划。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>幕后，X1 把脸部图的脖子以下剪掉，X2 把“文字用素色”的句子加进请求模板，X3 把 214 张合格图挂进画廊。</span></div>
+  <div class="next"><a class="pbtn" href="7-5_fit_16gb.html">◀ 7-5</a><a class="pbtn" href="index.html#missions">任务列表</a><a class="pbtn" href="7-7_lab_court.html">特别篇 7-7 研究所法庭 ▶</a></div>
 </section>
 
 <!-- lab-kg:body -->
@@ -207,18 +208,18 @@ input[type=range]{width:100%;max-width:420px;display:block;margin:0 auto}
 <script>
 (function(){"use strict";function $(i){return document.getElementById(i)}
 $("r2").addEventListener("input",function(){var v=+$("r2").value;$("ctop").style.clipPath="inset(0 0 0 "+v+"%)";$("cbar").style.left=v+"%"});
-var C=[["School background remained",3,"g185 · g199 · g207 — school locker corridor carried over unchanged","The classroom rule was included only in classroom images, and the locker corridor wasn't on the classroom list → add the locker corridor image to the location rule list"],
- ["Text in the image remained",3,"g186 · g220 · g224 — clothing text, station signs, artwork logo","No line to remove text → add 'remove text, logos, and signs, make it plain' to those images"],
- ["Not all people changed",1,"g89 — only one of several faces changed","Put 'make all faces the same person, leave no original face' firmly at the very front"],
- ["Clothes of the received image changed",1,"g253 — maid outfit became a black dress","The line 'no maid outfit or apron' was applied even when the received image was a maid outfit → for that image, change it to 'keep the maid outfit and apron'"]];
-C.forEach(function(c,i){var b=document.createElement("button");b.textContent=c[0]+" "+c[1]+" image";b.addEventListener("click",function(){$("cats").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});$("cout").innerHTML="<b>"+c[0]+" · "+c[1]+"处</b><br>"+c[2]+"<br><b>Where to fix:</b> "+c[3]});$("cats").appendChild(b)});
+var C=[["学校背景残留",3,"g185 · g199 · g207 — 学校储物柜走廊原样保留","教室规则只放进了教室图，而储物柜走廊不在教室列表里 → 把储物柜走廊图也加入场所规则列表"],
+ ["图中的文字残留",3,"g186 · g220 · g224 — 衣服文字、车站指示牌、作品标志","没有要求去掉文字的句子 → 在对应图中加入“去掉文字、标志、招牌，改为素色”"],
+ ["人物没有全部替换",1,"g89 — 多张脸中只有一张被替换","把“所有脸都换成同一个人物，原来的脸一点都不留”放在最前面，并写得更强硬"],
+ ["收到的图的衣服被改了",1,"g253 — 女仆装变成了黑色连衣裙","“禁止女仆装、围裙”这句，对收到的图本身就是女仆装的情况也被加入了 → 那张图改为“女仆装和围裙也保留”"]];
+C.forEach(function(c,i){var b=document.createElement("button");b.textContent=c[0]+" "+c[1]+" image";b.addEventListener("click",function(){$("cats").querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j===i)});$("cout").innerHTML="<b>"+c[0]+" · "+c[1]+"处</b><br>"+c[2]+"<br><b>要修改的地方：</b> "+c[3]});$("cats").appendChild(b)});
 $("cats").querySelector("button").click();
 document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"对了。":"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
 })();
 </script>
-<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-6_swap_person", "nodes": [{"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집", "en": "Image editing", "zh": "Image editing"}, "page": "7-6_swap_person", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "바탕 그림을 첫 참고 그림으로, 바꿀 인물 얼굴을 둘째로. 출력 크기는 바탕에 맞춤.", "zh": "Include the base image as the first reference, face to change as the second. Output size matches the base."}}, {"id": "lab:concept/carry-over", "type": "Concept", "label": {"ko": "바탕에서 따라오는 것", "en": "Carry-over from base", "zh": "What carries over from the base"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자세·구도는 확실히 따라오고 글자·학교 배경·올려다보는 구도도 따라온다.", "zh": "Pose and composition carry reliably; text, school background, and upward-looking composition also carry over."}}, {"id": "lab:limitation/conflicting-instructions", "type": "Limitation", "label": {"ko": "한 문단의 서로 다른 지시", "en": "Conflicting instructions", "zh": "Conflicting instructions in one paragraph"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'같은 배경'과 '배경을 깨끗하게'를 함께 넣자 배경이 사라짐. 모델은 앞 문장을 더 따르기도 함.", "zh": "Adding 'same background' with 'clean the background' made the background disappear. The model also tends to follow earlier sentences more."}}, {"id": "lab:metric/pass-rate", "type": "Metric", "label": {"ko": "1회 합격률", "en": "First-pass rate", "zh": "First-round pass rate"}, "page": "7-6_swap_person", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "222장 중 214장(96.4%), 두 번째 후보로 해결 4장.", "zh": "214 of 222 (96.4%); 4 resolved with the second candidate."}}, {"id": "lab:method/prompt-fix", "type": "Method", "label": {"ko": "틀리면 프롬프트를 본다", "en": "Fix the prompt", "zh": "When wrong, check the prompt"}, "page": "7-6_swap_person", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "참고 그림에 보이는 것, 문단 안 지시 충돌, 규칙을 뿌린 범위를 고쳐 3회 만에 합격.", "zh": "Check what the reference shows, conflicting instructions within a paragraph, and the scope of the rule. Passed in 3 rounds."}}, {"id": "lab:claim/mood-not-base", "type": "Claim", "label": {"ko": "남의 그림 대신 분위기만", "en": "Mood instead of base", "zh": "Atmosphere only, not someone else's picture"}, "page": "7-6_swap_person", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "이후 받은 그림을 바탕으로 쓰지 않고 장면·빛·계절·손짓만 살려 새로 그림(7-7).", "zh": "Afterward, received images are not used as the base; instead, draw anew keeping only scene, light, season, and gesture (7-7)."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/pass-rate", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/prompt-fix", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:claim/mood-not-base", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:hasLimitation", "o": "lab:concept/carry-over", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:measuredBy", "o": "lab:metric/pass-rate", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:addressedBy", "o": "lab:method/prompt-fix", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:addressedBy", "o": "lab:claim/mood-not-base", "anchor": "#duel", "confidence": "high"}]}</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-6_swap_person", "nodes": [{"id": "lab:method/image-edit", "type": "Method", "label": {"ko": "이미지 편집", "en": "Image editing", "zh": "Image editing"}, "page": "7-6_swap_person", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "바탕 그림을 첫 참고 그림으로, 바꿀 인물 얼굴을 둘째로. 출력 크기는 바탕에 맞춤.", "zh": "底图作为第一张参考图，要替换的脸作为第二张。输出尺寸与底图一致。"}}, {"id": "lab:concept/carry-over", "type": "Concept", "label": {"ko": "바탕에서 따라오는 것", "en": "Carry-over from base", "zh": "从底图被带过来的东西"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "자세·구도는 확실히 따라오고 글자·학교 배경·올려다보는 구도도 따라온다.", "zh": "姿势、构图确实被带过来；文字、学校背景、仰视构图也被带过来。"}}, {"id": "lab:limitation/conflicting-instructions", "type": "Limitation", "label": {"ko": "한 문단의 서로 다른 지시", "en": "Conflicting instructions", "zh": "一段中相互冲突的指令"}, "page": "7-6_swap_person", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "'같은 배경'과 '배경을 깨끗하게'를 함께 넣자 배경이 사라짐. 모델은 앞 문장을 더 따르기도 함.", "zh": "同时写“同样的背景”和“背景保持干净”，背景就消失了。模型也常更听前面的句子。"}}, {"id": "lab:metric/pass-rate", "type": "Metric", "label": {"ko": "1회 합격률", "en": "First-pass rate", "zh": "第一轮合格率"}, "page": "7-6_swap_person", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "222장 중 214장(96.4%), 두 번째 후보로 해결 4장.", "zh": "222 张中 214 张（96.4%），第二个候选解决了 4 张。"}}, {"id": "lab:method/prompt-fix", "type": "Method", "label": {"ko": "틀리면 프롬프트를 본다", "en": "Fix the prompt", "zh": "不合格就看提示词"}, "page": "7-6_swap_person", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "참고 그림에 보이는 것, 문단 안 지시 충돌, 규칙을 뿌린 범위를 고쳐 3회 만에 합격.", "zh": "看参考图上有什么、段落内的指令是否冲突、规则泼到了哪些图，修改后 3 次合格。"}}, {"id": "lab:claim/mood-not-base", "type": "Claim", "label": {"ko": "남의 그림 대신 분위기만", "en": "Mood instead of base", "zh": "用氛围代替别人的图"}, "page": "7-6_swap_person", "anchor": "#duel", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "이후 받은 그림을 바탕으로 쓰지 않고 장면·빛·계절·손짓만 살려 새로 그림(7-7).", "zh": "之后不再以收到的图为底图，而是只保留场景、光线、季节和手势，重新画（7-7）。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-6_swap_person", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:method/image-edit", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/pass-rate", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/prompt-fix", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:claim/mood-not-base", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#duel", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:hasLimitation", "o": "lab:concept/carry-over", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/image-edit", "p": "lab:measuredBy", "o": "lab:metric/pass-rate", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/conflicting-instructions", "p": "lab:addressedBy", "o": "lab:method/prompt-fix", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/carry-over", "p": "lab:addressedBy", "o": "lab:claim/mood-not-base", "anchor": "#duel", "confidence": "high"}]}</script>
 <script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
-<script type="application/json" id="page-meta">{"title": "7-6 Swap the person in a received image — keep clothes, pose, background | Generative AI Series 03", "number": "7-6", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/image-edit", "lab:metric/pass-rate"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn, S. (2026). 7-6 Swap the person in a received image — keep clothes, pose, background | Generative AI Series 03, v1.0.", "title_ko": "7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-6_swap_person.html"}</script>
+<script type="application/json" id="page-meta">{"title": "7-6 在已有图上只换人物——服装、姿势、背景不变 | 生成式 AI 系列 03", "number": "7-6", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/image-edit", "lab:metric/pass-rate"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-6_swap_person.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安尚善 (2026). 7-6 在已有图上只换人物——服装、姿势、背景不变 | 生成式 AI 系列 03, v1.0.", "title_ko": "7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-6 받은 그림에서 인물만 바꾸기 — 옷·자세·배경은 그대로 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-6_swap_person.html"}</script>
 <script src="kg/kgx.zh.js"></script>
 <script src="assets/credits.js" defer></script>
 </body>

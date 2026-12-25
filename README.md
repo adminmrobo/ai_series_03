@@ -741,8 +741,3 @@ CC BY-NC 4.0. Tên, thiết lập và hình nhân vật không được dùng n�
 - `lab_check.py` — Máy kiểm tra quy tắc phòng thí nghiệm (7-7). `prompt` (cơ sở yêu cầu · từ cấm), `pose` (theo điểm khớp: góc·bố cục·tỷ lệ chân÷thân·số ngón tay), `vlm` (6 câu có/không bằng mô hình thị giác cục bộ). Chỉ dùng thư viện chuẩn.
 - `pose_extract.py` — Trích điểm khớp từ thư mục ảnh trên máy chủ và lưu thành JSON để `lab_check.py pose` đọc (rtmlib).
 - `build_lab.py`, `build_7_*.py`, `build_index.py` — Dựng trang.
-
-## 이 과정을 실제로 쓴 곳
-
-- [GPT 제작본 · 로컬 이미지 비교 갤러리](https://adminmrobo.github.io/fruitfly-lab-gpt-image-gallery/) — 샘플 82장을 GPT와 로컬 GPU로 그려 1:1 비교
-- [여성 식구 포즈 라이브러리](https://adminmrobo.github.io/fruitfly-lab-pose-female-member/) — 포즈 · 카메라 · 컷 문장으로 로컬에서 192장 생성 · 뼈대 검사

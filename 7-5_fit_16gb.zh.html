@@ -40,14 +40,14 @@ function mount(){if(document.getElementById('i18nSel'))return;
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>7-5 When it doesn't all fit in 16GB — how 24.9GB runs on a 16GB card | Generative AI Series 03</title>
+<title>7-5 16GB 装不下时——24.9GB 如何在 16GB 显卡上运行 | 生成式 AI 系列 03</title>
 <meta name="description" content="模型四个块合计 24.9GB，如何在 16GB 显卡上运行？交替装入、显存溢出时的实测（参考图 9 张，单张 157.6 秒），以及 600 秒超时事件的解决办法。">
 <meta name="author" content="Ahn Sangsun">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta property="og:title" content="7-5 When it doesn't all fit in 16GB — how 24.9GB runs on a 16GB card | Generative AI Series 03">
+<meta property="og:title" content="7-5 16GB 装不下时——24.9GB 如何在 16GB 显卡上运行 | 生成式 AI 系列 03">
 <meta property="og:description" content="24.9GB 装进 16GB。溢出则慢 5 倍。参考图 5 张，长边 1024px。">
 <meta property="og:image" content="https://adminmrobo.github.io/ai_series_03/assets/img/og_7-5.jpg">
-<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html">
+<meta property="og:url" content="https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.zh.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
@@ -64,6 +64,7 @@ input[type=range]{width:100%;max-width:440px}
 .tbl th,.tbl td{border:1px solid var(--hair);padding:6px 8px;text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
 @media (max-width:640px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 5px}}
 </style>
+
 <link rel="alternate" hreflang="ko" href="7-5_fit_16gb.html"><link rel="alternate" hreflang="en" href="7-5_fit_16gb.en.html"><link rel="alternate" hreflang="zh-CN" href="7-5_fit_16gb.zh.html"><link rel="alternate" hreflang="ja" href="7-5_fit_16gb.ja.html"><link rel="alternate" hreflang="uz" href="7-5_fit_16gb.uz.html"><link rel="alternate" hreflang="ru" href="7-5_fit_16gb.ru.html"><link rel="alternate" hreflang="vi" href="7-5_fit_16gb.vi.html"><link rel="alternate" hreflang="x-default" href="7-5_fit_16gb.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -86,7 +87,7 @@ input[type=range]{width:100%;max-width:440px}
     <details><summary>生词解释</summary><dl>
       <dt>VRAM</dt><dd>显卡内的显存，本卡为 16GB。</dd>
       <dt>系统内存</dt><dd>电脑主机的内存（RAM）。容量更大，但离显卡远，因而较慢。</dd>
-      <dt>Load in turn</dt><dd>只把当前需要的块装入显存，用完的块卸下的方式。即 ComfyUI 日志中的 dynamic VRAM loading。</dd>
+      <dt>轮流加载</dt><dd>只把当前需要的块装入显存，用完的块卸下的方式。即 ComfyUI 日志中的 dynamic VRAM loading。</dd>
     </dl></details></div>
 </section>
 
@@ -121,96 +122,96 @@ input[type=range]{width:100%;max-width:440px}
     <div class="stages ctrl" id="st1"></div>
     <div class="vbox" id="vb"><span class="cap">16GB</span></div>
     <p id="o1" class="rgb" aria-live="polite"></p>
-    <p class="note">Grid sizes are measured values from the logs. Which group is loaded at each step is an estimate from logs and VRAM records. The 8,411MB group (KVCacheModel) varies between 8,381 and 8,473MB across runs, so its size changes with request content, but its exact role needs further confirmation.</p></div>
+    <p class="note">分块大小来自日志的实测值。每一步哪些分块在显存中，是根据日志和显存记录推断的估计。8,411MB 分块（KVCacheModel）在每次运行中为 8,381~8,473MB，随请求内容变化，但其确切作用还需进一步确认。</p></div>
 </section>
 
 <section class="wrap step" id="s2" aria-labelledby="s2-h">
-  <h2 id="s2-h"><span class="no">Step 2</span> When overflowing, take the long way<span class="tag">Method: borrow system memory</span></h2>
-  <p><b>Situation.</b> The assistant asks: "When it overflows, why does it just slow down instead of erroring?"</p>
+  <h2 id="s2-h"><span class="no">步骤 2</span> 溢出就绕远路<span class="tag">方法：借用系统内存</span></h2>
+  <p><b>情境。</b>作画先生问：“为什么溢出不报错，只是变慢？”</p>
   <div class="pair">
-    <div class="why"><h4>Why does it only slow down?</h4>
-      <p><b>Problem:</b> The moment you pass 16GB, the Windows graphics driver borrows main memory instead of raising an error.</p>
-      <p><b>Result:</b> Data in the borrowed part travels over the link between graphics card and motherboard (PCIe). This link is much narrower than the inside of graphics memory.</p>
-      <p><b>In plain words:</b> A book on the desk is grabbed instantly, but a book on a shelf in another room means a trip to fetch it. It still works, just slower.</p>
+    <div class="why"><h4>为什么只是变慢</h4>
+      <p><b>问题：</b>超过 16GB 的瞬间，Windows 显卡驱动不会报错，而是借用主机内存。</p>
+      <p><b>结果：</b>借来的数据要经过连接显卡与主机的通道（PCIe），这条通道比显存内部窄得多。</p>
+      <p><b>简单说：</b>桌上的书伸手就拿到，隔壁房间书架上的书得跑过去拿。事情能做成，但慢。</p>
     </div>
     <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
-      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru:</b> How narrow is it?</div></div>
-      <div class="calc"><b>Try the math</b> (specs)<br>
-        Graphics memory: 448GB/s<br>
-        PCIe 5.0 x8 link: about 32GB/s<br>
-        448 ÷ 32 = <b>14x</b> narrower → moving 1GB takes 1 ÷ 32 ≈ 0.031s</div>
-      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru:</b> So if a few GB shuttle back and forth each step, it piles up over 25 steps.</div></div>
+      <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>窄多少？</div></div>
+      <div class="calc"><b>用数字试算一次</b>（规格）<br>
+        显存内部：448GB/s<br>
+        PCIe 5.0 x8 通道：约 32GB/s<br>
+        448 ÷ 32 = <b>14 倍</b>窄 → 搬 1GB 需要 1 ÷ 32 ≈ 0.031 秒</div>
+      <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>每一步搬几 GB，25 步下来就堆成山了吧。</div></div>
     </div>
   </div>
-  <div class="limit"><b>Limit of this step:</b> The link speed is a spec-sheet estimate. I did not directly measure how much moves per step. The step 3 timings are indirect evidence.</div>
+  <div class="limit"><b>本步的局限</b> 通道速度来自规格上的估算；每一步实际搬了多少，我没有直接测量。步骤 3 的时间记录是间接证据。</div>
 </section>
 
 <section class="wrap step" id="s3" aria-labelledby="s3-h">
-  <h2 id="s3-h"><span class="no">Step 3</span> Reference image count and time<span class="tag">Measured: 2026-12-17 generation log</span></h2>
+  <h2 id="s3-h"><span class="no">步骤 3</span> 参考图数量与时间<span class="tag">实测：2026-12-17 生成日志</span></h2>
   <p><b>情境。</b>同一台服务器、同样 25 步，只有参考图数量不同的生成时间（都约 100 万像素）。</p>
-  <table class="tbl"><tr><th>Reference images</th><th>Count</th><th>Median per image</th><th>Example</th></tr>
-    <tr><td>0</td><td>1 (3 candidates gave the same result)</td><td>21.2s</td><td>Cover experiment B</td></tr>
-    <tr><td>1</td><td>38</td><td>30.4s</td><td>One-person scene</td></tr>
-    <tr><td>2</td><td>6</td><td>42.7s</td><td>Two-person scene</td></tr>
+  <table class="tbl"><tr><th>Reference images</th><th>Count</th><th>单张中位数</th><th>Example</th></tr>
+    <tr><td>0</td><td>1（候选 3 张结果相同）</td><td>21.2s</td><td>Cover experiment B</td></tr>
+    <tr><td>1</td><td>38</td><td>30.4s</td><td>单人场景</td></tr>
+    <tr><td>2</td><td>6</td><td>42.7s</td><td>双人场景</td></tr>
     <tr><td>9</td><td>3</td><td>157.6s</td><td>Cover experiment A</td></tr></table>
-  <div class="lab" id="lab3"><div class="lt">Experiment 2 · Changing reference count (measured points + estimated line)</div>
+  <div class="lab" id="lab3"><div class="lt">实验 2 · 改变参考图数量（实测点 + 估计线）</div>
     <input type="range" id="r3" min="0" max="10" step="1" value="2" aria-label="参考图数量"><span id="r3l" class="rgb"></span>
-    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="Time per image by reference count"></svg>
+    <svg class="chart" id="g3" viewBox="0 0 640 260" role="img" aria-label="参考图数量与单张时间"></svg>
     <p id="o3" class="rgb" aria-live="polite"></p>
-    <p class="note">Dots are measured; the grey line extends the increase per reference (about 10.8s each) as an estimate. The red dashed line marks the '3 min per image' boundary.</p></div>
+    <p class="note">点为实测，灰线为把 0~2 张的增幅（每张约 10.8 秒）延长的估计。红色虚线为“每张 3 分钟”的界线。</p></div>
   <div class="mathbox"><h4>替数学公式感到头疼的助手代为提问</h4>
-    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru:</b> With 9 images, how long should it have taken 'normally'?</div></div>
-    <div class="calc"><b>Try the math</b><br>
-      Increase from 0 to 2 images: (42.7 − 21.2) ÷ 2 ≈ <b>10.8s/image</b><br>
-      Estimate for 9 images: 21.2 + 9 × 10.75 ≈ <b>118.0s</b><br>
-      Measured 157.6s − 118.0s ≈ <b>39.6s</b> extra (about 34%)</div>
-    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru:</b> Beyond the reference-driven increase, there's about 40 seconds more. That must be the overflow cost.</div></div>
+    <div class="q"><img src="assets/cast/haru_E09.webp" alt="荷鲁"><div><b>Haru：</b>9 张时，“按原本”应该是几秒？</div></div>
+    <div class="calc"><b>用数字试算一次</b><br>
+      0 张 → 2 张增加的量：(42.7 − 21.2) ÷ 2 ≈ <b>10.8 秒/张</b><br>
+      9 张估计：21.2 + 9 × 10.75 ≈ <b>118.0 秒</b><br>
+      实测 157.6 秒 − 118.0 秒 ≈ <b>多出 39.6 秒</b>（约 34%）</div>
+    <div class="q"><img src="assets/cast/haru_E16.webp" alt="荷鲁"><div><b>Haru：</b>除了参考图带来的计算量，还多出约 40 秒，那就是溢出的代价吧。</div></div>
   </div>
-  <div class="ai"><b class="h">AI judgment corner</b> Abacus-bot says "9 images finished, so no problem." Things to check: ① During the same period VRAM swung between 11.4 and 15.8GB, freeing up to 1.4GB per image and refilling (7-7 records) ② The median power was 152W, lower than the usual 177W — a sign that waiting dominated over computing ③ The result also got worse, with duplicate people (7-7). Finishing doesn't mean it's fine. When 6–7 full-size references were attached overnight, it even exceeded 600 seconds.</div>
+  <div class="ai"><b class="h">AI 判断角</b>算盘宝说：“9 张也跑完了，没问题。”需要确认的是：① 同一时段显存在 11.4~15.8GB 之间起伏，每张都释放约 1.4GB 再重新填满（7-7 记录）；② 功耗中位数为 152W，低于平时的 177W——说明等待多于计算；③ 结果图里人物也重复，比之前更糟（7-7）。跑完不等于没问题。通宵时把 6~7 张原尺寸参考图塞进去，甚至超过了 600 秒。</div>
 </section>
 
 <section class="wrap step" id="s4" aria-labelledby="s4-h">
-  <h2 id="s4-h"><span class="no">Step 4</span> Measures to avoid overflow<span class="tag">Fix: zero timeouts</span></h2>
+  <h2 id="s4-h"><span class="no">步骤 4</span> 防止溢出的对策<span class="tag">解决：超时 0 次</span></h2>
   <table class="tbl"><tr><th>Measure</th><th>Reason</th></tr>
-    <tr><td>Up to 5 reference images</td><td>Each reference image adds numbers to compute and takes memory</td></tr>
-    <tr><td>Shrink reference images to 1024px long side</td><td>Feeding large originals increases the numbers. This fixed the timeouts in overnight runs</td></tr>
-    <tr><td>图片大小约 100 万像素</td><td>Number of image pieces = compute and memory (7-4)</td></tr>
-    <tr><td>Suspect overflow if over 3 min per image</td><td>It slows down without an error, so time is the only alarm</td></tr>
-    <tr><td>Turn off borrowing system memory if needed</td><td>NVIDIA Control Panel's Prefer No Sysmem Fallback: it fails with an out-of-memory error instead of slowing down</td></tr>
-    <tr><td>For scenes with many people or references, use the API</td><td>Conclusion from the 7-7 verdict addendum</td></tr></table>
-  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>Assistant</i> I cut the references to 5 and resized to 1024px, then ran again: no timeouts at all. Most images regenerated on the first run also passed on the next run.</div></div></div>
+    <tr><td>最多 5 张参考图</td><td>每张参考图都会增加需要一起计算的数字，占用显存</td></tr>
+    <tr><td>参考图长边缩到 1024px 再放入</td><td>原图太大时，放进去的数字就更多。通宵运行的超时就这样解决</td></tr>
+    <tr><td>图片大小约 100 万像素</td><td>图的片段数 = 计算量和显存（7-4）</td></tr>
+    <tr><td>每张超过 3 分钟就怀疑溢出</td><td>不报错只变慢，所以时间是唯一的警报</td></tr>
+    <tr><td>需要时关闭借用系统内存</td><td>NVIDIA 控制面板的 Prefer No Sysmem Fallback：不再变慢，而是直接报显存不足错误</td></tr>
+    <tr><td>人物和参考图多的场景交给 API</td><td>7-7 判决补充的结论</td></tr></table>
+  <div class="talk"><div class="say"><img src="assets/cast/teacher_E07.webp" alt="作画老师"><div><i>作画先生</i>把参考图减到 5 张并统一为 1024px 后重跑，超时一次都没有。第一次运行中重新生成的图，在下一次运行中大多也通过了。</div></div></div>
 </section>
 
 <section class="wrap" id="duel" aria-labelledby="duel-h">
-  <h2 id="duel-h"><span class="no">Duel</span> Are more reference images better?</h2>
+  <h2 id="duel-h"><span class="no">对决</span> 参考图是不是越多越好</h2>
   <div class="duel">
-    <div class="side"><h4>Abacus-bot · "More means more similar"</h4><p>If I attach a full character sheet per person, it should draw more accurately. Even if it takes longer!</p></div>
-    <div class="side"><h4>Fruit fly researcher · "Overflow ruins it"</h4><p>The cover with 9 images took 157.6s and people were duplicated; the version drawn from text alone without references was actually better.</p></div>
+    <div class="side"><h4>算盘宝 · “越多越像”</h4><p>每个人物都附上设定稿，应该画得更准吧。就算慢一点也行！</p></div>
+    <div class="side"><h4>果蝇研究员 · “溢出就会坏掉”</h4><p>放了 9 张的封面用了 157.6 秒，人物还重复了；不放参考图、只用文字画，反而更好。</p></div>
   </div>
-  <div class="verdictbox"><b>Dr.'s verdict:</b> The fruit fly side is right. On a 16GB server, time rises sharply past 3 reference images, and at 9 images an overflow cost of about 40 seconds (estimate) is added and results got worse. Reference images should be only the face images of essential people, up to 5, at 1024px long side. Scenes needing more go to the API.</div>
+  <div class="verdictbox"><b>博士的判决。</b>果蝇研究员是对的。在 16GB 服务器上，参考图超过 3 张时时间明显增加；到 9 张时，约 40 秒的溢出代价（估计）加上，结果也变差了。参考图只放必要人物的脸部图，最多 5 张，长边 1024px。需要更多的场景，交给 API。</div>
 </section>
 
 <section class="wrap" id="summary" aria-labelledby="sum-h">
   <h2 id="sum-h"><span class="no">整理</span></h2>
   <table class="sum">
     <tr><th>步</th><th>我们发现的</th><th>数字</th></tr>
-    <tr><td>1 Four groups</td><td>Load only the needed groups in turn</td><td>24.9GB, 15.3GB while denoising</td></tr>
-    <tr><td>2 Overflow</td><td>Instead of an error, it borrows main memory and slows down</td><td>448 vs about 32GB/s, 14x</td></tr>
-    <tr><td>3 Reference images</td><td>Each adds about 10s, and overflow adds more</td><td>0 → 21.2 · 1 → 30.4 · 2 → 42.7 · 9 → 157.6s</td></tr>
-    <tr><td>4 Measures</td><td>Up to 5 · 1024px · 3 min per image alarm</td><td>Zero timeouts</td></tr>
+    <tr><td>1 Four groups</td><td>只轮流加载需要的分块</td><td>24.9GB，去噪期间 15.3GB</td></tr>
+    <tr><td>2 Overflow</td><td>不报错，借用主机内存，所以变慢</td><td>448 对约 32GB/s，14 倍</td></tr>
+    <tr><td>3 Reference images</td><td>每张约增加 10 秒，溢出后更大</td><td>0 → 21.2 · 1 → 30.4 · 2 → 42.7 · 9 → 157.6s</td></tr>
+    <tr><td>4 Measures</td><td>最多 5 张 · 1024px · 每张 3 分钟警报</td><td>Zero timeouts</td></tr>
   </table>
 </section>
 
 <section class="wrap" id="outro" aria-labelledby="out-h">
-  <h2 id="out-h">Three people in the box</h2>
+  <h2 id="out-h">箱子前的三个人</h2>
   <div class="trio">
-    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>Haru</b><br>One image of my face was enough. I didn't need to attach a whole character sheet.</p></div>
-    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>Sia</b><br>Two-person scene took 42.7s, about 12s more than one person (30.4s), right?</p></div>
-    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>Moa</b><br>When the box fills up, just check the clock. Three minutes!</p></div>
+    <div><img src="assets/cast/haru_E19.webp" alt="荷鲁"><p><b>Haru</b><br>我的脸一张就够了，根本不需要放整套设定稿。</p></div>
+    <div><img src="assets/cast/sia_E25.webp" alt="西娅"><p><b>西娅</b><br>双人场景用了 42.7 秒，比单人（30.4 秒）多了大约 12 秒呢。</p></div>
+    <div><img src="assets/cast/moa_E16.webp" alt="莫雅"><p><b>茉雅</b><br>箱子装满时看时钟就行，对吧？3 分钟！</p></div>
   </div>
-  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>Dr.</i> Now the time has come to look at editing the person in the image we received. Since it involves reference images, the measures learned today apply directly.</div></div></div>
-  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>Behind the scenes, X1 shrinks the reference to 1024px, X2 sets a '3 minute' timer, and X3 posts "up to 5 reference images" beside the server.</span></div>
-  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">Mission list</a><a class="pbtn" href="7-6_swap_person.html">7-6 Swap the person in a received image ▶</a></div>
+  <div class="talk"><div class="say"><img src="assets/cast/doctor_E16.webp" alt="博士"><div><i>博士</i>接下来看看已经画好的图，只换人物的编辑。会用到参考图，所以今天学到的对策原样适用。</div></div></div>
+  <div class="back"><img src="assets/cast/x1_E13.webp" alt=""><img src="assets/cast/x2_E09.webp" alt=""><img src="assets/cast/x3_E16.webp" alt=""><span>幕后，X1 把参考图缩到 1024px，X2 设好“3 分钟”计时器，X3 在服务器旁贴上“参考图最多 5 张”。</span></div>
+  <div class="next"><a class="pbtn" href="7-4_one_step_gpu.html">◀ 7-4</a><a class="pbtn" href="index.html#missions">任务列表</a><a class="pbtn" href="7-6_swap_person.html">7-6 在已有图上只换人物 ▶</a></div>
 </section>
 
 <!-- lab-kg:body -->
@@ -219,33 +220,33 @@ input[type=range]{width:100%;max-width:440px}
 <footer><div class="wrap">文：安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">介绍网站</a>）· (株)M-Robo · CC BY-NC 4.0 · 实测：RTX 5060 Ti 16GB，ComfyUI 2.1，Qwen-Image-2.1，2026-12-16~17（<a href="https://github.com/adminmrobo/ai_series_03/tree/main/data">原始记录</a>）· 角色插图：<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情库</a></div></footer>
 <script>
 (function(){"use strict";function $(i){return document.getElementById(i)}
-var B=[["Text encoder",8916,"#6b4fd8"],["Image model",6920,"#2f6fd6"],["Groups loaded together",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
-var ST=[["① Text → numbers",[0]],["② 25 denoising steps",[1,2]],["③ VAE decoding",[3]],["If all loaded?",[0,1,2,3]]];
+var B=[["Text encoder",8916,"#6b4fd8"],["Image model",6920,"#2f6fd6"],["共用的分块",8411,"#1f9e8a"],["VAE",644,"#e07b39"]];
+var ST=[["① Text → numbers",[0]],["② 25 denoising steps",[1,2]],["③ VAE decoding",[3]],["全部装上会怎样？",[0,1,2,3]]];
 function draw(i){var on=ST[i][1],tot=0,h="",cap=16384,scale=Math.max(cap,24891);
   on.forEach(function(k){var w=B[k][1]/cap*100;h+='<div class="seg" style="left:'+(tot/cap*100)+'%;width:'+w+'%;background:'+B[k][2]+'">'+B[k][0]+' '+(B[k][1]/1000).toFixed(1)+'GB</div>';tot+=B[k][1]});
   h+='<span class="cap">16GB</span>';if(tot>cap)h+='<div class="over" style="left:100%;width:'+((tot-cap)/cap*100)+'%"></div>';
   $("vb").innerHTML=h;$("vb").style.width=(cap/scale*100)+"%";$("vb").style.overflow="visible";
-  $("o1").innerHTML=ST[i][0]+" · Total loaded groups <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB overflow</b> (borrows main memory)":" — fits");
+  $("o1").innerHTML=ST[i][0]+" · 已装入分块合计 <b>"+(tot/1000).toFixed(1)+"GB</b> / 16GB"+(tot>cap?" — <b style='color:#b3261e'>"+((tot-cap)/1000).toFixed(1)+"GB 溢出</b>（借用主机内存）":" — fits");
   $("st1").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===i)})}
 ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=s[0];b.addEventListener("click",function(){draw(i)});$("st1").appendChild(b)});draw(1);
 var P=[[0,21.2],[1,30.4],[2,42.7],[9,157.6]],slope=10.75;
 function run3(){var n=+$("r3").value,s=$("g3"),L=56,R=610,T=14,Bt=220;function X(r){return L+r/10*(R-L)}function Y(t){return Bt-t/200*(Bt-T)}
   var h="";[0,60,120,180].forEach(function(v){h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#667">'+v+'s</text>'});
   for(var r=0;r<=10;r++)h+='<text x="'+X(r)+'" y="'+(Bt+16)+'" font-size="11" text-anchor="middle" fill="#667">'+r+'</text>';
-  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">3 min per image</text>';
+  h+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(180)+'" y2="'+Y(180)+'" stroke="#b3261e" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(Y(180)-4)+'" font-size="11" text-anchor="end" fill="#b3261e">每张 3 分钟</text>';
   h+='<line x1="'+X(0)+'" y1="'+Y(21.2)+'" x2="'+X(10)+'" y2="'+Y(21.2+10*slope)+'" stroke="#c9cfdc" stroke-width="2" stroke-dasharray="6 5"/>';
   P.forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#6b4fd8"/><text x="'+(X(p[0])+8)+'" y="'+(Y(p[1])-6)+'" font-size="11" fill="#6b4fd8">'+p[1]+'</text>'});
   h+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+Bt+'" stroke="#e07b39" stroke-width="2"/>';
-  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">Reference image count</text>';s.innerHTML=h;
+  h+='<text x="'+((L+R)/2)+'" y="'+(Bt+34)+'" font-size="11" text-anchor="middle" fill="#667">参考图数量</text>';s.innerHTML=h;
   $("r3l").textContent="  "+n+" image";var est=21.2+n*slope,m=P.filter(function(p){return p[0]===n})[0];
-  $("o3").innerHTML=(m?"Measured <b>"+m[1]+"s</b>":"No measurement")+" · estimated from increase only "+est.toFixed(1)+"果"+(m&&m[1]>est+10?" · difference "+(m[1]-est).toFixed(1)+"s = overflow cost (estimate)":"")+(n>5?" · <b style='color:#b3261e'>exceeds measure limit (5 images)</b>":"")}
+  $("o3").innerHTML=(m?"Measured <b>"+m[1]+"s</b>":"No measurement")+" · 仅按增幅估算 "+est.toFixed(1)+"果"+(m&&m[1]>est+10?" · difference "+(m[1]-est).toFixed(1)+"秒 = 溢出值（估计）":"")+(n>5?" · <b style='color:#b3261e'>超过对策标准（5 张）</b>":"")}
 $("r3").addEventListener("input",run3);run3();
 document.querySelectorAll(".quiz").forEach(function(q){var ans=+q.dataset.ans,bs=q.querySelectorAll("button"),fb=q.querySelector(".fb");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});b.classList.add(i===ans?"right":"wrong");fb.textContent=i===ans?"对了。":"我们再看一遍？正确答案是「"+bs[ans].textContent+"」。"})})});
 })();
 </script>
-<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-5_fit_16gb", "nodes": [{"id": "lab:concept/four-bundles", "type": "Concept", "label": {"ko": "모델 네 묶음", "en": "Four model bundles", "zh": "Model four groups"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 16GB의 1.56배.", "zh": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 1.56x the 16GB."}}, {"id": "lab:method/dynamic-loading", "type": "Method", "label": {"ko": "번갈아 올리기", "en": "Dynamic VRAM loading", "zh": "Load in turn"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필요한 묶음만 올리고 다 쓴 묶음은 내림. 잡음 걷는 동안 약 15.3GB.", "zh": "Load only the needed groups and unload finished ones. About 15.3GB while denoising."}}, {"id": "lab:concept/sysmem-fallback", "type": "Concept", "label": {"ko": "본체 메모리 빌려 쓰기", "en": "System memory fallback", "zh": "Borrow main memory"}, "page": "7-5_fit_16gb", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "넘치면 오류 대신 PCIe(약 32GB/s)로 오가며 느려짐. 그래픽 메모리 안(448GB/s)보다 14배 좁음.", "zh": "On overflow, instead of an error, data moves over PCIe (about 32GB/s), slowing down. 14x narrower than graphics memory (448GB/s)."}}, {"id": "lab:metric/time-per-ref", "type": "Metric", "label": {"ko": "참고 그림 한 장당 시간", "en": "Seconds per reference", "zh": "Time per reference image"}, "page": "7-5_fit_16gb", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0장 21.2 · 1장 30.4 · 2장 42.7초, 약 10.8초/장. 9장은 157.6초로 어림보다 약 40초 더.", "zh": "0 → 21.2 · 1 → 30.4 · 2 → 42.7s, about 10.8s each. 9 images took 157.6s, about 40s more than the estimate."}}, {"id": "lab:limitation/timeout", "type": "Limitation", "label": {"ko": "600초 시간 초과", "en": "Timeout", "zh": "600 second timeout"}, "page": "7-5_fit_16gb", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "원본 크기 참고 그림 6~7장에서 발생. 5장·1024px로 줄여 해결.", "zh": "Occurred with 6–7 full-size references. Solved by 5 images at 1024px."}}, {"id": "lab:claim/three-minute-rule", "type": "Claim", "label": {"ko": "장당 3분 경보", "en": "Three-minute rule", "zh": "3 min per image alarm"}, "page": "7-5_fit_16gb", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "오류 없이 느려지므로, 장당 3분을 넘으면 메모리 넘침을 의심.", "zh": "It slows without an error, so over 3 min per image suggests memory overflow."}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/four-bundles", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/sysmem-fallback", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#why", "confidence": "high"}, {"s": "lab:claim/three-minute-rule", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/four-bundles", "p": "lab:addressedBy", "o": "lab:method/dynamic-loading", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:hasLimitation", "o": "lab:concept/sysmem-fallback", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:addressedBy", "o": "lab:claim/three-minute-rule", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:supports", "o": "lab:claim/three-minute-rule", "anchor": "#s3", "confidence": "high"}]}</script>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "7-5_fit_16gb", "nodes": [{"id": "lab:concept/four-bundles", "type": "Concept", "label": {"ko": "모델 네 묶음", "en": "Four model bundles", "zh": "模型四个分块"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "6,920 + 8,916 + 8,411 + 644 = 24,891MB, 16GB의 1.56배.", "zh": "6,920 + 8,916 + 8,411 + 644 = 24,891MB，是 16GB 的 1.56 倍。"}}, {"id": "lab:method/dynamic-loading", "type": "Method", "label": {"ko": "번갈아 올리기", "en": "Dynamic VRAM loading", "zh": "轮流加载"}, "page": "7-5_fit_16gb", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "필요한 묶음만 올리고 다 쓴 묶음은 내림. 잡음 걷는 동안 약 15.3GB.", "zh": "只加载需要的分块，用完即卸。去噪期间约 15.3GB。"}}, {"id": "lab:concept/sysmem-fallback", "type": "Concept", "label": {"ko": "본체 메모리 빌려 쓰기", "en": "System memory fallback", "zh": "借用主机内存"}, "page": "7-5_fit_16gb", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "넘치면 오류 대신 PCIe(약 32GB/s)로 오가며 느려짐. 그래픽 메모리 안(448GB/s)보다 14배 좁음.", "zh": "溢出时不报错，经 PCIe（约 32GB/s）往返而变慢。比显存内部（448GB/s）窄 14 倍。"}}, {"id": "lab:metric/time-per-ref", "type": "Metric", "label": {"ko": "참고 그림 한 장당 시간", "en": "Seconds per reference", "zh": "每张参考图的时间"}, "page": "7-5_fit_16gb", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "0장 21.2 · 1장 30.4 · 2장 42.7초, 약 10.8초/장. 9장은 157.6초로 어림보다 약 40초 더.", "zh": "0 张 21.2 · 1 张 30.4 · 2 张 42.7 秒，约 10.8 秒/张。9 张为 157.6 秒，比估计多约 40 秒。"}}, {"id": "lab:limitation/timeout", "type": "Limitation", "label": {"ko": "600초 시간 초과", "en": "Timeout", "zh": "600 second timeout"}, "page": "7-5_fit_16gb", "anchor": "#why", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "원본 크기 참고 그림 6~7장에서 발생. 5장·1024px로 줄여 해결.", "zh": "6~7 张原尺寸参考图时出现。缩到 5 张、1024px 后解决。"}}, {"id": "lab:claim/three-minute-rule", "type": "Claim", "label": {"ko": "장당 3분 경보", "en": "Three-minute rule", "zh": "每张 3 分钟警报"}, "page": "7-5_fit_16gb", "anchor": "#s4", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "domain": ["ai"], "match": [], "definition": {"ko": "오류 없이 느려지므로, 장당 3분을 넘으면 메모리 넘침을 의심.", "zh": "不报错只变慢，所以每张超过 3 分钟就怀疑显存溢出。"}}, {"id": "lab:topic/image-generation", "type": "Topic", "label": {"ko": "이미지 생성", "en": "Image generation", "zh": "图像生成"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "이미지 생성 주제 묶음", "zh": "图像生成主题集"}}, {"id": "lab:topic/gpu-hardware", "type": "Topic", "label": {"ko": "GPU 하드웨어", "en": "GPU hardware", "zh": "GPU 硬件"}, "page": "7-5_fit_16gb", "anchor": "#three", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": [], "definition": {"ko": "GPU 하드웨어 주제 묶음", "zh": "GPU 硬件主题集"}}], "edges": [{"s": "lab:concept/four-bundles", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s1", "confidence": "high"}, {"s": "lab:concept/sysmem-fallback", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s2", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s3", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#why", "confidence": "high"}, {"s": "lab:claim/three-minute-rule", "p": "lab:broader", "o": "lab:topic/image-generation", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/four-bundles", "p": "lab:addressedBy", "o": "lab:method/dynamic-loading", "anchor": "#s1", "confidence": "high"}, {"s": "lab:method/dynamic-loading", "p": "lab:hasLimitation", "o": "lab:concept/sysmem-fallback", "anchor": "#s2", "confidence": "high"}, {"s": "lab:limitation/timeout", "p": "lab:addressedBy", "o": "lab:claim/three-minute-rule", "anchor": "#s4", "confidence": "high"}, {"s": "lab:metric/time-per-ref", "p": "lab:supports", "o": "lab:claim/three-minute-rule", "anchor": "#s3", "confidence": "high"}]}</script>
 <script type="application/json" id="refs-csl">[{"id":"ref-qwen-image","type":"report","title":"Qwen-Image Technical Report","author":[{"literal":"Qwen Team"}],"issued":{"date-parts":[[2025]]},"URL":"https://arxiv.org/abs/2508.02324","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-ldm","type":"paper-conference","title":"High-Resolution Image Synthesis with Latent Diffusion Models","author":[{"family":"Rombach","given":"R."},{"family":"Blattmann","given":"A."},{"family":"Lorenz","given":"D."},{"family":"Esser","given":"P."},{"family":"Ommer","given":"B."}],"issued":{"date-parts":[[2022]]},"container-title":"CVPR 2022","URL":"https://arxiv.org/abs/2112.10752","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
-<script type="application/json" id="page-meta">{"title": "7-5 When it doesn't all fit in 16GB — how 24.9GB runs on a 16GB card | Generative AI Series 03", "number": "7-5", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dynamic-loading", "lab:claim/three-minute-rule"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "Ahn, S. (2026). 7-5 When it doesn't all fit in 16GB — how 24.9GB runs on a 16GB card | Generative AI Series 03, v1.0.", "title_ko": "7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-5_fit_16gb.html"}</script>
+<script type="application/json" id="page-meta">{"title": "7-5 16GB 装不下时——24.9GB 如何在 16GB 显卡上运行 | 生成式 AI 系列 03", "number": "7-5", "series": "生成式 AI 系列 03 — 一张图经过 GPU 的一分钟", "date": "2026-12-17", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/dynamic-loading", "lab:claim/three-minute-rule"], "basedOn": ["ref-qwen-image"], "educationalLevel": "입문", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html", "registry": "KG_00_registry 0.3", "seeAlso": "https://adminmrobo.github.io/ai_series_03/", "suggestedCitation": "安尚善 (2026). 7-5 16GB 装不下时——24.9GB 如何在 16GB 显卡上运行 | 生成式 AI 系列 03, v1.0.", "title_ko": "7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03", "series_ko": "생성형 AI 시리즈 03 — 그림 한 장이 GPU를 지나가는 1분", "suggestedCitation_ko": "안상선 (2026). 7-5 16GB에 다 안 들어갈 때 — 24.9GB가 16GB 카드에서 돌아가는 법 | 생성형 AI 시리즈 03, v1.0.", "language": ["zh"], "translationOf": "7-5_fit_16gb.html"}</script>
 <script src="kg/kgx.zh.js"></script>
 <script src="assets/credits.js" defer></script>
 </body>
